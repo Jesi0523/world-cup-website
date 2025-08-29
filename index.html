@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Cup</title>
+    <!-- Logo -->
+    <!-- <link rel="icon" href="./img/webp/logo.webp"> -->
+
+    <!-- Preload -->
+    <link rel="preload" href="/css/normalize.css" as="style" />
+    <link rel="stylesheet" href="/css/normalize.css" />
+
+    <!-- Fuente de letra -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preload" href="/css/header.css" as="style" />
+    <link rel="stylesheet" href="/css/header.css" />
+
+    <link rel="preload" href="/css/style.css" as="style" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="contenedor">
+      <header class="header navegacion-invitado" id="header">
+        <button class="logo">
+          <img src="./img/FIFA_Logo.png" alt="imagen-logo-fifa" />
+        </button>
+        <nav class="navegacion-desktop">
+          <ul class="navegacion__lista">
+            <li class="navegacion__lista--opcion">
+              <a class="opcion_inicio actual" id="inicioDesktopInvitado" href="#">Inicio</a>
+            </li>
+            <li class="navegacion__lista--opcion">
+              <a class="opcion_mundiales" id="mundialesDesktopInvitado" href="#">Mundiales</a>
+            </li>
+            <li class="navegacion__lista--opcion opcion-busqueda">
+              <div class="input-contenedor">
+                <input class="busqueda" id="busquedaInvitado" type="text" placeholder="Búsqueda">
+                <svg class="lupa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#2D9951" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" stroke-width="3"> 
+                    <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path> 
+                    <path d="M21 21l-6 -6"></path> 
+                </svg>
+              </div>
+            </li>
+            <li class="navegacion__lista--opcion">
+              <a class="opcion_login" id="loginDesktopInvitado" href="/login.html">Inicia Sesión</a>
+            </li>
+            <li class="navegacion__lista--opcion">
+              <a class="opcion_signup" id="signupDesktopInvitado" href="/signup.html">Regístrate</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+    </div>
+  </body>
+</html>
