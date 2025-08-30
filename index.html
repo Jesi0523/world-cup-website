@@ -12,12 +12,9 @@
     <link rel="stylesheet" href="/css/normalize.css" />
 
     <!-- Fuente de letra -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap" rel="stylesheet">
 
     <link rel="preload" href="/css/header.css" as="style" />
     <link rel="stylesheet" href="/css/header.css" />
@@ -29,7 +26,7 @@
     <div class="contenedor">
       <header class="header navegacion-invitado" id="header">
         <button class="logo">
-          <img src="./img/FIFA_Logo.png" alt="imagen-logo-fifa" />
+          <img src="./img/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
         </button>
         <nav class="navegacion-desktop">
           <ul class="navegacion__lista">
@@ -57,6 +54,73 @@
           </ul>
         </nav>
       </header>
+      <main class="contenido">
+        <section class="encabezado">
+          <h1>La pasión de los Mundiales en un solo lugar</h1>
+          <p> Un espacio para los fanáticos del fútbol: encuentra datos, revive partidos y comparte tus publicaciones sobre el mayor espectáculo del fútbol.</p>
+        </section>
+        <section class="contenido-principal">
+          <div class="contenedor-filtros">
+            <h1>Mundiales para descubrir</h1>
+            <div class="filtros">
+              <!-- Pais -->
+              <label for="pais">País:</label>
+              <select name="pais" id="pais">
+                <option value="todos">Todos</option>
+                <option value="mexico">México</option>
+                <option value="inglaterra">Inglaterra</option>
+                <option value="estadosunidos">Estados Unidos</option>
+                <option value="argentina">Argentina</option>
+                <option value="arabia">Arabia</option>
+                <option value="japon">Japón</option>
+              </select>
+
+              <!-- Orden -->
+               <label for="orden">Ordenar por:</label>
+              <select name="orden" id="orden">
+                <option value="cronologia">Cronología</option>
+                <option value="likes">Likes</option>
+                <option value="comentarios">Comentarios</option>
+              </select>
+
+              <!-- Botones orden -->
+              <button class="btn-orden btn-orden-anterior">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 15l6 -6l6 6" />
+                </svg>
+              </button>
+              <button class="btn-orden btn-orden-siguiente">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 9l6 6l6 -6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="publicaciones">
+
+          </div>
+        </section>
+      </main>
     </div>
   </body>
 </html>
