@@ -1,6 +1,6 @@
 @import url(/css/global.css);
 
-/* Encabezado */
+/* <----- Encabezado -----> */
 .encabezado {
     min-height: 25rem;
     width: 100%;
@@ -33,17 +33,17 @@
     line-height: 1.4;
 }
 
-/* Contenido */
+/* <----- Contenido -----> */
 .contenido-principal {
     width: 100%;
     padding: 3rem 5rem;
-    /* background-color: green; */
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
-/* Filtros */
+/* <--- Filtros ---> */
 .contenedor-filtros {
     width: 100%;
 }
@@ -63,8 +63,8 @@
 }
 
 .filtros > label {
-    padding-right: 0.6rem;
-    margin-left: 1.5rem;
+    padding-right: 1.4rem;
+    margin-left: 2.5rem;
     color: var(--texto);
     font-size: 2.4rem;
     text-align: center;
@@ -119,4 +119,137 @@
     background-color: var(--boton-fondo);
     color: #ffffff;
     cursor: pointer;
+}
+
+/* <--- Mundiales ---> */
+.contenedor-mundiales {
+    width: 100%;
+    padding: 5rem  2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Botones anterior y siguiente */
+.btn-mundiales {
+    background-color: var(--boton-fondo);
+    border: 2px solid var(--boton-fondo);
+    color: #ffffff;
+    border-radius: 100%;
+}
+
+.btn-mundiales:hover {
+    cursor: pointer;
+}
+
+.btn-mundiales-anterior {
+    margin-right: 2rem;
+}
+
+.btn-mundiales-siguiente {
+    margin-left: 2rem;
+}
+
+/* Post Mundiales */
+.mundiales {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 columnas */
+  gap: 35px 20px;
+}
+
+.mundiales > .mundial {
+  grid-column: span 2; /* default */
+}
+
+.mundial > img {
+    width: 100%;
+    height: 20rem;
+    border-radius: 10px;
+}
+
+.mundial > .texto-mundial > h1 {
+    color: white;
+    font-size: 3.2rem;
+    margin: 1rem 0;
+}
+
+.mundial > .texto-mundial > p {
+    color: white;
+    font-size: 1.8rem;
+}
+
+.mundial-botones {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-ver-mundial {
+    width: 55%;
+    padding: 0.2rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--boton-fondo);
+    border-radius: 5px;
+    border: none;
+}
+
+.btn-ver-mundial:hover {
+    cursor: pointer;
+}
+
+.btn-ver-mundial > p {
+    font-size: 18px;
+    color: white;
+}
+
+.btn-ver-mundial > svg {
+    color: white;
+    margin-left: 0.5rem;
+}
+
+.btn-guardar-mundial {
+    padding: 0.2rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff00;
+    border: none;
+}
+
+.btn-guardar-mundial:hover {
+    cursor: pointer;
+}
+
+.btn-guardar-mundial > svg {
+    color: gray;
+}
+
+.btn-guardar-mundial > span {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.btn-likes-mundial {
+    padding: 0.2rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff00;
+    border: none;
+}
+
+.btn-likes-mundial:hover {
+    cursor: pointer;
+}
+
+.btn-likes-mundial > svg {
+    color: gray;
+}
+
+.btn-likes-mundial > span {
+    font-size: 14px;
+    color: #ffffff;
 }

@@ -1,0 +1,13 @@
+@import url(/css/global.css);
+
+footer {
+    margin: 0;
+    padding: 2.5rem 0;
+    text-align: center;
+    background-color: var(--color-fondo-oscuro);
+    color: var(--texto);
+}
+
+footer > h2 {
+    font-size: 3.2rem;
+}
