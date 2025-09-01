@@ -1,0 +1,192 @@
+@import url(/css/global.css);
+
+.contenido {
+  width: 100%;
+  min-height: calc(100vh - 6rem);
+  display: flex;
+  justify-content: center;
+  align-items: stretch; /* hijos igual de altos */
+}
+
+/* <------ Imagen ------> */
+.imagen {
+  flex: 1;
+  max-width: 50%;
+  background-image: url("/img/png/fondo-vertical-copa.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* .imagen > img {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: cover;
+} */
+
+/* <------ Contenido principal ------> */
+.principal {
+  flex: 1;
+  max-width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contenedor-principal {
+  width: 70%;
+}
+
+/* logo */
+.logo-form {
+  height: 5rem;
+}
+
+.logo-form > img {
+  height: 5rem;
+  object-fit: contain;
+}
+
+/* Texto */
+.contenedor-principal > h1 {
+  font-size: 4rem;
+  color: var(--texto);
+  margin: 1.5rem 0;
+}
+
+.contenedor-principal > p {
+  font-size: 2rem;
+  color: var(--texto);
+}
+
+/* <--- Formulario ---> */
+form {
+  margin: 2.5rem 0;
+}
+
+.campo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.2rem;
+}
+
+.campo > label {
+  font-size: 2rem;
+  color: var(--texto);
+  margin: 0.8rem 0;
+}
+
+.campo > input {
+  height: 3.8rem;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 13px;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  font-size: 1.5rem;
+  color: var(--texto);
+}
+
+.campo > input::placeholder {
+  color: var(--placeholder);
+}
+
+/* Contraseña */
+.campo-contrasena {
+  position: relative;
+  width: 100%;
+}
+
+#contrasena {
+  height: 3.8rem;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  padding-right: 3.5rem;
+  border-radius: 13px;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  font-size: 1.5rem;
+  color: var(--texto);
+}
+
+#contrasena::placeholder {
+  color: var(--placeholder);
+}
+
+.btn-ojo {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background-color: #00000000;
+    border: none;
+}
+
+.btn-ojo:hover {
+    cursor: pointer;
+}
+
+.ojo {
+  color: var(--boton-fondo);
+}
+
+/* Botones */
+.btn-login {
+  height: 4.5rem;
+  width: 100%;
+  margin-top: 2.5rem;
+  padding: 0.6rem;
+  border-radius: 13px;
+  background-color: var(--boton-fondo);
+  border: 2px solid var(--boton-fondo);
+  font-size: 2.2rem;
+  color: var(--texto);
+}
+
+.btn-login:hover {
+    cursor: pointer;
+}
+
+.campo-registrar {
+    margin-top: 3rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.campo-registrar > p {
+    font-size: 1.8rem;
+    color: var(--texto);
+}
+
+.campo-registrar > p > a {
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--boton-fondo);
+    transition: color 0.2s ease; /* Animacion */
+}
+
+.campo-registrar > p > a:hover {
+    cursor: pointer;
+    color: var(--texto-focus);
+}
+
+/* <----- Errores -----> */
+.borde-error {
+  border: 1px solid var(--textoResaltado);
+}
+
+.error {
+  display: none;
+  margin-top: 10px;
+  color: var(--texto-error);
+  font-size: 1.4rem;
+}

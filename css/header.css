@@ -63,18 +63,18 @@
 }
 
 .navegacion__lista--opcion > a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 /* Para saber en que pagina esta el usuario */
 a.actual {
-    font-weight: 600;
-    text-decoration: underline;
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 /* li del input de busqueda */
 .opcion-busqueda {
-    width: 50%;
+  width: 50%;
 }
 
 /* div que tiene input y svg */
@@ -82,7 +82,7 @@ a.actual {
   position: relative;
   height: 3.8rem;
   width: 100%;
-  padding: .5rem .8rem;
+  padding: 0.5rem 0.8rem;
   border-radius: 13px;
   background-color: var(--fondo-input);
   border: 2px solid var(--boton-fondo);
@@ -92,31 +92,30 @@ a.actual {
 }
 
 .busqueda {
-    width: 100%;
-    height: 3rem;
-    padding: .5rem .8rem;
-    border: none;
-    font-size: 1.5rem;
-    color: var(--texto);
-    background-color: var(--fondo-input);
-    border: none;
-    border-radius: 10px;
-    
-}   
+  width: 100%;
+  height: 3rem;
+  padding: 0.5rem 0.8rem;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--texto);
+  background-color: var(--fondo-input);
+  border: none;
+  border-radius: 10px;
+}
 
 .busqueda::placeholder {
-    color: var(--placeholder);
+  color: var(--placeholder);
 }
 
 .busqueda:focus {
-    outline: none;
+  outline: none;
 }
 
 .lupa {
-    background-color: var(--campo);
+  background-color: var(--campo);
 }
 
 /* Opcion de signup */
 .opcion_signup {
-    background-color: var(--boton-fondo);
+  background-color: var(--boton-fondo);
 }
