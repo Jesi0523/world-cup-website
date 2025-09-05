@@ -19,6 +19,7 @@
   padding: 0.3rem;
   background-color: rgba(0, 0, 0, 0);
   border: none;
+  text-decoration: none;
 }
 
 .logo:hover {
@@ -66,8 +67,29 @@
   text-decoration: underline;
 }
 
+.navegacion__lista--opcion > button {
+  text-decoration: none;
+  font-size: 1.5rem;
+  padding: 5px 10px;
+  border-radius: 10px;
+  color: var(--texto);
+  background-color: #00000000;
+  border: none;
+  text-align: center;
+}
+
+.navegacion__lista--opcion > button:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* Para saber en que pagina esta el usuario */
 a.actual {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+button.actual {
   font-weight: 600;
   text-decoration: underline;
 }

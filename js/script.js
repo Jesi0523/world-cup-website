@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error voluptas, fugiat fuga nesciunt aspernatur, necessitatibus quasi ratione recusandae.</p>
         </div>
         <div class="mundial-botones">
-          <button class="btn-ver-mundial">
+          <a class="btn-ver-mundial" href="/publicaciones.html">
             <p>Visitar</p>
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" 
               viewBox="0 0 24 24" fill="none" stroke="currentColor" 
@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <path d="M15 16l4 -4" />
               <path d="M15 8l4 4" />
             </svg>
-          </button>
+          </a>
           <button class="btn-guardar-mundial">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" 
               viewBox="0 0 24 24" fill="currentcolor" stroke="#fff" 

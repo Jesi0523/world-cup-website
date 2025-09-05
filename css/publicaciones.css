@@ -1,0 +1,229 @@
+@import url(/css/global.css);
+
+/* <----- Encabezado -----> */
+.encabezado {
+  min-height: 15rem;
+  width: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    var(--imagen-fondo-horizontal);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid var(--boton-fondo);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.5rem 20%;
+}
+
+.secciones {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.secciones > li {
+  list-style-type: none;
+}
+
+.secciones > li > button {
+  font-size: 1.2rem;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background-color: #202a23;
+  border: 2px solid var(--contorno-input);
+  color: var(--texto);
+  text-align: center;
+}
+
+.secciones > li > button:hover {
+  cursor: pointer;
+  background-color: var(--texto-focus);
+  border-color: var(--fondo-input);
+  color: var(--fondo-input);
+}
+
+.encabezado > h1 {
+  color: var(--texto);
+  text-transform: uppercase;
+  font-size: 4.8rem;
+  text-align: center;
+  margin: 0;
+}
+
+/* <----- Contenido -----> */
+.contenido-principal {
+  width: 100%;
+  padding: 3rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+.breadcrumb > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.breadcrumb > li > a,
+.breadcrumb > li > p {
+  color: var(--texto);
+  text-decoration: none;
+  margin-right: 1rem;
+  font-size: 2rem;
+}
+
+.breadcrumb > li > a:hover {
+  text-decoration: underline;
+}
+
+#actual-breadcrumb {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* <----- Publicaciones -----> */
+.publicaciones {
+  padding: 0 5%;
+}
+
+.contenedor-publicacion {
+    margin-top: 2.5rem;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.foto-usuario {
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.foto-usuario > img {
+  border-radius: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+.usuario {
+  color: var(--texto);
+  font-size: 2.4rem;
+  margin-left: 1.5rem;
+}
+
+.info > svg {
+    height: 10px;
+    width: 10px;
+    margin-left: 1.5rem;
+}
+
+.fecha-publicacion {
+  color: var(--texto);
+  font-size: 1.6rem;
+  margin-left: 1.5rem;
+}
+
+.publicacion {
+    width: 100%;
+    margin: 2rem 0;
+}
+
+.publicacion > h1 {
+    font-size: 3.2rem;
+    color: var(--texto);
+    margin: 0;
+}
+
+.publicacion > p {
+    font-size: 2rem;
+    color: white;
+    margin-top: 1rem;
+}
+
+.multimedia-publicacion {
+    position: relative;
+    width: 100%;
+    height: 40rem;
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--placeholder);
+    border-radius: 20px;
+    overflow: hidden; /* Evita el scroll */
+}
+
+.multimedia-publicacion::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../img/png/fondo-horizontal-copa.png") center/cover no-repeat;
+    filter: blur(20px) brightness(0.5);
+    transform: scale(1.2);
+    z-index: 0;
+}
+
+.multimedia-publicacion > img {
+    position: relative;
+    height: 100%;
+    object-fit: contain; /* para que no se deforme */
+    z-index: 1;
+}
+
+.botones-publicacion {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.botones-publicacion > button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--texto);
+    color: var(--texto);
+    padding: 0.2rem 1.5rem;
+}
+
+.botones-publicacion > button:hover {
+    cursor: pointer;
+    background-color: var(--texto-focus);
+    color: var(--texto-focus);
+}
+
+.btn-comentarios-publicacion {
+    margin-left: 1.5rem;
+}
+
+.botones-publicacion > button > span {
+    font-size: 1.6rem;
+    color: var(--color-fondo-oscuro);
+}
+
+.separacion {
+    height: 2px;
+    margin-top: 2rem;
+    background-color: var(--placeholder);
+}
