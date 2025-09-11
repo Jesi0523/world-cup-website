@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   // Numero de publicaciones que quiero que se muestren
-  const postsMundiales = 6;
+  const postsMundiales = 5;
 
   // Contenedor donde se insertaran los mundiales
   const contenedorMundiales = document.querySelector("#mundiales");
@@ -77,14 +77,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // 2 mundiales en la fila → una en columnas 2 y 3, otra en columnas 4 y 5
     if (totalEnFila === 2) {
       if (posicionEnFila === 1) {
-        tarjeta.style.gridColumn = "2 / span 2";
+        item.style.gridColumn = "2 / span 2";
       }
       if (posicionEnFila === 2) {
-        tarjeta.style.gridColumn = "4 / span 2";
+        item.style.gridColumn = "4 / span 2";
       }
     }
 
     // si son 3, se quedan normales (span 2 cada uno → 1-2, 3-4, 5-6)
 
-});
+  });
 });

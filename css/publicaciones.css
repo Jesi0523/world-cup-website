@@ -228,6 +228,91 @@
     background-color: var(--placeholder);
 }
 
+/* <----- Responder -----> */
+.contenedor-responder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.foto-usuario-responder {
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 1rem;
+}
+
+.foto-usuario-responder > img {
+  border-radius: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+/* TextArea */
+.contenedor-textarea {
+    width: 100%;
+    min-width: 15rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 2rem;
+    background-color: #202A23;
+    border: solid 2px var(--contorno-input);
+    margin-right: 1rem;
+}
+
+textarea {
+    width: 100%;
+    outline: none;
+    resize: none;
+    font-size: 1.5rem;
+    background: #202A23;
+    color: var(--texto);
+    border-radius: 2rem 0 0 2rem;
+    padding: 1rem 0 1rem 1.4rem;
+    border: solid 2px #00000000;
+}
+
+textarea::-webkit-scrollbar {
+    width: 0;
+}
+
+.btn-enviar-mensaje {
+    outline: none;
+    transition-duration: 0.2s;
+    background-color: transparent;
+    border: none;
+    border-radius: 100%;
+    width: 45px;
+    margin-right: 1rem;
+    margin-left: 0.5rem;
+}
+
+/* Para que al presionar el boton se haga animacion de pequeno a grande */
+.btn-enviar-mensaje:active {
+    padding: .4rem 0;
+}
+
+.btn-enviar-mensaje:hover {
+    cursor: pointer;
+}
+
+.btn-enviar-mensaje > svg {
+    height: 100%;
+    width: 100%;
+    color: var(--contorno-input);
+}
+
+textarea, .btn-enviar-mensaje {
+    height: 45px;
+    max-height: 75px;
+}
+
 /* <----- Comentarios -----> */
 .info-comentario {
   display: flex;
