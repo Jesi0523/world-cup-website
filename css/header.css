@@ -1,5 +1,6 @@
 @import url(/css/global.css);
 
+/* <----- HEADER INVITADO -----> */
 .header {
   position: fixed;
   top: 0;
@@ -141,3 +142,34 @@ button.actual {
 .opcion_signup {
   background-color: var(--boton-fondo);
 }
+
+/* <----- HEADER USUARIO -----> */
+.opcion_crear {
+  background-color: var(--boton-fondo);
+}
+
+.opcion_perfil {
+  width: 70px;
+  height: 70px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.opcion_perfil > img {
+  border-radius: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+/* a.actual-perfil {
+  display: inline-block;
+  border-bottom: 2px solid white;
+  padding-bottom: 3px;  
+  border-radius: 0px;
+  padding: 0px;
+  height: 50px;
+  width: 50px;
+} */
