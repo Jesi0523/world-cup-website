@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Cup | Cuenta</title>
+    <!-- Logo -->
+    <link rel="icon" href="./img/png/trofeo.png" />
+
+    <!-- Preload -->
+    <link rel="preload" href="/css/normalize.css" as="style" />
+    <link rel="stylesheet" href="/css/normalize.css" />
+
+    <!-- Fuente de letra -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="preload" href="/css/header.css" as="style" />
+    <link rel="stylesheet" href="/css/header.css" />
+
+    <link rel="preload" href="/css/footer.css" as="style" />
+    <link rel="stylesheet" href="/css/footer.css" />
+
+    <link rel="preload" href="/css/cuenta.css" as="style" />
+    <link rel="stylesheet" href="/css/cuenta.css" />
+  </head>
+  <body>
+    <div class="contenedor">
+      <header class="header navegacion-usuario" id="header">
+        <a href="/index.html" class="logo">
+          <img src="./img/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
+        </a>
+        <nav class="navegacion-desktop">
+          <ul class="navegacion__lista">
+            <li class="navegacion__lista--opcion">
+              <a
+                class="opcion_inicio"
+                id="inicioDesktopusuario"
+                href="/index.html"
+                >Inicio</a
+              >
+            </li>
+            <li class="navegacion__lista--opcion">
+              <button class="opcion_mundiales" id="mundialesDesktopusuario">
+                Mundiales
+              </button>
+            </li>
+            <li class="navegacion__lista--opcion opcion-busqueda">
+              <div class="input-contenedor">
+                <input
+                  class="busqueda"
+                  id="busquedausuario"
+                  type="text"
+                  placeholder="Búsqueda"
+                />
+                <svg
+                  class="lupa"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#2D9951"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  width="18"
+                  height="18"
+                  stroke-width="3"
+                >
+                  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path>
+                  <path d="M21 21l-6 -6"></path>
+                </svg>
+              </div>
+            </li>
+            <li class="navegacion__lista--opcion">
+              <a
+                class="opcion_crear"
+                id="crearDesktopusuario"
+                href="/crear.html"
+                >Crear</a
+              >
+            </li>
+            <li class="navegacion__lista--opcion">
+              <a href="./index.html" class="opcion_perfil actual-perfil">
+                <img src="/img/png/invitado.png" alt="foto-usuario" />
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      <main class="contenido">
+        <section class="contenido-principal">
+          <h1>Edita tus datos</h1>
+          <ul class="breadcrumb">
+            <li>
+              <a href="/index.html">Inicio</a>
+            </li>
+            <li>
+              <!-- Es el simboolo de > -->
+              <p>></p>
+            </li>
+            <li>
+              <a href="/perfil.html">Perfil</a>
+            </li>
+            <li>
+              <!-- Es el simboolo de > -->
+              <p>></p>
+            </li>
+            <li>
+              <a id="actual-breadcrumb" href="/cuenta.html">Cuenta</a>
+            </li>
+          </ul>
+          <div class="contenido-secundario">
+            <form action="#" method="post" enctype="multipart/form-data">
+              <div class="datos-principales">
+                <div class="contenedor-foto">
+                  <div class="avatar">
+                    <!-- <img id="avatar" src="/img/png/trofeo.png" alt="Foto de usuario"> -->
+                  </div>
+                  <div class="campo-foto">
+                    <input
+                      type="file"
+                      id="foto"
+                      name="foto"
+                      accept="image/*"
+                      style="display: none"
+                    />
+                    <button id="btn-cargar-foto">Actualizar foto</button>
+                  </div>
+                </div>
+                <div class="campos-nombre">
+                    <div class="campo">
+                      <label for="nombre">Nombre(s):</label>
+                      <input
+                        name="nombre"
+                        id="nombre"
+                        type="text"
+                        placeholder="Juan Alejandro"
+                      />
+                      <p class="error" id="error-nombre">Debe llenar este campo</p>
+                    </div>
+                    <div class="campo">
+                      <label for="apellido-paterno">Apellido Paterno:</label>
+                      <input
+                        name="apellido-paterno"
+                        id="apellido-paterno"
+                        type="text"
+                        placeholder="Pérez"
+                      />
+                      <p class="error" id="error-apellido-paterno">
+                        Debe llenar este campo
+                      </p>
+                    </div>
+                    <div class="campo">
+                      <label for="apellido-materno">Apellido Materno:</label>
+                      <input
+                        name="apellido-materno"
+                        id="apellido-materno"
+                        type="text"
+                        placeholder="González"
+                      />
+                      <p class="error" id="error-apellido-materno">
+                        Debe llenar este campo
+                      </p>
+                    </div>
+
+                </div>
+              </div>
+              <div class="campo">
+                <label for="correo">Correo electrónico:</label>
+                <input
+                  name="correo"
+                  id="correo"
+                  type="text"
+                  placeholder="ejemplo@gmail.com"
+                />
+                <p class="error" id="error-correo">Debe llenar este campo</p>
+              </div>
+              <div class="campo">
+                <label for="contrasena">Contraseña:</label>
+                <div class="campo-contrasena">
+                  <input
+                    name="contrasena"
+                    id="contrasena"
+                    type="password"
+                    placeholder="Escribe tu contraseña"
+                  />
+                  <button class="btn-ojo">
+                    <svg
+                      class="ojo"
+                      id="ocultar-contrasena"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      width="24"
+                      height="24"
+                      stroke-width="1"
+                    >
+                      <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"></path>
+                      <path
+                        d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"
+                      ></path>
+                      <path d="M3 3l18 18"></path>
+                    </svg>
+                  </button>
+                  <button class="btn-ojo">
+                    <svg
+                      class="ojo"
+                      id="ver-contrasena"
+                      style="display: none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      width="24"
+                      height="24"
+                      stroke-width="1"
+                    >
+                      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+                      <path
+                        d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"
+                      ></path>
+                    </svg>
+                  </button>
+                </div>
+                <p class="error" id="error-contrasena">
+                  Mínimo 8 caracteres, con mayúscula, minúscula, número y
+                  símbolo.
+                </p>
+              </div>
+              <div class="campo">
+                <label for="confirmar-contrasena">Confirmar contraseña:</label>
+                <div class="campo-contrasena">
+                  <input
+                    name="confirmar-contrasena"
+                    id="confirmar-contrasena"
+                    type="password"
+                    placeholder="Confirma tu contraseña"
+                  />
+                  <button class="btn-ojo">
+                    <svg
+                      class="ojo"
+                      id="ocultar-confirmar-contrasena"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      width="24"
+                      height="24"
+                      stroke-width="1"
+                    >
+                      <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"></path>
+                      <path
+                        d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"
+                      ></path>
+                      <path d="M3 3l18 18"></path>
+                    </svg>
+                  </button>
+                  <button class="btn-ojo">
+                    <svg
+                      class="ojo"
+                      id="ver-confirmar-contrasena"
+                      style="display: none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      width="24"
+                      height="24"
+                      stroke-width="1"
+                    >
+                      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+                      <path
+                        d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"
+                      ></path>
+                    </svg>
+                  </button>
+                </div>
+                <p class="error" id="error-confirmar-contrasena">
+                  Debe llenar este campo
+                </p>
+              </div>
+              <div class="campo">
+                <label for="nacimiento">Fecha de nacimiento:</label>
+                <input name="nacimiento" id="nacimiento" type="date" />
+                <p class="error" id="error-nacimiento">
+                  Debe llenar este campo
+                </p>
+              </div>
+              <div class="campo">
+                <label for="genero">Género:</label>
+                <select name="genero" id="genero">
+                  <option value="hombre">Hombre</option>
+                  <option value="mujer">Mujer</option>
+                  <option value="no-especificar">Prefiero no decir</option>
+                </select>
+                <p class="error" id="error-genero">Debe llenar este campo</p>
+              </div>
+              <div class="campo">
+                <label for="pais">País de nacimiento:</label>
+                <input name="pais" id="pais" type="text" placeholder="México" />
+                <p class="error" id="error-pais">Debe llenar este campo</p>
+              </div>
+              <div class="campo">
+                <label for="nacionalidad">Nacionalidad:</label>
+                <input
+                  name="nacionalidad"
+                  id="nacionalidad"
+                  type="text"
+                  placeholder="Mexicano"
+                />
+                <p class="error" id="error-nacionalidad">
+                  Debe llenar este campo
+                </p>
+              </div>
+
+              <!-- <p class="error-cuenta">La cuenta que intenta ingresar no existe</p>  -->
+              <button class="btn-actualizar" type="submit">Confirmar Cambios</button>
+
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer>
+      <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
+    </footer>
+
+    <!-- <script src="/js/publicaciones.js"></script> -->
+  </body>
+</html>

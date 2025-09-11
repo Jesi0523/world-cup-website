@@ -1,0 +1,262 @@
+@import url(/css/global.css);
+
+/* <----- Contenido -----> */
+.contenido-principal {
+  width: 100%;
+  padding: 3rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.contenido-principal > h1 {
+    font-size: 4.8rem;
+    color: var(--texto);
+    margin: 0 0 1rem;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+.breadcrumb > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.breadcrumb > li > a,
+.breadcrumb > li > p {
+  color: var(--texto);
+  text-decoration: none;
+  margin-right: 1rem;
+  font-size: 2rem;
+}
+
+.breadcrumb > li > a:hover {
+  text-decoration: underline;
+}
+
+#actual-breadcrumb {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* <----- Formulario -----> */
+.contenido-secundario {
+    width: 100%;
+    padding: 0 20%;
+}
+
+form {
+  margin: 2.5rem 0;
+}
+
+.datos-principales {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.contenedor-foto {
+  margin: 3rem 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 40%; /* no crece, no se encoge, ocupa 40% */
+}
+
+.avatar {
+  width: 80%;             /* relativo al contenedor-foto */
+  max-width: 200px;       /* no crecer demasiado */
+  max-width: 50%;
+  background-color: aliceblue;
+  aspect-ratio: 1 / 1; /* Hace que el ancho y alto sean iguales */
+  border-radius: 100%;
+}
+
+.campo-foto {
+  flex: 1;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.campo-foto > button {
+  font-size: 2rem;
+  color: var(--texto);
+  margin-top: 0.8rem;
+  width: 100%;
+  height: 3.8rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 13px;
+  background-color: var(--boton-fondo);
+  border: 2px solid var(--boton-fondo);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.campos-nombre {
+    flex: 0 0 60%; /* no crece, no se encoge, ocupa 40% */
+}
+
+.campo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.2rem;
+}
+
+.campo > label {
+  font-size: 2rem;
+  color: var(--texto);
+  margin: 0.8rem 0;
+}
+
+.campo > input {
+  height: 3.8rem;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 13px;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  font-size: 1.5rem;
+  color: var(--texto);
+}
+
+.campo > input::placeholder {
+  color: var(--placeholder);
+}
+
+/* Contraseña */
+.campo-contrasena {
+  position: relative;
+  width: 100%;
+}
+
+#contrasena {
+  height: 3.8rem;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  padding-right: 3.5rem;
+  border-radius: 13px;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  font-size: 1.5rem;
+  color: var(--texto);
+}
+
+#contrasena::placeholder {
+  color: var(--placeholder);
+}
+
+#confirmar-contrasena {
+  height: 3.8rem;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  padding-right: 3.5rem;
+  border-radius: 13px;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  font-size: 1.5rem;
+  color: var(--texto);
+}
+
+#confirmar-contrasena::placeholder {
+  color: var(--placeholder);
+}
+
+.btn-ojo {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  background-color: #00000000;
+  border: none;
+}
+
+.btn-ojo:hover {
+  cursor: pointer;
+}
+
+.ojo {
+  color: var(--boton-fondo);
+}
+
+.campo > select {
+  height: 3.8rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 1.5rem;
+  text-align: start;
+  color: var(--texto);
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  border-radius: 13px;
+}
+
+.campo > select:hover {
+  cursor: pointer;
+}
+
+.campo > select:focus {
+  outline: none;
+}
+
+.campo > select > option {
+  font-size: 1.5rem;
+  padding: 0.5rem 0.8rem;
+  color: var(--texto);
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+}
+
+/* Al parecer solo en algunos navegadores lo detecta */
+.campo > select > option:hover {
+  cursor: pointer;
+}
+
+/* Botones */
+.btn-actualizar {
+  height: 4.5rem;
+  width: 100%;
+  margin-top: 2.5rem;
+  padding: 0.6rem;
+  border-radius: 13px;
+  background-color: var(--boton-fondo);
+  border: 2px solid var(--boton-fondo);
+  font-size: 2.2rem;
+  color: var(--texto);
+}
+
+.btn-actualizar:hover {
+  cursor: pointer;
+}
+
+/* <----- Errores -----> */
+.borde-error {
+  border: 1px solid var(--textoResaltado);
+}
+
+.error {
+  display: none;
+  margin-top: 10px;
+  color: var(--texto-error);
+  font-size: 1.4rem;
+}
+
+#error-contrasena {
+  display: block;
+}
