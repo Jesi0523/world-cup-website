@@ -1,17 +1,51 @@
 @import url(/css/global.css);
 
+/* <----- OVERLAY -----> */
+.overlay-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+    display: none;
+}
+
+.overlay-sidebar.mostrar {
+    display: flex;
+}
+
+.no-scroll-sidebar {
+    overflow: hidden;
+    min-height: 100vh;
+}
+
 /* <----- HEADER INVITADO -----> */
 .header {
   position: fixed;
   top: 0;
+  left: 0;
   width: 100%;
   height: 6rem;
-  padding: 0.2rem 5rem;
+  padding: 0 2rem;
   background: var(--fondo);
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   z-index: 1000;
+}
+
+.header > button {
+  background-color: #00000000;
+  border: none;
+  color: var(--boton-fondo);
+}
+
+.header > button:hover {
+  cursor: pointer;
 }
 
 /* Boton del logo */
@@ -32,19 +66,66 @@
   object-fit: contain;
 }
 
-/* Nav */
-.navegacion-desktop {
-  width: 100%;
-  display: flex;
-  justify-content: center;
+/* <----- SIDEBAR -----> */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 60vw;
+    max-width: 300px;
+    height: 100%;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--fondo);
+    transform: translateX(-100%);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    pointer-events: none; /* Evita interaccion cuando esta oculto */
+    filter: brightness(110%);
+    box-shadow: 0.2rem 0 0.5rem rgba(0, 0, 0, 0.2);
+}
+
+.sidebar.mostrar {
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.cerrar-sidebar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--boton-fondo);
+    outline: none;
+    background-color: #00000000;
+    border: none;
+}
+
+.sidebar__logo {
+    height: 6.4rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 4px solid var(--boton-fondo);
+}
+
+.sidebar__logo > img {
+    height: 4.5rem;
+    object-fit: contain;
+}
+
+.navegacion {
+    width: 100%;
 }
 
 /* ul */
 .navegacion__lista {
   width: 100%;
   display: flex;
+  flex-direction: column;
   justify-content: space-evenly;
-  align-items: center;
+  align-items: start;
 }
 
 /* li */
@@ -53,6 +134,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  margin: 1.4rem 0;
+  padding: 0.2rem 1.5rem;
+}
+
+.navegacion__lista--opcion > svg {
+  color: var(--texto);
 }
 
 .navegacion__lista--opcion > a {
@@ -68,113 +155,156 @@
   text-decoration: underline;
 }
 
-.navegacion__lista--opcion > button {
-  text-decoration: none;
-  font-size: 1.5rem;
-  padding: 5px 10px;
-  border-radius: 10px;
-  color: var(--texto);
-  background-color: #00000000;
-  border: none;
-  text-align: center;
-}
-
-.navegacion__lista--opcion > button:hover {
-  text-decoration: underline;
-  cursor: pointer;
-}
-
 /* Para saber en que pagina esta el usuario */
 a.actual {
   font-weight: 600;
   text-decoration: underline;
 }
 
-button.actual {
-  font-weight: 600;
-  text-decoration: underline;
-}
-
-/* li del input de busqueda */
-.opcion-busqueda {
-  width: 50%;
-}
-
-/* div que tiene input y svg */
-.input-contenedor {
-  position: relative;
-  height: 3.8rem;
-  width: 100%;
-  padding: 0.5rem 0.8rem;
-  border-radius: 13px;
-  background-color: var(--fondo-input);
-  border: 2px solid var(--boton-fondo);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.busqueda {
-  width: 100%;
-  height: 3rem;
-  padding: 0.5rem 0.8rem;
-  border: none;
-  font-size: 1.5rem;
-  color: var(--texto);
-  background-color: var(--fondo-input);
-  border: none;
-  border-radius: 10px;
-}
-
-.busqueda::placeholder {
-  color: var(--placeholder);
-}
-
-.busqueda:focus {
-  outline: none;
-}
-
 .lupa {
   background-color: var(--campo);
 }
 
-/* Opcion de signup */
-.opcion_signup {
-  background-color: var(--boton-fondo);
+/* <----- DESKTOP DESACTIVADO -----> */
+.navegacion-desktop {
+  display: none;
 }
 
-/* <----- HEADER USUARIO -----> */
-.opcion_crear {
-  background-color: var(--boton-fondo);
-}
+@media (min-width: 768px) {
+  /* <----- SIDEBAR DESACTIVADO -----> */
+    .header > button {
+      display: none;
+    }
 
-.opcion_perfil {
-  width: 70px;
-  height: 70px;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
+    .sidebar {
+        display: none;
+    }
+    
+  /* <----- HEADER -----> */
+    .header {
+      justify-content: center;
+      padding: 0.2rem 5rem;
+    }
 
-.opcion_perfil > img {
-  border-radius: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: cover;
-}
+    
 
-/* a.actual-perfil {
-  display: inline-block;
-  border-bottom: 2px solid white;
-  padding-bottom: 3px;  
-  border-radius: 0px;
-  padding: 0px;
-  height: 50px;
-  width: 50px;
-} */
+    .navegacion-desktop {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
 
-/* <----- HEADER ADMIN -----> */
-button.opcion_cerrar_sesion {
-  background-color: var(--boton-fondo);
+    /* ul */
+    .navegacion__lista {
+      flex-direction: row;
+      align-items: center;
+    }
+
+
+    /* li */
+    .navegacion__lista--opcion {
+      margin: 0;
+      padding: 0rem;
+    }
+
+    .navegacion__lista--opcion > button {
+      text-decoration: none;
+      font-size: 1.5rem;
+      padding: 5px 10px;
+      border-radius: 10px;
+      color: var(--texto);
+      background-color: #00000000;
+      border: none;
+      text-align: center;
+    }
+
+    .navegacion__lista--opcion > button:hover {
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    button.actual {
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* li del input de busqueda */
+    .opcion-busqueda {
+      width: 50%;
+    }
+
+    /* div que tiene input y svg */
+    .input-contenedor {
+      position: relative;
+      height: 3.8rem;
+      width: 100%;
+      padding: 0.5rem 0.8rem;
+      border-radius: 13px;
+      background-color: var(--fondo-input);
+      border: 2px solid var(--boton-fondo);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .busqueda {
+      width: 100%;
+      height: 3rem;
+      padding: 0.5rem 0.8rem;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--texto);
+      background-color: var(--fondo-input);
+      border: none;
+      border-radius: 10px;
+    }
+
+    .busqueda::placeholder {
+      color: var(--placeholder);
+    }
+
+    .busqueda:focus {
+      outline: none;
+    }
+
+    /* Opcion de signup */
+    .opcion_signup {
+      background-color: var(--boton-fondo);
+    }
+
+    /* <----- HEADER USUARIO -----> */
+    .opcion_crear {
+      background-color: var(--boton-fondo);
+    }
+
+    .opcion_perfil {
+      width: 70px;
+      height: 70px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .opcion_perfil > img {
+      border-radius: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+    }
+
+    /* a.actual-perfil {
+      display: inline-block;
+      border-bottom: 2px solid white;
+      padding-bottom: 3px;  
+      border-radius: 0px;
+      padding: 0px;
+      height: 50px;
+      width: 50px;
+    } */
+
+    /* <----- HEADER ADMIN -----> */
+    button.opcion_cerrar_sesion {
+      background-color: var(--boton-fondo);
+    }
 }

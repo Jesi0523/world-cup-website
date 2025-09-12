@@ -14,20 +14,20 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 2.5rem 20%;
+    padding: 2.5rem 5%;
 }
 
 .encabezado > h1 {
     color: var(--texto);
     text-transform: uppercase;
-    font-size: 4.8rem;
+    font-size: 3rem;
     text-align: center;
     margin: 0 0 2rem;
 }
 
 .encabezado > p {
     color: var(--texto);
-    font-size: 2rem;
+    font-size: 1.4rem;
     text-align: center;
     padding: 0 2rem;
     line-height: 1.4;
@@ -36,7 +36,7 @@
 /* <----- Contenido -----> */
 .contenido-principal {
     width: 100%;
-    padding: 3rem 5rem;
+    padding: 3rem 5%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -51,27 +51,40 @@
 .contenedor-filtros > h1 {
     color: var(--texto);
     text-transform: uppercase;
-    font-size: 4.8rem;
+    font-size: 3rem;
     text-align: center;
     margin: 0 0 2rem;
 }
 
 .filtros {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
-.filtros > label {
+.contenedor-pais,
+.contenedor-orden {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 1.4rem;
+}
+
+.contenedor-btn-orden {
+    display: none;
+}
+
+.filtros label {
     padding-right: 1.4rem;
-    margin-left: 2.5rem;
     color: var(--texto);
-    font-size: 2.4rem;
+    font-size: 2rem;
     text-align: center;
     line-height: 1.4;
 }
 
-.filtros > select {
+.filtros select {
     min-width: 20rem;
     padding: .5rem .8rem;
     font-size: 2rem;
@@ -93,8 +106,7 @@
 }
 
 .filtros > select > option {
-    font-size: 2rem;
-    padding: .5rem .8rem;
+    font-size: 1rem;
     line-height: 1.4;
     color: var(--texto);
     background-color: var(--fondo-input);
@@ -124,14 +136,16 @@
 /* <--- Mundiales ---> */
 .contenedor-mundiales {
     width: 100%;
-    padding: 5rem  2rem;
+    padding: 5rem 2rem 0;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
 /* Botones anterior y siguiente */
 .btn-mundiales {
+    display: none;
     background-color: var(--boton-fondo);
     border: 2px solid var(--boton-fondo);
     color: #ffffff;
@@ -152,13 +166,12 @@
 
 /* Post Mundiales */
 .mundiales {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr); /* 6 columnas */
-  gap: 35px 20px;
+  display: flex;
+  flex-direction: column;
 }
 
-.mundiales > .mundial {
-  grid-column: span 2; /* default */
+.mundial {
+    margin: 2rem 0;
 }
 
 .mundial > img {
@@ -254,4 +267,123 @@
 .btn-likes-mundial > span {
     font-size: 14px;
     color: #ffffff;
+}
+
+.btn-cargar-publicaciones {
+    width: 100%;
+    padding: 0.2rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #00000000;
+    color: var(--texto);
+    border-radius: 5px;
+    border: none;
+    text-decoration: underline;
+    font-size: 18px;
+}
+
+@media (min-width: 768px) {
+    /* <----- Encabezado -----> */
+    .encabezado {
+        min-height: 25rem;
+        padding: 2.5rem 20%;
+    }
+
+    .encabezado > h1 {
+        font-size: 4.8rem;
+    }
+
+    .encabezado > p {
+        color: var(--texto);
+        font-size: 2rem;
+        text-align: center;
+        padding: 0 2rem;
+        line-height: 1.4;
+    }
+
+    /* <----- Contenido -----> */
+    .contenido-principal {
+        padding: 3rem 5rem;
+    }
+
+    /* <----- Filtros -----> */
+    .filtros {
+        flex-direction: row;
+    }
+
+    .contenedor-filtros > h1{     
+        font-size: 4.8rem;
+    }
+
+    .contenedor-pais,
+    .contenedor-orden {
+        width: auto;
+        margin-top: 0;
+    }
+
+    .contenedor-btn-orden {
+        display: flex;
+    }
+
+    .filtros label {
+        font-size: 2.4rem;
+        line-height: 1.4;
+        margin-left: 2.5rem;
+    }
+
+    .filtros select {
+        font-size: 2rem;
+        line-height: 1.4;
+        
+    }
+
+    .filtros > select > option {
+        font-size: 2rem;
+        padding: .5rem .8rem;
+        line-height: 1.4;
+    }
+
+    /* <--- Mundiales ---> */
+    .contenedor-mundiales {
+        flex-direction: row;
+        padding: 5rem  2rem;
+    }
+
+    /* Botones anterior y siguiente */
+    .btn-mundiales {
+        display: block;
+        background-color: var(--boton-fondo);
+        border: 2px solid var(--boton-fondo);
+        color: #ffffff;
+        border-radius: 100%;
+    }
+
+    .btn-mundiales:hover {
+        cursor: pointer;
+    }
+
+    .btn-mundiales-anterior {
+        margin-right: 2rem;
+    }
+
+    .btn-mundiales-siguiente {
+        margin-left: 2rem;
+    }
+
+    .btn-cargar-publicaciones {
+        display: none;
+    }
+
+    /* Post Mundiales */
+    .mundiales {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr); /* 6 columnas */
+        gap: 35px 20px;
+    }
+
+    .mundiales > .mundial {
+        margin: 0;
+        grid-column: span 2; /* default */
+    }
 }
