@@ -173,3 +173,8 @@ button.actual {
   height: 50px;
   width: 50px;
 } */
+
+/* <----- HEADER ADMIN -----> */
+button.opcion_cerrar_sesion {
+  background-color: var(--boton-fondo);
+}

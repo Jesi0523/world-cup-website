@@ -1,0 +1,310 @@
+@import url(/css/global.css);
+
+/* <----- Contenido -----> */
+.contenido > h1 {
+    font-size: 4.8rem;
+    color: var(--texto);
+    background-color: var(--fondo-titulo);
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.contenido-principal {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
+
+/* <----- Crear Pagina -----> */
+.crear-pagina {
+    flex: 0 0 30%;
+    background: var(--fondo);
+    border-right: 2px solid var(--fondo-titulo);
+}
+
+.crear-pagina > p {
+    color: var(--texto);
+    font-size: 3rem;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+/* <--- Formulario ---> */
+form {
+  margin: 2.5rem 0;
+  padding: 0 2rem;
+}
+
+.campo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.2rem;
+}
+
+.campo > label {
+  font-size: 2rem;
+  color: var(--texto);
+  margin: 0.8rem 0;
+}
+
+.campo > input {
+  height: 3.8rem;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 13px;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  font-size: 1.5rem;
+  color: var(--texto);
+}
+
+.campo > input::placeholder {
+  color: var(--placeholder);
+}
+
+textarea {
+    width: 100%;
+    resize: none;
+    min-height: 22.5rem;
+    border: none;
+    border-radius: 13px;
+    font-size: 1.5rem;
+    padding: 1rem;
+    background-color: var(--fondo-input);
+    border: 2px solid var(--boton-fondo);
+    color: var(--texto);
+}
+
+textarea:focus {
+    outline: none;
+}
+
+
+.campo > select {
+  height: 3.8rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 1.5rem;
+  text-align: start;
+  color: var(--texto);
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  border-radius: 13px;
+}
+
+.campo > select:hover {
+  cursor: pointer;
+}
+
+.campo > select:focus {
+  outline: none;
+}
+
+.campo > select > option {
+  font-size: 1.5rem;
+  padding: 0.5rem 0.8rem;
+  color: var(--texto);
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+}
+
+/* Al parecer solo en algunos navegadores lo detecta */
+.campo > select > option:hover {
+  cursor: pointer;
+}
+
+.contenedor-foto {
+  margin: 3rem 0 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.avatar {
+  flex: 1;
+  max-width: 50%;
+  background-color: aliceblue;
+  aspect-ratio: 1 / 1; /* Hace que el ancho y alto sean iguales */
+  border-radius: 100%;
+}
+
+.campo-foto {
+  flex: 1;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.campo-foto > label {
+  font-size: 2rem;
+  color: var(--texto);
+  margin-bottom: 0.6rem;
+}
+
+.campo-foto > button {
+  font-size: 2rem;
+  color: var(--texto);
+  margin-top: 0.8rem;
+  width: 90%;
+  height: 3.8rem;
+  padding: 0.6rem;
+  border-radius: 13px;
+  background-color: var(--boton-fondo);
+  border: 2px solid var(--boton-fondo);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Botones */
+.btn-crear-pagina {
+  height: 4.5rem;
+  width: 100%;
+  margin-top: 2.5rem;
+  padding: 0.6rem;
+  border-radius: 13px;
+  background-color: var(--boton-fondo);
+  border: 2px solid var(--boton-fondo);
+  font-size: 2.2rem;
+  color: var(--texto);
+}
+
+.btn-crear-pagina:hover {
+  cursor: pointer;
+}
+
+/* <----- Errores -----> */
+.borde-error {
+  border: 1px solid var(--textoResaltado);
+}
+
+.error {
+  display: none;
+  margin-top: 10px;
+  color: var(--texto-error);
+  font-size: 1.4rem;
+}
+
+/* <----- Contenido 2 -----> */
+.contenido-secundario {
+    height: 100%;
+    flex: 0 0 70%;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+}
+
+.contenido-secundario > p {
+    font-size: 2rem;
+    color: var(--texto);
+    text-align: center;
+    padding: 5rem;
+    line-height: 2.5rem;
+    background-color: var(--fondo-input);
+}
+
+/* <--- Lista de Mundiales ---> */
+.contenedor-mundiales {
+    width: 100%;
+    padding: 5rem  2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Botones anterior y siguiente */
+.btn-mundiales {
+    background-color: var(--boton-fondo);
+    border: 2px solid var(--boton-fondo);
+    color: #ffffff;
+    border-radius: 100%;
+}
+
+.btn-mundiales:hover {
+    cursor: pointer;
+}
+
+.btn-mundiales-anterior {
+    margin-right: 2rem;
+}
+
+.btn-mundiales-siguiente {
+    margin-left: 2rem;
+}
+
+/* Post Mundiales */
+.mundiales {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columnas */
+  gap: 35px 20px;
+}
+
+.mundiales > .mundial {
+  grid-column: span 2; /* default */
+}
+
+.mundial > img {
+    width: 100%;
+    height: 20rem;
+    border-radius: 10px;
+}
+
+.mundial > .texto-mundial > h1 {
+    color: white;
+    font-size: 3.2rem;
+    margin: 1rem 0;
+}
+
+.mundial > .texto-mundial > p {
+    color: white;
+    font-size: 1.8rem;
+}
+
+.sedes-mundial {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem; 
+    margin-top: 1rem;
+}
+
+.sede-mundial {
+    color: var(--texto);
+    background-color: var(--fondo-input);
+    border: 1px solid var(--contorno-input);
+    font-size: 1.6rem;
+    padding: 0.5rem 1rem;
+    border-radius: 13px;
+}
+
+.btn-editar-mundial {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 0.2rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--boton-fondo);
+    border-radius: 5px;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-editar-mundial:hover {
+    cursor: pointer;
+}
+
+.btn-editar-mundial > p {
+    text-decoration: none;
+    font-size: 18px;
+    color: white;
+}
+
+.btn-editar-mundial > svg {
+    color: white;
+    margin-left: 1rem;
+}
