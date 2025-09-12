@@ -104,8 +104,13 @@
             <p>¡Crea una página!</p>
             <form action="#" method="post" enctype="multipart/form-data">
               <div class="campo">
+                <label for="nombre">Nombre del Mundial:</label>
+                <input name="nombre" id="nombre" type="text" placeholder="Copa Mundial de la FIFA Brasil 2014" />
+                <p class="error" id="error-nombre">Debe llenar este campo</p>
+              </div>
+              <div class="campo">
                 <label for="anio">Año:</label>
-                <input name="anio" id="anio" type="text" placeholder="2026" />
+                <input name="anio" id="anio" type="number" placeholder="2026" />
                 <p class="error" id="error-anio">Debe llenar este campo</p>
               </div>
               <div class="campo">
@@ -128,7 +133,7 @@
                   <!-- <img id="avatar" src="/img/png/trofeo.png" alt="Foto de usuario"> -->
                 </div>
                 <div class="campo-foto">
-                  <label for="foto">Foto de usuario</label>
+                  <label for="foto">Foto del Mundial</label>
                   <input
                     type="file"
                     id="foto"

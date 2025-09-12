@@ -93,7 +93,6 @@
       </header>
       <main class="contenido">
         <section class="contenido-principal">
-          <h1>Edita tus datos</h1>
           <ul class="breadcrumb">
             <li>
               <a href="/index.html">Inicio</a>
@@ -113,6 +112,7 @@
               <a id="actual-breadcrumb" href="/cuenta.html">Cuenta</a>
             </li>
           </ul>
+          <h1>Edita tus datos</h1>
           <div class="contenido-secundario">
             <form action="#" method="post" enctype="multipart/form-data">
               <div class="datos-principales">
@@ -132,41 +132,42 @@
                   </div>
                 </div>
                 <div class="campos-nombre">
-                    <div class="campo">
-                      <label for="nombre">Nombre(s):</label>
-                      <input
-                        name="nombre"
-                        id="nombre"
-                        type="text"
-                        placeholder="Juan Alejandro"
-                      />
-                      <p class="error" id="error-nombre">Debe llenar este campo</p>
-                    </div>
-                    <div class="campo">
-                      <label for="apellido-paterno">Apellido Paterno:</label>
-                      <input
-                        name="apellido-paterno"
-                        id="apellido-paterno"
-                        type="text"
-                        placeholder="Pérez"
-                      />
-                      <p class="error" id="error-apellido-paterno">
-                        Debe llenar este campo
-                      </p>
-                    </div>
-                    <div class="campo">
-                      <label for="apellido-materno">Apellido Materno:</label>
-                      <input
-                        name="apellido-materno"
-                        id="apellido-materno"
-                        type="text"
-                        placeholder="González"
-                      />
-                      <p class="error" id="error-apellido-materno">
-                        Debe llenar este campo
-                      </p>
-                    </div>
-
+                  <div class="campo">
+                    <label for="nombre">Nombre(s):</label>
+                    <input
+                      name="nombre"
+                      id="nombre"
+                      type="text"
+                      placeholder="Juan Alejandro"
+                    />
+                    <p class="error" id="error-nombre">
+                      Debe llenar este campo
+                    </p>
+                  </div>
+                  <div class="campo">
+                    <label for="apellido-paterno">Apellido Paterno:</label>
+                    <input
+                      name="apellido-paterno"
+                      id="apellido-paterno"
+                      type="text"
+                      placeholder="Pérez"
+                    />
+                    <p class="error" id="error-apellido-paterno">
+                      Debe llenar este campo
+                    </p>
+                  </div>
+                  <div class="campo">
+                    <label for="apellido-materno">Apellido Materno:</label>
+                    <input
+                      name="apellido-materno"
+                      id="apellido-materno"
+                      type="text"
+                      placeholder="González"
+                    />
+                    <p class="error" id="error-apellido-materno">
+                      Debe llenar este campo
+                    </p>
+                  </div>
                 </div>
               </div>
               <div class="campo">
@@ -327,8 +328,9 @@
               </div>
 
               <!-- <p class="error-cuenta">La cuenta que intenta ingresar no existe</p>  -->
-              <button class="btn-actualizar" type="submit">Confirmar Cambios</button>
-
+              <button class="btn-actualizar" type="submit">
+                Confirmar Cambios
+              </button>
             </form>
           </div>
         </section>
