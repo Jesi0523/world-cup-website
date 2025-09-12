@@ -1,0 +1,165 @@
+@import url(/css/global.css);
+
+/* <----- Contenido -----> */
+.contenido > h1 {
+    font-size: 4.8rem;
+    color: var(--texto);
+    background-color: var(--fondo-titulo);
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.contenido-principal {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.contenido-principal > p {
+    font-size: 2rem;
+    color: var(--texto);
+    text-align: center;
+    padding: 5rem 20%;
+    line-height: 2.5rem;
+    background-color: var(--fondo-input);
+}
+
+.contenido-principal > h2 {
+    margin: 3rem 0 0;
+    font-size: 3.5rem;
+    color: var(--texto);
+    text-align: center;
+}
+
+/* <--- Lista de Publicaciones ---> */
+.contenedor-publicaciones {
+    width: 100%;
+    padding: 5rem  2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Botones anterior y siguiente */
+.btn-publicaciones {
+    background-color: var(--boton-fondo);
+    border: 2px solid var(--boton-fondo);
+    color: #ffffff;
+    border-radius: 100%;
+}
+
+.btn-publicaciones:hover {
+    cursor: pointer;
+}
+
+.btn-publicaciones-anterior {
+    margin-right: 2rem;
+}
+
+.btn-publicaciones-siguiente {
+    margin-left: 2rem;
+}
+
+/* Post Mundiales */
+.publicaciones {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 4 columnas */
+  gap: 35px 20px;
+}
+
+.publicaciones > .publicacion {
+  grid-column: span 2; /* default */
+}
+
+.publicacion > img {
+    width: 100%;
+    height: 20rem;
+    border-radius: 10px;
+}
+
+.datos-publicacion {
+    display: flex;
+    flex-direction: column;
+}
+
+.publicacion > .datos-publicacion > h1 {
+    color: white;
+    font-size: 3.2rem;
+    margin: 1rem 0;
+}
+
+
+.publicacion > .datos-publicacion > p {
+    color: var(--texto);
+    font-size: 1.8rem;
+    margin: 0.2rem 0;
+}
+
+.datos-usuario {
+    display: flex;
+    align-items: center;
+    margin: 0.5rem 0;
+}
+
+.foto-usuario {
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.foto-usuario > img {
+  border-radius: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+.usuario {
+  color: var(--texto);
+  font-size: 2rem;
+  margin-left: 1rem;
+}
+
+.botones-publicaciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    gap: 1.5rem;
+}
+
+.botones-publicaciones > button {
+    width: 50%;
+    padding: 0.5rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    border: none;
+}
+
+.btn-rechazar-publicacion {
+    background-color: #F95B5E;
+    color: black;
+}
+
+.btn-aprobar-publicacion {
+    background-color: var(--boton-fondo);
+    color: white;
+}
+
+.botones-publicaciones > button:hover {
+    cursor: pointer;
+}
+
+.botones-publicaciones > button > p {
+    text-decoration: none;
+    font-size: 18px;
+}
