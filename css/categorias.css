@@ -1,0 +1,163 @@
+@import url(/css/global.css);
+
+/* <----- Contenido -----> */
+.contenido > h1 {
+    font-size: 4.8rem;
+    color: var(--texto);
+    background-color: var(--fondo-titulo);
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.contenido-principal {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.contenido-principal > p {
+    font-size: 2rem;
+    color: var(--texto);
+    text-align: center;
+    padding: 5rem 20%;
+    line-height: 2.5rem;
+    background-color: var(--fondo-input);
+}
+
+.contenido-principal > h2 {
+    margin: 3rem 0 0;
+    font-size: 3.5rem;
+    color: var(--texto);
+    text-align: center;
+}
+
+/* <----- Crear categoria -----> */
+.crear-categoria {
+    width: 100%;
+    padding: 0 2rem;
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.crear-categoria > label {
+    color: var(--texto);
+    font-size: 2.4rem
+}
+
+.crear-categoria > input {
+  height: 3.8rem;
+  width: 30%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 13px;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  font-size: 1.5rem;
+  color: var(--texto);
+  margin: 0 1rem;
+}
+
+.crear-categoria > input::placeholder {
+  color: var(--placeholder);
+}
+
+.crear-categoria > button {
+    background-color: #00000000;
+    border: none;
+    height: 4.8rem;
+    width: 4.8rem;
+}
+
+.crear-categoria > button:hover {
+    cursor: pointer;
+}
+
+.crear-categoria > button > svg {
+    height: 100%;
+    width: 100%;
+    fill: var(--fondo-input);
+    stroke: var(--boton-fondo);
+}
+
+.crear-categoria > button > svg:hover {
+    fill: var(--boton-fondo);
+    stroke: var(--fondo-input);
+}
+
+/* <--- Lista de Categorias ---> */
+.contenedor-categorias {
+    width: 100%;
+    padding: 5rem  2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Botones anterior y siguiente */
+.btn-categorias {
+    background-color: var(--boton-fondo);
+    border: 2px solid var(--boton-fondo);
+    color: #ffffff;
+    border-radius: 100%;
+}
+
+.btn-categorias:hover {
+    cursor: pointer;
+}
+
+.btn-categorias-anterior {
+    margin-right: 2rem;
+}
+
+.btn-categorias-siguiente {
+    margin-left: 2rem;
+}
+
+/* <--- Categorias ---> */
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 4 columnas */
+  gap: 35px 20px;
+}
+
+.categoria {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--boton-fondo);
+    border-radius: 13px;
+    padding: 0.8rem 0.5rem 0.8rem;
+}
+
+.categoria > input {
+    height: 3.8rem;
+    width: 100%;
+    padding: 0 0.8rem;
+    border-radius: 13px;
+    background-color: #00000000;
+    border: none;
+    font-size: 2rem;
+    color: var(--texto);
+    margin: 0 1rem;
+}
+
+.categoria > input:focus {
+    outline: none;
+}
+
+.categoria > button {
+    background-color: var(--boton-fondo);
+    border: 2px solid var(--boton-fondo);
+    color: #ffffff;
+    border-radius: 100%;
+    margin-right: 1rem;
+}
+
+.categoria > button:hover {
+    cursor: pointer;
+}
