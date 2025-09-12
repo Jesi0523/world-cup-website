@@ -25,13 +25,46 @@ document.addEventListener("DOMContentLoaded", () => {
               <path d="M15 8l4 4" />
             </svg>
           </a>
-          <button class="btn-guardar-mundial">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" 
-              viewBox="0 0 24 24" fill="currentcolor" stroke="#fff" 
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          <button class="btn-comentarios-mundial">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <!-- Relleno del svg -->
+                <path
+                  d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"
+                  fill="gray"
+                />
+                <!-- Tres puntos -->
+                <circle
+                  cx="8"
+                  cy="11"
+                  r="1"
+                  fill="#fff"
+                  stroke="none"
+                />
+                <circle
+                  cx="12"
+                  cy="11"
+                  r="1"
+                  fill="#fff"
+                  stroke="none"
+                />
+                <circle
+                  cx="16"
+                  cy="11"
+                  r="1"
+                  fill="#fff"
+                  stroke="none"
+                />
             </svg>
-            <span class="numero-guardar-mundial">20</span>
+            <span class="numero-guardar-mundial">28</span>
           </button>
           <button class="btn-likes-mundial">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" 
@@ -85,6 +118,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // si son 3, se quedan normales (span 2 cada uno → 1-2, 3-4, 5-6)
-
   });
 });
