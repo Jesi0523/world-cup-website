@@ -5,7 +5,7 @@ document.querySelector(".btn-signup").addEventListener("click", (e) => {
   document.getElementById("mensajeExito").style.display = "flex";
 });
 
-// Opcional: cerrar también si se da clic en el overlay
+// Cerrar también si se da click en el overlay
 document.getElementById("overlay").addEventListener("click", () => {
   document.getElementById("overlay").style.display = "none";
   document.getElementById("mensajeExito").style.display = "none";
