@@ -2,25 +2,27 @@
 
 /* <----- Encabezado -----> */
 .encabezado {
-  min-height: 15rem;
-  width: 100%;
-  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    var(--imagen-fondo-horizontal);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-bottom: 1px solid var(--boton-fondo);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 2.5rem 20%;
+    min-height: 25rem;
+    width: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), var(--imagen-fondo-horizontal);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0px 0px 40px 40px;
+    border-bottom: 1px solid var(--boton-fondo);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5rem 5%;
 }
 
 .secciones {
   width: 100%;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
   align-items: center;
 }
 
@@ -29,7 +31,7 @@
 }
 
 .secciones > li > button {
-  font-size: 1.2rem;
+  font-size: 0.8rem;
   padding: 5px 10px;
   border-radius: 10px;
   background-color: #202a23;
@@ -48,7 +50,7 @@
 .encabezado > h1 {
   color: var(--texto);
   text-transform: uppercase;
-  font-size: 4.8rem;
+  font-size: 3rem;
   text-align: center;
   margin: 2rem 0 0;
 }
@@ -58,14 +60,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 1rem;
+    margin-top: 2rem;
 }
 
 .filtros > label {
     padding-right: 1.4rem;
     margin-left: 2.5rem;
     color: var(--texto);
-    font-size: 2rem;
+    font-size: 1.6rem;
     text-align: center;
     line-height: 1.4;
 }
@@ -73,7 +75,7 @@
 .filtros > select {
     min-width: 20rem;
     padding: .5rem .8rem;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     text-align: start;
     line-height: 1.4;
     color: var(--texto);
@@ -92,7 +94,7 @@
 }
 
 .filtros > select > option {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     padding: .5rem .8rem;
     line-height: 1.4;
     color: var(--texto);
@@ -107,23 +109,13 @@
 
 /* Botones orden */
 .btn-orden {
-    background-color: var(--fondo-input);
-    border: 2px solid var(--boton-fondo);
-    color: var(--boton-fondo);
-    border-radius: 100%;
-    margin-left: 1rem;
-}
-
-.btn-orden:hover {
-    background-color: var(--boton-fondo);
-    color: #ffffff;
-    cursor: pointer;
+    display: none;
 }
 
 /* <----- Contenido -----> */
 .contenido-principal {
   width: 100%;
-  padding: 3rem 5rem;
+  padding: 3rem 5%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -149,7 +141,7 @@
   color: var(--texto);
   text-decoration: none;
   margin-right: 1rem;
-  font-size: 2rem;
+  font-size: 1.5rem;
 }
 
 .breadcrumb > li > a:hover {
@@ -164,41 +156,26 @@
 /* <----- Publicaciones -----> */
 .contenedor-publicaciones {
     width: 100%;
-    padding: 5rem  2rem;
+    padding: 5rem  2rem 0;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
 /* Botones anterior y siguiente */
 .btn-publicaciones {
-    background-color: var(--boton-fondo);
-    border: 2px solid var(--boton-fondo);
-    color: #ffffff;
-    border-radius: 100%;
-}
-
-.btn-publicaciones:hover {
-    cursor: pointer;
-}
-
-.btn-publicaciones-anterior {
-    margin-right: 2rem;
-}
-
-.btn-publicaciones-siguiente {
-    margin-left: 2rem;
+    display: none;
 }
 
 /* Post Publicaciones */
 .publicaciones {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr); /* 6 columnas */
-  gap: 35px 30px;
+  display: flex;
+  flex-direction: column;
 }
 
 .publicaciones > .publicacion {
-  grid-column: span 2; /* default */
+  margin: 2rem 0;
 }
 
 .publicacion > img {
@@ -351,4 +328,130 @@
 .btn-vistas-publicacion > span {
     font-size: 14px;
     color: #ffffff;
+}
+
+.btn-cargar-publicaciones {
+    width: 100%;
+    padding: 0.2rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #00000000;
+    color: var(--texto);
+    border-radius: 5px;
+    border: none;
+    text-decoration: underline;
+    font-size: 18px;
+}
+
+@media (min-width: 768px) {
+    /* <----- Encabezado -----> */
+    .encabezado {
+        min-height: 25rem;
+        padding: 2.5rem 20%;
+    }
+
+    .secciones {
+      flex-wrap: nowrap;
+      gap: 0;
+      justify-content: space-between;
+    }
+
+    .secciones > li > button {
+      font-size: 1.2rem;
+    }
+
+    .encabezado > h1 {
+        font-size: 4.8rem;
+    }
+
+    /* Filtros */
+    .filtros label {
+        font-size: 2.4rem;
+        line-height: 1.4;
+        margin-left: 2.5rem;
+    }
+
+    .filtros select {
+        font-size: 2rem;
+        line-height: 1.4;
+        
+    }
+
+    .filtros > select > option {
+        font-size: 2rem;
+        padding: .5rem .8rem;
+        line-height: 1.4;
+    }
+
+    /* Botones orden */
+    .btn-orden {
+      display: block;
+        background-color: var(--fondo-input);
+        border: 2px solid var(--boton-fondo);
+        color: var(--boton-fondo);
+        border-radius: 100%;
+        margin-left: 1rem;
+    }
+
+    .btn-orden:hover {
+        background-color: var(--boton-fondo);
+        color: #ffffff;
+        cursor: pointer;
+    }
+
+    /* <----- Contenido -----> */
+    .contenido-principal {
+        padding: 3rem 5rem;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb > li > a,
+    .breadcrumb > li > p {
+      font-size: 2rem;
+    }
+
+    /* <--- Mundiales ---> */
+    .contenedor-publicaciones {
+        flex-direction: row;
+        padding: 5rem  2rem;
+    }
+
+    /* Botones anterior y siguiente */
+    .btn-publicaciones {
+        display: block;
+        background-color: var(--boton-fondo);
+        border: 2px solid var(--boton-fondo);
+        color: #ffffff;
+        border-radius: 100%;
+    }
+
+    .btn-publicaciones:hover {
+        cursor: pointer;
+    }
+
+    .btn-publicaciones-anterior {
+        margin-right: 2rem;
+    }
+
+    .btn-publicaciones-siguiente {
+        margin-left: 2rem;
+    }
+
+    .btn-cargar-publicaciones {
+        display: none;
+    }
+
+    /* Post Publicaciones */
+    .publicaciones {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr); /* 6 columnas */
+        gap: 35px 20px;
+    }
+
+    .publicaciones > .publicacion {
+        margin: 0;
+        grid-column: span 2; /* default */
+    }
+
 }

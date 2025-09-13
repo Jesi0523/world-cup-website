@@ -82,6 +82,8 @@
     font-size: 2rem;
     text-align: center;
     line-height: 1.4;
+    width: 100%;
+    text-align: end;
 }
 
 .filtros select {
@@ -146,22 +148,6 @@
 /* Botones anterior y siguiente */
 .btn-mundiales {
     display: none;
-    background-color: var(--boton-fondo);
-    border: 2px solid var(--boton-fondo);
-    color: #ffffff;
-    border-radius: 100%;
-}
-
-.btn-mundiales:hover {
-    cursor: pointer;
-}
-
-.btn-mundiales-anterior {
-    margin-right: 2rem;
-}
-
-.btn-mundiales-siguiente {
-    margin-left: 2rem;
 }
 
 /* Post Mundiales */
@@ -330,6 +316,8 @@
         font-size: 2.4rem;
         line-height: 1.4;
         margin-left: 2.5rem;
+        width: auto;
+        text-align: center;
     }
 
     .filtros select {
