@@ -3,7 +3,7 @@
 /* <----- Contenido -----> */
 .contenido-principal {
   width: 100%;
-  padding: 3rem 5rem;
+  padding: 3rem 5%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -29,7 +29,7 @@
   color: var(--texto);
   text-decoration: none;
   margin-right: 1rem;
-  font-size: 2rem;
+  font-size: 1.5rem;
 }
 
 .breadcrumb > li > a:hover {
@@ -43,7 +43,7 @@
 
 /* <----- Publicaciones -----> */
 .publicaciones {
-  padding: 0 5%;
+  width: 100%;
 }
 
 .contenedor-publicacion {
@@ -57,8 +57,8 @@
 }
 
 .foto-usuario {
-  width: 60px;
-  height: 60px;
+  width: 45px;
+  height: 45px;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -96,13 +96,13 @@
 }
 
 .publicacion > h1 {
-    font-size: 3.2rem;
+    font-size: 3rem;
     color: var(--texto);
     margin: 0;
 }
 
 .publicacion > p {
-    font-size: 2rem;
+    font-size: 1.4rem;
     color: white;
     margin-top: 1rem;
 }
@@ -110,7 +110,7 @@
 .multimedia-publicacion {
     position: relative;
     width: 100%;
-    height: 40rem;
+    height: 20rem;
     margin-top: 1.5rem;
     display: flex;
     justify-content: center;
@@ -141,6 +141,8 @@
     width: 100%;
     display: flex;
     align-items: center;
+    justify-content: space-evenly;
+    margin-top: 1.5rem;
 }
 
 .botones-publicacion > button {
@@ -161,7 +163,7 @@
 }
 
 .btn-comentarios-publicacion {
-    margin-left: 1.5rem;
+    margin-left: 0;
 }
 
 .botones-publicacion > button > span {
@@ -182,8 +184,8 @@
 }
 
 .foto-usuario-responder {
-  width: 60px;
-  height: 60px;
+  width: 50px;
+  height: 50px;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -267,8 +269,8 @@ textarea, .btn-enviar-mensaje {
 }
 
 .foto-usuario-comentario {
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -301,7 +303,7 @@ textarea, .btn-enviar-mensaje {
 }
 
 .comentario {
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   color: white;
   margin: 1rem 0;
 }
@@ -338,4 +340,80 @@ textarea, .btn-enviar-mensaje {
 .botones-comentario > button > span {
     font-size: 1.2rem;
     color: var(--color-fondo-oscuro);
+}
+
+@media (min-width: 768px) {
+    /* <----- Contenido -----> */
+    .contenido-principal {
+        padding: 3rem 5rem;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb > li > a,
+    .breadcrumb > li > p {
+      font-size: 2rem;
+    }
+
+    /* <----- Publicaciones -----> */
+    .publicaciones {
+      padding: 0 5%;
+      width: auto;
+    }
+
+    .foto-usuario {
+      width: 60px;
+      height: 60px;
+    }
+
+    .publicacion > h1 {
+        font-size: 3.2rem;
+    }
+
+    .publicacion > p {
+        font-size: 2rem;
+    }
+
+    .multimedia-publicacion {
+        height: 40rem;
+    }
+
+    .contenido-publicacion {
+        flex: 0 0 60%; /* no crece, no se encoge, ocupa 60% */
+        margin-left: 2rem;
+    }
+
+    .contenido-publicacion > p {
+        font-size: 2rem;
+        margin-top: 1rem;
+    }
+
+    /* Botones */
+    .botones-publicacion {
+        justify-content: start;
+        margin-top: 0;
+    }
+
+    .btn-comentarios-publicacion {
+        margin-left: 1.5rem;
+    }
+
+    /* <----- Responder -----> */
+    .contenedor-responder {
+        margin: 2rem 0;
+    }
+
+    .foto-usuario-responder {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* <----- Comentarios -----> */
+    .foto-usuario-comentario {
+        width: 50px;
+        height: 50px;
+    }
+
+    .comentario {
+        font-size: 1.8rem;
+    }
 }
