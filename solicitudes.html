@@ -31,12 +31,14 @@
   </head>
   <body>
     <div class="contenedor">
-      <div class="overlay-sidebar" id="overlay-sidebar" role="presentation" aria-hidden="true"></div>
+      <div
+        class="overlay-sidebar"
+        id="overlay-sidebar"
+        role="presentation"
+        aria-hidden="true"
+      ></div>
       <header class="header navegacion-admin" id="header">
-        <button
-          class="menu-hamburguesa"
-          id="btn-menu"
-        >
+        <button class="menu-hamburguesa" id="btn-menu">
           <svg
             class="header__boton--sidebar"
             xmlns="http://www.w3.org/2000/svg"
@@ -59,10 +61,7 @@
           <img src="./img/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
         </a>
 
-        <button
-          class="busqueda-cel"
-          id="busquedaCel"
-        >
+        <button class="busqueda-cel" id="busquedaCel">
           <svg
             class="lupa"
             xmlns="http://www.w3.org/2000/svg"
@@ -144,20 +143,20 @@
       </header>
       <aside class="sidebar navegacion-invitado">
         <button class="cerrar-sidebar" id="cerrarSidebarInvitado">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              width="24"
-              height="24"
-              stroke-width="3"
-            >
-              <path d="M18 6l-12 12"></path>
-              <path d="M6 6l12 12"></path>
-            </svg>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            width="24"
+            height="24"
+            stroke-width="3"
+          >
+            <path d="M18 6l-12 12"></path>
+            <path d="M6 6l12 12"></path>
+          </svg>
         </button>
         <div class="sidebar__logo">
           <img src="/img/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
@@ -180,11 +179,7 @@
                 <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"></path>
                 <path d="M10 12h4v4h-4z"></path>
               </svg>
-              <a
-                class="opcion_inicio actual"
-                href="#Inicio"
-                >INICIO</a
-              >
+              <a class="opcion_inicio actual" href="#Inicio">INICIO</a>
             </li>
             <!-- INICIAR SESION -->
             <li class="navegacion__lista--opcion">
@@ -203,9 +198,7 @@
                 <path d="M6 21v-2a4 4 0 0 1 4 -4h4"></path>
                 <path d="M15 19l2 2l4 -4"></path>
               </svg>
-              <a href="/login.html"
-                >INICIAR SESIÓN</a
-              >
+              <a href="/login.html">INICIAR SESIÓN</a>
             </li>
             <!-- REGÍSTRATE -->
             <li class="navegacion__lista--opcion">
@@ -225,9 +218,7 @@
                 <path d="M19 16v6"></path>
                 <path d="M6 21v-2a4 4 0 0 1 4 -4h4"></path>
               </svg>
-              <a href="/signup.html"
-                >REGÍSTRATE</a
-              >
+              <a href="/signup.html">REGÍSTRATE</a>
             </li>
           </ul>
         </nav>
@@ -236,7 +227,11 @@
         <h1>Administración de Publicaciones</h1>
         <section class="contenido-principal">
           <p>
-            En este apartado encontrarás todas las publicaciones creadas por los usuarios. Como administrador, tu función es revisar cada una, aprobarlas o rechazarlas según corresponda. Solo las publicaciones aprobadas serán visibles al público, garantizando así calidad y confiabilidad en la información compartida.
+            En este apartado encontrarás todas las publicaciones creadas por los
+            usuarios. Como administrador, tu función es revisar cada una,
+            aprobarlas o rechazarlas según corresponda. Solo las publicaciones
+            aprobadas serán visibles al público, garantizando así calidad y
+            confiabilidad en la información compartida.
           </p>
           <h2>Lista de publicaciones</h2>
           <div class="contenedor-publicaciones" id="contenedorPublicaciones">
@@ -270,7 +265,7 @@
                   <p>Fecha de la publicación</p>
                   <div class="datos-usuario">
                     <div class="foto-usuario">
-                        <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="./img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario">user1</span>
                   </div>
@@ -283,12 +278,12 @@
                   </p>
                 </div>
                 <div class="botones-publicaciones">
-                    <button class="btn-rechazar-publicacion">
-                      <p>Rechazar</p>
-                    </button>
-                    <button class="btn-aprobar-publicacion">
-                      <p>Aprobar</p>
-                    </button>
+                  <button class="btn-rechazar-publicacion">
+                    <p>Rechazar</p>
+                  </button>
+                  <button class="btn-aprobar-publicacion">
+                    <p>Aprobar</p>
+                  </button>
                 </div>
               </div>
 
@@ -306,7 +301,7 @@
                   <p>Fecha de la publicación</p>
                   <div class="datos-usuario">
                     <div class="foto-usuario">
-                        <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="./img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario">user1</span>
                   </div>
@@ -319,12 +314,12 @@
                   </p>
                 </div>
                 <div class="botones-publicaciones">
-                    <button class="btn-rechazar-publicacion">
-                      <p>Rechazar</p>
-                    </button>
-                    <button class="btn-aprobar-publicacion">
-                      <p>Aprobar</p>
-                    </button>
+                  <button class="btn-rechazar-publicacion">
+                    <p>Rechazar</p>
+                  </button>
+                  <button class="btn-aprobar-publicacion">
+                    <p>Aprobar</p>
+                  </button>
                 </div>
               </div>
               <div class="publicacion">
@@ -341,7 +336,7 @@
                   <p>Fecha de la publicación</p>
                   <div class="datos-usuario">
                     <div class="foto-usuario">
-                        <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="./img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario">user1</span>
                   </div>
@@ -354,12 +349,12 @@
                   </p>
                 </div>
                 <div class="botones-publicaciones">
-                    <button class="btn-rechazar-publicacion">
-                      <p>Rechazar</p>
-                    </button>
-                    <button class="btn-aprobar-publicacion">
-                      <p>Aprobar</p>
-                    </button>
+                  <button class="btn-rechazar-publicacion">
+                    <p>Rechazar</p>
+                  </button>
+                  <button class="btn-aprobar-publicacion">
+                    <p>Aprobar</p>
+                  </button>
                 </div>
               </div>
             </div>
@@ -379,6 +374,62 @@
               </svg>
             </button>
           </div>
+
+          <div id="overlay" class="overlay"></div>
+
+          <div id="mensajeAprobar" class="mensaje-aprobar">
+            <button class="cerrar-mensaje">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="24"
+                height="24"
+                stroke-width="3"
+              >
+                <path d="M18 6l-12 12"></path>
+                <path d="M6 6l12 12"></path>
+              </svg>
+            </button>
+            <h2>
+              ¿Estás seguro de que deseas aceptar la publicación?
+            </h2>
+            <p>Esta acción no se puede deshacer</p>
+            <div class="botones-mensaje-aprobar">
+              <button>Cancelar</button>
+              <button>Aceptar</button>
+            </div>
+          </div>
+
+          <div id="mensajeRechazar" class="mensaje-rechazar">
+            <button class="cerrar-mensaje">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="24"
+                height="24"
+                stroke-width="3"
+              >
+                <path d="M18 6l-12 12"></path>
+                <path d="M6 6l12 12"></path>
+              </svg>
+            </button>
+            <h2>
+              ¿Estás seguro de que deseas rechazar la publicación?
+            </h2>
+            <p>Esta acción no se puede deshacer</p>
+            <div class="botones-mensaje-rechazar">
+              <button>Cancelar</button>
+              <button>Rechazar</button>
+            </div>
+          </div>
         </section>
       </main>
     </div>
@@ -387,6 +438,6 @@
     </footer>
 
     <script src="/js/sidebar.js"></script>
-    <!-- <script src="/js/publicaciones.js"></script> -->
+    <script src="/js/solicitudes.js"></script>
   </body>
 </html>

@@ -149,6 +149,97 @@
     font-size: 18px;
 }
 
+/* Overlay oscuro */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1001;
+  background: rgba(0,0,0,0.6);
+  display: none;
+}
+
+/* Mensaje de éxito */
+.mensaje-aprobar, .mensaje-rechazar {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2rem;
+  border-radius: 13px;
+  border: 2px solid var(--boton-fondo);
+  background: var(--fondo);
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  display: none;
+  z-index: 1001;
+  width: 70%;
+  min-height: 20rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.mensaje-aprobar > h2, .mensaje-rechazar > h2 {
+  font-size: 1.6rem;
+  color: var(--texto);
+  margin-bottom: 1rem;
+}
+
+.mensaje-aprobar span, .mensaje-rechazar span {
+  font-size: 1.6rem;
+  color: var(--boton-fondo);
+}
+
+.mensaje-aprobar > p, .mensaje-rechazar > p {
+  font-size: 1.5rem;
+  color: var(--texto);
+}
+
+.botones-mensaje-aprobar, .botones-mensaje-rechazar {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-top: 1.2rem;
+    width: 100%;
+    gap: 20px;
+}
+
+.botones-mensaje-aprobar button, .botones-mensaje-rechazar button {
+    width: 100%;
+    font-size: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid black;
+    background-color: var(--texto);
+    color: black;
+    height: 3rem;
+    cursor: pointer;
+}
+
+.botones-mensaje-aprobar button:nth-child(2) {
+  background-color: var(--boton-fondo);
+  color: white;
+}
+
+.botones-mensaje-rechazar button:nth-child(2) {
+  background-color: #F95B5E;
+  color: black;
+}
+
+/* Botón cerrar */
+.cerrar-mensaje {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  text-decoration: none;
+  color: var(--boton-fondo);
+  background-color: #00000000;
+  border: none;
+  cursor: pointer;
+}
+
 @media (min-width: 768px) {
     /* <----- Contenido -----> */
     .contenido > h1 {
@@ -206,5 +297,19 @@
     .publicaciones > .publicacion {
         margin: 0;
         grid-column: span 2; /* default */
+    }
+
+    /* Mensaje de éxito */
+    .mensaje-aprobar, .mensaje-rechazar {
+      width: 40%;
+      min-height: 20rem;
+    }
+
+    .mensaje-exito p {
+      font-size: 2rem;
+    }
+
+    .botones-mensaje-aprobar, .botones-mensaje-rechazar {
+        padding: 0 10%;
     }
 }
