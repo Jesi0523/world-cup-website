@@ -2,7 +2,7 @@
 
 /* <----- Contenido -----> */
 .contenido > h1 {
-    font-size: 4.8rem;
+    font-size: 3rem;
     color: var(--texto);
     background-color: var(--fondo-titulo);
     margin: 0;
@@ -20,17 +20,17 @@
 }
 
 .contenido-principal > p {
-    font-size: 2rem;
+    font-size: 1.4rem;
     color: var(--texto);
     text-align: center;
-    padding: 5rem 20%;
-    line-height: 2.5rem;
+    padding: 2rem 5%;
+    line-height: 2rem;
     background-color: var(--fondo-input);
 }
 
 .contenido-principal > h2 {
     margin: 3rem 0 0;
-    font-size: 3.5rem;
+    font-size: 2.5rem;
     color: var(--texto);
     text-align: center;
 }
@@ -40,39 +40,24 @@
     width: 100%;
     padding: 5rem  2rem;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
 /* Botones anterior y siguiente */
 .btn-publicaciones {
-    background-color: var(--boton-fondo);
-    border: 2px solid var(--boton-fondo);
-    color: #ffffff;
-    border-radius: 100%;
+    display: none;
 }
 
-.btn-publicaciones:hover {
-    cursor: pointer;
-}
-
-.btn-publicaciones-anterior {
-    margin-right: 2rem;
-}
-
-.btn-publicaciones-siguiente {
-    margin-left: 2rem;
-}
-
-/* Post Mundiales */
+/* Post Publicaciones */
 .publicaciones {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr); /* 4 columnas */
-  gap: 35px 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 .publicaciones > .publicacion {
-  grid-column: span 2; /* default */
+  margin: 2rem 0;
 }
 
 .publicacion > img {
@@ -162,4 +147,64 @@
 .botones-publicaciones > button > p {
     text-decoration: none;
     font-size: 18px;
+}
+
+@media (min-width: 768px) {
+    /* <----- Contenido -----> */
+    .contenido > h1 {
+        font-size: 4.8rem;
+    }
+
+    .contenido-principal > p {
+        font-size: 2rem;
+        padding: 5rem 20%;
+        line-height: 2.8rem;
+    }
+
+    .contenido-principal > h2 {
+        font-size: 3.5rem;
+    }
+
+    /* <--- Publicaciones ---> */
+    .contenedor-publicaciones {
+        flex-direction: row;
+        padding: 5rem;
+    }
+
+    /* Botones anterior y siguiente */
+    .btn-publicaciones {
+        display: block;
+        background-color: var(--boton-fondo);
+        border: 2px solid var(--boton-fondo);
+        color: #ffffff;
+        border-radius: 100%;
+    }
+
+    .btn-publicaciones:hover {
+        cursor: pointer;
+    }
+
+    .btn-publicaciones-anterior {
+        margin-right: 2rem;
+    }
+
+    .btn-publicaciones-siguiente {
+        margin-left: 2rem;
+    }
+
+    .btn-cargar-publicaciones {
+        display: none;
+    }
+
+    /* Post Publicaciones */
+    .publicaciones {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr); /* 6 columnas */
+        gap: 35px 20px;
+    }
+
+    .publicaciones > .publicacion {
+        margin: 0;
+        grid-column: span 2; /* default */
+    }
 }
