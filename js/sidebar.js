@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const sidebars = document.querySelectorAll('.sidebar');
     const asides = document.querySelectorAll('aside');
     const overlaySidebar = document.getElementById('overlay-sidebar');
-    
   
     // NUEVO
     function abrirSidebar() {
@@ -38,4 +37,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }));
 
+    document.querySelector("#busquedaCel").addEventListener("click", (e) => {
+        e.preventDefault();
+        window.location.href = "/busqueda.html";
+    });
 });
