@@ -5,23 +5,17 @@
   min-height: calc(100vh - 6rem);
   display: flex;
   justify-content: center;
-  align-items: stretch; /* hijos igual de altos */
+  align-items: center;
 }
 
 /* <------ Imagen ------> */
 .imagen {
-  flex: 1;
-  max-width: 50%;
-  background-image: url("/img/png/fondo-vertical-copa.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  display: none;
 }
 
 /* <------ Contenido principal ------> */
 .principal {
-  flex: 1;
-  max-width: 50%;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -29,7 +23,7 @@
 
 .contenedor-principal {
   padding: 5rem 2rem;
-  width: 70%;
+  width: 90%;
 }
 
 /* logo */
@@ -183,4 +177,32 @@ form {
   margin-top: 10px;
   color: var(--texto-error);
   font-size: 1.4rem;
+}
+
+@media (min-width: 768px) {
+    .contenido {
+      align-items: stretch; /* hijos igual de altos */
+    }
+
+    /* <------ Imagen ------> */
+    .imagen {
+      display: flex;
+      flex: 1;
+      max-width: 50%;
+      background-image: url("/img/png/fondo-vertical-copa.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* <------ Contenido principal ------> */
+    .principal {
+      flex: 1;
+      max-width: 50%;
+    }
+
+    .contenedor-principal {
+      padding: 5rem 2rem;
+      width: 70%;
+    }
 }
