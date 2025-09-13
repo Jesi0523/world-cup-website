@@ -1,4 +1,5 @@
 document.querySelector(".btn-logout").addEventListener("click", (e) => {
     e.preventDefault();
-  window.location.href = "/index.html";
+    sessionStorage.setItem("rol", "invitado");
+    window.location.href = "/index.html";
 });
