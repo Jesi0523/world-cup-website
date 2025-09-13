@@ -111,7 +111,7 @@
 }
 
 .sidebar__logo > img {
-    height: 4.5rem;
+    height: 3.6rem;
     object-fit: contain;
 }
 
@@ -148,7 +148,7 @@
   padding: 5px 10px;
   border-radius: 10px;
   color: var(--texto);
-  text-align: center;
+  text-align: start;
 }
 
 .navegacion__lista--opcion > a:hover {
@@ -186,8 +186,6 @@ a.actual {
       padding: 0.2rem 5rem;
     }
 
-    
-
     .navegacion-desktop {
       width: 100%;
       display: flex;
@@ -198,6 +196,7 @@ a.actual {
     .navegacion__lista {
       flex-direction: row;
       align-items: center;
+      justify-content: space-evenly;
     }
 
 
@@ -205,6 +204,10 @@ a.actual {
     .navegacion__lista--opcion {
       margin: 0;
       padding: 0rem;
+    }
+
+    .navegacion__lista--opcion > a {
+      text-align: center;
     }
 
     .navegacion__lista--opcion > button {
@@ -273,9 +276,9 @@ a.actual {
     }
 
     /* <----- HEADER USUARIO -----> */
-    .opcion_crear {
+    /* .opcion_crear {
       background-color: var(--boton-fondo);
-    }
+    } */
 
     .opcion_perfil {
       width: 70px;
