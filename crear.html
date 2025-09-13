@@ -31,12 +31,14 @@
   </head>
   <body>
     <div class="contenedor">
-      <div class="overlay-sidebar" id="overlay-sidebar" role="presentation" aria-hidden="true"></div>
+      <div
+        class="overlay-sidebar"
+        id="overlay-sidebar"
+        role="presentation"
+        aria-hidden="true"
+      ></div>
       <header class="header navegacion-usuario" id="header">
-        <button
-          class="menu-hamburguesa"
-          id="btn-menu"
-        >
+        <button class="menu-hamburguesa" id="btn-menu">
           <svg
             class="header__boton--sidebar"
             xmlns="http://www.w3.org/2000/svg"
@@ -59,10 +61,7 @@
           <img src="./img/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
         </a>
 
-        <button
-          class="busqueda-cel"
-          id="busquedaCel"
-        >
+        <button class="busqueda-cel" id="busquedaCel">
           <svg
             class="lupa"
             xmlns="http://www.w3.org/2000/svg"
@@ -138,20 +137,20 @@
       </header>
       <aside class="sidebar navegacion-invitado">
         <button class="cerrar-sidebar" id="cerrarSidebarInvitado">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              width="24"
-              height="24"
-              stroke-width="3"
-            >
-              <path d="M18 6l-12 12"></path>
-              <path d="M6 6l12 12"></path>
-            </svg>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            width="24"
+            height="24"
+            stroke-width="3"
+          >
+            <path d="M18 6l-12 12"></path>
+            <path d="M6 6l12 12"></path>
+          </svg>
         </button>
         <div class="sidebar__logo">
           <img src="/img/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
@@ -174,11 +173,7 @@
                 <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"></path>
                 <path d="M10 12h4v4h-4z"></path>
               </svg>
-              <a
-                class="opcion_inicio actual"
-                href="#Inicio"
-                >INICIO</a
-              >
+              <a class="opcion_inicio actual" href="#Inicio">INICIO</a>
             </li>
             <!-- INICIAR SESION -->
             <li class="navegacion__lista--opcion">
@@ -197,9 +192,7 @@
                 <path d="M6 21v-2a4 4 0 0 1 4 -4h4"></path>
                 <path d="M15 19l2 2l4 -4"></path>
               </svg>
-              <a href="/login.html"
-                >INICIAR SESIÓN</a
-              >
+              <a href="/login.html">INICIAR SESIÓN</a>
             </li>
             <!-- REGÍSTRATE -->
             <li class="navegacion__lista--opcion">
@@ -219,16 +212,14 @@
                 <path d="M19 16v6"></path>
                 <path d="M6 21v-2a4 4 0 0 1 4 -4h4"></path>
               </svg>
-              <a href="/signup.html"
-                >REGÍSTRATE</a
-              >
+              <a href="/signup.html">REGÍSTRATE</a>
             </li>
           </ul>
         </nav>
       </aside>
       <main class="contenido">
         <section class="contenido-principal">
-            <ul class="breadcrumb">
+          <ul class="breadcrumb">
             <li>
               <a href="/index.html">Inicio</a>
             </li>
@@ -254,55 +245,73 @@
                 <p class="error" id="error-titulo">Debe llenar este campo</p>
               </div>
               <div class="campos-desktop">
-                  <div class="campo">
-                    <label for="mundial">Mundial:</label>
-                    <select name="mundial" id="mundial">
-                      <option value="2014">Copa Mundial de la FIFA Brasil 2014</option>
-                      <option value="2018">Copa Mundial de la FIFA Rusia 2018</option>
-                      <option value="2022">Copa Mundial de la FIFA Catar 2022</option>
-                    </select>
-                    <p class="error" id="error-mundial">Debe llenar este campo</p>
-                  </div>
-                  <div class="campo">
-                    <label for="categoria">Categoría:</label>
-                    <select name="categoria" id="categoria">
-                      <option value="jugadas">Jugadas</option>
-                      <option value="entrevistas">Entrevistas</option>
-                      <option value="partidos">Partidos</option>
-                    </select>
-                    <p class="error" id="error-categoria">Debe llenar este campo</p>
-                  </div>
-                  <div class="campo">
-                    <label for="pais">País:</label>
-                    <select name="pais" id="pais">
-                        <option value="mexico">México</option>
-                        <option value="inglaterra">Inglaterra</option>
-                        <option value="estadosunidos">Estados Unidos</option>
-                        <option value="argentina">Argentina</option>
-                        <option value="arabia">Arabia</option>
-                        <option value="japon">Japón</option>
-                    </select>
-                  </div>
-                  <div class="campo">
-                    <label for="seleccion">Selección:</label>
-                    <input
+                <div class="campo">
+                  <label for="mundial">Mundial:</label>
+                  <select name="mundial" id="mundial">
+                    <option value="2014">
+                      Copa Mundial de la FIFA Brasil 2014
+                    </option>
+                    <option value="2018">
+                      Copa Mundial de la FIFA Rusia 2018
+                    </option>
+                    <option value="2022">
+                      Copa Mundial de la FIFA Catar 2022
+                    </option>
+                  </select>
+                  <p class="error" id="error-mundial">Debe llenar este campo</p>
+                </div>
+                <div class="campo">
+                  <label for="categoria">Categoría:</label>
+                  <select name="categoria" id="categoria">
+                    <option value="jugadas">Jugadas</option>
+                    <option value="entrevistas">Entrevistas</option>
+                    <option value="partidos">Partidos</option>
+                  </select>
+                  <p class="error" id="error-categoria">
+                    Debe llenar este campo
+                  </p>
+                </div>
+                <div class="campo">
+                  <label for="pais">País:</label>
+                  <select name="pais" id="pais">
+                    <option value="mexico">México</option>
+                    <option value="inglaterra">Inglaterra</option>
+                    <option value="estadosunidos">Estados Unidos</option>
+                    <option value="argentina">Argentina</option>
+                    <option value="arabia">Arabia</option>
+                    <option value="japon">Japón</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="seleccion">Selección:</label>
+                  <input
                     name="seleccion"
                     id="seleccion"
                     type="text"
                     placeholder="Escribe su selección"
-                    />
-                    <p class="error" id="error-seleccion">Debe llenar este campo</p>
-                    </div>
+                  />
+                  <p class="error" id="error-seleccion">
+                    Debe llenar este campo
+                  </p>
+                </div>
               </div>
               <div class="campo">
-                    <label>Escribe una descripción:</label>
-                    <textarea id="descripcion"></textarea>
-                    <p class="error" id="error-descripcion">Debe llenar este campo</p>
+                <label>Escribe una descripción:</label>
+                <textarea id="descripcion"></textarea>
+                <p class="error" id="error-descripcion">
+                  Debe llenar este campo
+                </p>
               </div>
               <div class="contenedor-multimedia">
                 <div class="campo-multimedia">
                   <label for="multimedia">Multimedia a cargar:</label>
-                  <input type="file" id="multimedia" name="multimedia" accept="image/*" style="display:none;">
+                  <input
+                    type="file"
+                    id="multimedia"
+                    name="multimedia"
+                    accept="image/*"
+                    style="display: none"
+                  />
                   <button id="btn-cargar-multimedia">Cargar multimedia</button>
                 </div>
                 <div class="espacio-multimedia">
@@ -314,10 +323,30 @@
               </div>
               <!-- <p class="error-cuenta">La cuenta que intenta ingresar no existe</p>  -->
               <button class="btn-publicar" type="submit">Publicar</button>
-
             </form>
           </div>
         </section>
+
+        <div id="overlay" class="overlay"></div>
+        <div id="mensajeExito" class="mensaje-exito">
+          <a class="cerrar-mensaje" href="/perfil.html">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              width="24"
+              height="24"
+              stroke-width="3"
+            >
+              <path d="M18 6l-12 12"></path>
+              <path d="M6 6l12 12"></path>
+            </svg>
+          </a>
+          <p>¡Post publicado con éxito!</p>
+        </div>
       </main>
     </div>
     <footer>
@@ -325,6 +354,6 @@
     </footer>
 
     <script src="/js/sidebar.js"></script>
-    <!-- <script src="/js/publicaciones.js"></script> -->
+    <script src="/js/crear.js"></script>
   </body>
 </html>
