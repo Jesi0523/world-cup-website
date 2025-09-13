@@ -335,7 +335,7 @@
     /* <--- Mundiales ---> */
     .contenedor-mundiales {
         flex-direction: row;
-        padding: 5rem  2rem;
+        padding: 5rem 2rem;
     }
 
     /* Botones anterior y siguiente */

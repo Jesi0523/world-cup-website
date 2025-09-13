@@ -2,7 +2,7 @@
 
 /* <----- Contenido -----> */
 .contenido > h1 {
-    font-size: 4.8rem;
+    font-size: 3rem;
     color: var(--texto);
     background-color: var(--fondo-titulo);
     margin: 0;
@@ -14,15 +14,24 @@
 .contenido-principal {
   width: 100%;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: start;
 }
 
+.descripcion-pagina-cel {
+    font-size: 1.4rem;
+    color: var(--texto);
+    text-align: center;
+    padding: 2rem 5%;
+    line-height: 2rem;
+    background-color: var(--fondo-input);
+}
+
 /* <----- Crear Pagina -----> */
 .crear-pagina {
-    flex: 0 0 30%;
+    width: 100%;
     background: var(--fondo);
-    border-right: 2px solid var(--fondo-titulo);
 }
 
 .crear-pagina > p {
@@ -192,59 +201,39 @@ textarea:focus {
 /* <----- Contenido 2 -----> */
 .contenido-secundario {
     height: 100%;
-    flex: 0 0 70%;
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: start;
 }
 
 .contenido-secundario > p {
-    font-size: 2rem;
-    color: var(--texto);
-    text-align: center;
-    padding: 5rem;
-    line-height: 2.5rem;
-    background-color: var(--fondo-input);
+    display: none;
 }
 
 /* <--- Lista de Mundiales ---> */
 .contenedor-mundiales {
     width: 100%;
-    padding: 5rem  2rem;
+    padding: 3rem 2rem;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
 /* Botones anterior y siguiente */
 .btn-mundiales {
-    background-color: var(--boton-fondo);
-    border: 2px solid var(--boton-fondo);
-    color: #ffffff;
-    border-radius: 100%;
-}
-
-.btn-mundiales:hover {
-    cursor: pointer;
-}
-
-.btn-mundiales-anterior {
-    margin-right: 2rem;
-}
-
-.btn-mundiales-siguiente {
-    margin-left: 2rem;
+    display: none;
 }
 
 /* Post Mundiales */
 .mundiales {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 columnas */
-  gap: 35px 20px;
+  display: flex;
+  flex-direction: column;
 }
 
-.mundiales > .mundial {
-  grid-column: span 2; /* default */
+.mundial {
+    margin: 2rem 0;
 }
 
 .mundial > img {
@@ -307,4 +296,98 @@ textarea:focus {
 .btn-editar-mundial > svg {
     color: white;
     margin-left: 1rem;
+}
+
+.btn-cargar-publicaciones {
+    width: 100%;
+    padding: 0.2rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #00000000;
+    color: var(--texto);
+    border-radius: 5px;
+    border: none;
+    text-decoration: underline;
+    font-size: 18px;
+}
+
+@media (min-width: 768px) {
+    /* <----- Contenido -----> */
+    .contenido > h1 {
+        font-size: 4.8rem;
+    }
+
+    .contenido-principal {
+      flex-direction: row;
+    }
+
+    .descripcion-pagina-cel {
+      display: none;
+    }
+
+    /* <----- Crear Pagina -----> */
+    .crear-pagina {
+        flex: 0 0 30%;
+        background: var(--fondo);
+        border-right: 2px solid var(--fondo-titulo);
+    }
+
+    /* <----- Contenido 2 -----> */
+    .contenido-secundario {
+        flex: 0 0 70%;
+    }
+
+    .contenido-secundario > p {
+        display: block;
+        font-size: 2rem;
+        color: var(--texto);
+        text-align: center;
+        padding: 5rem;
+        line-height: 2.5rem;
+        background-color: var(--fondo-input);
+    }
+
+    /* <--- Lista de Mundiales ---> */
+    .contenedor-mundiales {
+        flex-direction: row;
+        padding: 5rem 2rem;
+    }
+
+    /* Botones anterior y siguiente */
+    .btn-mundiales {
+        display: block;
+        background-color: var(--boton-fondo);
+        border: 2px solid var(--boton-fondo);
+        color: #ffffff;
+        border-radius: 100%;
+    }
+
+    .btn-mundiales:hover {
+        cursor: pointer;
+    }
+
+    .btn-mundiales-anterior {
+        margin-right: 2rem;
+    }
+
+    .btn-mundiales-siguiente {
+        margin-left: 2rem;
+    }
+
+    .btn-cargar-publicaciones {
+        display: none;
+    }
+
+    /* Post Mundiales */
+    .mundiales {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); /* 6 columnas */
+        gap: 35px 20px;
+    }
+
+    .mundiales > .mundial {
+        margin: 0;
+        grid-column: span 2; /* default */
+    }
 }
