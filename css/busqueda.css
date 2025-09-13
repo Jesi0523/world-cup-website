@@ -1,0 +1,442 @@
+@import url(/css/global.css);
+
+/* <----- Encabezado -----> */
+.encabezado {
+  min-height: 25rem;
+  width: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    var(--imagen-fondo-horizontal);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 0px 0px 40px 40px;
+  border-bottom: 1px solid var(--boton-fondo);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 5%;
+}
+
+.encabezado > h1 {
+  color: var(--texto);
+  text-transform: uppercase;
+  font-size: 3rem;
+  text-align: center;
+  margin: 2rem 0 0;
+}
+
+/* <--- Input busqueda ---> */
+.input-contenedor {
+  position: relative;
+  height: 3.8rem;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 13px;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.busqueda {
+  width: 100%;
+  height: 3rem;
+  padding: 0.5rem 0.8rem;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--texto);
+  background-color: var(--fondo-input);
+  border: none;
+  border-radius: 10px;
+}
+
+.busqueda::placeholder {
+  color: var(--placeholder);
+}
+
+.busqueda:focus {
+  outline: none;
+}
+
+/* <--- Filtros ---> */
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.filtros > label {
+  padding-right: 1.4rem;
+  margin-left: 2.5rem;
+  color: var(--texto);
+  font-size: 1.6rem;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.filtros > select {
+  min-width: 20rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 1.2rem;
+  text-align: start;
+  line-height: 1.4;
+  color: var(--texto);
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  border-radius: 13px;
+}
+
+.filtros > select:hover {
+  cursor: pointer;
+}
+
+.filtros > select:focus {
+  outline: none;
+}
+
+.filtros > select > option {
+  font-size: 1.2rem;
+  padding: 0.5rem 0.8rem;
+  line-height: 1.4;
+  color: var(--texto);
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+}
+
+/* Al parecer solo en algunos navegadores lo detecta */
+.filtros > select > option:hover {
+  cursor: pointer;
+}
+
+/* <----- Contenido -----> */
+.contenido-principal {
+  width: 100%;
+  padding: 3rem 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+.breadcrumb > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.breadcrumb > li > a,
+.breadcrumb > li > p {
+  color: var(--texto);
+  text-decoration: none;
+  margin-right: 1rem;
+  font-size: 1.5rem;
+}
+
+.breadcrumb > li > a:hover {
+  text-decoration: underline;
+}
+
+#actual-breadcrumb {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* <----- Publicaciones -----> */
+.contenedor-publicaciones {
+  width: 100%;
+  padding: 5rem 2rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Botones anterior y siguiente */
+.btn-publicaciones {
+  display: none;
+}
+
+/* Post Publicaciones */
+.publicaciones {
+  display: flex;
+  flex-direction: column;
+}
+
+.publicaciones > .publicacion {
+  margin: 2rem 0;
+}
+
+.publicacion > img {
+  width: 100%;
+  height: 20rem;
+  border-radius: 10px;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.datos-usuario {
+  display: flex;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.foto-usuario {
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.foto-usuario > img {
+  border-radius: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+.usuario {
+  color: var(--texto);
+  font-size: 2rem;
+  margin-left: 1rem;
+}
+
+.info > p {
+  color: white;
+  font-size: 1.8rem;
+}
+
+.texto-publicacion > h1 {
+  color: white;
+  font-size: 3.2rem;
+  margin: 1rem 0 0;
+}
+
+.publicacion-botones {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-ver-publicacion {
+  width: 40%;
+  padding: 0.2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--boton-fondo);
+  border-radius: 5px;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-ver-publicacion:hover {
+  cursor: pointer;
+}
+
+.btn-ver-publicacion > p {
+  text-decoration: none;
+  font-size: 18px;
+  color: white;
+}
+
+.btn-ver-publicacion > svg {
+  color: white;
+  margin-left: 0.5rem;
+}
+
+.btn-comentarios-publicacion {
+  padding: 0.2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff00;
+  border: none;
+}
+
+.btn-comentarios-publicacion:hover {
+  cursor: pointer;
+}
+
+.btn-comentarios-publicacion > svg {
+  stroke: #fff;
+}
+
+.btn-comentarios-publicacion > span {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.btn-likes-publicacion {
+  padding: 0.2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff00;
+  border: none;
+}
+
+.btn-likes-publicacion:hover {
+  cursor: pointer;
+}
+
+.btn-likes-publicacion > svg {
+  color: gray;
+}
+
+.btn-likes-publicacion > span {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.btn-vistas-publicacion {
+  padding: 0.2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff00;
+  border: none;
+}
+
+.btn-vistas-publicacion:hover {
+  cursor: pointer;
+}
+
+.btn-vistas-publicacion > svg {
+  color: gray;
+}
+
+.btn-vistas-publicacion > span {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.btn-cargar-publicaciones {
+  width: 100%;
+  padding: 0.2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #00000000;
+  color: var(--texto);
+  border-radius: 5px;
+  border: none;
+  text-decoration: underline;
+  font-size: 18px;
+}
+
+@media (min-width: 768px) {
+  /* <----- Encabezado -----> */
+  .encabezado {
+    min-height: 25rem;
+    padding: 2.5rem 20%;
+  }
+
+  .secciones {
+    flex-wrap: nowrap;
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .secciones > li > button {
+    font-size: 1.2rem;
+  }
+
+  .encabezado > h1 {
+    font-size: 4.8rem;
+  }
+
+  /* Filtros */
+  .filtros {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .filtros label {
+    font-size: 2.4rem;
+    line-height: 1.4;
+    margin-left: 2.5rem;
+  }
+
+  .filtros select {
+    font-size: 2rem;
+    line-height: 1.4;
+  }
+
+  .filtros > select > option {
+    font-size: 2rem;
+    padding: 0.5rem 0.8rem;
+    line-height: 1.4;
+  }
+
+  /* <----- Contenido -----> */
+  .contenido-principal {
+    padding: 3rem 5rem;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb > li > a,
+  .breadcrumb > li > p {
+    font-size: 2rem;
+  }
+
+  /* <--- Publicaciones ---> */
+  .contenedor-publicaciones {
+    flex-direction: row;
+    padding: 5rem 2rem;
+  }
+
+  /* Botones anterior y siguiente */
+  .btn-publicaciones {
+    display: block;
+    background-color: var(--boton-fondo);
+    border: 2px solid var(--boton-fondo);
+    color: #ffffff;
+    border-radius: 100%;
+  }
+
+  .btn-publicaciones:hover {
+    cursor: pointer;
+  }
+
+  .btn-publicaciones-anterior {
+    margin-right: 2rem;
+  }
+
+  .btn-publicaciones-siguiente {
+    margin-left: 2rem;
+  }
+
+  .btn-cargar-publicaciones {
+    display: none;
+  }
+
+  /* Post Publicaciones */
+  .publicaciones {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 6 columnas */
+    gap: 35px 20px;
+  }
+
+  .publicaciones > .publicacion {
+    margin: 0;
+    grid-column: span 2; /* default */
+  }
+}
