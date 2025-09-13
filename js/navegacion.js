@@ -544,7 +544,32 @@ function renderizarNavegacion() {
         </nav>
     `;
   }
+
+  const botonesLogout = document.querySelectorAll(".opcion_logout");
+
+  botonesLogout.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault(); // Evita la navegación inmediata
+      sessionStorage.setItem("rol", "invitado");
+      window.location.href = "/index.html"; // Redirige a la página principal
+    });
+  });
+
+}
+
+function resaltarOpcionActual() {
+  const enlaces = document.querySelectorAll(".navegacion__lista a");
+
+  enlaces.forEach((enlace) => {
+    // Comparar la parte final de la URL con el href del enlace
+    if (window.location.pathname.endsWith(enlace.getAttribute("href"))) {
+      enlace.classList.add("actual"); // Clase para resaltar
+    } else {
+      enlace.classList.remove("actual");
+    }
+  });
 }
 
 // Ejecutar al cargar
 renderizarNavegacion();
+resaltarOpcionActual();
