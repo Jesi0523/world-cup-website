@@ -37,192 +37,13 @@
         role="presentation"
         aria-hidden="true"
       ></div>
-      <header class="header navegacion-admin" id="header">
-        <button class="menu-hamburguesa" id="btn-menu">
-          <svg
-            class="header__boton--sidebar"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            width="44"
-            height="44"
-            stroke-width="2"
-          >
-            <path d="M4 6l16 0"></path>
-            <path d="M4 12l16 0"></path>
-            <path d="M4 18l16 0"></path>
-          </svg>
-        </button>
+            
+      <header class="header" id="header">
+       </header>
 
-        <a href="/index.html" class="logo">
-          <img src="./img/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
-        </a>
+       <aside class="sidebar">
+       </aside>
 
-        <button class="busqueda-cel" id="busquedaCel">
-          <svg
-            class="lupa"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#2D9951"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            width="44"
-            height="44"
-            stroke-width="3"
-          >
-            <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path>
-            <path d="M21 21l-6 -6"></path>
-          </svg>
-        </button>
-
-        <nav class="navegacion-desktop">
-          <ul class="navegacion__lista">
-            <li class="navegacion__lista--opcion">
-              <a
-                class="opcion_mundial actual"
-                id="mundialDesktopAdmin"
-                href="/mundiales.html"
-                >Mundiales</a
-              >
-            </li>
-            <li class="navegacion__lista--opcion">
-              <a
-                class="opcion_categorias"
-                id="categoriasDesktopAdmin"
-                href="/categorias.html"
-                >Categorías</a
-              >
-            </li>
-            <li class="navegacion__lista--opcion">
-              <a
-                class="opcion_solicitudes"
-                id="solicitudesDesktopAdmin"
-                href="/solicitudes.html"
-                >Solicitudes</a
-              >
-            </li>
-            <li class="navegacion__lista--opcion opcion-busqueda">
-              <div class="input-contenedor">
-                <input
-                  class="busqueda"
-                  id="busquedaAdmin"
-                  type="text"
-                  placeholder="Búsqueda"
-                />
-                <svg
-                  class="lupa"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#2D9951"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  width="18"
-                  height="18"
-                  stroke-width="3"
-                >
-                  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path>
-                  <path d="M21 21l-6 -6"></path>
-                </svg>
-              </div>
-            </li>
-            <li class="navegacion__lista--opcion">
-              <button
-                class="opcion_cerrar_sesion"
-                id="cerrarSesionDesktopAdmin"
-              >
-                Cerrar Sesión
-              </button>
-            </li>
-          </ul>
-        </nav>
-      </header>
-      <aside class="sidebar navegacion-invitado">
-        <button class="cerrar-sidebar" id="cerrarSidebarInvitado">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            width="24"
-            height="24"
-            stroke-width="3"
-          >
-            <path d="M18 6l-12 12"></path>
-            <path d="M6 6l12 12"></path>
-          </svg>
-        </button>
-        <div class="sidebar__logo">
-          <img src="/img/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
-        </div>
-        <nav class="navegacion">
-          <ul class="navegacion__lista">
-            <li class="navegacion__lista--opcion">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                width="24"
-                height="24"
-                stroke-width="1.75"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke="currentColor"
-              >
-                <path d="M5 12l-2 0l9 -9l9 9l-2 0"></path>
-                <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"></path>
-                <path d="M10 12h4v4h-4z"></path>
-              </svg>
-              <a class="opcion_inicio actual" href="#Inicio">INICIO</a>
-            </li>
-            <!-- INICIAR SESION -->
-            <li class="navegacion__lista--opcion">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                width="24"
-                height="24"
-                stroke-width="1.75"
-              >
-                <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"></path>
-                <path d="M6 21v-2a4 4 0 0 1 4 -4h4"></path>
-                <path d="M15 19l2 2l4 -4"></path>
-              </svg>
-              <a href="/login.html">INICIAR SESIÓN</a>
-            </li>
-            <!-- REGÍSTRATE -->
-            <li class="navegacion__lista--opcion">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                width="24"
-                height="24"
-                stroke-width="1.75"
-              >
-                <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"></path>
-                <path d="M16 19h6"></path>
-                <path d="M19 16v6"></path>
-                <path d="M6 21v-2a4 4 0 0 1 4 -4h4"></path>
-              </svg>
-              <a href="/signup.html">REGÍSTRATE</a>
-            </li>
-          </ul>
-        </nav>
-      </aside>
       <main class="contenido">
         <h1>Administración de Mundiales</h1>
         <section class="contenido-principal">
@@ -448,6 +269,7 @@
       <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
     </footer>
 
+    <script src="/js/navegacion.js"></script>
     <script src="/js/sidebar.js"></script>
     <script src="/js/mundiales.js"></script>
   </body>
