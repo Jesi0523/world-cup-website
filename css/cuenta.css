@@ -247,6 +247,22 @@ form {
   cursor: pointer;
 }
 
+.btn-logout {
+  height: 4.5rem;
+  width: 100%;
+  margin-top: 2.5rem;
+  padding: 0.6rem;
+  border-radius: 13px;
+  background-color: #F95B5E;
+  border: 2px solid black;
+  font-size: 2.2rem;
+  color: black;
+}
+
+.btn-logout:hover {
+  cursor: pointer;
+}
+
 /* <----- Errores -----> */
 .borde-error {
   border: 1px solid var(--textoResaltado);
