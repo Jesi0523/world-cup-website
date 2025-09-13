@@ -3,7 +3,7 @@
 /* <----- Contenido -----> */
 .contenido-principal {
   width: 100%;
-  padding: 3rem 5rem;
+  padding: 3rem 5%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -11,9 +11,10 @@
 }
 
 .contenido-principal > h1 {
-    font-size: 4.8rem;
-    color: var(--texto);
-    margin: 0 0 1rem;
+  font-size: 3rem;
+  color: var(--texto);
+  margin: 2rem 0 1rem;
+  text-align: center;
 }
 
 /* Breadcrumb */
@@ -35,7 +36,7 @@
   color: var(--texto);
   text-decoration: none;
   margin-right: 1rem;
-  font-size: 2rem;
+  font-size: 1.5rem;
 }
 
 .breadcrumb > li > a:hover {
@@ -50,26 +51,27 @@
 /* <----- Formulario -----> */
 .contenido-secundario {
     width: 100%;
-    padding: 0 20%;
+    padding: 0 5%;
 }
 
 form {
-  margin: 2.5rem 0;
+  margin: 0.5rem 0 2rem;
 }
 
 .datos-principales {
     display: flex;
+    flex-direction: column;
     align-items: center;
     width: 100%;
 }
 
 .contenedor-foto {
+  width: 100%;
   margin: 3rem 0 1.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  flex: 0 0 40%; /* no crece, no se encoge, ocupa 40% */
 }
 
 .avatar {
@@ -105,7 +107,7 @@ form {
 }
 
 .campos-nombre {
-    flex: 0 0 60%; /* no crece, no se encoge, ocupa 40% */
+    width: 100%;
 }
 
 .campo {
@@ -259,4 +261,44 @@ form {
 
 #error-contrasena {
   display: block;
+}
+
+@media (min-width: 768px) {
+  /* <----- Contenido -----> */
+    .contenido-principal {
+        padding: 3rem 5rem;
+    }
+
+    .contenido-principal > h1 {
+      font-size: 4.8rem;
+      color: var(--texto);
+      margin: 0 0 1rem;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb > li > a,
+    .breadcrumb > li > p {
+      font-size: 2rem;
+    }
+
+    /* <----- Formulario -----> */
+    .contenido-secundario {
+      padding: 0 20%;
+    }
+
+    form {
+      margin: 2.5rem 0;
+    }
+
+    .datos-principales {
+        flex-direction: row;
+    }
+
+    .contenedor-foto {
+      flex: 0 0 40%; /* no crece, no se encoge, ocupa 40% */
+    }
+
+    .campos-nombre {
+        flex: 0 0 60%; /* no crece, no se encoge, ocupa 40% */
+    }
 }
