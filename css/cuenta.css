@@ -231,6 +231,11 @@ form {
 }
 
 /* Botones */
+.botones-acciones {
+  display: flex;
+  flex-direction: column;
+}
+
 .btn-actualizar {
   height: 4.5rem;
   width: 100%;
@@ -275,9 +280,13 @@ form {
   font-size: 1.4rem;
 }
 
-#error-contrasena {
-  display: block;
+.contenedor-confirmar-contrasena {
+  display: none;
 }
+
+/* #error-contrasena {
+  display: block;
+} */
 
 @media (min-width: 768px) {
   /* <----- Contenido -----> */
@@ -316,5 +325,11 @@ form {
 
     .campos-nombre {
         flex: 0 0 60%; /* no crece, no se encoge, ocupa 40% */
+    }
+
+    /* Botones */
+    .botones-acciones {
+      flex-direction: row;
+      gap: 20px;
     }
 }

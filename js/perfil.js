@@ -307,7 +307,7 @@ function crearPendientes(i) {
 // Numero de publicaciones
 function publicacionesAprobadas() {
   let html = "";
-  for (let i = 1; i <= 4; i++) {
+  for (let i = 1; i <= 2; i++) {
     html += crearAprobadas(i);
   }
   return html;
@@ -321,7 +321,7 @@ function publicacionesRechazadas() {
 }
 function publicacionesPendientes() {
   let html = "";
-  for (let i = 1; i <= 3; i++) {
+  for (let i = 1; i <= 2; i++) {
     html += crearPendientes(i);
   }
   return html;

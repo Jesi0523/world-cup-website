@@ -549,8 +549,8 @@ textarea:focus {
     /* Post Mundiales */
     .mundiales {
         display: grid;
-        grid-template-columns: repeat(6, 1fr); /* 6 columnas */
-        gap: 35px 20px;
+        grid-template-columns: repeat(4, 1fr); /* 4 columnas */
+        gap: 40px 50px;
     }
 
     .mundiales > .mundial {

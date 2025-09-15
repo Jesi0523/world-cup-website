@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Numero de publicaciones que quiero que se muestren
   const postsMundiales = 8;
-  const maxPorPagina = 3; // Máximo de publicaciones por página
+  const maxPorPagina = 4; // Máximo de publicaciones por página
   let paginaActual = 1;
 
   // Crar pagina forms
@@ -92,10 +92,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function acomodoMundiales() {
     // Logica para el acomodo de las tarjetas de los mundiales
     const totalMundiales = contenedorMundiales.querySelectorAll(".mundial");
-    const maxPorFila = 3; // máximo de publicaciones por fila
+    const maxPorFila = 2; // máximo de publicaciones por fila
   
     totalMundiales.forEach((item, i) => {
-      // Posicion dentro de la fila (1, 2 o 3)
+      // Posicion dentro de la fila (1 o 2)
       const posicionEnFila = (i % maxPorFila) + 1;
   
       // Numero de fila en la que esta este mundial
@@ -111,19 +111,10 @@ document.addEventListener("DOMContentLoaded", () => {
   
       // Solo 1 mundial en la fila → centrada (columan 3 y 4)
       if (totalEnFila === 1) {
-        item.style.gridColumn = "3 / span 2";
-      }
-      // 2 mundiales en la fila → una en columnas 2 y 3, otra en columnas 4 y 5
-      if (totalEnFila === 2) {
-        if (posicionEnFila === 1) {
-          item.style.gridColumn = "2 / span 2";
-        }
-        if (posicionEnFila === 2) {
-          item.style.gridColumn = "4 / span 2";
-        }
+        item.style.gridColumn = "2 / span 2";
       }
   
-      // si son 3, se quedan normales (span 2 cada uno → 1-2, 3-4, 5-6)
+      // si son 2, se quedan normales
     });
   }
   
