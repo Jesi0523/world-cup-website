@@ -17,6 +17,10 @@ const textarea = document.querySelector("textarea");
 
 const rolActual = sessionStorage.getItem("rol"); // "admin", "usuario" o "invitado"
 
+if (rolActual === "admin" && btnLikes) {
+  btnLikes.style.display = "none";
+}
+
 btnLikes.addEventListener("click", (e) => {
   e.preventDefault();
   if (rolActual !== "admin" && rolActual !== "usuario") {
