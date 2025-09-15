@@ -107,6 +107,35 @@
     margin-top: 1rem;
 }
 
+/* Botones anterior y siguiente */
+.contenedor-multimedia {
+  display: flex;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.btn-multimedia {
+  display: block;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  color: var(--boton-fondo);
+  border-radius: 100%;
+}
+
+.btn-multimedia:hover {
+  cursor: pointer;
+  background-color: var(--boton-fondo);
+  color: #ffffff;
+}
+
+.btn-multimedia-anterior {
+  margin-right: 2rem;
+}
+
+.btn-multimedia-siguiente {
+  margin-left: 2rem;
+}
+
 .multimedia-publicacion {
     position: relative;
     width: 100%;
