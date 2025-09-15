@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     overlay.style.display = "none";
     mensajeAprobar.style.display = "none";
     mensajeRechazar.style.display = "none";
+    document.documentElement.classList.remove('no-scroll-sidebar');
   }
 
   // Delegacion de eventos
@@ -27,12 +28,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.closest(".btn-aprobar-publicacion")) {
       overlay.style.display = "block";
       mensajeAprobar.style.display = "flex";
+      document.documentElement.classList.add('no-scroll-sidebar');
     }
 
     // Boton rechazar solicitud
     if (e.target.closest(".btn-rechazar-publicacion")) {
       overlay.style.display = "block";
       mensajeRechazar.style.display = "flex";
+      document.documentElement.classList.add('no-scroll-sidebar');
     }
 
     // Botones cerrar (X o Cancelar)

@@ -8,6 +8,7 @@ function cerrarMensajes() {
   overlay.style.display = "none";
   mensajeEditar.style.display = "none";
   mensajeEliminar.style.display = "none";
+  document.documentElement.classList.remove('no-scroll-sidebar');
 }
 
 function regresarEstiloInput(categoria) {
@@ -68,6 +69,7 @@ document.addEventListener("click", (e) => {
     mensajeEditar.querySelector("span").textContent = categoria;
     overlay.style.display = "block";
     mensajeEditar.style.display = "flex";
+    document.documentElement.classList.add('no-scroll-sidebar');
   }
 
   // Botones cerrar (X o Cancelar)
@@ -94,6 +96,7 @@ document.addEventListener("click", (e) => {
     mensajeEliminar.querySelector("span").textContent = categoria;
     overlay.style.display = "block";
     mensajeEliminar.style.display = "flex";
+    document.documentElement.classList.add('no-scroll-sidebar');
   }
 
   // Boton eliminar mensaje
