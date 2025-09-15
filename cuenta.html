@@ -128,7 +128,7 @@
                 />
                 <p class="error" id="error-correo">Debe llenar este campo</p>
               </div>
-              <div class="campo">
+              <div class="campo contenedor-contrasena">
                 <label for="contrasena">Contraseña:</label>
                 <div class="campo-contrasena">
                   <input
@@ -278,15 +278,51 @@
               <!-- <p class="error-cuenta">La cuenta que intenta ingresar no existe</p>  -->
               
               <div class="botones-acciones">
-                <button class="btn-actualizar" type="submit">
+                <button class="btn-actualizar">
                   Editar datos
                 </button>
   
                 <button class="btn-logout">
                   Cerrar Sesión
                 </button>
+
+                <button class="btn-cancelar">
+                  Cancelar
+                </button>
+                
+                <button class="btn-guardar"  type="submit">
+                  Confirmar cambios
+                </button>
               </div>
             </form>
+          </div>
+
+          <div id="overlay" class="overlay"></div>
+
+          <div id="mensajeAprobar" class="mensaje-aprobar">
+            <button class="cerrar-mensaje">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="24"
+                height="24"
+                stroke-width="3"
+              >
+                <path d="M18 6l-12 12"></path>
+                <path d="M6 6l12 12"></path>
+              </svg>
+            </button>
+            <h2>
+              ¿Estás seguro de que deseas editar tus datos?
+            </h2>
+            <div class="botones-mensaje-aprobar">
+              <button>Cancelar</button>
+              <button>Aceptar</button>
+            </div>
           </div>
         </section>
       </main>
