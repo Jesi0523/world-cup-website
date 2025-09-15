@@ -68,23 +68,11 @@
           </ul>
           <h2>Lista de publicaciones</h2>
           <div class="contenedor-publicaciones" id="contenedorPublicaciones">
-            <button class="btn-publicaciones btn-publicaciones-anterior">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M15 6l-6 6l6 6" />
-              </svg>
-            </button>
+
             <div class="publicaciones" id="publicaciones">
+              
               <div class="publicacion">
+                <span class="id-publicacion">id</span>
                 <img
                   src="/img/png/fondo-horizontal-copa.png"
                   alt="imagen-mundial-2026"
@@ -120,78 +108,10 @@
                 </div>
               </div>
 
-              <div class="publicacion">
-                <img
-                  src="/img/png/fondo-horizontal-copa.png"
-                  alt="imagen-mundial-2026"
-                />
-                <div class="datos-publicacion">
-                  <h1>Título de la publicación</h1>
-                  <p>Mundial</p>
-                  <p>Categoría</p>
-                  <p>País</p>
-                  <p>Selección</p>
-                  <p>Fecha de la publicación</p>
-                  <div class="datos-usuario">
-                    <div class="foto-usuario">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario">user1</span>
-                  </div>
-                  <p>
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                    Error voluptas, fugiat fuga nesciunt aspernatur,
-                    necessitatibus quasi ratione recusandae, tempora unde ex
-                    pariatur eum fugit accusantium deleniti suscipit dolorem
-                    aliquam quisquam.
-                  </p>
-                </div>
-                <div class="botones-publicaciones">
-                  <button class="btn-rechazar-publicacion">
-                    <p>Rechazar</p>
-                  </button>
-                  <button class="btn-aprobar-publicacion">
-                    <p>Aprobar</p>
-                  </button>
-                </div>
-              </div>
-              <div class="publicacion">
-                <img
-                  src="/img/png/fondo-horizontal-copa.png"
-                  alt="imagen-mundial-2026"
-                />
-                <div class="datos-publicacion">
-                  <h1>Título de la publicación</h1>
-                  <p>Mundial</p>
-                  <p>Categoría</p>
-                  <p>País</p>
-                  <p>Selección</p>
-                  <p>Fecha de la publicación</p>
-                  <div class="datos-usuario">
-                    <div class="foto-usuario">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario">user1</span>
-                  </div>
-                  <p>
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                    Error voluptas, fugiat fuga nesciunt aspernatur,
-                    necessitatibus quasi ratione recusandae, tempora unde ex
-                    pariatur eum fugit accusantium deleniti suscipit dolorem
-                    aliquam quisquam.
-                  </p>
-                </div>
-                <div class="botones-publicaciones">
-                  <button class="btn-rechazar-publicacion">
-                    <p>Rechazar</p>
-                  </button>
-                  <button class="btn-aprobar-publicacion">
-                    <p>Aprobar</p>
-                  </button>
-                </div>
-              </div>
             </div>
-            <button class="btn-publicaciones btn-publicaciones-siguiente">
+            
+            <div class="paginacion">
+              <button class="btn-publicaciones btn-publicaciones-anterior">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="32"
@@ -203,9 +123,29 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <path d="M9 6l6 6l-6 6" />
+                <path d="M15 6l-6 6l6 6" />
               </svg>
             </button>
+
+              <span>1</span>
+
+              <button class="btn-publicaciones btn-publicaciones-siguiente">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M9 6l6 6l-6 6" />
+                </svg>
+              </button>
+            </div>
+
           </div>
 
           <div id="overlay" class="overlay"></div>

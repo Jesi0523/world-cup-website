@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function crearPublicacion(i) {
     return `
         <div class="publicacion">
-                <span id="id-publicacion">id</span>
+                <span class="id-publicacion">id</span>
                 <img
                   src="/img/png/fondo-horizontal-copa.png"
                   alt="imagen-publicacion-2026"

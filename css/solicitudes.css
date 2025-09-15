@@ -79,8 +79,35 @@
 }
 
 /* Botones anterior y siguiente */
+.paginacion {
+  display: flex;
+  align-items: center;
+  margin: 2rem 0;
+}
+
 .btn-publicaciones {
-    display: none;
+  display: block;
+  background-color: var(--boton-fondo);
+  border: 2px solid var(--boton-fondo);
+  color: #ffffff;
+  border-radius: 100%;
+}
+
+.btn-publicaciones:hover {
+  cursor: pointer;
+}
+
+.btn-publicaciones-anterior {
+  margin-right: 2rem;
+}
+
+.btn-publicaciones-siguiente {
+  margin-left: 2rem;
+}
+
+.paginacion > span {
+  font-size: 2rem;
+  color: var(--texto);
 }
 
 /* Post Publicaciones */
@@ -91,6 +118,10 @@
 
 .publicaciones > .publicacion {
   margin: 2rem 0;
+}
+
+.id-publicacion {
+  display: none;
 }
 
 .publicacion > img {
@@ -301,7 +332,7 @@
 
     /* <--- Publicaciones ---> */
     .contenedor-publicaciones {
-        flex-direction: row;
+        /* flex-direction: row; */
         padding: 5rem;
     }
 
@@ -354,5 +385,10 @@
 
     .botones-mensaje-aprobar, .botones-mensaje-rechazar {
         padding: 0 10%;
+    }
+
+    /* Paginacion */
+    .paginacion {
+      margin: 5rem 0 2rem;
     }
 }

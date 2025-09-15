@@ -205,6 +205,10 @@
   margin: 2rem 0;
 }
 
+.id-publicacion {
+  display: none;
+}
+
 .publicacion > img {
   width: 100%;
   height: 20rem;
