@@ -154,12 +154,17 @@
     background-color: var(--texto);
     color: var(--texto);
     padding: 0.2rem 1.5rem;
+    cursor: pointer;
 }
 
-.botones-publicacion > button:hover {
-    cursor: pointer;
+/* .botones-publicacion > button:hover {
     background-color: var(--texto-focus);
     color: var(--texto-focus);
+} */
+
+.botones-publicacion > button.activo {
+  background-color: var(--texto-focus);
+  color: var(--texto-focus);
 }
 
 .btn-comentarios-publicacion {
@@ -173,7 +178,15 @@
 
 /* <----- Responder -----> */
 .comentarios-publicacion {
-    margin-bottom: 2rem;
+    margin: 2rem 0;
+    display: none;
+    height: auto;           /* altura automática según el contenido */
+    max-height: 40rem;      /* altura máxima permitida */
+    overflow-y: auto;       /* agrega scroll vertical si el contenido excede max-height */
+}
+
+.id-comentario {
+  display: none;
 }
 
 .contenedor-responder {
@@ -181,6 +194,7 @@
   justify-content: center;
   align-items: center;
   margin: 2rem 0;
+  display: none;
 }
 
 .foto-usuario-responder {
@@ -327,8 +341,11 @@ textarea, .btn-enviar-mensaje {
 
 .botones-comentario > button:hover {
     cursor: pointer;
-    background-color: var(--texto-focus);
-    color: var(--texto-focus);
+}
+
+.btn-like-comentario.activo {
+  background-color: var(--texto-focus);
+  color: var(--texto-focus);
 }
 
 #btn-responder-comentario {
@@ -399,7 +416,7 @@ textarea, .btn-enviar-mensaje {
 
     /* <----- Responder -----> */
     .contenedor-responder {
-        margin: 2rem 0;
+        margin: 4rem 0 2rem;
     }
 
     .foto-usuario-responder {

@@ -1,22 +1,6 @@
-// Variables
-const botonesCategorias = document.querySelectorAll(".secciones button");
-
-// Funcion de seleccion de categorias
-botonesCategorias.forEach((boton) => {
-  boton.addEventListener("click", (e) => {
-    e.preventDefault();
-
-    botonesCategorias.forEach((btn) => {
-      btn.classList.remove("actualCategoria");
-    });
-
-    // Agrega la clase al boton clickeado
-    boton.classList.add("actualCategoria");
-  });
-});
-
 document.addEventListener("DOMContentLoaded", () => {
   // Variables
+  const botonesCategorias = document.querySelectorAll(".secciones button");
   const contenedorFiltros = document.querySelector(".filtros");
 
   const contenedorPublicaciones = document.querySelector("#publicaciones");
@@ -28,6 +12,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const postsPublicaciones = 15;
   const maxPorPagina = 6; // Máximo de publicaciones por página
   let paginaActual = 1;
+
+  // Funcion de seleccion de categorias
+  botonesCategorias.forEach((boton) => {
+    boton.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      botonesCategorias.forEach((btn) => {
+        btn.classList.remove("actualCategoria");
+      });
+
+      // Agrega la clase al boton clickeado
+      boton.classList.add("actualCategoria");
+    });
+  });
 
   // Funcion para crear cada publicacion
   function crearPublicacion(i) {
@@ -148,24 +146,10 @@ document.addEventListener("DOMContentLoaded", () => {
     publicacionesArray.push(crearPublicacion(i));
   }
 
-  // Funcion para renderizar una pagina
-  function renderPagina(pagina) {
-    const inicio = (pagina - 1) * maxPorPagina;
-    const fin = inicio + maxPorPagina;
-    const mostrar = publicacionesArray.slice(inicio, fin);
-
-    // Se agregan al contenedor de las publicaciones
-    contenedorPublicaciones.innerHTML = mostrar.join("");
-
-    let totalPaginas = Math.ceil(publicacionesArray.length / maxPorPagina);
-    textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
-
-    acomodoPublicaciones();
-  }
-
   function acomodoPublicaciones() {
     // Logica para el acomodo de las tarjetas de las publicaciones
-    const totalPublicaciones = contenedorPublicaciones.querySelectorAll(".publicacion");
+    const totalPublicaciones =
+      contenedorPublicaciones.querySelectorAll(".publicacion");
     const maxPorFila = 3; // máximo de publicaciones por fila
 
     totalPublicaciones.forEach((item, i) => {
@@ -177,7 +161,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Calcula cuantas tarjetas hay en esta fila
       const inicioFila = filaActual * maxPorFila;
-      const finFila = Math.min(inicioFila + maxPorFila, totalPublicaciones.length);
+      const finFila = Math.min(
+        inicioFila + maxPorFila,
+        totalPublicaciones.length
+      );
       const totalEnFila = finFila - inicioFila;
 
       // Reset columna
@@ -201,13 +188,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Funcion para renderizar una pagina
+  function renderPagina(pagina) {
+    const inicio = (pagina - 1) * maxPorPagina;
+    const fin = inicio + maxPorPagina;
+    const mostrar = publicacionesArray.slice(inicio, fin);
+
+    // Se agregan al contenedor de las publicaciones
+    contenedorPublicaciones.innerHTML = mostrar.join("");
+
+    let totalPaginas = Math.ceil(publicacionesArray.length / maxPorPagina);
+    textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
+
+    acomodoPublicaciones();
+  }
+
   // Eventos de los botones de paginacion
   if (btnAnterior) {
     btnAnterior.addEventListener("click", () => {
       if (paginaActual > 1) {
         paginaActual--;
         renderPagina(paginaActual);
-        contenedorFiltros.scrollIntoView({ behavior: "smooth", block: "start" });
+        contenedorFiltros.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
       }
     });
   }
@@ -218,11 +223,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (paginaActual < totalPaginas) {
         paginaActual++;
         renderPagina(paginaActual);
-        contenedorFiltros.scrollIntoView({ behavior: "smooth", block: "start" });
+        contenedorFiltros.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
       }
     });
   }
-
 
   // Render inicial
   renderPagina(paginaActual);

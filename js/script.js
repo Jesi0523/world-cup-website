@@ -91,21 +91,6 @@ document.addEventListener("DOMContentLoaded", () => {
     mundialesArray.push(crearMundial(i));
   }
 
-  // Funcion para renderizar una pagina
-  function renderPagina(pagina) {
-    const inicio = (pagina - 1) * maxPorPagina;
-    const fin = inicio + maxPorPagina;
-    const mostrar = mundialesArray.slice(inicio, fin);
-
-    // Se agregan al contenedor de los mundiales
-    contenedorMundiales.innerHTML = mostrar.join("");
-
-    let totalPaginas = Math.ceil(mundialesArray.length / maxPorPagina);
-    textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
-    
-    acomodoMundiales();
-  }
-
   function acomodoMundiales() {
     // Logica para el acomodo de las tarjetas de los mundiales
     const totalMundiales = contenedorMundiales.querySelectorAll(".mundial");
@@ -142,6 +127,21 @@ document.addEventListener("DOMContentLoaded", () => {
   
       // si son 3, se quedan normales (span 2 cada uno → 1-2, 3-4, 5-6)
     });
+  }
+  
+  // Funcion para renderizar una pagina
+  function renderPagina(pagina) {
+    const inicio = (pagina - 1) * maxPorPagina;
+    const fin = inicio + maxPorPagina;
+    const mostrar = mundialesArray.slice(inicio, fin);
+
+    // Se agregan al contenedor de los mundiales
+    contenedorMundiales.innerHTML = mostrar.join("");
+
+    let totalPaginas = Math.ceil(mundialesArray.length / maxPorPagina);
+    textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
+    
+    acomodoMundiales();
   }
 
   // Eventos de los botones de paginacion
