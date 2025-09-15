@@ -334,21 +334,41 @@
 
     /* <--- Mundiales ---> */
     .contenedor-mundiales {
-        flex-direction: row;
-        padding: 5rem 2rem;
+        /* flex-direction: row; */
+        padding: 5rem 2rem 0;
+    }
+
+    /* Post Mundiales */
+    .mundiales {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr); /* 6 columnas */
+        gap: 60px 30px;
+    }
+
+    .mundiales > .mundial {
+        margin: 0;
+        grid-column: span 2; /* default */
     }
 
     /* Botones anterior y siguiente */
+    .paginacion {
+        display: flex;
+        align-items: center;
+        margin: 5rem 0 2rem;
+    }
+
     .btn-mundiales {
         display: block;
-        background-color: var(--boton-fondo);
+        background-color: var(--fondo-input);
         border: 2px solid var(--boton-fondo);
-        color: #ffffff;
+        color: var(--boton-fondo);
         border-radius: 100%;
     }
 
     .btn-mundiales:hover {
         cursor: pointer;
+        background-color: var(--boton-fondo);
+        color: #ffffff;
     }
 
     .btn-mundiales-anterior {
@@ -363,15 +383,8 @@
         display: none;
     }
 
-    /* Post Mundiales */
-    .mundiales {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr); /* 6 columnas */
-        gap: 35px 20px;
-    }
-
-    .mundiales > .mundial {
-        margin: 0;
-        grid-column: span 2; /* default */
+    .paginacion > span {
+        font-size: 2rem;
+        color: var(--texto);
     }
 }

@@ -1,16 +1,17 @@
-// Obtener rol de sessionStorage
-const rol = sessionStorage.getItem("rol"); // "admin", "usuario", cualquier otro = invitado
+// Variables
+const header = document.querySelector(".header");
+const sidebar = document.querySelector(".sidebar");
 
-// Referencias al DOM
-const headerBase = document.getElementById("header");
-const sidebarBase = document.querySelector(".sidebar");
+// Obtiene el rol de sessionStorage
+const rol = sessionStorage.getItem("rol"); // "admin", "usuario" o "invitado"
 
-// Función para renderizar contenido según rol
+
+// Funcion para renderizar la navegacion segun el rol
 function renderizarNavegacion() {
-  if (!headerBase || !sidebarBase) return;
+  if (!header || !sidebar) return;
 
   if (rol === "admin") {
-    headerBase.innerHTML = `
+    header.innerHTML = `
       <button class="menu-hamburguesa" id="btn-menu">
           <svg
             class="header__boton--sidebar"
@@ -99,7 +100,7 @@ function renderizarNavegacion() {
         </nav>
     `;
 
-    sidebarBase.innerHTML = `
+    sidebar.innerHTML = `
       <button class="cerrar-sidebar" id="cerrarSidebarInvitado">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -218,7 +219,7 @@ function renderizarNavegacion() {
     `;
 
   } else if (rol === "usuario") {
-    headerBase.innerHTML = `
+    header.innerHTML = `
       <button class="menu-hamburguesa" id="btn-menu">
           <svg
             class="header__boton--sidebar"
@@ -284,8 +285,7 @@ function renderizarNavegacion() {
         </nav>
     `;
 
-    sidebarBase.className = "sidebar navegacion-usuario";
-    sidebarBase.innerHTML = `
+    sidebar.innerHTML = `
       <button class="cerrar-sidebar" id="cerrarSidebarInvitado">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -369,7 +369,7 @@ function renderizarNavegacion() {
     `;
 
   } else {
-    headerBase.innerHTML = `
+    header.innerHTML = `
       <button
           class="menu-hamburguesa"
           id="btn-menu"
@@ -451,7 +451,7 @@ function renderizarNavegacion() {
         </nav>
     `;
 
-    sidebarBase.innerHTML = `
+    sidebar.innerHTML = `
       <button class="cerrar-sidebar" id="cerrarSidebarInvitado">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -549,9 +549,9 @@ function renderizarNavegacion() {
 
   botonesLogout.forEach((btn) => {
     btn.addEventListener("click", (e) => {
-      e.preventDefault(); // Evita la navegación inmediata
+      e.preventDefault();
       sessionStorage.setItem("rol", "invitado");
-      window.location.href = "/index.html"; // Redirige a la página principal
+      window.location.href = "/index.html";
     });
   });
 
@@ -561,7 +561,7 @@ function resaltarOpcionActual() {
   const enlaces = document.querySelectorAll(".navegacion__lista a");
 
   enlaces.forEach((enlace) => {
-    // Comparar la parte final de la URL con el href del enlace
+    // Compara la parte final de la URL con el href del enlace
     if (window.location.pathname.endsWith(enlace.getAttribute("href"))) {
       enlace.classList.add("actual"); // Clase para resaltar
     } else {
