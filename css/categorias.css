@@ -145,14 +145,16 @@
 
 .btn-categorias {
   display: block;
-  background-color: var(--boton-fondo);
+  background-color: var(--fondo-input);
   border: 2px solid var(--boton-fondo);
-  color: #ffffff;
+  color: var(--boton-fondo);
   border-radius: 100%;
 }
 
 .btn-categorias:hover {
   cursor: pointer;
+  background-color: var(--boton-fondo);
+  color: #ffffff;
 }
 
 .btn-categorias-anterior {
@@ -373,27 +375,6 @@
     .contenedor-categorias {
         /* flex-direction: row; */
         padding: 5rem 5rem 2rem;
-    }
-
-    /* Botones anterior y siguiente */
-    .btn-categorias {
-        display: block;
-        background-color: var(--boton-fondo);
-        border: 2px solid var(--boton-fondo);
-        color: #ffffff;
-        border-radius: 100%;
-    }
-
-    .btn-categorias:hover {
-        cursor: pointer;
-    }
-
-    .btn-categorias-anterior {
-        margin-right: 2rem;
-    }
-
-    .btn-categorias-siguiente {
-        margin-left: 2rem;
     }
 
     /* Post Categorias */

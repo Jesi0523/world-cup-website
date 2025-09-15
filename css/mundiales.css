@@ -255,8 +255,41 @@ textarea:focus {
 }
 
 /* Botones anterior y siguiente */
+.paginacion {
+  display: flex;
+  align-items: center;
+  margin: 2rem 0;
+}
+
 .btn-mundiales {
-    display: none;
+  display: block;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  color: var(--boton-fondo);
+  border-radius: 100%;
+}
+
+.btn-mundiales:hover {
+  cursor: pointer;
+  background-color: var(--boton-fondo);
+  color: #ffffff;
+}
+
+.btn-mundiales-anterior {
+  margin-right: 2rem;
+}
+
+.btn-mundiales-siguiente {
+  margin-left: 2rem;
+}
+
+.btn-cargar-publicaciones {
+  display: none;
+}
+
+.paginacion > span {
+  font-size: 2rem;
+  color: var(--texto);
 }
 
 /* Post Mundiales */
@@ -267,6 +300,10 @@ textarea:focus {
 
 .mundial {
     margin: 2rem 0;
+}
+
+.id-mundial {
+  display: none;
 }
 
 .mundial > img {
@@ -391,6 +428,7 @@ textarea:focus {
   color: var(--boton-fondo);
   border: none;
   background-color: #00000000;
+  cursor: pointer;
 }
 
 @media (min-width: 768px) {
@@ -437,21 +475,23 @@ textarea:focus {
 
     /* <--- Lista de Mundiales ---> */
     .contenedor-mundiales {
-        flex-direction: row;
-        padding: 5rem 2rem;
+        /* flex-direction: row; */
+        padding: 5rem 2rem 0;
     }
 
     /* Botones anterior y siguiente */
     .btn-mundiales {
         display: block;
-        background-color: var(--boton-fondo);
+        background-color: var(--fondo-input);
         border: 2px solid var(--boton-fondo);
-        color: #ffffff;
+        color: var(--boton-fondo);
         border-radius: 100%;
     }
 
     .btn-mundiales:hover {
         cursor: pointer;
+        background-color: var(--boton-fondo);
+        color: #ffffff;
     }
 
     .btn-mundiales-anterior {
@@ -469,7 +509,7 @@ textarea:focus {
     /* Post Mundiales */
     .mundiales {
         display: grid;
-        grid-template-columns: repeat(4, 1fr); /* 6 columnas */
+        grid-template-columns: repeat(6, 1fr); /* 6 columnas */
         gap: 35px 20px;
     }
 
@@ -486,5 +526,10 @@ textarea:focus {
 
     .mensaje-exito p {
       font-size: 2rem;
+    }
+
+    /* Paginacion */
+    .paginacion {
+      margin: 5rem 0 2rem;
     }
 }
