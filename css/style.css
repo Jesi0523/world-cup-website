@@ -2,152 +2,185 @@
 
 /* <----- Encabezado -----> */
 .encabezado {
-    min-height: 25rem;
-    width: 100%;
-    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), var(--imagen-fondo-horizontal);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 0px 0px 40px 40px;
-    border-bottom: 1px solid var(--boton-fondo);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 2.5rem 5%;
+  min-height: 25rem;
+  width: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    var(--imagen-fondo-horizontal);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 0px 0px 40px 40px;
+  border-bottom: 1px solid var(--boton-fondo);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 5%;
 }
 
 .encabezado > h1 {
-    color: var(--texto);
-    text-transform: uppercase;
-    font-size: 3rem;
-    text-align: center;
-    margin: 0 0 2rem;
+  color: var(--texto);
+  text-transform: uppercase;
+  font-size: 3rem;
+  text-align: center;
+  margin: 0 0 2rem;
 }
 
 .encabezado > p {
-    color: var(--texto);
-    font-size: 1.4rem;
-    text-align: center;
-    padding: 0 2rem;
-    line-height: 1.4;
+  color: var(--texto);
+  font-size: 1.4rem;
+  text-align: center;
+  padding: 0 2rem;
+  line-height: 1.4;
 }
 
 /* <----- Contenido -----> */
 .contenido-principal {
-    width: 100%;
-    padding: 3rem 5%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  width: 100%;
+  padding: 3rem 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 /* <--- Filtros ---> */
 .contenedor-filtros {
-    width: 100%;
+  width: 100%;
 }
 
 .contenedor-filtros > h1 {
-    color: var(--texto);
-    text-transform: uppercase;
-    font-size: 3rem;
-    text-align: center;
-    margin: 0 0 2rem;
+  color: var(--texto);
+  text-transform: uppercase;
+  font-size: 3rem;
+  text-align: center;
+  margin: 0 0 2rem;
 }
 
 .filtros {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .contenedor-pais,
 .contenedor-orden {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 1.4rem;
 }
 
 .contenedor-btn-orden {
-    display: none;
+  display: none;
 }
 
 .filtros label {
-    padding-right: 1.4rem;
-    color: var(--texto);
-    font-size: 2rem;
-    text-align: center;
-    line-height: 1.4;
-    width: 100%;
-    text-align: end;
+  padding-right: 1.4rem;
+  color: var(--texto);
+  font-size: 2rem;
+  text-align: center;
+  line-height: 1.4;
+  width: 100%;
+  text-align: end;
 }
 
 .filtros select {
-    min-width: 20rem;
-    padding: .5rem .8rem;
-    font-size: 2rem;
-    text-align: start;
-    line-height: 1.4;
-    color: var(--texto);
-    background-color: var(--fondo-input);
-    border: 2px solid var(--boton-fondo);
-    border-radius: 13px;
-    
+  min-width: 20rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 2rem;
+  text-align: start;
+  line-height: 1.4;
+  color: var(--texto);
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  border-radius: 13px;
 }
 
 .filtros > select:hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .filtros > select:focus {
-    outline: none;
+  outline: none;
 }
 
 .filtros > select > option {
-    font-size: 1rem;
-    line-height: 1.4;
-    color: var(--texto);
-    background-color: var(--fondo-input);
-    border: 2px solid var(--boton-fondo);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--texto);
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
 }
 
 /* Al parecer solo en algunos navegadores lo detecta */
 .filtros > select > option:hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 /* Botones orden */
 .btn-orden {
-    background-color: var(--fondo-input);
-    border: 2px solid var(--boton-fondo);
-    color: var(--boton-fondo);
-    border-radius: 100%;
-    margin-left: 1rem;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  color: var(--boton-fondo);
+  border-radius: 100%;
+  margin-left: 1rem;
 }
 
 .btn-orden:hover {
-    background-color: var(--boton-fondo);
-    color: #ffffff;
-    cursor: pointer;
+  background-color: var(--boton-fondo);
+  color: #ffffff;
+  cursor: pointer;
 }
 
 /* <--- Mundiales ---> */
 .contenedor-mundiales {
-    width: 100%;
-    padding: 5rem 2rem 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  width: 100%;
+  padding: 5rem 2rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 /* Botones anterior y siguiente */
+.paginacion {
+  display: flex;
+  align-items: center;
+  margin: 2rem 0;
+}
+
 .btn-mundiales {
-    display: none;
+  display: block;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  color: var(--boton-fondo);
+  border-radius: 100%;
+}
+
+.btn-mundiales:hover {
+  cursor: pointer;
+  background-color: var(--boton-fondo);
+  color: #ffffff;
+}
+
+.btn-mundiales-anterior {
+  margin-right: 2rem;
+}
+
+.btn-mundiales-siguiente {
+  margin-left: 2rem;
+}
+
+.btn-cargar-publicaciones {
+  display: none;
+}
+
+.paginacion > span {
+  font-size: 2rem;
+  color: var(--texto);
 }
 
 /* Post Mundiales */
@@ -157,234 +190,200 @@
 }
 
 .mundial {
-    margin: 2rem 0;
+  margin: 2rem 0;
 }
 
 .mundial > img {
-    width: 100%;
-    height: 20rem;
-    border-radius: 10px;
+  width: 100%;
+  height: 20rem;
+  border-radius: 10px;
 }
 
 .mundial > .texto-mundial > h1 {
-    color: white;
-    font-size: 3.2rem;
-    margin: 1rem 0;
+  color: white;
+  font-size: 3.2rem;
+  margin: 1rem 0;
 }
 
 .mundial > .texto-mundial > p {
-    color: white;
-    font-size: 1.8rem;
+  color: white;
+  font-size: 1.8rem;
 }
 
 .mundial-botones {
-    margin-top: 1.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .btn-ver-mundial {
-    width: 55%;
-    padding: 0.2rem 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--boton-fondo);
-    border-radius: 5px;
-    border: none;
-    text-decoration: none;
+  width: 55%;
+  padding: 0.2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--boton-fondo);
+  border-radius: 5px;
+  border: none;
+  text-decoration: none;
 }
 
 .btn-ver-mundial:hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .btn-ver-mundial > p {
-    text-decoration: none;
-    font-size: 18px;
-    color: white;
+  text-decoration: none;
+  font-size: 18px;
+  color: white;
 }
 
 .btn-ver-mundial > svg {
-    color: white;
-    margin-left: 0.5rem;
+  color: white;
+  margin-left: 0.5rem;
 }
 
 .btn-comentarios-mundial {
-    padding: 0.2rem 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #ffffff00;
-    border: none;
+  padding: 0.2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff00;
+  border: none;
 }
 
 .btn-comentarios-mundial:hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .btn-comentarios-mundial > svg {
-    stroke: #fff;
+  stroke: #fff;
 }
 
 .btn-comentarios-mundial > span {
-    font-size: 14px;
-    color: #ffffff;
+  font-size: 14px;
+  color: #ffffff;
 }
 
 .btn-likes-mundial {
-    padding: 0.2rem 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #ffffff00;
-    border: none;
+  padding: 0.2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff00;
+  border: none;
 }
 
 .btn-likes-mundial:hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .btn-likes-mundial > svg {
-    color: gray;
+  color: gray;
 }
 
 .btn-likes-mundial > span {
-    font-size: 14px;
-    color: #ffffff;
+  font-size: 14px;
+  color: #ffffff;
 }
 
 .btn-cargar-publicaciones {
-    width: 100%;
-    padding: 0.2rem 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #00000000;
-    color: var(--texto);
-    border-radius: 5px;
-    border: none;
-    text-decoration: underline;
-    font-size: 18px;
+  width: 100%;
+  padding: 0.2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #00000000;
+  color: var(--texto);
+  border-radius: 5px;
+  border: none;
+  text-decoration: underline;
+  font-size: 18px;
 }
 
 @media (min-width: 768px) {
-    /* <----- Encabezado -----> */
-    .encabezado {
-        min-height: 25rem;
-        padding: 2.5rem 20%;
-    }
+  /* <----- Encabezado -----> */
+  .encabezado {
+    min-height: 25rem;
+    padding: 2.5rem 20%;
+  }
 
-    .encabezado > h1 {
-        font-size: 4.8rem;
-    }
+  .encabezado > h1 {
+    font-size: 4.8rem;
+  }
 
-    .encabezado > p {
-        color: var(--texto);
-        font-size: 2rem;
-        text-align: center;
-        padding: 0 2rem;
-        line-height: 1.4;
-    }
+  .encabezado > p {
+    color: var(--texto);
+    font-size: 2rem;
+    text-align: center;
+    padding: 0 2rem;
+    line-height: 1.4;
+  }
 
-    /* <----- Contenido -----> */
-    .contenido-principal {
-        padding: 3rem 5rem;
-    }
+  /* <----- Contenido -----> */
+  .contenido-principal {
+    padding: 3rem 5rem;
+  }
 
-    /* <----- Filtros -----> */
-    .filtros {
-        flex-direction: row;
-    }
+  /* <----- Filtros -----> */
+  .filtros {
+    flex-direction: row;
+  }
 
-    .contenedor-filtros > h1{     
-        font-size: 4.8rem;
-    }
+  .contenedor-filtros > h1 {
+    font-size: 4.8rem;
+  }
 
-    .contenedor-pais,
-    .contenedor-orden {
-        width: auto;
-        margin-top: 0;
-    }
+  .contenedor-pais,
+  .contenedor-orden {
+    width: auto;
+    margin-top: 0;
+  }
 
-    .contenedor-btn-orden {
-        display: flex;
-    }
+  .contenedor-btn-orden {
+    display: flex;
+  }
 
-    .filtros label {
-        font-size: 2.4rem;
-        line-height: 1.4;
-        margin-left: 2.5rem;
-        width: auto;
-        text-align: center;
-    }
+  .filtros label {
+    font-size: 2.4rem;
+    line-height: 1.4;
+    margin-left: 2.5rem;
+    width: auto;
+    text-align: center;
+  }
 
-    .filtros select {
-        font-size: 2rem;
-        line-height: 1.4;
-        
-    }
+  .filtros select {
+    font-size: 2rem;
+    line-height: 1.4;
+  }
 
-    .filtros > select > option {
-        font-size: 2rem;
-        padding: .5rem .8rem;
-        line-height: 1.4;
-    }
+  .filtros > select > option {
+    font-size: 2rem;
+    padding: 0.5rem 0.8rem;
+    line-height: 1.4;
+  }
 
-    /* <--- Mundiales ---> */
-    .contenedor-mundiales {
-        /* flex-direction: row; */
-        padding: 5rem 2rem 0;
-    }
+  /* <--- Mundiales ---> */
+  .contenedor-mundiales {
+    /* flex-direction: row; */
+    padding: 5rem 2rem 0;
+  }
 
-    /* Post Mundiales */
-    .mundiales {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr); /* 6 columnas */
-        gap: 60px 30px;
-    }
+  /* Post Mundiales */
+  .mundiales {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 6 columnas */
+    gap: 60px 30px;
+  }
 
-    .mundiales > .mundial {
-        margin: 0;
-        grid-column: span 2; /* default */
-    }
+  .mundiales > .mundial {
+    margin: 0;
+    grid-column: span 2; /* default */
+  }
 
-    /* Botones anterior y siguiente */
-    .paginacion {
-        display: flex;
-        align-items: center;
-        margin: 5rem 0 2rem;
-    }
-
-    .btn-mundiales {
-        display: block;
-        background-color: var(--fondo-input);
-        border: 2px solid var(--boton-fondo);
-        color: var(--boton-fondo);
-        border-radius: 100%;
-    }
-
-    .btn-mundiales:hover {
-        cursor: pointer;
-        background-color: var(--boton-fondo);
-        color: #ffffff;
-    }
-
-    .btn-mundiales-anterior {
-        margin-right: 2rem;
-    }
-
-    .btn-mundiales-siguiente {
-        margin-left: 2rem;
-    }
-
-    .btn-cargar-publicaciones {
-        display: none;
-    }
-
-    .paginacion > span {
-        font-size: 2rem;
-        color: var(--texto);
-    }
+  /* Paginacion */
+  .paginacion {
+    margin: 5rem 0 2rem;
+  }
 }

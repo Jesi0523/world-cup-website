@@ -1,12 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
   // Variables
   const contenedorFiltros = document.querySelector(".filtros");
-
   const contenedorMundiales = document.querySelector("#mundiales");
   const btnAnterior = document.querySelector(".btn-mundiales-anterior");
   const btnSiguiente = document.querySelector(".btn-mundiales-siguiente");
   const textoPaginacion = document.querySelector(".paginacion > span");
-  const btnCargar = document.querySelector(".btn-cargar-publicaciones");
 
   // Numero de publicaciones que quiero que se muestren
   const postsMundiales = 15;
@@ -98,11 +96,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const inicio = (pagina - 1) * maxPorPagina;
     const fin = inicio + maxPorPagina;
     const mostrar = mundialesArray.slice(inicio, fin);
+
     // Se agregan al contenedor de los mundiales
     contenedorMundiales.innerHTML = mostrar.join("");
-    textoPaginacion.textContent = pagina;
-    contenedorFiltros.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
+    let totalPaginas = Math.ceil(mundialesArray.length / maxPorPagina);
+    textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
+    
     acomodoMundiales();
   }
 
@@ -150,6 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (paginaActual > 1) {
         paginaActual--;
         renderPagina(paginaActual);
+        contenedorFiltros.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   }
@@ -160,6 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (paginaActual < totalPaginas) {
         paginaActual++;
         renderPagina(paginaActual);
+        contenedorFiltros.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   }
