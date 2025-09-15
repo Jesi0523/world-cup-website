@@ -135,6 +135,28 @@
     margin: 2rem 5%;
 }
 
+/* <----- Estatus ----- > */
+.estatus {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin: 2rem 0;
+}
+
+.estatus > button {
+    border: none;
+    background-color: #00000000;
+    color: var(--texto);
+    cursor: pointer;
+    font-size: 2rem;
+}
+
+.estatus > button.seccion-actual {
+    text-decoration: underline;
+    font-weight: 600;
+}
+
 /* <----- Publicaciones -----> */
 .publicaciones {
   padding: 0 5%;
@@ -242,6 +264,29 @@
 .botones-publicacion > button > span {
     font-size: 1.6rem;
     color: var(--color-fondo-oscuro);
+}
+
+.btn-editar-publicacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--boton-fondo);
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: var(--texto);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-editar-publicacion > p {
+    margin-right: 0.5rem;
+}
+
+.btn-editar-publicacion > svg {
+    height: 20px;
+    width: 20px;
 }
 
 .separacion {
@@ -535,6 +580,10 @@ textarea, .btn-enviar-mensaje {
 
     .btn-comentarios-publicacion, .btn-vistas-publicacion {
         margin-left: 1.5rem;
+    }
+
+    .btn-editar-publicacion {
+        font-size: 1.8rem;
     }
 
     /* <----- Likes y vistas -----> */

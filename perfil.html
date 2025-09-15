@@ -110,8 +110,16 @@
 
             <hr class="separacion-contenido" />
 
+            <div class="estatus">
+              <button class="btn-publicaciones-aprobadas seccion-actual">Publicaciones aprobadas</button>
+              <button class="btn-publicaciones-rechazadas">Publicaciones rechazadas</button>
+              <button class="btn-publicaciones-pendientes">Publicaciones pendientes</button>
+            </div>
+
             <div class="publicaciones">
-              <div class="contenedor-publicacion">
+
+              <!-- Aprobado con chat -->
+              <!-- <div class="contenedor-publicacion">
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
@@ -174,12 +182,12 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     >
-                      <!-- Relleno del svg -->
+                      
                       <path
                         d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"
                         fill="#171717"
                       />
-                      <!-- Tres puntos -->
+                      
                       <circle
                         cx="8"
                         cy="11"
@@ -306,7 +314,7 @@
                   </div>
                 </div>
 
-                <!-- <div class="comentarios-publicacion">
+                <div class="comentarios-publicacion">
                   <div class="contenedor-responder">
                     <div class="foto-usuario-responder">
                       <img src="./img/png/invitado.png" alt="foto-usuario" />
@@ -390,12 +398,14 @@
                       <button id="btn-responder-comentario">Responder</button>
                     </div>
                   </div>
-                </div> -->
+                </div>
               
                 <hr class="separacion" />
-              </div>
+              </div> -->
 
-              <div class="contenedor-publicacion">
+
+              <!-- Aprobado sin chat -->
+               <!-- <div class="contenedor-publicacion">
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
@@ -458,12 +468,12 @@
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     >
-                      <!-- Relleno del svg -->
+                      
                       <path
                         d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"
                         fill="#171717"
                       />
-                      <!-- Tres puntos -->
+                      
                       <circle
                         cx="8"
                         cy="11"
@@ -589,96 +599,109 @@
                     <span class="usuario-persona">prueba1</span>
                   </div>
                 </div>
-
-                <!-- <div class="comentarios-publicacion">
-                  <div class="contenedor-responder">
-                    <div class="foto-usuario-responder">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <div class="contenedor-textarea">
-                      <textarea
-                        placeholder="Añadir un comentario..."
-                      ></textarea>
-                      <button class="btn-enviar-mensaje">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          class="icon icon-tabler icon-tabler-circle-arrow-right"
-                          width="44"
-                          height="44"
-                          viewBox="0 0 24 24"
-                          stroke-width="1.5"
-                          stroke="#202A23"
-                          fill="currentColor"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        >
-                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                          <path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0 -18" />
-                          <path d="M16 12l-4 -4" />
-                          <path d="M16 12h-8" />
-                          <path d="M12 16l4 -4" />
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="contenedor-comentario">
-                    <div class="info-comentario">
-                      <div class="foto-usuario-comentario">
-                        <img src="./img/png/invitado.png" alt="foto-usuario" />
-                      </div>
-                      <span class="usuario-comentario">user1</span>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="32"
-                        height="32"
-                        viewBox="0 0 24 24"
-                        fill="#E1F7E7"
-                        stroke="#E1F7E7"
-                        stroke-width="1"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                      </svg>
-                      <span class="fecha-comentario">15/08/2025</span>
-                    </div>
-                    <div class="comentario">
-                      <span class="texto-comentario"
-                        >Lorem ipsum dolor sit amet consectetur adipiscing elit
-                        Ut et massa mi. Aliquam in hendrerit urna. Pellentesque
-                        sit amet sapien fringilla, mattis ligula consectetur,
-                        ultrices mauris. Maecenas vitae mattis tellus. Nullam
-                        quis imperdiet augue. Vestibulum auctor ornare leo, non
-                        suscipit magna interdum eu.</span
-                      >
-                    </div>
-                    <div class="botones-comentario">
-                      <button class="btn-like-comentario">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="32"
-                          height="32"
-                          viewBox="0 0 24 24"
-                          fill="#171717"
-                          stroke="currentColor"
-                          stroke-width="1"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        >
-                          <path
-                            d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"
-                          />
-                        </svg>
-                        <span class="numero-likes-publicacion">850</span>
-                      </button>
-                      <button id="btn-responder-comentario">Responder</button>
-                    </div>
-                  </div>
-                </div> -->
               
                 <hr class="separacion" />
-              </div>
-              
+              </div> -->
+
+
+              <!-- rechazado -->
+               <!-- <div class="contenedor-publicacion">
+                <div class="publicacion">
+                  <div class="multimedia-publicacion">
+                    <img
+                      src="./img/png/fondo-horizontal-copa.png"
+                      alt="multimedia-publicacion"
+                    />
+                  </div>
+                  <div class="contenido-publicacion">
+                    <span class="fecha-publicacion">02/08/2025</span>
+                    <h1 class="titulo-publicacion">
+                      Argentina Campeón del mundo
+                    </h1>
+                    <p>Mundial</p>
+                    <p>Categoría</p>
+                    <p>Selección</p>
+                    <p class="descripcion-publicacion">
+                      Lorem ipsum dolor sit amet consectetur adipiscing elit Ut
+                      et massa mi. Aliquam in hendrerit urna. Pellentesque sit
+                      amet sapien fringilla, mattis ligula consectetur, ultrices
+                      mauris. Maecenas vitae mattis tellus. Nullam quis
+                      imperdiet augue. Vestibulum auctor ornare leo, non
+                      suscipit magna interdum eu. Curabitur pellentesque nibh
+                      nibh, at maximus ante fermentum sit amet. Pellentesque
+                      commodo lacus at sodales sodales. Quisque sagittis orci ut
+                      diam condimentum, vel euismod erat placerat. In iaculis
+                      arcu eros, eget tempus orci facilisis id. Praesent lorem
+                      orci, mattis non efficitur id, ultricies vel nibh. Sed
+                      volutpat lacus vitae gravida viverra.
+                    </p>
+                  </div>
+                </div>
+
+                <button class="btn-editar-publicacion">
+                  <p>Editar Publicación</p>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1"
+                    />
+                    <path
+                      d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z"
+                    />
+                    <path d="M16 5l3 3" />
+                  </svg>
+                </button>
+
+                <hr class="separacion" />
+              </div> -->
+
+
+              <!-- pendiente -->
+              <!-- <div class="contenedor-publicacion">
+                <div class="publicacion">
+                  <div class="multimedia-publicacion">
+                    <img
+                      src="./img/png/fondo-horizontal-copa.png"
+                      alt="multimedia-publicacion"
+                    />
+                  </div>
+                  <div class="contenido-publicacion">
+                    <span class="fecha-publicacion">02/08/2025</span>
+                    <h1 class="titulo-publicacion">
+                      Argentina Campeón del mundo
+                    </h1>
+                    <p>Mundial</p>
+                    <p>Categoría</p>
+                    <p>Selección</p>
+                    <p class="descripcion-publicacion">
+                      Lorem ipsum dolor sit amet consectetur adipiscing elit Ut
+                      et massa mi. Aliquam in hendrerit urna. Pellentesque sit
+                      amet sapien fringilla, mattis ligula consectetur, ultrices
+                      mauris. Maecenas vitae mattis tellus. Nullam quis
+                      imperdiet augue. Vestibulum auctor ornare leo, non
+                      suscipit magna interdum eu. Curabitur pellentesque nibh
+                      nibh, at maximus ante fermentum sit amet. Pellentesque
+                      commodo lacus at sodales sodales. Quisque sagittis orci ut
+                      diam condimentum, vel euismod erat placerat. In iaculis
+                      arcu eros, eget tempus orci facilisis id. Praesent lorem
+                      orci, mattis non efficitur id, ultricies vel nibh. Sed
+                      volutpat lacus vitae gravida viverra.
+                    </p>
+                  </div>
+                </div>
+                <div class="espacio-invisible" style="margin-top: 4rem;"></div>
+                <hr class="separacion" />
+              </div> -->
+
             </div>
           </div>
         </section>

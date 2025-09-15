@@ -256,6 +256,7 @@ textarea:focus {
   z-index: 1001;
   width: 70%;
   min-height: 12rem;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
@@ -263,6 +264,11 @@ textarea:focus {
 .mensaje-exito p {
   font-size: 1.5rem;
   color: var(--texto);
+}
+
+.mensaje-exito .segundo-mensaje {
+  margin-top: 1.5rem;
+  font-size: 1.4rem;
 }
 
 /* Botón cerrar */
