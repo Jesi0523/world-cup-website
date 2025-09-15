@@ -93,6 +93,46 @@ form {
   margin: 0.8rem 0;
 }
 
+.campo > p {
+  font-size: 2rem;
+  color: var(--texto);
+  margin: 0.8rem 0;
+}
+
+.opciones-paises {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.opciones-paises label {
+  font-size: 1.8rem;
+  color: var(--texto);
+  background-color: var(--fondo-input);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.opciones-paises label:hover {
+  background-color: var(--boton-fondo);
+  color: white;
+}
+
+.opciones-paises input[type="checkbox"] {
+  display: none;
+}
+
+.opciones-paises input[type="checkbox"]:checked + label {
+  background-color: var(--boton-fondo);
+  color: white;
+}
+
 .campo > input {
   height: 3.8rem;
   width: 100%;
@@ -124,7 +164,6 @@ textarea {
 textarea:focus {
     outline: none;
 }
-
 
 .campo > select {
   height: 3.8rem;
@@ -170,7 +209,7 @@ textarea:focus {
   max-width: 50%;
   background-color: aliceblue;
   aspect-ratio: 1 / 1; /* Hace que el ancho y alto sean iguales */
-  border-radius: 100%;
+  border-radius: 5px;
 }
 
 .campo-foto {
@@ -321,9 +360,10 @@ textarea:focus {
 .mundial > .texto-mundial > p {
     color: white;
     font-size: 1.8rem;
+    margin-bottom: 1rem;
 }
 
-.sedes-mundial {
+.paises-mundial {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -331,7 +371,7 @@ textarea:focus {
     margin-top: 1rem;
 }
 
-.sede-mundial {
+.pais-mundial {
     color: var(--texto);
     background-color: var(--fondo-input);
     border: 1px solid var(--contorno-input);

@@ -43,6 +43,8 @@ document.addEventListener("DOMContentLoaded", () => {
                   />
                   <div class="texto-mundial">
                     <h1>Mundial 2026</h1>
+                    <p>Año</p>
+                    <p>Sedes</p>
                     <p>
                       Lorem ipsum, dolor sit amet consectetur adipisicing elit.
                       Error voluptas, fugiat fuga nesciunt aspernatur,
@@ -50,9 +52,9 @@ document.addEventListener("DOMContentLoaded", () => {
                       pariatur eum fugit accusantium deleniti suscipit dolorem
                       aliquam quisquam.
                     </p>
-                    <div class="sedes-mundial">
-                      <div class="sede-mundial">México</div>
-                      <div class="sede-mundial">Estados Unidos</div>
+                    <div class="paises-mundial">
+                      <div class="pais-mundial">México</div>
+                      <div class="pais-mundial">Estados Unidos</div>
                     </div>
                   </div>
                   <button class="btn-editar-mundial">
