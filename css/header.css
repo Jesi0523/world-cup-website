@@ -155,6 +155,17 @@
   text-decoration: underline;
 }
 
+.navegacion__lista--opcion > button.opcion_logout {
+  text-decoration: none;
+  font-size: 1.5rem;
+  padding: 5px 10px;
+  border-radius: 10px;
+  color: var(--texto);
+  text-align: start;
+  background-color: #00000000;
+  border: none;
+}
+
 /* Para saber en que pagina esta el usuario */
 a.actual {
   font-weight: 600;

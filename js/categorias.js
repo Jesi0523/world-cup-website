@@ -1,4 +1,4 @@
-// Elementos comunes
+// Variables
 const overlay = document.getElementById("overlay");
 const mensajeEditar = document.getElementById("mensajeEditar");
 const mensajeEliminar = document.getElementById("mensajeEliminar");
@@ -10,17 +10,85 @@ function cerrarMensajes() {
   mensajeEliminar.style.display = "none";
 }
 
+function regresarEstiloInput(categoria) {
+  const input = categoria.querySelector("input");
+  input.disabled = true;
+
+  // Ocultar cancelar y confirmar
+  categoria.querySelector(".btn-cancelar-cambio").style.display = "none";
+  categoria.querySelector(".btn-confirmar-cambio").style.display = "none";
+
+  // Mostrar editar y eliminar
+  categoria.querySelector(".btn-editar-categoria").style.display = "block";
+  categoria.querySelector(".btn-eliminar-categoria").style.display = "block";
+  
+  // Estilos
+  categoria.classList.remove("editar");
+  input.classList.remove("editar");
+  categoria.querySelector(".btn-cancelar-cambio").classList.remove("editar");
+  categoria.querySelector(".btn-confirmar-cambio").classList.remove("editar");
+}
+
+
+
 // Delegación de eventos (escucha clicks en todo el documento)
 document.addEventListener("click", (e) => {
-  // Botón editar
+
+  // Boton editar
   if (e.target.closest(".btn-editar-categoria")) {
+    const categoria = e.target.closest(".categoria");
+    const input = categoria.querySelector("input");
+    input.disabled = false;
+    input.focus();
+
+    // Ocultar editar y eliminar
+    categoria.querySelector(".btn-editar-categoria").style.display = "none";
+    categoria.querySelector(".btn-eliminar-categoria").style.display = "none";
+
+    // Mostrar cancelar y confirmar
+    categoria.querySelector(".btn-cancelar-cambio").style.display = "block";
+    categoria.querySelector(".btn-confirmar-cambio").style.display = "block";
+
+    // Estilos
+    categoria.classList.add("editar");
+    input.classList.add("editar");
+    categoria.querySelector(".btn-cancelar-cambio").classList.add("editar");
+    categoria.querySelector(".btn-confirmar-cambio").classList.add("editar");
+  }
+
+  // Boton cancelar cambio
+  if (e.target.closest(".btn-cancelar-cambio")) {
+    const categoria = e.target.closest(".categoria");
+    regresarEstiloInput(categoria);
+  }
+
+  // Boton confirmar cambio
+  if (e.target.closest(".btn-confirmar-cambio")) {
     const categoria = e.target.closest(".categoria").querySelector("input").value;
     mensajeEditar.querySelector("span").textContent = categoria;
     overlay.style.display = "block";
     mensajeEditar.style.display = "flex";
   }
 
-  // Botón eliminar
+  // Botones cerrar (X o Cancelar)
+  if (e.target.closest(".cerrar-mensaje") || (e.target.tagName === "BUTTON" && e.target.textContent === "Cancelar")) {
+    cerrarMensajes();
+    const categoria = document.querySelector(".categoria.editar");
+    if (categoria) {
+      regresarEstiloInput(categoria);
+    }
+  }
+
+  // Boton editar mensaje
+  if (e.target.tagName === "BUTTON" && e.target.textContent === "Editar") {
+    cerrarMensajes();
+    const categoria = document.querySelector(".categoria.editar");
+    if (categoria) {
+      regresarEstiloInput(categoria);
+    }
+  }
+
+  // Boton eliminar
   if (e.target.closest(".btn-eliminar-categoria")) {
     const categoria = e.target.closest(".categoria").querySelector("input").value;
     mensajeEliminar.querySelector("span").textContent = categoria;
@@ -28,16 +96,197 @@ document.addEventListener("click", (e) => {
     mensajeEliminar.style.display = "flex";
   }
 
-  // Botones cerrar (X o Cancelar)
-  if (
-    e.target.closest(".cerrar-mensaje") ||
-    (e.target.tagName === "BUTTON" && e.target.textContent === "Cancelar")
-  ) {
+  // Boton eliminar mensaje
+  if (e.target.closest(".cerrar-mensaje") || (e.target.tagName === "BUTTON" && e.target.textContent === "Eliminar")) {
     cerrarMensajes();
   }
 
-  // Cerrar al hacer clic en overlay
+  // Cerrar al hacer click en el overlay
   if (e.target === overlay) {
     cerrarMensajes();
   }
+
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Variables
+  const contenedorCategorias = document.querySelector("#categorias");
+  const btnAnterior = document.querySelector(".btn-categorias-anterior");
+  const btnSiguiente = document.querySelector(".btn-categorias-siguiente");
+  const textoPaginacion = document.querySelector(".paginacion > span");
+
+  // Numero de categorias que quiero que se muestren
+  const postsCategorias = 15;
+  const maxPorPagina = 6; // Máximo de categorias por página
+  let paginaActual = 1;
+
+  // Funcion para crear cada categoria
+  function crearCategoria(i) {
+    return `
+      <div class="categoria">
+                <span class="id-categoria"></span>
+                <input type="text" value="Categoría" disabled />
+                <button class="btn-editar-categoria">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1"
+                    />
+                    <path
+                      d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z"
+                    />
+                    <path d="M16 5l3 3" />
+                  </svg>
+                </button>
+                <button class="btn-eliminar-categoria">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 7l16 0" />
+                    <path d="M10 11l0 6" />
+                    <path d="M14 11l0 6" />
+                    <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                    <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                  </svg>
+                </button>
+
+                <button class="btn-cancelar-cambio">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                    <path d="M10 10l4 4m0 -4l-4 4" />
+                  </svg>
+                </button>
+                <button class="btn-confirmar-cambio">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                    <path d="M9 12l2 2l4 -4" />
+                  </svg>
+
+                </button>
+              </div>
+    `;
+  }
+
+  // Genera todas las publicaciones y los guarda en un array
+  const categoriasArray = [];
+  for (let i = 0; i < postsCategorias; i++) {
+    categoriasArray.push(crearCategoria(i));
+  }
+
+  function acomodoCategorias() {
+    // Logica para el acomodo de las tarjetas de las categorias
+    const totalCategorias =
+      contenedorCategorias.querySelectorAll(".categoria");
+    const maxPorFila = 3; // máximo de publicaciones por fila
+
+    totalCategorias.forEach((item, i) => {
+      // Posicion dentro de la fila (1, 2 o 3)
+      const posicionEnFila = (i % maxPorFila) + 1;
+
+      // Numero de fila en la que esta esta publicacion
+      const filaActual = Math.floor(i / maxPorFila);
+
+      // Calcula cuantas tarjetas hay en esta fila
+      const inicioFila = filaActual * maxPorFila;
+      const finFila = Math.min(
+        inicioFila + maxPorFila,
+        totalCategorias.length
+      );
+      const totalEnFila = finFila - inicioFila;
+
+      // Reset columna
+      item.style.gridColumn = "span 2";
+
+      // Solo 1 categoria en la fila → centrada (columan 3 y 4)
+      if (totalEnFila === 1) {
+        item.style.gridColumn = "3 / span 2";
+      }
+      // 2 categorias en la fila → una en columnas 2 y 3, otra en columnas 4 y 5
+      if (totalEnFila === 2) {
+        if (posicionEnFila === 1) {
+          item.style.gridColumn = "2 / span 2";
+        }
+        if (posicionEnFila === 2) {
+          item.style.gridColumn = "4 / span 2";
+        }
+      }
+
+      // si son 3, se quedan normales (span 2 cada uno → 1-2, 3-4, 5-6)
+    });
+  }
+
+  // Funcion para renderizar una pagina
+  function renderPagina(pagina) {
+    const inicio = (pagina - 1) * maxPorPagina;
+    const fin = inicio + maxPorPagina;
+    const mostrar = categoriasArray.slice(inicio, fin);
+
+    // Se agregan al contenedor de las categorias
+    contenedorCategorias.innerHTML = mostrar.join("");
+
+    let totalPaginas = Math.ceil(categoriasArray.length / maxPorPagina);
+    textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
+
+    acomodoCategorias();
+  }
+
+  // Eventos de los botones de paginacion
+  if (btnAnterior) {
+    btnAnterior.addEventListener("click", () => {
+      if (paginaActual > 1) {
+        paginaActual--;
+        renderPagina(paginaActual);
+      }
+    });
+  }
+
+  if (btnSiguiente) {
+    btnSiguiente.addEventListener("click", () => {
+      const totalPaginas = Math.ceil(categoriasArray.length / maxPorPagina);
+      if (paginaActual < totalPaginas) {
+        paginaActual++;
+        renderPagina(paginaActual);
+      }
+    });
+  }
+
+  // Render inicial
+  renderPagina(paginaActual);
 });

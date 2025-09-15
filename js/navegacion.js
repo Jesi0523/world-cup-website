@@ -90,10 +90,9 @@ function renderizarNavegacion() {
               >
             </li>
             <li class="navegacion__lista--opcion">
-              <a
+              <button
                 class="opcion_logout"
-                href="/index.html"
-                >Cerrar Sesión</a
+                >Cerrar Sesión</
               >
             </li>
           </ul>
@@ -212,7 +211,7 @@ function renderizarNavegacion() {
                   <path d="M9 12h12l-3 -3"></path> <path d="M18 15l3 -3"></path> 
               </svg>
 
-              <a href="/index.html" class="opcion_logout">CERRAR SESIÓN</a>
+              <button class="opcion_logout">CERRAR SESIÓN</button>
             </li>
           </ul>
         </nav>

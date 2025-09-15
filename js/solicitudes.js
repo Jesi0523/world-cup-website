@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cerrarMensajes();
     }
 
-    // Boton aprobar (X o Cancelar)
+    // Boton aprobar mensaje
     if (
       e.target.closest(".cerrar-mensaje") ||
       (e.target.tagName === "BUTTON" && e.target.textContent === "Aceptar")
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cerrarMensajes();
     }
 
-    // Boton rechazar (X o Cancelar)
+    // Boton rechazar mensaje
     if (
       e.target.closest(".cerrar-mensaje") ||
       (e.target.tagName === "BUTTON" && e.target.textContent === "Rechazar")
