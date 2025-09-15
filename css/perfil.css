@@ -224,12 +224,18 @@
     background-color: var(--texto);
     color: var(--texto);
     padding: 0.2rem 1.5rem;
+    cursor: pointer;
 }
 
-.botones-publicacion > button:hover {
+/* .botones-publicacion > button:hover {
     cursor: pointer;
     background-color: var(--texto-focus);
     color: var(--texto-focus);
+} */
+
+.botones-publicacion > button.activo {
+  background-color: var(--texto-focus);
+  color: var(--texto-focus);
 }
 
 
@@ -252,6 +258,7 @@
     align-items: center;
     justify-content: space-between;
     margin-top: 2rem;
+    display: none;
 }
 
 .persona {
@@ -285,6 +292,10 @@
 }
 
 /* <----- Responder -----> */
+.comentarios-publicacion {
+    display: none;
+}
+
 .contenedor-responder {
   display: flex;
   justify-content: center;

@@ -308,6 +308,10 @@ textarea:focus {
       width: 100%;
     }
 
+    .campo-seleccion {
+      grid-column: 1 / -1;
+    }
+
     /* Mensaje de éxito */
     .mensaje-exito {
       width: 40%;
