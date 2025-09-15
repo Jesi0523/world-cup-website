@@ -37,12 +37,10 @@
         role="presentation"
         aria-hidden="true"
       ></div>
-            
-      <header class="header" id="header">
-       </header>
 
-       <aside class="sidebar">
-       </aside>
+      <header class="header" id="header"></header>
+
+      <aside class="sidebar"></aside>
 
       <main class="contenido">
         <h1>Administración de Mundiales</h1>
@@ -56,17 +54,19 @@
           </p>
           <div class="crear-pagina">
             <ul class="breadcrumb">
-            <li>
-              <a href="/index.html">Inicio</a>
-            </li>
-            <li>
-              <!-- Es el simboolo de > -->
-              <p>></p>
-            </li>
-            <li>
-              <a id="actual-breadcrumb" href="/mundiales.html">Páginas Mundiales</a>
-            </li>
-          </ul>
+              <li>
+                <a href="/index.html">Inicio</a>
+              </li>
+              <li>
+                <!-- Es el simboolo de > -->
+                <p>></p>
+              </li>
+              <li>
+                <a id="actual-breadcrumb" href="/mundiales.html"
+                  >Páginas Mundiales</a
+                >
+              </li>
+            </ul>
             <p>¡Crea una página!</p>
             <form action="#" method="post" enctype="multipart/form-data">
               <div class="campo">
@@ -81,64 +81,173 @@
               </div>
               <div class="campo">
                 <label for="anio">Año:</label>
-                <input name="anio" id="anio" type="number" placeholder="2026" />
+                <select name="anio" id="anio">
+                  <option value="1930">1930</option>
+                  <option value="1934">1934</option>
+                  <option value="1938">1938</option>
+                  <option value="1950">1950</option>
+                  <option value="1954">1954</option>
+                  <option value="1958">1958</option>
+                  <option value="1962">1962</option>
+                  <option value="1966">1966</option>
+                  <option value="1970">1970</option>
+                  <option value="1974">1974</option>
+                  <option value="1978">1978</option>
+                  <option value="1982">1982</option>
+                  <option value="1986">1986</option>
+                  <option value="1990">1990</option>
+                  <option value="1994">1994</option>
+                  <option value="1998">1998</option>
+                  <option value="2002">2002</option>
+                  <option value="2006">2006</option>
+                  <option value="2010">2010</option>
+                  <option value="2014">2014</option>
+                  <option value="2018">2018</option>
+                  <option value="2022">2022</option>
+                  <option value="2026">2026</option>
+                </select>
                 <p class="error" id="error-anio">Debe llenar este campo</p>
               </div>
               <div class="campo">
                 <p for="pais">Países:</p>
                 <div class="opciones-paises">
-                  <input type="checkbox" id="uruguay" name="pais[]" value="uruguay">
+                  <input
+                    type="checkbox"
+                    id="uruguay"
+                    name="pais[]"
+                    value="uruguay"
+                  />
                   <label for="uruguay">Uruguay</label>
 
-                  <input type="checkbox" id="italia" name="pais[]" value="italia">
+                  <input
+                    type="checkbox"
+                    id="italia"
+                    name="pais[]"
+                    value="italia"
+                  />
                   <label for="italia">Italia</label>
 
-                  <input type="checkbox" id="francia" name="pais[]" value="francia">
+                  <input
+                    type="checkbox"
+                    id="francia"
+                    name="pais[]"
+                    value="francia"
+                  />
                   <label for="francia">Francia</label>
 
-                  <input type="checkbox" id="suiza" name="pais[]" value="suiza">
+                  <input
+                    type="checkbox"
+                    id="suiza"
+                    name="pais[]"
+                    value="suiza"
+                  />
                   <label for="suiza">Suiza</label>
 
-                  <input type="checkbox" id="brasil" name="pais[]" value="brasil">
+                  <input
+                    type="checkbox"
+                    id="brasil"
+                    name="pais[]"
+                    value="brasil"
+                  />
                   <label for="brasil">Brasil</label>
 
-                  <input type="checkbox" id="suecia" name="pais[]" value="suecia">
+                  <input
+                    type="checkbox"
+                    id="suecia"
+                    name="pais[]"
+                    value="suecia"
+                  />
                   <label for="suecia">Suecia</label>
 
-                  <input type="checkbox" id="chile" name="pais[]" value="chile">
+                  <input
+                    type="checkbox"
+                    id="chile"
+                    name="pais[]"
+                    value="chile"
+                  />
                   <label for="chile">Chile</label>
 
-                  <input type="checkbox" id="inglaterra" name="pais[]" value="inglaterra">
+                  <input
+                    type="checkbox"
+                    id="inglaterra"
+                    name="pais[]"
+                    value="inglaterra"
+                  />
                   <label for="inglaterra">Inglaterra</label>
 
-                  <input type="checkbox" id="alemania" name="pais[]" value="alemania">
+                  <input
+                    type="checkbox"
+                    id="alemania"
+                    name="pais[]"
+                    value="alemania"
+                  />
                   <label for="alemania">Alemania</label>
 
-                  <input type="checkbox" id="mexico" name="pais[]" value="mexico">
+                  <input
+                    type="checkbox"
+                    id="mexico"
+                    name="pais[]"
+                    value="mexico"
+                  />
                   <label for="mexico">México</label>
 
-                  <input type="checkbox" id="argentina" name="pais[]" value="argentina">
+                  <input
+                    type="checkbox"
+                    id="argentina"
+                    name="pais[]"
+                    value="argentina"
+                  />
                   <label for="argentina">Argentina</label>
 
-                  <input type="checkbox" id="espana" name="pais[]" value="espana">
+                  <input
+                    type="checkbox"
+                    id="espana"
+                    name="pais[]"
+                    value="espana"
+                  />
                   <label for="espana">España</label>
 
-                  <input type="checkbox" id="corea" name="pais[]" value="corea">
+                  <input
+                    type="checkbox"
+                    id="corea"
+                    name="pais[]"
+                    value="corea"
+                  />
                   <label for="corea">Corea del Sur</label>
 
-                  <input type="checkbox" id="japon" name="pais[]" value="japon">
+                  <input
+                    type="checkbox"
+                    id="japon"
+                    name="pais[]"
+                    value="japon"
+                  />
                   <label for="japon">Japón</label>
 
-                  <input type="checkbox" id="sudafrica" name="pais[]" value="sudafrica">
+                  <input
+                    type="checkbox"
+                    id="sudafrica"
+                    name="pais[]"
+                    value="sudafrica"
+                  />
                   <label for="sudafrica">Sudáfrica</label>
 
-                  <input type="checkbox" id="rusia" name="pais[]" value="rusia">
+                  <input
+                    type="checkbox"
+                    id="rusia"
+                    name="pais[]"
+                    value="rusia"
+                  />
                   <label for="rusia">Rusia</label>
 
-                  <input type="checkbox" id="canada" name="pais[]" value="canada">
+                  <input
+                    type="checkbox"
+                    id="canada"
+                    name="pais[]"
+                    value="canada"
+                  />
                   <label for="canada">Canadá</label>
 
-                  <input type="checkbox" id="usa" name="pais[]" value="usa">
+                  <input type="checkbox" id="usa" name="pais[]" value="usa" />
                   <label for="usa">Estados Unidos</label>
                 </div>
 
@@ -202,6 +311,8 @@
                   />
                   <div class="texto-mundial">
                     <h1>Mundial 2026</h1>
+                    <p>Año</p>
+                    <p>Sedes</p>
                     <p>
                       Lorem ipsum, dolor sit amet consectetur adipisicing elit.
                       Error voluptas, fugiat fuga nesciunt aspernatur,
@@ -209,9 +320,9 @@
                       pariatur eum fugit accusantium deleniti suscipit dolorem
                       aliquam quisquam.
                     </p>
-                    <div class="sedes-mundial">
-                      <div class="sede-mundial">México</div>
-                      <div class="sede-mundial">Estados Unidos</div>
+                    <div class="paises-mundial">
+                      <div class="pais-mundial">México</div>
+                      <div class="pais-mundial">Estados Unidos</div>
                     </div>
                   </div>
                   <button class="btn-editar-mundial">
@@ -239,42 +350,42 @@
                 </div> -->
 
               </div>
-              
-              <div class="paginacion">
-              <button class="btn-mundiales btn-mundiales-anterior">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M15 6l-6 6l6 6" />
-                </svg>
-              </button>
 
-              <span>1</span>
-              
-              <button class="btn-mundiales btn-mundiales-siguiente">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M9 6l6 6l-6 6" />
-                </svg>
-              </button>
-            </div>
+              <div class="paginacion">
+                <button class="btn-mundiales btn-mundiales-anterior">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M15 6l-6 6l6 6" />
+                  </svg>
+                </button>
+
+                <span>1</span>
+
+                <button class="btn-mundiales btn-mundiales-siguiente">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9 6l6 6l-6 6" />
+                  </svg>
+                </button>
+              </div>
 
               <!-- <button class="btn-cargar-publicaciones">
                 Cargar más publicaciones

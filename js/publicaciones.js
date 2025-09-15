@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   // Variables
-  const botonesCategorias = document.querySelectorAll(".secciones button");
+  // const botonesCategorias = document.querySelectorAll(".secciones button");
   const contenedorFiltros = document.querySelector(".filtros");
 
   const contenedorPublicaciones = document.querySelector("#publicaciones");
@@ -14,18 +14,18 @@ document.addEventListener("DOMContentLoaded", () => {
   let paginaActual = 1;
 
   // Funcion de seleccion de categorias
-  botonesCategorias.forEach((boton) => {
-    boton.addEventListener("click", (e) => {
-      e.preventDefault();
+  // botonesCategorias.forEach((boton) => {
+  //   boton.addEventListener("click", (e) => {
+  //     e.preventDefault();
 
-      botonesCategorias.forEach((btn) => {
-        btn.classList.remove("actualCategoria");
-      });
+  //     botonesCategorias.forEach((btn) => {
+  //       btn.classList.remove("actualCategoria");
+  //     });
 
-      // Agrega la clase al boton clickeado
-      boton.classList.add("actualCategoria");
-    });
-  });
+  //     // Agrega la clase al boton clickeado
+  //     boton.classList.add("actualCategoria");
+  //   });
+  // });
 
   // Funcion para crear cada publicacion
   function crearPublicacion(i) {
