@@ -336,6 +336,7 @@ function cargarPublicaciones(tipo) {
   }
   if (tipo === "rechazadas") {
     contenedor.innerHTML = publicacionesRechazadas();
+    botonesPublicacionesRechazadas();
   }
   if (tipo === "pendientes") {
     contenedor.innerHTML = publicacionesPendientes();
@@ -399,6 +400,19 @@ function botonesPublicaciones() {
         }
       });
     });
+  });
+}
+
+function botonesPublicacionesRechazadas() {
+  const publicaciones = document.querySelectorAll(".contenedor-publicacion");
+
+  publicaciones.forEach((publicacion) => {
+    const btnEditar = publicacion.querySelector(".btn-editar-publicacion");
+    if (btnEditar) {
+      btnEditar.addEventListener("click", () => {
+        window.location.href = "/crear.html";
+      });
+    }
   });
 }
 
