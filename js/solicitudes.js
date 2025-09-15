@@ -78,7 +78,6 @@ document.addEventListener("DOMContentLoaded", () => {
                   <h1>Título de la publicación</h1>
                   <p>Mundial</p>
                   <p>Categoría</p>
-                  <p>País</p>
                   <p>Selección</p>
                   <p>Fecha de la publicación</p>
                   <div class="datos-usuario">

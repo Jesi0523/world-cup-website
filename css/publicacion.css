@@ -348,7 +348,7 @@ textarea, .btn-enviar-mensaje {
   color: var(--texto-focus);
 }
 
-#btn-responder-comentario {
+.botones-comentario > .btn-responder-comentario, .botones-comentario > .btn-eliminar-comentario {
     margin-left: 0.5rem;
     background-color: #00000000;
     font-size: 1.2rem;
@@ -357,6 +357,13 @@ textarea, .btn-enviar-mensaje {
 .botones-comentario > button > span {
     font-size: 1.2rem;
     color: var(--color-fondo-oscuro);
+}
+
+.botones-comentario > .btn-eliminar-comentario {
+  text-align: start;
+  margin: 0;
+  padding: 0;
+  display: none;
 }
 
 @media (min-width: 768px) {
