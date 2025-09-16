@@ -119,10 +119,10 @@ form {
   gap: 0.5rem;
 }
 
-.opciones-paises label:hover {
+/* .opciones-paises label:hover {
   background-color: var(--boton-fondo);
   color: white;
-}
+} */
 
 .opciones-paises input[type="checkbox"] {
   display: none;

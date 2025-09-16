@@ -88,6 +88,51 @@
                   <p class="error" id="error-mundial">Debe llenar este campo</p>
                 </div>
                 <div class="campo">
+                  <label for="seleccion">Selección:</label>
+                  <input
+                    name="seleccion"
+                    id="seleccion"
+                    type="text"
+                    placeholder="Escribe su selección"
+                  />
+                  <p class="error" id="error-seleccion">
+                    Debe llenar este campo
+                  </p>
+                </div>
+                <div class="campo campo-categorias">
+                  <p for="categoria">Categorías:</p>
+                  <div class="opciones-categorias">
+                    <input type="checkbox" id="jugadas" name="categoria[]" value="jugadas" />
+                    <label for="jugadas">Jugadas</label>
+
+                    <input type="checkbox" id="entrevistas" name="categoria[]" value="entrevistas" />
+                    <label for="entrevistas">Entrevistas</label>
+
+                    <input type="checkbox" id="partidos" name="categoria[]" value="partidos" />
+                    <label for="partidos">Partidos</label>
+
+                    <input type="checkbox" id="estadisticas" name="categoria[]" value="estadisticas" />
+                    <label for="estadisticas">Estadísticas</label>
+
+                    <input type="checkbox" id="asistentes" name="categoria[]" value="asistentes" />
+                    <label for="asistentes">Asistentes</label>
+
+                    <input type="checkbox" id="incidentes" name="categoria[]" value="incidentes" />
+                    <label for="incidentes">Incidentes</label>
+
+                    <input type="checkbox" id="polemicas" name="categoria[]" value="polemicas" />
+                    <label for="polemicas">Polémicas</label>
+
+                    <input type="checkbox" id="sedes" name="categoria[]" value="sedes" />
+                    <label for="sedes">Sedes</label>
+
+                    <input type="checkbox" id="cultura" name="categoria[]" value="cultura" />
+                    <label for="cultura">Cultura</label>
+                  </div>
+
+                  <p class="error" id="error-categoria">Debe llenar este campo</p>
+                </div>
+                <!-- <div class="campo">
                   <label for="categoria">Categoría:</label>
                   <select name="categoria" id="categoria">
                       <option value="jugadas">Jugadas</option>
@@ -103,30 +148,7 @@
                   <p class="error" id="error-categoria">
                     Debe llenar este campo
                   </p>
-                </div>
-                <!-- <div class="campo">
-                  <label for="pais">País:</label>
-                  <select name="pais" id="pais">
-                    <option value="mexico">México</option>
-                    <option value="inglaterra">Inglaterra</option>
-                    <option value="estadosunidos">Estados Unidos</option>
-                    <option value="argentina">Argentina</option>
-                    <option value="arabia">Arabia</option>
-                    <option value="japon">Japón</option>
-                  </select>
                 </div> -->
-                <div class="campo campo-seleccion">
-                  <label for="seleccion">Selección:</label>
-                  <input
-                    name="seleccion"
-                    id="seleccion"
-                    type="text"
-                    placeholder="Escribe su selección"
-                  />
-                  <p class="error" id="error-seleccion">
-                    Debe llenar este campo
-                  </p>
-                </div>
               </div>
               <div class="campo">
                 <label>Escribe una descripción:</label>
