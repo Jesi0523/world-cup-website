@@ -28,10 +28,6 @@ function cerrarMensajes() {
 }
 
 
-if (rolActual === "admin" && btnLikes) {
-  btnLikes.style.display = "none";
-}
-
 btnLikes.addEventListener("click", (e) => {
   e.preventDefault();
   if (rolActual !== "admin" && rolActual !== "usuario") {
@@ -46,13 +42,13 @@ btnComentarios.addEventListener("click", (e) => {
   if (contenedorComentarios.style.display === "block") {
     contenedorComentarios.style.display = "none";
     btnComentarios.classList.remove("activo");
-    if (rolActual === "usuario" && contenedorResponder) {
+    if ((rolActual === "usuario" && contenedorResponder) || (rolActual === "admin" && contenedorResponder)) {
       contenedorResponder.style.display = "none";
     }
   } else {
     contenedorComentarios.style.display = "block";
     btnComentarios.classList.add("activo");
-    if (rolActual === "usuario" && contenedorResponder) {
+    if ((rolActual === "usuario" && contenedorResponder) || (rolActual === "admin" && contenedorResponder)) {
       contenedorResponder.style.display = "flex";
     }
   }
@@ -90,8 +86,8 @@ comentarios.forEach((comentario) => {
 
   if (rolActual === "admin") {
     if (btnEliminar) btnEliminar.style.display = "block";
-    if (btnResponder) btnResponder.style.display = "none";
-    if (btnLikeComentario) btnLikeComentario.style.display = "none";
+    if (btnResponder) btnResponder.style.display = "block";
+    if (btnLikeComentario) btnLikeComentario.style.display = "flex";
   } else if (rolActual === "usuario") {
     if (btnEliminar) btnEliminar.style.display = "none";
     if (btnResponder) btnResponder.style.display = "block";

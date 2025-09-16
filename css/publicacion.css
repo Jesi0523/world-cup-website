@@ -390,7 +390,7 @@ textarea, .btn-enviar-mensaje {
 
 .botones-comentario > .btn-eliminar-comentario {
   text-align: start;
-  margin: 0;
+  margin-left: 0.5rem;
   padding: 0;
   display: none;
 }

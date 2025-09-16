@@ -381,7 +381,8 @@ function botonesPublicaciones() {
       ".personas-publicacion"
     );
 
-    const botones = [btnLikes, btnComentarios, btnVistas];
+    // const botones = [btnLikes, btnComentarios, btnVistas];
+    const botones = [btnLikes, btnComentarios];
 
     botones.forEach((boton) => {
       boton.addEventListener("click", (e) => {

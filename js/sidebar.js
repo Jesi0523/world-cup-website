@@ -1,9 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const logos = document.querySelectorAll('.logo');
     const botonAbrirSidebar = document.querySelectorAll('.menu-hamburguesa');
     const botonCerrarSidebar = document.querySelectorAll('.cerrar-sidebar');
     const sidebars = document.querySelectorAll('.sidebar');
-    const asides = document.querySelectorAll('aside');
     const overlaySidebar = document.getElementById('overlay-sidebar');
   
     // NUEVO

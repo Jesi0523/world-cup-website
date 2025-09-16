@@ -17,13 +17,13 @@ document.addEventListener("DOMContentLoaded", () => {
   botonesCategorias.forEach((boton) => {
     boton.addEventListener("click", (e) => {
       e.preventDefault();
+      const seleccionados = document.querySelectorAll(".secciones button.actualCategoria");
 
-      botonesCategorias.forEach((btn) => {
-        btn.classList.remove("actualCategoria");
-      });
+      if (boton.classList.contains("actualCategoria") && seleccionados.length === 1) {
+        return; // No hace nada
+      }
 
-      // Agrega la clase al boton clickeado
-      boton.classList.add("actualCategoria");
+      boton.classList.toggle("actualCategoria");
     });
   });
 

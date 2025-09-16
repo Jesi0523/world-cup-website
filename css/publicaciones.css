@@ -43,9 +43,9 @@
 
 .secciones > li > button:hover {
   cursor: pointer;
-  background-color: var(--texto-focus);
+  /* background-color: var(--texto-focus);
   border-color: var(--fondo-input);
-  color: var(--fondo-input);
+  color: var(--fondo-input); */
 }
 
 .secciones > li > button.actualCategoria {
