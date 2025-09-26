@@ -63,17 +63,16 @@
               </div>
               <div class="campo">
                 <label for="contrasena">Contraseña:</label>
-                <div class="campo-contrasena">
+                <div class="campo-contrasena" id="contenedor-contrasena">
                   <input
                     name="contrasena"
                     id="contrasena"
                     type="password"
                     placeholder="Escribe tu contraseña"
                   />
-                  <button class="btn-ojo">
+                  <button class="btn-ojo" id="ocultar-contrasena">
                     <svg
                       class="ojo"
-                      id="ocultar-contrasena"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
                       fill="none"
@@ -91,11 +90,9 @@
                       <path d="M3 3l18 18"></path>
                     </svg>
                   </button>
-                  <button class="btn-ojo">
+                  <button class="btn-ojo" id="ver-contrasena">
                     <svg
                       class="ojo"
-                      id="ver-contrasena"
-                      style="display: none"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
                       fill="none"
@@ -120,17 +117,16 @@
               </div>
               <div class="campo">
                 <label for="confirmar-contrasena">Confirmar contraseña:</label>
-                <div class="campo-contrasena">
+                <div class="campo-contrasena" id="contenedor-confirmar-contrasena">
                   <input
                     name="confirmar-contrasena"
                     id="confirmar-contrasena"
                     type="password"
                     placeholder="Confirma tu contraseña"
                   />
-                  <button class="btn-ojo">
+                  <button class="btn-ojo" id="ocultar-confirmar-contrasena">
                     <svg
                       class="ojo"
-                      id="ocultar-confirmar-contrasena"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
                       fill="none"
@@ -148,11 +144,9 @@
                       <path d="M3 3l18 18"></path>
                     </svg>
                   </button>
-                  <button class="btn-ojo">
+                  <button class="btn-ojo" id="ver-confirmar-contrasena">
                     <svg
                       class="ojo"
-                      id="ver-confirmar-contrasena"
-                      style="display: none"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
                       fill="none"
@@ -216,6 +210,7 @@
               <div class="campo">
                 <label for="genero">Género:</label>
                 <select name="genero" id="genero">
+                  <option value="" disabled selected>Selecciona un género</option>
                   <option value="hombre">Hombre</option>
                   <option value="mujer">Mujer</option>
                   <option value="no-especificar">Prefiero no decir</option>
@@ -225,6 +220,7 @@
               <div class="campo">
                 <label for="pais">País de nacimiento:</label>
                 <select name="pais" id="pais">
+                  <option value="" disabled selected>Selecciona un país</option>
                   <option value="mexico">México</option>
                   <option value="mexico">China</option>
                   <option value="mexico">Italia</option>
@@ -234,17 +230,22 @@
               </div>
               <div class="campo">
                 <label for="nacionalidad">Nacionalidad:</label>
-                <input name="nacionalidad" id="nacionalidad" type="text" placeholder="Mexicano"/>
+                <select name="nacionalidad" id="nacionalidad">
+                  <option value="" disabled selected>Selecciona una nacionalidad</option>
+                  <option value="mexicano">Mexicano</option>
+                  <option value="estadounidense">Estadounidense</option>
+                </select>
                 <p class="error" id="error-nacionalidad">Debe llenar este campo</p>
               </div>
               <div class="contenedor-foto">
                 <div class="avatar">
-                  <!-- <img id="avatar" src="/img/png/trofeo.png" alt="Foto de usuario"> -->
+                  <img id="avatar" src="" alt="Foto de usuario">
                 </div>
                 <div class="campo-foto">
                   <label for="foto">Foto de usuario</label>
                   <input type="file" id="foto" name="foto" accept="image/*" style="display:none;">
                   <button id="btn-cargar-foto">Cargar foto</button>
+                  <p class="error" id="error-imagen">Debe cargar una foto</p>
                 </div>
               </div>
               <!-- <p class="error-cuenta">La cuenta que intenta ingresar no existe</p>  -->

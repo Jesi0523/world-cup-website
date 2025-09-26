@@ -141,6 +141,10 @@ form {
   color: var(--boton-fondo);
 }
 
+#ver-contrasena, #ver-confirmar-contrasena {
+  display: none;
+}
+
 .campo > select {
   height: 3.8rem;
   padding: 0.5rem 0.8rem;
@@ -186,6 +190,18 @@ form {
   background-color: aliceblue;
   aspect-ratio: 1 / 1; /* Hace que el ancho y alto sean iguales */
   border-radius: 100%;
+  overflow: hidden; /* Para que la imagen no se salga del circulo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar > img {
+  width:100%; 
+  height:100%; 
+  border-radius:100%; 
+  object-fit:cover; 
+  display:none;
 }
 
 .campo-foto {
