@@ -179,6 +179,14 @@ form {
   font-size: 1.4rem;
 }
 
+.error-cuenta {
+    text-align: center;
+    padding: 1rem 0 0;
+    font-size: 1.4rem;
+    color: var(--texto-error);
+    display: none;
+}
+
 @media (min-width: 768px) {
     .contenido {
       align-items: stretch; /* hijos igual de altos */
