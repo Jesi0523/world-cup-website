@@ -166,6 +166,10 @@
     margin-top: 2.5rem;
 }
 
+.id-publicacion {
+    display: none;
+}
+
 .publicacion {
     width: 100%;
     margin: 0;

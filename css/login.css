@@ -167,6 +167,10 @@ form {
     color: var(--texto-focus);
 }
 
+#ver-contrasena {
+  display: none;
+}
+
 /* <----- Errores -----> */
 .borde-error {
   border: 1px solid var(--textoResaltado);

@@ -2,6 +2,7 @@
 function crearAprobadas(i) {
   return `
       <div class="contenedor-publicacion">
+                <p class="id-publicacion"></p>
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
@@ -204,6 +205,7 @@ function crearAprobadas(i) {
 function crearRechazadas(i) {
   return `
       <div class="contenedor-publicacion">
+                <p class="id-publicacion"></p>
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
@@ -267,6 +269,7 @@ function crearRechazadas(i) {
 function crearPendientes(i) {
   return `
       <div class="contenedor-publicacion">
+                <p class="id-publicacion"></p>
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img

@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function crearPublicacion(i) {
     return `
       <div class="publicacion">
+                <p class="id-publicacion"></p>
                 <img src="/img/png/fondo-horizontal-copa.png" alt="imagen-publicacion-2026">
                 <div class="texto-publicacion">
                   <h1>Mundial 2026</h1>
