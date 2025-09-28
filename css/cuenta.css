@@ -75,12 +75,21 @@ form {
 }
 
 .avatar {
-  width: 80%;             /* relativo al contenedor-foto */
-  max-width: 200px;       /* no crecer demasiado */
-  max-width: 50%;
+  width: 150px;
+  height: 150px;
   background-color: aliceblue;
-  aspect-ratio: 1 / 1; /* Hace que el ancho y alto sean iguales */
   border-radius: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar > img {
+  width:100%; 
+  height:100%; 
+  border-radius:100%; 
+  object-fit:cover;
 }
 
 .campo-foto {
@@ -97,7 +106,7 @@ form {
   color: var(--texto);
   margin-top: 0.8rem;
   width: 100%;
-  height: 3.8rem;
+  min-height: 3.8rem;
   padding: 0.6rem 0.8rem;
   border-radius: 13px;
   background-color: var(--boton-fondo);
@@ -197,6 +206,10 @@ form {
 
 .ojo {
   color: var(--boton-fondo);
+}
+
+#ver-contrasena, #ver-confirmar-contrasena {
+  display: none;
 }
 
 .campo > select {

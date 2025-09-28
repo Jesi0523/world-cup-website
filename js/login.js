@@ -2,7 +2,6 @@
 const inputCorreo = document.getElementById("correo");
 const errorCorreo = document.querySelector("#error-correo");
 
-const bordeContrasena = document.querySelector("#contenedor-contrasena");
 const inputContrasena = document.querySelector("#contrasena");
 const errorContrasena = document.querySelector("#error-contrasena");
 

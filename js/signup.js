@@ -3,13 +3,9 @@
 const inputCorreo = document.querySelector("#correo");
 const errorCorreo = document.querySelector("#error-correo");
 
-const bordeContrasena = document.querySelector("#contenedor-contrasena");
 const inputContrasena = document.querySelector("#contrasena");
 const errorContrasena = document.querySelector("#error-contrasena");
 
-const bordeConfirmarContrasena = document.querySelector(
-  "#contenedor-confirmar-contrasena"
-);
 const inputConfirmarContrasena = document.querySelector(
   "#confirmar-contrasena"
 );
