@@ -141,7 +141,7 @@ botonRegistrar.addEventListener("click", (e) => {
     errores = true;
   } else if (inputTitulo.value.trim().length > 250) {
     errorTitulo.textContent =
-      "El título no debe sobrepasar los 250 caracteres.";
+      "No debe sobrepasar los 250 caracteres.";
     errorTitulo.style.display = "block";
     errores = true;
   } else {
@@ -205,7 +205,7 @@ botonRegistrar.addEventListener("click", (e) => {
     errores = true;
   } else if (inputDescripcion.value.trim().length > 250) {
     errorDescripcion.textContent =
-      "La descripción no debe sobrepasar los 250 caracteres.";
+      "No debe sobrepasar los 250 caracteres.";
     errorDescripcion.style.display = "block";
     errores = true;
   } else {

@@ -128,6 +128,10 @@ botonRegistrar.addEventListener("click", (e) => {
     errorCorreo.textContent = "Debe llenar este campo";
     errorCorreo.style.display = "block";
     errores = true;
+  } else if (inputCorreo.value.trim().length > 250) {
+    errorCorreo.textContent = "No debe sobrepasar los 250 caracteres";
+    errorCorreo.style.display = "block";
+    errores = true;
   } else if (!inputCorreo.value.includes("@")) {
     errorCorreo.textContent = "Debe escribir un correo electrónico válido";
     errorCorreo.style.display = "block";
@@ -149,39 +153,46 @@ botonRegistrar.addEventListener("click", (e) => {
   } else {
     const contrasena = inputContrasena.value.trim();
 
-    for (let i = 0; i < contrasena.length; i++) {
-      const caracteresContrasena = contrasena[i];
-
-      if (caracteresContrasena >= "A" && caracteresContrasena <= "Z") {
-        mayuscula = true;
-      }
-
-      if (caracteresContrasena >= "a" && caracteresContrasena <= "z") {
-        minuscula = true;
-      }
-
-      if (caracteresContrasena >= "0" && caracteresContrasena <= "9") {
-        numero = true;
-      }
-
-      // Valida si es un signo de puntuación
-      if (/[^a-zA-Z0-9\s]/.test(caracteresContrasena)) {
-        signo = true;
-      }
-    }
-
-    if (contrasena.length < 8) {
+    if (contrasena.length > 250) {
       errorContrasena.textContent =
-        "La contraseña debe tener al menos 8 caracteres";
-      errorContrasena.style.display = "block";
-      errores = true;
-    } else if (!mayuscula || !minuscula || !numero || !signo) {
-      errorContrasena.textContent =
-        "La contraseña debe tener una mayúscula, una minúscula, un número y un signo de puntuación";
+        "No debe sobrepasar los 250 caracteres";
       errorContrasena.style.display = "block";
       errores = true;
     } else {
-      errorContrasena.style.display = "none";
+      for (let i = 0; i < contrasena.length; i++) {
+        const caracteresContrasena = contrasena[i];
+
+        if (caracteresContrasena >= "A" && caracteresContrasena <= "Z") {
+          mayuscula = true;
+        }
+
+        if (caracteresContrasena >= "a" && caracteresContrasena <= "z") {
+          minuscula = true;
+        }
+
+        if (caracteresContrasena >= "0" && caracteresContrasena <= "9") {
+          numero = true;
+        }
+
+        // Valida si es un signo de puntuación
+        if (/[^a-zA-Z0-9\s]/.test(caracteresContrasena)) {
+          signo = true;
+        }
+      }
+
+      if (contrasena.length < 8) {
+        errorContrasena.textContent =
+          "La contraseña debe tener al menos 8 caracteres";
+        errorContrasena.style.display = "block";
+        errores = true;
+      } else if (!mayuscula || !minuscula || !numero || !signo) {
+        errorContrasena.textContent =
+          "La contraseña debe tener una mayúscula, una minúscula, un número y un signo de puntuación";
+        errorContrasena.style.display = "block";
+        errores = true;
+      } else {
+        errorContrasena.style.display = "none";
+      }
     }
   }
 
@@ -217,6 +228,10 @@ botonRegistrar.addEventListener("click", (e) => {
     errorNombre.textContent = "Debe llenar este campo";
     errorNombre.style.display = "block";
     errores = true;
+  } else if (inputNombre.value.trim().length > 250) {
+    errorNombre.textContent = "No debe sobrepasar los 250 caracteres";
+    errorNombre.style.display = "block";
+    errores = true;
   } else if (!caracteresAlfabeto.test(inputNombre.value.trim())) {
     errorNombre.textContent = "Solo se aceptan letras, acentos y espacios";
     errorNombre.style.display = "block";
@@ -233,6 +248,10 @@ botonRegistrar.addEventListener("click", (e) => {
   // APELLIDO PATERNO
   if (inputApellidoPaterno.value.trim() === "") {
     errorApellidoPaterno.textContent = "Debe llenar este campo";
+    errorApellidoPaterno.style.display = "block";
+    errores = true;
+  } else if (inputApellidoPaterno.value.trim().length > 250) {
+    errorApellidoPaterno.textContent = "No debe sobrepasar los 250 caracteres";
     errorApellidoPaterno.style.display = "block";
     errores = true;
   } else if (!caracteresAlfabeto.test(inputApellidoPaterno.value.trim())) {
@@ -255,6 +274,10 @@ botonRegistrar.addEventListener("click", (e) => {
   // APELLIDO MATERNO
   if (inputApellidoMaterno.value.trim() === "") {
     errorApellidoMaterno.textContent = "Debe llenar este campo";
+    errorApellidoMaterno.style.display = "block";
+    errores = true;
+  } else if (inputApellidoMaterno.value.trim().length > 250) {
+    errorApellidoMaterno.textContent = "No debe sobrepasar los 250 caracteres";
     errorApellidoMaterno.style.display = "block";
     errores = true;
   } else if (!caracteresAlfabeto.test(inputApellidoMaterno.value.trim())) {
@@ -356,17 +379,17 @@ botonRegistrar.addEventListener("click", (e) => {
   }
 
   // FOTO
-    if (inputImagen.files.length === 0) {
-        errorImagen.style.display = 'block';
-        errores = true;
-    } else {
-        errorImagen.style.display = 'none';
-    }
+  if (inputImagen.files.length === 0) {
+    errorImagen.style.display = "block";
+    errores = true;
+  } else {
+    errorImagen.style.display = "none";
+  }
 
-    if (errores === true && errorScroll === false) {
-        botonImagen.scrollIntoView({ behavior: 'smooth', block: 'center' });  // Desplaza hacia el campo
-        errorScroll = true;
-    }
+  if (errores === true && errorScroll === false) {
+    botonImagen.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+    errorScroll = true;
+  }
 
   // SI SE CUMPLE TODO
   if (!errores) {
