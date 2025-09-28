@@ -37,11 +37,9 @@ botonLogin.addEventListener("click", (e) => {
 
   // CORREO
   if (inputCorreo.value.trim() === "") {
-    inputCorreo.classList.add("borde-error");
     errorCorreo.style.display = "block";
     errores = true;
   } else {
-    inputCorreo.classList.remove("borde-error");
     errorCorreo.style.display = "none";
   }
 
@@ -52,11 +50,9 @@ botonLogin.addEventListener("click", (e) => {
 
   // CONTRASENA
   if (inputContrasena.value.trim() === "") {
-    bordeContrasena.classList.add("borde-error");
     errorContrasena.style.display = "block";
     errores = true;
   } else {
-    bordeContrasena.classList.remove("borde-error");
     errorContrasena.style.display = "none";
   }
 

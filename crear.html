@@ -37,12 +37,10 @@
         role="presentation"
         aria-hidden="true"
       ></div>
-            
-      <header class="header" id="header">
-       </header>
 
-       <aside class="sidebar">
-       </aside>
+      <header class="header" id="header"></header>
+
+      <aside class="sidebar"></aside>
 
       <main class="contenido">
         <section class="contenido-principal">
@@ -75,6 +73,9 @@
                 <div class="campo">
                   <label for="mundial">Mundial:</label>
                   <select name="mundial" id="mundial">
+                    <option value="" disabled selected>
+                      Selecciona un mundial
+                    </option>
                     <option value="2014">
                       Copa Mundial de la FIFA Brasil 2014
                     </option>
@@ -89,66 +90,97 @@
                 </div>
                 <div class="campo">
                   <label for="seleccion">Selección:</label>
-                  <input
-                    name="seleccion"
-                    id="seleccion"
-                    type="text"
-                    placeholder="Escribe su selección"
-                  />
+                  <select name="seleccion" id="seleccion">
+                    <option value="" disabled selected>
+                      Elige una selección
+                    </option>
+                    <option value="mexico">México</option>
+                    <option value="brasil">Brasil</option>
+                  </select>
                   <p class="error" id="error-seleccion">
                     Debe llenar este campo
                   </p>
                 </div>
                 <div class="campo campo-categorias">
-                  <p for="categoria">Categorías:</p>
+                  <p for="categoria" id="pCategoria">Categorías:</p>
                   <div class="opciones-categorias">
-                    <input type="checkbox" id="jugadas" name="categoria[]" value="jugadas" />
+                    <input
+                      type="checkbox"
+                      id="jugadas"
+                      name="categoria[]"
+                      value="jugadas"
+                    />
                     <label for="jugadas">Jugadas</label>
 
-                    <input type="checkbox" id="entrevistas" name="categoria[]" value="entrevistas" />
+                    <input
+                      type="checkbox"
+                      id="entrevistas"
+                      name="categoria[]"
+                      value="entrevistas"
+                    />
                     <label for="entrevistas">Entrevistas</label>
 
-                    <input type="checkbox" id="partidos" name="categoria[]" value="partidos" />
+                    <input
+                      type="checkbox"
+                      id="partidos"
+                      name="categoria[]"
+                      value="partidos"
+                    />
                     <label for="partidos">Partidos</label>
 
-                    <input type="checkbox" id="estadisticas" name="categoria[]" value="estadisticas" />
+                    <input
+                      type="checkbox"
+                      id="estadisticas"
+                      name="categoria[]"
+                      value="estadisticas"
+                    />
                     <label for="estadisticas">Estadísticas</label>
 
-                    <input type="checkbox" id="asistentes" name="categoria[]" value="asistentes" />
+                    <input
+                      type="checkbox"
+                      id="asistentes"
+                      name="categoria[]"
+                      value="asistentes"
+                    />
                     <label for="asistentes">Asistentes</label>
 
-                    <input type="checkbox" id="incidentes" name="categoria[]" value="incidentes" />
+                    <input
+                      type="checkbox"
+                      id="incidentes"
+                      name="categoria[]"
+                      value="incidentes"
+                    />
                     <label for="incidentes">Incidentes</label>
 
-                    <input type="checkbox" id="polemicas" name="categoria[]" value="polemicas" />
+                    <input
+                      type="checkbox"
+                      id="polemicas"
+                      name="categoria[]"
+                      value="polemicas"
+                    />
                     <label for="polemicas">Polémicas</label>
 
-                    <input type="checkbox" id="sedes" name="categoria[]" value="sedes" />
+                    <input
+                      type="checkbox"
+                      id="sedes"
+                      name="categoria[]"
+                      value="sedes"
+                    />
                     <label for="sedes">Sedes</label>
 
-                    <input type="checkbox" id="cultura" name="categoria[]" value="cultura" />
+                    <input
+                      type="checkbox"
+                      id="cultura"
+                      name="categoria[]"
+                      value="cultura"
+                    />
                     <label for="cultura">Cultura</label>
                   </div>
 
-                  <p class="error" id="error-categoria">Debe llenar este campo</p>
-                </div>
-                <!-- <div class="campo">
-                  <label for="categoria">Categoría:</label>
-                  <select name="categoria" id="categoria">
-                      <option value="jugadas">Jugadas</option>
-                      <option value="entrevistas">Entrevistas</option>
-                      <option value="partidos">Partidos</option>
-                      <option value="estadisticas">Estadísticas</option>
-                      <option value="asistentes">Asistentes</option>
-                      <option value="incidentes">Incidentes</option>
-                      <option value="polemicas">Polémicas</option>
-                      <option value="sedes">Sedes</option>
-                      <option value="cultura">Cultura</option>
-                  </select>
                   <p class="error" id="error-categoria">
-                    Debe llenar este campo
+                    Debe seleccionar al menos 1 categoría
                   </p>
-                </div> -->
+                </div>
               </div>
               <div class="campo">
                 <label>Escribe una descripción:</label>
@@ -164,17 +196,20 @@
                     type="file"
                     id="multimedia"
                     name="multimedia"
-                    accept="image/*"
+                    accept="image/*,video/*"
                     style="display: none"
                   />
                   <button id="btn-cargar-multimedia">Cargar multimedia</button>
                 </div>
-                <div class="espacio-multimedia">
+                <div class="espacio-multimedia" id="espacio-multimedia">
+                  <p>No hay archivos cargados</p>
+                </div>
+                <!-- <div class="espacio-multimedia">
                   <img
                     src="./img/png/fondo-horizontal-copa.png"
                     alt="multimedia-publicacion"
                   />
-                </div>
+                </div> -->
                 <div class="paginacion">
                   <button class="btn-multimedia btn-multimedia-anterior">
                     <svg
@@ -192,8 +227,8 @@
                     </svg>
                   </button>
 
-                  <span>1</span>
-                  
+                  <span id="pagina">1</span>
+
                   <button class="btn-multimedia btn-multimedia-siguiente">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -209,9 +244,9 @@
                       <path d="M9 6l6 6l-6 6" />
                     </svg>
                   </button>
-            </div>
+                </div>
               </div>
-              <!-- <p class="error-cuenta">La cuenta que intenta ingresar no existe</p>  -->
+              <!-- <p class="error-publicacion">No se pudo crear tu publicación</p>  -->
               <button class="btn-publicar" type="submit">Publicar</button>
             </form>
           </div>
@@ -236,7 +271,9 @@
             </svg>
           </a>
           <p>¡Post enviado con éxito!</p>
-          <p class="segundo-mensaje">El administrador debe de aprobar tu publicación</p>
+          <p class="segundo-mensaje">
+            El administrador debe de aprobar tu publicación
+          </p>
         </div>
       </main>
     </div>

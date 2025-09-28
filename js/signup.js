@@ -125,17 +125,14 @@ botonRegistrar.addEventListener("click", (e) => {
 
   // CORREO
   if (inputCorreo.value.trim() === "") {
-    inputCorreo.classList.add("borde-error");
     errorCorreo.textContent = "Debe llenar este campo";
     errorCorreo.style.display = "block";
     errores = true;
   } else if (!inputCorreo.value.includes("@")) {
-    inputCorreo.classList.add("borde-error");
     errorCorreo.textContent = "Debe escribir un correo electrónico válido";
     errorCorreo.style.display = "block";
     errores = true;
   } else {
-    inputCorreo.classList.remove("borde-error");
     errorCorreo.style.display = "none";
   }
 
@@ -146,7 +143,6 @@ botonRegistrar.addEventListener("click", (e) => {
 
   // CONTRASENA
   if (inputContrasena.value.trim() === "") {
-    bordeContrasena.classList.add("borde-error");
     errorContrasena.textContent = "Debe llenar este campo";
     errorContrasena.style.display = "block";
     errores = true;
@@ -175,19 +171,16 @@ botonRegistrar.addEventListener("click", (e) => {
     }
 
     if (contrasena.length < 8) {
-      bordeContrasena.classList.add("borde-error");
       errorContrasena.textContent =
         "La contraseña debe tener al menos 8 caracteres";
       errorContrasena.style.display = "block";
       errores = true;
     } else if (!mayuscula || !minuscula || !numero || !signo) {
-      bordeContrasena.classList.add("borde-error");
       errorContrasena.textContent =
         "La contraseña debe tener una mayúscula, una minúscula, un número y un signo de puntuación";
       errorContrasena.style.display = "block";
       errores = true;
     } else {
-      bordeContrasena.classList.remove("borde-error");
       errorContrasena.style.display = "none";
     }
   }
@@ -199,19 +192,15 @@ botonRegistrar.addEventListener("click", (e) => {
 
   // CONFIRMAR CONTRASENA
   if (inputConfirmarContrasena.value.trim() === "") {
-    event.preventDefault();
-    bordeConfirmarContrasena.classList.add("borde-error");
     errorConfirmarContrasena.style.display = "block";
     errores = true;
   } else if (
     inputContrasena.value.trim() !== inputConfirmarContrasena.value.trim()
   ) {
-    bordeConfirmarContrasena.classList.add("borde-error");
     errorConfirmarContrasena.textContent = "Las contraseñas no coinciden";
     errorConfirmarContrasena.style.display = "block";
     errores = true;
   } else {
-    bordeConfirmarContrasena.classList.remove("borde-error");
     errorConfirmarContrasena.style.display = "none";
   }
 
@@ -225,17 +214,14 @@ botonRegistrar.addEventListener("click", (e) => {
 
   // NOMBRE
   if (inputNombre.value.trim() === "") {
-    inputNombre.classList.add("borde-error");
     errorNombre.textContent = "Debe llenar este campo";
     errorNombre.style.display = "block";
     errores = true;
   } else if (!caracteresAlfabeto.test(inputNombre.value.trim())) {
-    inputNombre.classList.add("borde-error");
     errorNombre.textContent = "Solo se aceptan letras, acentos y espacios";
     errorNombre.style.display = "block";
     errores = true;
   } else {
-    inputNombre.classList.remove("borde-error");
     errorNombre.style.display = "none";
   }
 
@@ -246,18 +232,15 @@ botonRegistrar.addEventListener("click", (e) => {
 
   // APELLIDO PATERNO
   if (inputApellidoPaterno.value.trim() === "") {
-    inputApellidoPaterno.classList.add("borde-error");
     errorApellidoPaterno.textContent = "Debe llenar este campo";
     errorApellidoPaterno.style.display = "block";
     errores = true;
   } else if (!caracteresAlfabeto.test(inputApellidoPaterno.value.trim())) {
-    inputApellidoPaterno.classList.add("borde-error");
     errorApellidoPaterno.textContent =
       "Solo se aceptan letras, acentos y espacios";
     errorApellidoPaterno.style.display = "block";
     errores = true;
   } else {
-    inputApellidoPaterno.classList.remove("borde-error");
     errorApellidoPaterno.style.display = "none";
   }
 
@@ -271,18 +254,15 @@ botonRegistrar.addEventListener("click", (e) => {
 
   // APELLIDO MATERNO
   if (inputApellidoMaterno.value.trim() === "") {
-    inputApellidoMaterno.classList.add("borde-error");
     errorApellidoMaterno.textContent = "Debe llenar este campo";
     errorApellidoMaterno.style.display = "block";
     errores = true;
   } else if (!caracteresAlfabeto.test(inputApellidoMaterno.value.trim())) {
-    inputApellidoMaterno.classList.add("borde-error");
     errorApellidoMaterno.textContent =
       "Solo se aceptan letras, acentos y espacios";
     errorApellidoMaterno.style.display = "block";
     errores = true;
   } else {
-    inputApellidoMaterno.classList.remove("borde-error");
     errorApellidoMaterno.style.display = "none";
   }
 
@@ -296,7 +276,6 @@ botonRegistrar.addEventListener("click", (e) => {
 
   // FECHA NACIMIENTO
   if (inputNacimiento.value.trim() === "") {
-    inputNacimiento.classList.add("borde-error");
     errorNacimiento.textContent = "Debe llenar este campo";
     errorNacimiento.style.display = "block";
     errores = true;
@@ -320,17 +299,14 @@ botonRegistrar.addEventListener("click", (e) => {
     }
 
     if (fechaSeleccionada > fechaActual || fechaSeleccionada < fechaLimite) {
-      inputNacimiento.classList.add("borde-error");
       errorNacimiento.textContent = "Seleccione una fecha válida";
       errorNacimiento.style.display = "block";
       errores = true;
     } else if (edad < 12) {
-      inputNacimiento.classList.add("borde-error");
       errorNacimiento.textContent = "Debe tener al menos 12 años";
       errorNacimiento.style.display = "block";
       errores = true;
     } else {
-      inputNacimiento.classList.remove("borde-error");
       errorNacimiento.style.display = "none";
     }
   }
@@ -342,11 +318,9 @@ botonRegistrar.addEventListener("click", (e) => {
 
   // GENERO
   if (!inputGenero.value) {
-    inputGenero.classList.add("borde-error");
     errorGenero.style.display = "block";
     errores = true;
   } else {
-    inputGenero.classList.remove("borde-error");
     errorGenero.style.display = "none";
   }
 
@@ -357,11 +331,9 @@ botonRegistrar.addEventListener("click", (e) => {
 
   // PAIS
   if (!inputPais.value) {
-    inputPais.classList.add("borde-error");
     errorPais.style.display = "block";
     errores = true;
   } else {
-    inputPais.classList.remove("borde-error");
     errorPais.style.display = "none";
   }
 
@@ -370,13 +342,11 @@ botonRegistrar.addEventListener("click", (e) => {
     errorScroll = true;
   }
 
-  // Nacionalidad
+  // NACIONALIDAD
   if (!inputNacionalidad.value) {
-    inputNacionalidad.classList.add("borde-error");
     errorNacionalidad.style.display = "block";
     errores = true;
   } else {
-    inputNacionalidad.classList.remove("borde-error");
     errorNacionalidad.style.display = "none";
   }
 
@@ -387,11 +357,9 @@ botonRegistrar.addEventListener("click", (e) => {
 
   // FOTO
     if (inputImagen.files.length === 0) {
-        botonImagen.classList.add('borde-error');
         errorImagen.style.display = 'block';
         errores = true;
     } else {
-        botonImagen.classList.remove('borde-error');
         errorImagen.style.display = 'none';
     }
 

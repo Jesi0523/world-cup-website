@@ -167,7 +167,7 @@ form {
 textarea {
   width: 100%;
   resize: none;
-  min-height: 22.5rem;
+  min-height: 10rem;
   border: none;
   border-radius: 13px;
   font-size: 1.5rem;
@@ -221,6 +221,7 @@ textarea:focus {
 }
 
 .espacio-multimedia {
+  position: relative;
   margin-top: 1rem;
   width: 100%;
   max-width: 600px;
@@ -233,6 +234,12 @@ textarea:focus {
   overflow: hidden;
 }
 
+.espacio-multimedia > p {
+  font-size: 2rem;
+  color: var(--texto-error);
+  margin: 0.8rem 0;
+} 
+
 .espacio-multimedia img,
 .espacio-multimedia video {
   max-width: 100%;
@@ -240,11 +247,24 @@ textarea:focus {
   object-fit: contain; /* que se ajuste sin deformarse */
 }
 
+.btn-eliminar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #d33;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
 /* Botones anterior y siguiente */
 .paginacion {
   display: flex;
   align-items: center;
   margin: 2rem 0;
+  display: none;
 }
 
 .btn-multimedia {
@@ -292,11 +312,8 @@ textarea:focus {
 }
 
 /* <----- Errores -----> */
-.borde-error {
-  border: 1px solid var(--textoResaltado);
-}
 
-.error {
+.campo > .error {
   display: none;
   margin-top: 10px;
   color: var(--texto-error);

@@ -172,9 +172,6 @@ form {
 }
 
 /* <----- Errores -----> */
-.borde-error {
-  border: 1px solid var(--textoResaltado);
-}
 
 .error {
   display: none;
