@@ -82,6 +82,7 @@
               <div class="campo">
                 <label for="anio">Año:</label>
                 <select name="anio" id="anio">
+                  <option value="" disabled selected>Selecciona un año</option>
                   <option value="1930">1930</option>
                   <option value="1934">1934</option>
                   <option value="1938">1938</option>
@@ -109,13 +110,13 @@
                 <p class="error" id="error-anio">Debe llenar este campo</p>
               </div>
               <div class="campo">
-                <p for="pais">Países:</p>
+                <p for="pais" id="pPais">Países:</p>
                 <div class="opciones-paises">
                   <input
                     type="checkbox"
                     id="uruguay"
                     name="pais[]"
-                    value="uruguay"
+                    value="Uruguay"
                   />
                   <label for="uruguay">Uruguay</label>
 
@@ -123,7 +124,7 @@
                     type="checkbox"
                     id="italia"
                     name="pais[]"
-                    value="italia"
+                    value="Italia"
                   />
                   <label for="italia">Italia</label>
 
@@ -131,7 +132,7 @@
                     type="checkbox"
                     id="francia"
                     name="pais[]"
-                    value="francia"
+                    value="Francia"
                   />
                   <label for="francia">Francia</label>
 
@@ -139,7 +140,7 @@
                     type="checkbox"
                     id="suiza"
                     name="pais[]"
-                    value="suiza"
+                    value="Suiza"
                   />
                   <label for="suiza">Suiza</label>
 
@@ -147,7 +148,7 @@
                     type="checkbox"
                     id="brasil"
                     name="pais[]"
-                    value="brasil"
+                    value="Brasil"
                   />
                   <label for="brasil">Brasil</label>
 
@@ -155,7 +156,7 @@
                     type="checkbox"
                     id="suecia"
                     name="pais[]"
-                    value="suecia"
+                    value="Suecia"
                   />
                   <label for="suecia">Suecia</label>
 
@@ -163,7 +164,7 @@
                     type="checkbox"
                     id="chile"
                     name="pais[]"
-                    value="chile"
+                    value="Chile"
                   />
                   <label for="chile">Chile</label>
 
@@ -171,7 +172,7 @@
                     type="checkbox"
                     id="inglaterra"
                     name="pais[]"
-                    value="inglaterra"
+                    value="Inglaterra"
                   />
                   <label for="inglaterra">Inglaterra</label>
 
@@ -179,7 +180,7 @@
                     type="checkbox"
                     id="alemania"
                     name="pais[]"
-                    value="alemania"
+                    value="Alemania"
                   />
                   <label for="alemania">Alemania</label>
 
@@ -187,7 +188,7 @@
                     type="checkbox"
                     id="mexico"
                     name="pais[]"
-                    value="mexico"
+                    value="México"
                   />
                   <label for="mexico">México</label>
 
@@ -195,7 +196,7 @@
                     type="checkbox"
                     id="argentina"
                     name="pais[]"
-                    value="argentina"
+                    value="Argentina"
                   />
                   <label for="argentina">Argentina</label>
 
@@ -203,7 +204,7 @@
                     type="checkbox"
                     id="espana"
                     name="pais[]"
-                    value="espana"
+                    value="España"
                   />
                   <label for="espana">España</label>
 
@@ -211,7 +212,7 @@
                     type="checkbox"
                     id="corea"
                     name="pais[]"
-                    value="corea"
+                    value="Corea del Sur"
                   />
                   <label for="corea">Corea del Sur</label>
 
@@ -219,7 +220,7 @@
                     type="checkbox"
                     id="japon"
                     name="pais[]"
-                    value="japon"
+                    value="Japón"
                   />
                   <label for="japon">Japón</label>
 
@@ -227,7 +228,7 @@
                     type="checkbox"
                     id="sudafrica"
                     name="pais[]"
-                    value="sudafrica"
+                    value="Sudáfrica"
                   />
                   <label for="sudafrica">Sudáfrica</label>
 
@@ -235,7 +236,7 @@
                     type="checkbox"
                     id="rusia"
                     name="pais[]"
-                    value="rusia"
+                    value="Rusia"
                   />
                   <label for="rusia">Rusia</label>
 
@@ -243,11 +244,16 @@
                     type="checkbox"
                     id="canada"
                     name="pais[]"
-                    value="canada"
+                    value="Canadá"
                   />
                   <label for="canada">Canadá</label>
 
-                  <input type="checkbox" id="usa" name="pais[]" value="usa" />
+                  <input
+                    type="checkbox"
+                    id="usa"
+                    name="pais[]"
+                    value="Estados Unidos"
+                  />
                   <label for="usa">Estados Unidos</label>
                 </div>
 
@@ -255,13 +261,18 @@
               </div>
               <div class="campo">
                 <label for="sedes">Sedes:</label>
-                <input
-                  name="sedes"
-                  id="sedes"
-                  type="text"
-                  placeholder="Escriba las sedes correspondientes"
-                />
-                <p class="error" id="error-sedes">Debe llenar este campo</p>
+                <div class="contenedor-sedes">
+                  <input
+                    type="text"
+                    id="sedes"
+                    placeholder="Escribe para buscar sedes"
+                  />
+                  <div class="lista-sedes" id="lista-sedes"></div>
+                </div>
+                <div class="sedes-seleccionadas" id="sedes-seleccionadas"></div>
+                <p class="error" id="error-sedes" style="display: none">
+                  Debe seleccionar al menos una sede
+                </p>
               </div>
               <div class="campo">
                 <label for="descripcion">Descripción:</label>
@@ -272,7 +283,7 @@
               </div>
               <div class="contenedor-foto">
                 <div class="avatar">
-                  <!-- <img id="avatar" src="/img/png/trofeo.png" alt="Foto de usuario"> -->
+                  <img id="avatar" src="" alt="Foto del mundial" />
                 </div>
                 <div class="campo-foto">
                   <label for="foto">Foto del Mundial</label>
@@ -284,6 +295,7 @@
                     style="display: none"
                   />
                   <button id="btn-cargar-foto">Cargar foto</button>
+                  <p class="error" id="error-imagen">Debe cargar una foto</p>
                 </div>
               </div>
               <!-- <p class="error-cuenta">La cuenta que intenta ingresar no existe</p>  -->
@@ -302,7 +314,6 @@
             </p>
             <div class="contenedor-mundiales" id="contenedorMundiales">
               <div class="mundiales" id="mundiales">
-
                 <!-- <div class="mundial">
                   <span class="id-mundial"></span>
                   <img
@@ -310,9 +321,19 @@
                     alt="imagen-mundial-2026"
                   />
                   <div class="texto-mundial">
-                    <h1>Mundial 2026</h1>
-                    <p>Año</p>
-                    <p>Sedes</p>
+                    <h1>Mundial 2026 PRUEBA</h1>
+                    <p>Año: 2026</p>
+                    <p>Paises:</p>
+                    <div class="paises-mundial">
+                      <div class="pais-mundial">México</div>
+                      <div class="pais-mundial">Estados Unidos</div>
+                    </div>
+                    <p>Sedes:</p>
+                    <div class="sedes-mundial">
+                      <div class="sede-mundial">Puebla</div>
+                      <div class="sede-mundial">Monterrey</div>
+                    </div>
+                    <p>Descripción:</p>
                     <p>
                       Lorem ipsum, dolor sit amet consectetur adipisicing elit.
                       Error voluptas, fugiat fuga nesciunt aspernatur,
@@ -320,10 +341,6 @@
                       pariatur eum fugit accusantium deleniti suscipit dolorem
                       aliquam quisquam.
                     </p>
-                    <div class="paises-mundial">
-                      <div class="pais-mundial">México</div>
-                      <div class="pais-mundial">Estados Unidos</div>
-                    </div>
                   </div>
                   <button class="btn-editar-mundial">
                     <p>Editar</p>
@@ -348,7 +365,6 @@
                     </svg>
                   </button>
                 </div> -->
-
               </div>
 
               <div class="paginacion">

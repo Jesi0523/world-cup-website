@@ -148,10 +148,74 @@ form {
   color: var(--placeholder);
 }
 
+.contenedor-sedes {
+  position: relative;
+  width: 100%;
+}
+
+/* Input de busqueda */
+#sedes {
+  height: 3.8rem;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 13px;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  font-size: 1.5rem;
+  color: var(--texto);
+}
+
+.lista-sedes {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  border: 1px solid var(--contorno-input);
+  background-color: var(--fondo-input);
+  color: var(--texto);
+  max-height: 150px;
+  overflow-y: auto;
+  z-index: 100;
+  border-radius: 0 0 5px 5px;
+  margin-top: 2px;
+}
+
+.item-sede {
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 1.4rem;
+}
+
+
+.sedes-seleccionadas {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sede-chip {
+  background-color: var(--fondo-input);
+  color: var(--texto);
+  font-size: 1.4rem;
+  padding: 8px 10px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.remove-chip {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--texto-error);
+}
+
+
 textarea {
     width: 100%;
     resize: none;
-    min-height: 22.5rem;
+    min-height: 14rem;
     border: none;
     border-radius: 13px;
     font-size: 1.5rem;
@@ -209,7 +273,18 @@ textarea:focus {
   max-width: 50%;
   background-color: aliceblue;
   aspect-ratio: 1 / 1; /* Hace que el ancho y alto sean iguales */
-  border-radius: 5px;
+  border-radius: 10px;
+  overflow: hidden; /* Para que la imagen no se salga del circulo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar > img {
+  width:100%; 
+  height:100%; 
+  object-fit:cover; 
+  display:none;
 }
 
 .campo-foto {
@@ -232,7 +307,7 @@ textarea:focus {
   color: var(--texto);
   margin-top: 0.8rem;
   width: 90%;
-  height: 3.8rem;
+  min-height: 3.8rem;
   padding: 0.6rem;
   border-radius: 13px;
   background-color: var(--boton-fondo);
@@ -259,11 +334,8 @@ textarea:focus {
 }
 
 /* <----- Errores -----> */
-.borde-error {
-  border: 1px solid var(--textoResaltado);
-}
 
-.error {
+.campo .error, #error-imagen {
   display: none;
   margin-top: 10px;
   color: var(--texto-error);
@@ -368,10 +440,27 @@ textarea:focus {
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem; 
-    margin-top: 1rem;
+    margin: 1rem 0;
 }
 
 .pais-mundial {
+    color: var(--texto);
+    background-color: var(--fondo-input);
+    border: 1px solid var(--contorno-input);
+    font-size: 1.6rem;
+    padding: 0.5rem 1rem;
+    border-radius: 13px;
+}
+
+.sedes-mundial {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem; 
+    margin: 1rem 0;
+}
+
+.sede-mundial {
     color: var(--texto);
     background-color: var(--fondo-input);
     border: 1px solid var(--contorno-input);
