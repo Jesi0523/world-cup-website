@@ -69,6 +69,7 @@
             </ul>
             <p>¡Crea una página!</p>
             <form action="#" method="post" enctype="multipart/form-data">
+              <span class="id-mundial-editar"></span>
               <div class="campo">
                 <label for="nombre">Nombre del Mundial:</label>
                 <input
@@ -109,7 +110,7 @@
                 </select>
                 <p class="error" id="error-anio">Debe llenar este campo</p>
               </div>
-              <div class="campo">
+              <!-- <div class="campo">
                 <p for="pais" id="pPais">Países:</p>
                 <div class="opciones-paises">
                   <input
@@ -258,6 +259,21 @@
                 </div>
 
                 <p class="error" id="error-pais">Debe llenar este campo</p>
+              </div> -->
+              <div class="campo">
+                <label for="pais">País:</label>
+                <div class="contenedor-paises">
+                  <input
+                    type="text"
+                    id="paises"
+                    placeholder="Escribe para buscar paises"
+                  />
+                  <div class="lista-paises" id="lista-paises"></div>
+                </div>
+                <div class="paises-seleccionadas" id="paises-seleccionadas"></div>
+                <p class="error" id="error-paises" style="display: none">
+                  Debe seleccionar al menos un país
+                </p>
               </div>
               <div class="campo">
                 <label for="sedes">Sedes:</label>
@@ -299,14 +315,12 @@
                 </div>
               </div>
               <!-- <p class="error-cuenta">La cuenta que intenta ingresar no existe</p>  -->
-              <button class="btn-crear-pagina" type="submit">
-                Crear Página
-              </button>
-
-              <div class="contenedor-editar-pagina">
+              
+              <div class="contenedor-botones">
                 <button class="btn-cancelar-pagina">Cancelar</button>
-                <button class="btn-editar-pagina" type="submit">
-                  Actualizar Página
+  
+                <button class="btn-crear-pagina" type="submit">
+                  Crear Página
                 </button>
               </div>
             </form>
@@ -435,7 +449,7 @@
               <path d="M6 6l12 12"></path>
             </svg>
           </button>
-          <p>¡Página creada con éxito!</p>
+          <p class="texto-mensaje-exito">¡Página creada con éxito!</p>
         </div>
       </main>
     </div>

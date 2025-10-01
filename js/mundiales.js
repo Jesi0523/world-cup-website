@@ -8,31 +8,39 @@ document.addEventListener("DOMContentLoaded", () => {
   const inputAnio = document.querySelector("#anio");
   const errorAnio = document.querySelector("#error-anio");
 
-  const pPais = document.querySelector("#pPais");
-  const paises = document.querySelectorAll('input[name="pais[]"]');
-  const errorPais = document.querySelector("#error-pais");
+  const paises = ["México", "Canadá", "Estados Unidos"];
+  const inputPaises = document.querySelector("#paises");
+  const listaPaises = document.querySelector("#lista-paises");
+  const paisesSeleccionadas = document.querySelector("#paises-seleccionadas");
+  const errorPaises = document.querySelector("#error-paises");
+  let paisesSeleccionadosArray = [];
 
   const sedes = ["CDMX", "Guadalajara", "Monterrey", "Cancún", "Puebla"];
   const inputSedes = document.querySelector("#sedes");
   const listaSedes = document.querySelector("#lista-sedes");
   const sedesSeleccionadas = document.querySelector("#sedes-seleccionadas");
   const errorSedes = document.querySelector("#error-sedes");
-
-  let seleccionadas = [];
+  let sedesSeleccionadasArray = [];
 
   const inputDescripcion = document.querySelector("#descripcion");
   const errorDescripcion = document.querySelector("#error-descripcion");
 
   const botonImagen = document.querySelector("#btn-cargar-foto");
   const inputImagen = document.querySelector("#foto");
+  const avatar = document.querySelector("#avatar");
   const errorImagen = document.querySelector("#error-imagen");
 
+  const btnCancelarPagina = document.querySelector(".btn-cancelar-pagina");
   const btnCrearPagina = document.querySelector(".btn-crear-pagina");
+
+  const textoMensajeExito = document.querySelector(".texto-mensaje-exito");
 
   // Mundiales
   const contenedorMundiales = document.querySelector("#mundiales");
 
   let mundialesId = 1; // Contador global para IDs COMO PRUEBA
+  let idMundialEnEdicion = null;
+  let imagenSeleccionada = "";
 
   const btnAnterior = document.querySelector(".btn-mundiales-anterior");
   const btnSiguiente = document.querySelector(".btn-mundiales-siguiente");
@@ -42,15 +50,85 @@ document.addEventListener("DOMContentLoaded", () => {
   const maxPorPagina = 4; // Maximo de publicaciones por pagina
   let paginaActual = 1;
 
+  // <------ PAISES ------>
+  function mostrarListaPaises() {
+    const valor = inputPaises.value.toLowerCase();
+    listaPaises.innerHTML = "";
+
+    // Filtra los paIses que coinciden y no estEn seleccionados
+    const filtrados = paises.filter((pais) => {
+      return (
+        pais.toLowerCase().includes(valor) &&
+        !paisesSeleccionadosArray.includes(pais)
+      );
+    });
+
+    // Crea la lista
+    filtrados.forEach((pais) => {
+      const div = document.createElement("div");
+      div.textContent = pais;
+      div.classList.add("item-pais");
+
+      div.addEventListener("click", () => {
+        paisesSeleccionadosArray.push(pais);
+        actualizarPaisesSeleccionados();
+        inputPaises.value = "";
+        listaPaises.innerHTML = "";
+      });
+
+      listaPaises.appendChild(div);
+    });
+  }
+
+  function actualizarPaisesSeleccionados() {
+    paisesSeleccionadas.innerHTML = "";
+
+    if (paisesSeleccionadosArray.length === 0) {
+      errorPaises.style.display = "block";
+    } else {
+      errorPaises.style.display = "none";
+    }
+
+    paisesSeleccionadosArray.forEach((pais) => {
+      const opcionPais = document.createElement("div");
+      opcionPais.textContent = pais;
+      opcionPais.classList.add("pais-chip");
+
+      const btnEliminarPais = document.createElement("span");
+      btnEliminarPais.textContent = "×";
+      btnEliminarPais.classList.add("remove-chip");
+      btnEliminarPais.addEventListener("click", () => {
+        paisesSeleccionadosArray = paisesSeleccionadosArray.filter(
+          (p) => p !== pais
+        );
+        actualizarPaisesSeleccionados();
+      });
+
+      opcionPais.appendChild(btnEliminarPais);
+      paisesSeleccionadas.appendChild(opcionPais);
+    });
+  }
+
+  // Evento input para filtrar
+  inputPaises.addEventListener("input", mostrarListaPaises);
+
+  // Cierra la lista si se hace click fuera
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".contenedor-paises")) {
+      listaPaises.innerHTML = "";
+    }
+  });
+
   // <------ SEDES ------>
-  function mostrarLista() {
+  function mostrarListaSedes() {
     const valor = inputSedes.value.toLowerCase();
     listaSedes.innerHTML = "";
 
     // Filtra las sedes que coinciden con lo escrito y no esten seleccionadas
     const filtradas = sedes.filter((sede) => {
       return (
-        sede.toLowerCase().includes(valor) && !seleccionadas.includes(sede)
+        sede.toLowerCase().includes(valor) &&
+        !sedesSeleccionadasArray.includes(sede)
       );
     });
 
@@ -61,8 +139,8 @@ document.addEventListener("DOMContentLoaded", () => {
       div.classList.add("item-sede");
 
       div.addEventListener("click", () => {
-        seleccionadas.push(sede);
-        actualizarSeleccionadas();
+        sedesSeleccionadasArray.push(sede);
+        actualizarSedesSeleccionadas();
         inputSedes.value = "";
         listaSedes.innerHTML = "";
       });
@@ -72,16 +150,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Muestra las sedes seleccionadas
-  function actualizarSeleccionadas() {
+  function actualizarSedesSeleccionadas() {
     sedesSeleccionadas.innerHTML = "";
 
-    if (seleccionadas.length === 0) {
+    if (sedesSeleccionadasArray.length === 0) {
       errorSedes.style.display = "block";
     } else {
       errorSedes.style.display = "none";
     }
 
-    seleccionadas.forEach((sede) => {
+    sedesSeleccionadasArray.forEach((sede) => {
       const opcionSede = document.createElement("div");
       opcionSede.textContent = sede;
       opcionSede.classList.add("sede-chip");
@@ -90,9 +168,11 @@ document.addEventListener("DOMContentLoaded", () => {
       btnEliminarSede.textContent = "×";
       btnEliminarSede.classList.add("remove-chip");
       btnEliminarSede.addEventListener("click", () => {
-        // Quita la sede actual del arreglo seleccionadas
-        seleccionadas = seleccionadas.filter((s) => s !== sede);
-        actualizarSeleccionadas();
+        // Quita la sede actual del arreglo
+        sedesSeleccionadasArray = sedesSeleccionadasArray.filter(
+          (s) => s !== sede
+        );
+        actualizarSedesSeleccionadas();
       });
 
       opcionSede.appendChild(btnEliminarSede);
@@ -101,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Evento input para filtrar la lista
-  inputSedes.addEventListener("input", mostrarLista);
+  inputSedes.addEventListener("input", mostrarListaSedes);
 
   // Cierra la lista si se hace click fuera
   document.addEventListener("click", (e) => {
@@ -123,15 +203,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const lector = new FileReader();
       lector.onload = function (e) {
-        const avatarImg = document.getElementById("avatar");
-        avatarImg.src = e.target.result; // Cargar imagen
-        avatarImg.style.display = "block"; // Mostrarla si estaba oculta
+        avatar.src = e.target.result; // Cargar imagen
+        avatar.style.display = "block";
       };
       lector.readAsDataURL(archivo);
     } else {
       botonImagen.textContent = "Cargar foto";
-      document.getElementById("avatar").style.display = "none";
+      avatar.src = "";
+      avatar.style.display = "none";
     }
+  });
+
+  btnCancelarPagina.addEventListener("click", (e) => {
+    e.preventDefault();
+    
+    // Reset formulario
+    inputNombre.value = "";
+    inputAnio.value = "";
+    inputDescripcion.value = "";
+    paisesSeleccionadosArray = [];
+    actualizarPaisesSeleccionados();
+    errorPaises.style.display = "none";
+    sedesSeleccionadasArray = [];
+    actualizarSedesSeleccionadas();
+    errorSedes.style.display = "none";
+    inputImagen.value = "";
+    avatar.src = "";
+    avatar.style.display = "none";
+    botonImagen.textContent = "Cargar foto";
+
+    // Ocultar btn cancelar
+    btnCancelarPagina.style.display = "none";
+
+    // Cambiar texto del botón a "Crear Página"
+    btnCrearPagina.textContent = "Crear Página";
+
+    // Limpiar ID en edición
+    idMundialEnEdicion = null;
+    imagenSeleccionada = "";
   });
 
   // <------ CREAR MUNDIAL ------>
@@ -140,8 +249,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let errores = false;
     let errorScroll = false;
-
-    let paisSeleccionado = false;
 
     // NOMBRE
     if (inputNombre.value.trim() === "") {
@@ -175,26 +282,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // PAIS
-    paises.forEach((checkbox) => {
-      if (checkbox.checked) {
-        paisSeleccionado = true;
-      }
-    });
-
-    if (!paisSeleccionado) {
-      errorPais.style.display = "block";
+    if (paisesSeleccionadosArray.length === 0) {
+      errorPaises.style.display = "block";
       errores = true;
     } else {
-      errorPais.style.display = "none";
+      errorPaises.style.display = "none";
     }
 
     if (errores === true && errorScroll === false) {
-      pPais.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+      inputPaises.scrollIntoView({ behavior: "smooth", block: "center" });
       errorScroll = true;
     }
 
     // SEDES
-    if (seleccionadas.length === 0) {
+    if (sedesSeleccionadasArray.length === 0) {
       errorSedes.style.display = "block";
       errores = true;
     } else {
@@ -225,7 +326,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // FOTO
-    if (inputImagen.files.length === 0) {
+    // if (inputImagen.files.length === 0) {
+    //   errorImagen.style.display = "block";
+    //   errores = true;
+    // } else {
+    //   errorImagen.style.display = "none";
+    // }
+
+    if (!avatar.src || avatar.src === window.location.href) {
       errorImagen.style.display = "block";
       errores = true;
     } else {
@@ -239,89 +347,101 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // SI TODO ESTA BIEN
     if (!errores) {
-      // document.getElementById("overlay").style.display = "block";
-      // document.documentElement.classList.add("no-scroll-sidebar");
-      // document.getElementById("mensajeExito").style.display = "flex";
-
-      // Pasa los datos del forms
-      const paisesSeleccionados = Array.from(paises).filter((p) => p.checked).map((p) => p.value);
-
-      // Obtenemos la URL de la imagen seleccionada
-      let imagenURL = "/img/png/fondo-horizontal-copa.png"; // valor por defecto
+      let imagenURL = imagenSeleccionada; // Por defecto la imagen que estaba
       if (inputImagen.files.length > 0) {
         imagenURL = URL.createObjectURL(inputImagen.files[0]);
       }
 
-      const nuevoMundial = `
-        <div class="mundial">
-          <span class="id-mundial">${mundialesId}</span>
-          <img src="${imagenURL}" alt="imagen-mundial-${
-            inputAnio.value
-          }" />
-          <div class="texto-mundial">
-            <h1>${inputNombre.value}</h1>
-            <p><strong>Año:</strong> ${inputAnio.value}</p>
+      if (
+        btnCrearPagina.textContent === "Actualizar" &&
+        idMundialEnEdicion !== null
+      ) {
+        // Actualizar el mundial existente
+        const index = mundialesArray.findIndex((m) =>
+          m.includes(`<span class="id-mundial">${idMundialEnEdicion}</span>`)
+        );
 
-            <p><strong>Países:</strong></p>
-            <div class="paises-mundial">
-              ${paisesSeleccionados
-                .map((p) => `<div class="pais-mundial">${p}</div>`)
-                .join("")}
-            </div>
+        if (index !== -1) {
+          mundialesArray[index] = crearMundial(
+            idMundialEnEdicion,
+            inputNombre.value,
+            inputAnio.value,
+            paisesSeleccionadosArray,
+            sedesSeleccionadasArray,
+            inputDescripcion.value,
+            imagenURL
+          );
 
-            <p><strong>Sedes:</strong></p>
-            <div class="sedes-mundial">
-              ${seleccionadas
-                .map((s) => `<div class="sede-mundial">${s}</div>`)
-                .join("")}
-            </div>
+          // Renderiza la pagina actual
+          renderPagina(paginaActual);
 
-            <p><strong>Descripción:</strong></p>
-            <p>${inputDescripcion.value}</p>
-          </div>
-          <button class="btn-editar-mundial">
-            <p>Editar</p>
-            <svg xmlns="http://www.w3.org/2000/svg"
-                width="32" height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="white" stroke-width="1"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-              <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
-              <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
-              <path d="M16 5l3 3" />
-            </svg>
-          </button>
-        </div>
-      `;
+          // Mostrar mensaje de exito
+          textoMensajeExito.textContent = "¡Página editada con éxito!";
+          document.getElementById("overlay").style.display = "block";
+          document.documentElement.classList.add("no-scroll-sidebar");
+          document.getElementById("mensajeExito").style.display = "flex";
 
-      // Se aumenta el contador
-      mundialesId++;
+          // Reset formulario
+          inputNombre.value = "";
+          inputAnio.value = "";
+          inputDescripcion.value = "";
+          paisesSeleccionadosArray = [];
+          actualizarPaisesSeleccionados();
+          errorPaises.style.display = "none";
+          sedesSeleccionadasArray = [];
+          actualizarSedesSeleccionadas();
+          errorSedes.style.display = "none";
+          inputImagen.value = "";
+          avatar.src = "";
+          avatar.style.display = "none";
+          botonImagen.textContent = "Cargar foto";
 
-      // Agregamos el mundial al array
-      mundialesArray.push(nuevoMundial);
+          // Ocultar btn cancelar
+          btnCancelarPagina.style.display = "none";
 
-      // Renderiza los mundiales
-      renderPagina(paginaActual);
+          // Cambiar texto del botón a "Crear Página"
+          btnCrearPagina.textContent = "Crear Página";
 
-      // Mensaje de exito
-      document.getElementById("overlay").style.display = "block";
-      document.documentElement.classList.add("no-scroll-sidebar");
-      document.getElementById("mensajeExito").style.display = "flex";
+          // Limpiar ID en edición
+          idMundialEnEdicion = null;
+          imagenSeleccionada = "";
+        }
+      } else {
+        // Código para crear un nuevo mundial
+        const nuevoMundial = crearMundial(
+          mundialesId++,
+          inputNombre.value,
+          inputAnio.value,
+          paisesSeleccionadosArray,
+          sedesSeleccionadasArray,
+          inputDescripcion.value,
+          imagenURL
+        );
 
-      // Resetea el form
-      inputNombre.value = "";
-      inputAnio.value = "";
-      inputDescripcion.value = "";
-      paises.forEach((p) => (p.checked = false));
-      seleccionadas = [];
-      actualizarSeleccionadas();
-      errorSedes.style.display = "none";
-      inputImagen.value = "";
-      avatar.src = "";
-      avatar.style.display = "none";
-      botonImagen.textContent = "Cargar foto";
+        mundialesArray.push(nuevoMundial);
+        renderPagina(paginaActual);
+
+        // Mostrar mensaje de éxito
+        textoMensajeExito.textContent = "¡Página creada con éxito!";
+        document.getElementById("overlay").style.display = "block";
+        document.documentElement.classList.add("no-scroll-sidebar");
+        document.getElementById("mensajeExito").style.display = "flex";
+
+        // Reset formulario
+        inputNombre.value = "";
+        inputAnio.value = "";
+        inputDescripcion.value = "";
+        paisesSeleccionadosArray = [];
+        actualizarPaisesSeleccionados();
+        errorPaises.style.display = "none";
+        sedesSeleccionadasArray = [];
+        actualizarSedesSeleccionadas();
+        errorSedes.style.display = "none";
+        inputImagen.value = "";
+        avatar.src = "";
+        avatar.style.display = "none";
+        botonImagen.textContent = "Cargar foto";
+      }
     }
   });
 
@@ -340,66 +460,70 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Funcion para crear cada publicacion
-  function crearMundial(id) {
+  function crearMundial(
+    id,
+    nombre,
+    anio,
+    paises,
+    sedes,
+    descripcion,
+    imagenURL
+  ) {
     return `
-      <div class="mundial">
-                  <span class="id-mundial">${id}</span>
-                  <img
-                    src="/img/png/fondo-horizontal-copa.png"
-                    alt="imagen-mundial-2026"
-                  />
-                  <div class="texto-mundial">
-                    <h1>Mundial 2026</h1>
-                    <p>Año: 2026</p>
-                    <p>Paises:</p>
-                    <div class="paises-mundial">
-                      <div class="pais-mundial">México</div>
-                      <div class="pais-mundial">Estados Unidos</div>
-                    </div>
-                    <p>Sedes:</p>
-                    <div class="sedes-mundial">
-                      <div class="sede-mundial">Puebla</div>
-                      <div class="sede-mundial">Monterrey</div>
-                    </div>
-                    <p>Descripción:</p>
-                    <p>
-                      Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                      Error voluptas, fugiat fuga nesciunt aspernatur,
-                      necessitatibus quasi ratione recusandae, tempora unde ex
-                      pariatur eum fugit accusantium deleniti suscipit dolorem
-                      aliquam quisquam.
-                    </p>
-                  </div>
-                  <button class="btn-editar-mundial">
-                    <p>Editar</p>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="white"
-                      stroke-width="1"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1"
-                      />
-                      <path
-                        d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z"
-                      />
-                      <path d="M16 5l3 3" />
-                    </svg>
-                  </button>
-                </div>
-    `;
+    <div class="mundial">
+      <span class="id-mundial">${id}</span>
+      <img src="${imagenURL}" alt="imagen-mundial-${anio}" />
+      <div class="texto-mundial">
+        <h1>${nombre}</h1>
+        <p><strong>Año:</strong> ${anio}</p>
+
+        <p><strong>Países:</strong></p>
+        <div class="paises-mundial">
+          ${paises.map((p) => `<div class="pais-mundial">${p}</div>`).join("")}
+        </div>
+
+        <p><strong>Sedes:</strong></p>
+        <div class="sedes-mundial">
+          ${sedes.map((s) => `<div class="sede-mundial">${s}</div>`).join("")}
+        </div>
+
+        <p><strong>Descripción:</strong></p>
+        <p>${descripcion}</p>
+      </div>
+      <button class="btn-editar-mundial">
+        <p>Editar</p>
+        <svg xmlns="http://www.w3.org/2000/svg"
+            width="32" height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white" stroke-width="1"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+          <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+          <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
+          <path d="M16 5l3 3" />
+        </svg>
+      </button>
+    </div>
+  `;
   }
 
   // Genera todos los mundiales y los guarda en un array
   const mundialesArray = [];
   for (let i = 0; i < postsMundiales; i++) {
-    mundialesArray.push(crearMundial(mundialesId++));
+    //mundialesArray.push(crearMundial(mundialesId++));
+
+    mundialesArray.push(
+      crearMundial(
+        mundialesId++,
+        "Mundial 2026",
+        2026,
+        ["México", "Estados Unidos", "Canadá"],
+        ["Monterrey", "Puebla"],
+        "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error voluptas, fugiat fuga nesciunt aspernatur, necessitatibus quasi ratione recusandae, tempora unde ex pariatur eum fugit accusantium deleniti suscipit dolorem aliquam quisquam.",
+        "/img/png/fondo-horizontal-copa.png"
+      )
+    );
   }
 
   function acomodoMundiales() {
@@ -468,4 +592,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Render inicial
   renderPagina(paginaActual);
+
+  // <-------- BOTON EDITAR PAGINA -------->
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".btn-editar-mundial")) {
+      const card = e.target.closest(".mundial");
+
+      // Obtiene los datos
+      const id = card.querySelector(".id-mundial")?.textContent || "";
+      const nombre = card.querySelector("h1")?.textContent || "";
+      const anio = card.querySelector("p strong")
+        ? card
+            .querySelector("p strong")
+            .parentNode.textContent.replace("Año: ", "")
+        : "";
+      const paisesDOM = [...card.querySelectorAll(".pais-mundial")].map((el) =>
+        el.textContent.trim()
+      );
+      const sedesDOM = [...card.querySelectorAll(".sede-mundial")].map((el) =>
+        el.textContent.trim()
+      );
+      const descripcion =
+        card.querySelector(".texto-mundial > p:last-of-type")?.textContent ||
+        "";
+      const imagen = card.querySelector("img")?.getAttribute("src") || "";
+      imagenSeleccionada = imagen;
+      avatar.style.display = "block";
+
+      // Rellena el formulario
+      inputNombre.value = nombre;
+      inputAnio.value = anio;
+      paisesSeleccionadosArray = paisesDOM;
+      actualizarPaisesSeleccionados();
+      sedesSeleccionadasArray = sedesDOM;
+      actualizarSedesSeleccionadas();
+      inputDescripcion.value = descripcion;
+      avatar.src = imagen;
+
+      // Guardar ID del mundial editado
+      idMundialEnEdicion = id;
+
+      // Se ve btn cancelar
+      btnCancelarPagina.style.display = "block";
+
+      // Cambiar texto del boton
+      btnCrearPagina.textContent = "Actualizar";
+
+      // Scroll al formulario
+      document.querySelector("form").scrollIntoView({ behavior: "smooth" });
+    }
+  });
 });

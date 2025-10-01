@@ -80,6 +80,10 @@ form {
   padding: 0 2rem;
 }
 
+.id-mundial-editar {
+  display: none;
+}
+
 .campo {
   width: 100%;
   display: flex;
@@ -148,13 +152,13 @@ form {
   color: var(--placeholder);
 }
 
-.contenedor-sedes {
+.contenedor-paises, .contenedor-sedes {
   position: relative;
   width: 100%;
 }
 
 /* Input de busqueda */
-#sedes {
+#paises, #sedes {
   height: 3.8rem;
   width: 100%;
   padding: 0.5rem 0.8rem;
@@ -165,7 +169,7 @@ form {
   color: var(--texto);
 }
 
-.lista-sedes {
+.lista-paises, .lista-sedes {
   position: absolute;
   top: 100%;
   left: 0;
@@ -180,21 +184,21 @@ form {
   margin-top: 2px;
 }
 
-.item-sede {
+.item-pais, .item-sede {
   padding: 8px 10px;
   cursor: pointer;
   font-size: 1.4rem;
 }
 
 
-.sedes-seleccionadas {
+.paises-seleccionadas, .sedes-seleccionadas {
   margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.sede-chip {
+.pais-chip, .sede-chip {
   background-color: var(--fondo-input);
   color: var(--texto);
   font-size: 1.4rem;
@@ -317,6 +321,14 @@ textarea:focus {
 }
 
 /* Botones */
+.contenedor-botones {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
 .btn-crear-pagina {
   height: 4.5rem;
   width: 100%;
@@ -333,40 +345,23 @@ textarea:focus {
   cursor: pointer;
 }
 
-/* Botones editar pagina */
-
-.contenedor-editar-pagina {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  display: none;
-}
-
 .btn-cancelar-pagina {
   min-height: 4.5rem;
-  flex: 0 0 45%;
+  width: 100%;
   margin-top: 2.5rem;
   padding: 0.6rem;
   border-radius: 13px;
   background-color: #F95B5E;
   border: 2px solid #F95B5E;
   color: black;
-  font-size: 1.6rem;
+  font-size: 2.2rem;
+  display: none;
 }
 
-.btn-editar-pagina {
-  min-height: 4.5rem;
-  flex: 0 0 45%;
-  margin-top: 2.5rem;
-  padding: 0.6rem;
-  border-radius: 13px;
-  background-color: var(--boton-fondo);
-  border: 2px solid var(--boton-fondo);
-  font-size: 1.6rem;
-  color: var(--texto);
+.btn-cancelar-pagina:hover {
+  cursor: pointer;
 }
+
 
 /* <----- Errores -----> */
 
