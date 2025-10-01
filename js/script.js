@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let paginaActual = 1;
 
   // Funcion para crear cada publicacion
-  function crearMundial(i, titulo, anio, descripcion, paises, sedes) {
+  function crearMundial(i, titulo, anio, descripcion, paises, sedes, comentarios, likes) {
     return `
       <div class="mundial">
                 <p class="id-mundial">${i}</p>
@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
                       stroke="none"
                     />
                   </svg>
-                    <span class="numero-guardar-mundial">28</span>
+                    <span class="numero-guardar-mundial">${comentarios}</span>
                   </div>
                   <div class="btn-likes-mundial">
                     <svg
@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     >
                       <path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3" />
                     </svg>
-                    <span class="numero-likes-mundial">850</span>
+                    <span class="numero-likes-mundial">${likes}</span>
                   </div>
                 </div>
               </div>
@@ -121,7 +121,9 @@ document.addEventListener("DOMContentLoaded", () => {
         2026,
         "El Mundial de 2026 se jugará en tres países de Norteamérica.",
         ["México", "Estados Unidos", "Canadá"],
-        ["CDMX", "Monterrey"]
+        ["CDMX", "Monterrey"],
+        "28",
+        "850"
       )
     );
   }

@@ -13,6 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const maxPorPagina = 6; // Máximo de publicaciones por página
   let paginaActual = 1;
 
+  let publicacionId = 1; // Contador global para IDs COMO PRUEBA
+
   // Funcion de seleccion de categorias
   botonesCategorias.forEach((boton) => {
     boton.addEventListener("click", (e) => {
@@ -28,22 +30,23 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Funcion para crear cada publicacion
-  function crearPublicacion(i) {
+  function crearPublicacion(i, titulo, usuario, fecha, categorias, comentarios, likes, vistas) {
     return `
       <div class="publicacion">
-                <p class="id-publicacion"></p>
+                <p class="id-publicacion">${i}</p>
                 <img src="/img/png/fondo-horizontal-copa.png" alt="imagen-publicacion-2026">
                 <div class="texto-publicacion">
-                  <h1>Mundial 2026</h1>
+                  <h1>${titulo}</h1>
                   <div class="info">
                     <div class="datos-usuario">
                       <div class="foto-usuario">
                           <img src="./img/png/invitado.png" alt="foto-usuario" />
                       </div>
-                      <span class="usuario">user1</span>
+                      <span class="usuario">${usuario}</span>
                     </div>
-                    <p>14/08/2025</p>
+                    <p>${fecha}</p>
                   </div>
+                  <p><strong>Categorías: </strong>${categorias.map(categoria => `<span class="categoria">${categoria}</span>`).join(", ")}</p>
                 </div>
                 <div class="publicacion-botones">
                   <a class="btn-ver-publicacion" href="./publicacion.html">
@@ -101,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
                       stroke="none"
                     />
                   </svg>
-                    <span class="numero-comentarios-publicacion">28</span>
+                    <span class="numero-comentarios-publicacion">${comentarios}</span>
                   </div>
                   <div class="btn-likes-publicacion">
                     <svg
@@ -117,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     >
                       <path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3" />
                     </svg>
-                    <span class="numero-likes-publicacion">850</span>
+                    <span class="numero-likes-publicacion">${likes}</span>
                   </div>
                   <div class="btn-vistas-publicacion">
                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -134,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
                       <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" fill="gray" />
 
                     </svg>
-                    <span class="numero-vistas-publicacion">800</span>
+                    <span class="numero-vistas-publicacion">${vistas}</span>
                   </div>
                 </div>
               </div>
@@ -144,7 +147,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // Genera todas las publicaciones y los guarda en un array
   const publicacionesArray = [];
   for (let i = 0; i < postsPublicaciones; i++) {
-    publicacionesArray.push(crearPublicacion(i));
+    publicacionesArray.push(
+      crearPublicacion(
+        publicacionId++,
+        "Mundial 2026",
+        "Usuario2",
+        "20/08/2025",
+        ["Jugadas", "Incidentes"],
+        "28",
+        "100",
+        "800"
+      )
+    );
   }
 
   function acomodoPublicaciones() {
