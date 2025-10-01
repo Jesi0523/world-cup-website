@@ -126,6 +126,17 @@
     stroke: var(--fondo-input);
 }
 
+.error-input-categoria {
+  text-align: center;
+}
+
+.error-input-categoria > p {
+  display: none;
+  margin-top: 10px;
+  color: var(--texto-error);
+  font-size: 1.4rem;
+}
+
 /* <--- Lista de Categorias ---> */
 .contenedor-categorias {
     width: 100%;

@@ -1,134 +1,63 @@
-// Variables
-const overlay = document.getElementById("overlay");
-const mensajeEditar = document.getElementById("mensajeEditar");
-const mensajeEliminar = document.getElementById("mensajeEliminar");
-
-// Cerrar todos los mensajes
-function cerrarMensajes() {
-  overlay.style.display = "none";
-  mensajeEditar.style.display = "none";
-  mensajeEliminar.style.display = "none";
-  document.documentElement.classList.remove('no-scroll-sidebar');
-}
-
-function regresarEstiloInput(categoria) {
-  const input = categoria.querySelector("input");
-  input.disabled = true;
-
-  // Ocultar cancelar y confirmar
-  categoria.querySelector(".btn-cancelar-cambio").style.display = "none";
-  categoria.querySelector(".btn-confirmar-cambio").style.display = "none";
-
-  // Mostrar editar y eliminar
-  categoria.querySelector(".btn-editar-categoria").style.display = "block";
-  categoria.querySelector(".btn-eliminar-categoria").style.display = "block";
-  
-  // Estilos
-  categoria.classList.remove("editar");
-  input.classList.remove("editar");
-  categoria.querySelector(".btn-cancelar-cambio").classList.remove("editar");
-  categoria.querySelector(".btn-confirmar-cambio").classList.remove("editar");
-}
-
-
-
-// Delegación de eventos (escucha clicks en todo el documento)
-document.addEventListener("click", (e) => {
-
-  // Boton editar
-  if (e.target.closest(".btn-editar-categoria")) {
-    const categoria = e.target.closest(".categoria");
-    const input = categoria.querySelector("input");
-    input.disabled = false;
-    input.focus();
-
-    // Ocultar editar y eliminar
-    categoria.querySelector(".btn-editar-categoria").style.display = "none";
-    categoria.querySelector(".btn-eliminar-categoria").style.display = "none";
-
-    // Mostrar cancelar y confirmar
-    categoria.querySelector(".btn-cancelar-cambio").style.display = "block";
-    categoria.querySelector(".btn-confirmar-cambio").style.display = "block";
-
-    // Estilos
-    categoria.classList.add("editar");
-    input.classList.add("editar");
-    categoria.querySelector(".btn-cancelar-cambio").classList.add("editar");
-    categoria.querySelector(".btn-confirmar-cambio").classList.add("editar");
-  }
-
-  // Boton cancelar cambio
-  if (e.target.closest(".btn-cancelar-cambio")) {
-    const categoria = e.target.closest(".categoria");
-    regresarEstiloInput(categoria);
-  }
-
-  // Boton confirmar cambio
-  if (e.target.closest(".btn-confirmar-cambio")) {
-    const categoria = e.target.closest(".categoria").querySelector("input").value;
-    mensajeEditar.querySelector("span").textContent = categoria;
-    overlay.style.display = "block";
-    mensajeEditar.style.display = "flex";
-    document.documentElement.classList.add('no-scroll-sidebar');
-  }
-
-  // Botones cerrar (X o Cancelar)
-  if (e.target.closest(".cerrar-mensaje") || (e.target.tagName === "BUTTON" && e.target.textContent === "Cancelar")) {
-    cerrarMensajes();
-    const categoria = document.querySelector(".categoria.editar");
-    if (categoria) {
-      regresarEstiloInput(categoria);
-    }
-  }
-
-  // Boton editar mensaje
-  if (e.target.tagName === "BUTTON" && e.target.textContent === "Editar") {
-    cerrarMensajes();
-    const categoria = document.querySelector(".categoria.editar");
-    if (categoria) {
-      regresarEstiloInput(categoria);
-    }
-  }
-
-  // Boton eliminar
-  if (e.target.closest(".btn-eliminar-categoria")) {
-    const categoria = e.target.closest(".categoria").querySelector("input").value;
-    mensajeEliminar.querySelector("span").textContent = categoria;
-    overlay.style.display = "block";
-    mensajeEliminar.style.display = "flex";
-    document.documentElement.classList.add('no-scroll-sidebar');
-  }
-
-  // Boton eliminar mensaje
-  if (e.target.closest(".cerrar-mensaje") || (e.target.tagName === "BUTTON" && e.target.textContent === "Eliminar")) {
-    cerrarMensajes();
-  }
-
-  // Cerrar al hacer click en el overlay
-  if (e.target === overlay) {
-    cerrarMensajes();
-  }
-
-});
-
 document.addEventListener("DOMContentLoaded", () => {
   // Variables
+  const inputCategoria = document.querySelector("#categoria");
+  const errorCategoria = document.querySelector("#error-categoria");
+  const btnCrearCategoria = document.querySelector(".btn-crear-categoria");
+
   const contenedorCategorias = document.querySelector("#categorias");
   const btnAnterior = document.querySelector(".btn-categorias-anterior");
   const btnSiguiente = document.querySelector(".btn-categorias-siguiente");
   const textoPaginacion = document.querySelector(".paginacion > span");
 
   // Numero de categorias que quiero que se muestren
-  const postsCategorias = 15;
+  const postsCategorias = 6;
   const maxPorPagina = 6; // Máximo de categorias por página
   let paginaActual = 1;
+  let categoriaId = 1; // Contador global para IDs COMO PRUEBA
+
+  let categoriaSeleccionada = null;
+
+  let categoriaEditandoMensaje = null;
+
+  const overlay = document.getElementById("overlay");
+  const mensajeEditar = document.getElementById("mensajeEditar");
+  const mensajeEliminar = document.getElementById("mensajeEliminar");
+
+  btnCrearCategoria.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    let errores = false;
+    let errorScroll = false;
+
+    // CATEGORIA
+    if (inputCategoria.value.trim() === "") {
+      errorCategoria.style.display = "block";
+      errores = true;
+    } else {
+      errorCategoria.style.display = "none";
+    }
+
+    if (errores === true && errorScroll === false) {
+      inputCategoria.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+      errorScroll = true;
+    }
+
+    if (!errores) {
+      categoriasArray.push(crearCategoria(categoriaId++, inputCategoria.value));
+
+      inputCategoria.value = "";
+
+      paginaActual = Math.ceil(categoriasArray.length / maxPorPagina);
+      renderPagina(paginaActual);
+    }
+  });
 
   // Funcion para crear cada categoria
-  function crearCategoria(i) {
+  function crearCategoria(i, categoria) {
     return `
       <div class="categoria">
-                <span class="id-categoria"></span>
-                <input type="text" value="Categoría" disabled />
+                <span class="id-categoria">${i}</span>
+                <input type="text" value="${categoria}" disabled />
                 <button class="btn-editar-categoria">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -210,13 +139,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // Genera todas las publicaciones y los guarda en un array
   const categoriasArray = [];
   for (let i = 0; i < postsCategorias; i++) {
-    categoriasArray.push(crearCategoria(i));
+    categoriasArray.push(crearCategoria(categoriaId++, "Categoria"));
   }
 
   function acomodoCategorias() {
     // Logica para el acomodo de las tarjetas de las categorias
-    const totalCategorias =
-      contenedorCategorias.querySelectorAll(".categoria");
+    const totalCategorias = contenedorCategorias.querySelectorAll(".categoria");
     const maxPorFila = 3; // máximo de publicaciones por fila
 
     totalCategorias.forEach((item, i) => {
@@ -228,10 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Calcula cuantas tarjetas hay en esta fila
       const inicioFila = filaActual * maxPorFila;
-      const finFila = Math.min(
-        inicioFila + maxPorFila,
-        totalCategorias.length
-      );
+      const finFila = Math.min(inicioFila + maxPorFila, totalCategorias.length);
       const totalEnFila = finFila - inicioFila;
 
       // Reset columna
@@ -292,4 +217,154 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Render inicial
   renderPagina(paginaActual);
+
+  // Cerrar todos los mensajes
+  function cerrarMensajes() {
+    overlay.style.display = "none";
+    mensajeEditar.style.display = "none";
+    mensajeEliminar.style.display = "none";
+    document.documentElement.classList.remove("no-scroll-sidebar");
+  }
+
+  function regresarEstiloInput(categoria) {
+    const input = categoria.querySelector("input");
+    input.disabled = true;
+
+    // Ocultar cancelar y confirmar
+    categoria.querySelector(".btn-cancelar-cambio").style.display = "none";
+    categoria.querySelector(".btn-confirmar-cambio").style.display = "none";
+
+    // Mostrar editar y eliminar
+    categoria.querySelector(".btn-editar-categoria").style.display = "block";
+    categoria.querySelector(".btn-eliminar-categoria").style.display = "block";
+
+    // Estilos
+    categoria.classList.remove("editar");
+    input.classList.remove("editar");
+    categoria.querySelector(".btn-cancelar-cambio").classList.remove("editar");
+    categoria.querySelector(".btn-confirmar-cambio").classList.remove("editar");
+  }
+
+  // Delegación de eventos (escucha clicks en todo el documento)
+  document.addEventListener("click", (e) => {
+    // Boton editar
+    if (e.target.closest(".btn-editar-categoria")) {
+      const categoria = e.target.closest(".categoria");
+      const input = categoria.querySelector("input");
+
+      // Se guarda el texto original en la tarjeta
+      categoria.dataset.textoOriginal = input.value;
+
+      input.disabled = false;
+      input.focus();
+
+      // Ocultar editar y eliminar
+      categoria.querySelector(".btn-editar-categoria").style.display = "none";
+      categoria.querySelector(".btn-eliminar-categoria").style.display = "none";
+
+      // Mostrar cancelar y confirmar
+      categoria.querySelector(".btn-cancelar-cambio").style.display = "block";
+      categoria.querySelector(".btn-confirmar-cambio").style.display = "block";
+
+      // Estilos
+      categoria.classList.add("editar");
+      input.classList.add("editar");
+      categoria.querySelector(".btn-cancelar-cambio").classList.add("editar");
+      categoria.querySelector(".btn-confirmar-cambio").classList.add("editar");
+    }
+
+    // Boton cancelar cambio
+    if (e.target.closest(".btn-cancelar-cambio")) {
+      const categoria = e.target.closest(".categoria");
+      const input = categoria.querySelector("input");
+
+      // Se restaura el texto original desde el atributo
+      input.value = categoria.dataset.textoOriginal;
+
+      regresarEstiloInput(categoria);
+    }
+
+    // Boton confirmar cambio
+    if (e.target.closest(".btn-confirmar-cambio")) {
+      const categoria = e.target.closest(".categoria");
+      categoriaEditandoMensaje = categoria;
+
+      const nombre = categoria.querySelector("input").value;
+      mensajeEditar.querySelector("span").textContent = nombre;
+
+      overlay.style.display = "block";
+      mensajeEditar.style.display = "flex";
+      document.documentElement.classList.add("no-scroll-sidebar");
+    }
+
+    // Botones cerrar (X o Cancelar)
+    if (
+      e.target.closest(".cerrar-mensaje") ||
+      (e.target.tagName === "BUTTON" && e.target.textContent === "Cancelar")
+    ) {
+      cerrarMensajes();
+
+      if (categoriaEditandoMensaje) {
+        const input = categoriaEditandoMensaje.querySelector("input");
+        input.value = categoriaEditandoMensaje.dataset.textoOriginal;
+        regresarEstiloInput(categoriaEditandoMensaje);
+        categoriaEditandoMensaje = null;
+      }
+    }
+
+    // Boton editar mensaje
+    if (e.target.tagName === "BUTTON" && e.target.textContent === "Editar") {
+      cerrarMensajes();
+      const categoria = document.querySelector(".categoria.editar");
+      if (categoria) {
+        regresarEstiloInput(categoria);
+      }
+    }
+
+    // Boton eliminar
+    if (e.target.closest(".btn-eliminar-categoria")) {
+      const categoria = e.target.closest(".categoria");
+      categoriaSeleccionada = categoria;
+
+      const nombre = categoria.querySelector("input").value;
+      mensajeEliminar.querySelector("span").textContent = nombre;
+
+      overlay.style.display = "block";
+      mensajeEliminar.style.display = "flex";
+      document.documentElement.classList.add("no-scroll-sidebar");
+    }
+
+    // Boton eliminar mensaje
+    if (
+      e.target.closest(".cerrar-mensaje") ||
+      (e.target.tagName === "BUTTON" && e.target.textContent === "Eliminar")
+    ) {
+      if (categoriaSeleccionada) {
+        const id = parseInt(
+          categoriaSeleccionada.querySelector(".id-categoria").textContent,
+          10
+        );
+
+        // Busca la categoria en el array y la elimina
+        const index = categoriasArray.findIndex((categoria) =>
+          categoria.includes(`<span class="id-categoria">${id}</span>`)
+        );
+
+        if (index !== -1) {
+          categoriasArray.splice(index, 1);
+        }
+
+        renderPagina(paginaActual);
+
+        categoriaSeleccionada = null;
+      }
+
+      cerrarMensajes();
+    }
+
+    // Cerrar al hacer click en el overlay
+    if (e.target === overlay) {
+      cerrarMensajes();
+    }
+  });
 });

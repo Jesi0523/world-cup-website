@@ -68,8 +68,8 @@
           <h2>Lista de categorías</h2>
           <div class="crear-categoria">
             <label for="nueva-categoria">Crea una categoría:</label>
-            <input type="text" name="nueva-categoria" />
-            <button>
+            <input type="text" name="nueva-categoria" id="categoria" />
+            <button class="btn-crear-categoria">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="32"
@@ -86,6 +86,9 @@
                 <path d="M12 9v6" />
               </svg>
             </button>
+          </div>
+          <div class="error-input-categoria">
+            <p class="error" id="error-categoria">Debe llenar este campo</p>
           </div>
           <div class="contenedor-categorias" id="contenedorCategorias">
 
