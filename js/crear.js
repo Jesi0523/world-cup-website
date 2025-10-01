@@ -38,16 +38,19 @@ inputMultimedia.addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
 
+  // Valida que solo sean imagenes o videos
   const esImagen = file.type.startsWith("image/");
   const esVideo = file.type.startsWith("video/");
 
-  if (esImagen && archivos.some((f) => f.type.startsWith("image/"))) {
-    alert("Solo puedes cargar 1 imagen.");
+  if (!esImagen && !esVideo) {
+    alert("Solo se permiten imágenes o videos.");
     inputMultimedia.value = "";
     return;
   }
-  if (esVideo && archivos.some((f) => f.type.startsWith("video/"))) {
-    alert("Solo puedes cargar 1 video.");
+
+  // Valida que sean maximo 3 archivos
+  if (archivos.length >= 3) {
+    alert("Solo puedes cargar un máximo de 3 archivos multimedia.");
     inputMultimedia.value = "";
     return;
   }
@@ -58,6 +61,7 @@ inputMultimedia.addEventListener("change", (e) => {
 
   inputMultimedia.value = "";
 });
+
 
 function mostrarMultimedia() {
   if (archivos.length === 0) {

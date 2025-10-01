@@ -333,6 +333,41 @@ textarea:focus {
   cursor: pointer;
 }
 
+/* Botones editar pagina */
+
+.contenedor-editar-pagina {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  display: none;
+}
+
+.btn-cancelar-pagina {
+  min-height: 4.5rem;
+  flex: 0 0 45%;
+  margin-top: 2.5rem;
+  padding: 0.6rem;
+  border-radius: 13px;
+  background-color: #F95B5E;
+  border: 2px solid #F95B5E;
+  color: black;
+  font-size: 1.6rem;
+}
+
+.btn-editar-pagina {
+  min-height: 4.5rem;
+  flex: 0 0 45%;
+  margin-top: 2.5rem;
+  padding: 0.6rem;
+  border-radius: 13px;
+  background-color: var(--boton-fondo);
+  border: 2px solid var(--boton-fondo);
+  font-size: 1.6rem;
+  color: var(--texto);
+}
+
 /* <----- Errores -----> */
 
 .campo .error, #error-imagen {
