@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Funcion para crear cada publicacion
-  function crearPublicacion(i) {
+  function crearPublicacion(i, titulo, mundial, categorias, seleccion, fecha, usuario, descripcion) {
     return `
       <div class="publicacion">
                 <span class="id-publicacion">${i}</span>
@@ -108,24 +108,18 @@ document.addEventListener("DOMContentLoaded", () => {
                   alt="imagen-mundial-2026"
                 />
                 <div class="datos-publicacion">
-                  <h1>Título de la publicación</h1>
-                  <p>Mundial</p>
-                  <p>Categoría</p>
-                  <p>Selección</p>
-                  <p>Fecha de la publicación</p>
+                  <h1>${titulo}</h1>
+                  <p><strong>Mundial: </strong>${mundial}</p>
+                  <p><strong>Categorías: </strong>${categorias.map(categoria => `<span class="categoria">${categoria}</span>`).join(", ")}</p>
+                  <p><strong>Selección: </strong>${seleccion}</p>
+                  <p><strong>Fecha de la publicación: </strong>${fecha}</p>
                   <div class="datos-usuario">
                     <div class="foto-usuario">
                       <img src="./img/png/invitado.png" alt="foto-usuario" />
                     </div>
-                    <span class="usuario">user1</span>
+                    <span class="usuario">${usuario}</span>
                   </div>
-                  <p>
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                    Error voluptas, fugiat fuga nesciunt aspernatur,
-                    necessitatibus quasi ratione recusandae, tempora unde ex
-                    pariatur eum fugit accusantium deleniti suscipit dolorem
-                    aliquam quisquam.
-                  </p>
+                  <p>${descripcion}</p>
                 </div>
                 <div class="botones-publicaciones">
                   <button class="btn-rechazar-publicacion">
@@ -142,7 +136,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // Genera todas las publicaciones y los guarda en un array
   const publicacionesArray = [];
   for (let i = 0; i < postsPublicaciones; i++) {
-    publicacionesArray.push(crearPublicacion(solicitudId++));
+    publicacionesArray.push(
+      crearPublicacion(
+        solicitudId++,
+        "Título de la publicación",
+        "Copa Mundial de la FIFA Brasil 2014",
+        ["Jugadas", "Incidentes"],
+        "Mexicana",
+        "24/09/2025",
+        "Usuario1",
+        "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error voluptas, fugiat fuga nesciunt aspernatur, necessitatibus quasi ratione recusandae, tempora unde ex pariatur eum fugit accusantium deleniti suscipit dolorem aliquam quisquam."
+      )
+    );
   }
 
   function acomodoPublicaciones() {
