@@ -215,15 +215,15 @@
   margin-bottom: 0.8rem;
 }
 
-.paises-mundial {
+.paises-mundial, .sedes-mundial {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem; 
-    margin-top: 1.2rem;
+    margin: 1rem 0;
 }
 
-.pais-mundial {
+.pais-mundial, .sede-mundial {
     color: var(--texto);
     background-color: var(--fondo-input);
     border: 1px solid var(--contorno-input);

@@ -6,25 +6,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnSiguiente = document.querySelector(".btn-mundiales-siguiente");
   const textoPaginacion = document.querySelector(".paginacion > span");
 
+  let mundialId = 1;
+
   // Numero de publicaciones que quiero que se muestren
   const postsMundiales = 15;
   const maxPorPagina = 6; // Máximo de publicaciones por página
   let paginaActual = 1;
 
   // Funcion para crear cada publicacion
-  function crearMundial(i) {
+  function crearMundial(i, titulo, anio, descripcion, paises, sedes) {
     return `
       <div class="mundial">
-                <p class="id-mundial"></p>
+                <p class="id-mundial">${i}</p>
                 <img src="/img/png/fondo-horizontal-copa.png" alt="imagen-mundial-2026">
                 <div class="texto-mundial">
-                  <h1>Mundial 2026</h1>
-                  <p>Año</p>
-                  <p>Sedes</p>
-                  <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error voluptas, fugiat fuga nesciunt aspernatur, necessitatibus quasi ratione recusandae, tempora unde ex pariatur eum fugit accusantium deleniti suscipit dolorem aliquam quisquam.</p>
+                  <h1>${titulo}</h1>
+                  <p><strong>Año: </strong>${anio}</p>
+                  <p>${descripcion}</p>
+                  <p><strong>Paises: </strong></p>
                   <div class="paises-mundial">
-                    <div class="pais-mundial">México</div>
-                    <div class="pais-mundial">Estados Unidos</div>
+                    ${paises.map(pais => `<div class="pais-mundial">${pais}</div>`).join("")}
+                  </div>
+                  <p><strong>Sedes: </strong></p>
+                  <div class="sedes-mundial">
+                    ${sedes.map(sede => `<div class="sede-mundial">${sede}</div>`).join("")}
                   </div>
                 </div>
                 <div class="mundial-botones">
@@ -109,29 +114,38 @@ document.addEventListener("DOMContentLoaded", () => {
   // Genera todos los mundiales y los guarda en un array
   const mundialesArray = [];
   for (let i = 0; i < postsMundiales; i++) {
-    mundialesArray.push(crearMundial(i));
+    mundialesArray.push(
+      crearMundial(
+        mundialId++,
+        "Mundial 2026",
+        2026,
+        "El Mundial de 2026 se jugará en tres países de Norteamérica.",
+        ["México", "Estados Unidos", "Canadá"],
+        ["CDMX", "Monterrey"]
+      )
+    );
   }
 
   function acomodoMundiales() {
     // Logica para el acomodo de las tarjetas de los mundiales
     const totalMundiales = contenedorMundiales.querySelectorAll(".mundial");
     const maxPorFila = 3; // máximo de publicaciones por fila
-  
+
     totalMundiales.forEach((item, i) => {
       // Posicion dentro de la fila (1, 2 o 3)
       const posicionEnFila = (i % maxPorFila) + 1;
-  
+
       // Numero de fila en la que esta este mundial
       const filaActual = Math.floor(i / maxPorFila);
-  
+
       // Calcula cuantas tarjetas hay en esta fila
       const inicioFila = filaActual * maxPorFila;
       const finFila = Math.min(inicioFila + maxPorFila, totalMundiales.length);
       const totalEnFila = finFila - inicioFila;
-  
+
       // Reset columna
       item.style.gridColumn = "span 2";
-  
+
       // Solo 1 mundial en la fila → centrada (columan 3 y 4)
       if (totalEnFila === 1) {
         item.style.gridColumn = "3 / span 2";
@@ -145,11 +159,11 @@ document.addEventListener("DOMContentLoaded", () => {
           item.style.gridColumn = "4 / span 2";
         }
       }
-  
+
       // si son 3, se quedan normales (span 2 cada uno → 1-2, 3-4, 5-6)
     });
   }
-  
+
   // Funcion para renderizar una pagina
   function renderPagina(pagina) {
     const inicio = (pagina - 1) * maxPorPagina;
@@ -161,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let totalPaginas = Math.ceil(mundialesArray.length / maxPorPagina);
     textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
-    
+
     acomodoMundiales();
   }
 
@@ -171,7 +185,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (paginaActual > 1) {
         paginaActual--;
         renderPagina(paginaActual);
-        contenedorFiltros.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        contenedorFiltros.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
       }
     });
   }
@@ -182,7 +199,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (paginaActual < totalPaginas) {
         paginaActual++;
         renderPagina(paginaActual);
-        contenedorFiltros.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        contenedorFiltros.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
       }
     });
   }
