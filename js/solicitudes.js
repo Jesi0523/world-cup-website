@@ -4,13 +4,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const mensajeAprobar = document.getElementById("mensajeAprobar");
   const mensajeRechazar = document.getElementById("mensajeRechazar");
 
+  let tarjetaSeleccionada = null; // Guarda la tarjeta seleccionada
+
   const contenedorPublicaciones = document.querySelector("#publicaciones");
   const btnAnterior = document.querySelector(".btn-publicaciones-anterior");
   const btnSiguiente = document.querySelector(".btn-publicaciones-siguiente");
   const textoPaginacion = document.querySelector(".paginacion > span");
 
+  let solicitudId = 1; // Contador global para IDs COMO PRUEBA
+
   // Numero de publicaciones que quiero que se muestren
-  const postsPublicaciones = 8;
+  const postsPublicaciones = 3;
   const maxPorPagina = 3; // Máximo de publicaciones por página
   let paginaActual = 1;
 
@@ -19,24 +23,28 @@ document.addEventListener("DOMContentLoaded", () => {
     overlay.style.display = "none";
     mensajeAprobar.style.display = "none";
     mensajeRechazar.style.display = "none";
-    document.documentElement.classList.remove('no-scroll-sidebar');
+    document.documentElement.classList.remove("no-scroll-sidebar");
   }
 
   // Delegacion de eventos
   document.addEventListener("click", (e) => {
     // Boton aprobar solicitud
     if (e.target.closest(".btn-aprobar-publicacion")) {
+      tarjetaSeleccionada = e.target.closest(".publicacion");
       overlay.style.display = "block";
       mensajeAprobar.style.display = "flex";
-      document.documentElement.classList.add('no-scroll-sidebar');
+      document.documentElement.classList.add("no-scroll-sidebar");
     }
 
     // Boton rechazar solicitud
     if (e.target.closest(".btn-rechazar-publicacion")) {
+      tarjetaSeleccionada = e.target.closest(".publicacion");
       overlay.style.display = "block";
       mensajeRechazar.style.display = "flex";
-      document.documentElement.classList.add('no-scroll-sidebar');
+      document.documentElement.classList.add("no-scroll-sidebar");
     }
+
+    // <------ MENSAJE ------>
 
     // Botones cerrar (X o Cancelar)
     if (
@@ -44,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
       (e.target.tagName === "BUTTON" && e.target.textContent === "Cancelar")
     ) {
       cerrarMensajes();
+      tarjetaSeleccionada = null;
     }
 
     // Boton aprobar mensaje
@@ -51,6 +60,16 @@ document.addEventListener("DOMContentLoaded", () => {
       e.target.closest(".cerrar-mensaje") ||
       (e.target.tagName === "BUTTON" && e.target.textContent === "Aceptar")
     ) {
+      if (tarjetaSeleccionada) {
+        const id =
+          tarjetaSeleccionada.querySelector(".id-publicacion").textContent;
+        const index = publicacionesArray.findIndex((p) =>
+          p.includes(`<span class="id-publicacion">${id}</span>`)
+        );
+        if (index !== -1) publicacionesArray.splice(index, 1);
+        renderPagina(paginaActual);
+        tarjetaSeleccionada = null;
+      }
       cerrarMensajes();
     }
 
@@ -59,12 +78,23 @@ document.addEventListener("DOMContentLoaded", () => {
       e.target.closest(".cerrar-mensaje") ||
       (e.target.tagName === "BUTTON" && e.target.textContent === "Rechazar")
     ) {
+      if (tarjetaSeleccionada) {
+        const id =
+          tarjetaSeleccionada.querySelector(".id-publicacion").textContent;
+        const index = publicacionesArray.findIndex((p) =>
+          p.includes(`<span class="id-publicacion">${id}</span>`)
+        );
+        if (index !== -1) publicacionesArray.splice(index, 1);
+        renderPagina(paginaActual);
+        tarjetaSeleccionada = null;
+      }
       cerrarMensajes();
     }
 
     // Cerrar al hacer clic en overlay
     if (e.target === overlay) {
       cerrarMensajes();
+      tarjetaSeleccionada = null;
     }
   });
 
@@ -72,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function crearPublicacion(i) {
     return `
       <div class="publicacion">
-                <span class="id-publicacion">id</span>
+                <span class="id-publicacion">${i}</span>
                 <img
                   src="/img/png/fondo-horizontal-copa.png"
                   alt="imagen-mundial-2026"
@@ -112,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Genera todas las publicaciones y los guarda en un array
   const publicacionesArray = [];
   for (let i = 0; i < postsPublicaciones; i++) {
-    publicacionesArray.push(crearPublicacion(i));
+    publicacionesArray.push(crearPublicacion(solicitudId++));
   }
 
   function acomodoPublicaciones() {
@@ -195,4 +225,3 @@ document.addEventListener("DOMContentLoaded", () => {
   // Render inicial
   renderPagina(paginaActual);
 });
-
