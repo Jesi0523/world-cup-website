@@ -1,8 +1,11 @@
+// <------- Variables ------->
+const btnLogout = document.querySelector(".btn-logout");
+
 // Plantilla de las publicaciones
-function crearAprobadas(i) {
+function crearAprobadas(i, fecha, titulo, mundial, categorias, seleccion, descripcion, likes, comentarios, vistas) {
   return `
       <div class="contenedor-publicacion">
-                <p class="id-publicacion"></p>
+                <p class="id-publicacion">${i}</p>
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
@@ -11,26 +14,15 @@ function crearAprobadas(i) {
                     />
                   </div>
                   <div class="contenido-publicacion">
-                    <span class="fecha-publicacion">02/08/2025</span>
+                    <span class="fecha-publicacion">${fecha}</span>
                     <h1 class="titulo-publicacion">
-                      Argentina Campeón del mundo
+                      ${titulo}
                     </h1>
-                    <p>Mundial</p>
-                    <p>Categoría</p>
-                    <p>Selección</p>
+                    <p>${mundial}</p>
+                    <p><strong>Categorías: </strong>${categorias.map(categoria => `<span class="categoria">${categoria}</span>`).join(", ")}</p>
+                    <p><strong>Selección: </strong> ${seleccion}</p>
                     <p class="descripcion-publicacion">
-                      Lorem ipsum dolor sit amet consectetur adipiscing elit Ut
-                      et massa mi. Aliquam in hendrerit urna. Pellentesque sit
-                      amet sapien fringilla, mattis ligula consectetur, ultrices
-                      mauris. Maecenas vitae mattis tellus. Nullam quis
-                      imperdiet augue. Vestibulum auctor ornare leo, non
-                      suscipit magna interdum eu. Curabitur pellentesque nibh
-                      nibh, at maximus ante fermentum sit amet. Pellentesque
-                      commodo lacus at sodales sodales. Quisque sagittis orci ut
-                      diam condimentum, vel euismod erat placerat. In iaculis
-                      arcu eros, eget tempus orci facilisis id. Praesent lorem
-                      orci, mattis non efficitur id, ultricies vel nibh. Sed
-                      volutpat lacus vitae gravida viverra.
+                      ${descripcion}
                     </p>
                   </div>
                 </div>
@@ -52,7 +44,7 @@ function crearAprobadas(i) {
                         d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"
                       />
                     </svg>
-                    <span class="numero-likes-publicacion">850</span>
+                    <span class="numero-likes-publicacion">${likes}</span>
                   </button>
                   <button class="btn-comentarios-publicacion">
                     <svg
@@ -93,7 +85,7 @@ function crearAprobadas(i) {
                         stroke="none"
                       />
                     </svg>
-                    <span class="numero-comentarios-publicacion">850</span>
+                    <span class="numero-comentarios-publicacion">${comentarios}</span>
                   </button>
                   <button class="btn-vistas-publicacion">
                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -111,7 +103,7 @@ function crearAprobadas(i) {
 
                     </svg>
 
-                    <span class="numero-vistas-publicacion">800</span>
+                    <span class="numero-vistas-publicacion">${vistas}</span>
                   </button>
                 </div>
 
@@ -202,10 +194,10 @@ function crearAprobadas(i) {
     `;
 }
 
-function crearRechazadas(i) {
+function crearRechazadas(i, fecha, titulo, mundial, categorias, seleccion, descripcion) {
   return `
       <div class="contenedor-publicacion">
-                <p class="id-publicacion"></p>
+                <p class="id-publicacion">${i}</p>
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
@@ -214,26 +206,15 @@ function crearRechazadas(i) {
                     />
                   </div>
                   <div class="contenido-publicacion">
-                    <span class="fecha-publicacion">02/08/2025</span>
+                    <span class="fecha-publicacion">${fecha}</span>
                     <h1 class="titulo-publicacion">
-                      Argentina Campeón del mundo
+                      ${titulo}
                     </h1>
-                    <p>Mundial</p>
-                    <p>Categoría</p>
-                    <p>Selección</p>
+                    <p>${mundial}</p>
+                    <p><strong>Categorías: </strong>${categorias.map(categoria => `<span class="categoria">${categoria}</span>`).join(", ")}</p>
+                    <p><strong>Selección: </strong> ${seleccion}</p>
                     <p class="descripcion-publicacion">
-                      Lorem ipsum dolor sit amet consectetur adipiscing elit Ut
-                      et massa mi. Aliquam in hendrerit urna. Pellentesque sit
-                      amet sapien fringilla, mattis ligula consectetur, ultrices
-                      mauris. Maecenas vitae mattis tellus. Nullam quis
-                      imperdiet augue. Vestibulum auctor ornare leo, non
-                      suscipit magna interdum eu. Curabitur pellentesque nibh
-                      nibh, at maximus ante fermentum sit amet. Pellentesque
-                      commodo lacus at sodales sodales. Quisque sagittis orci ut
-                      diam condimentum, vel euismod erat placerat. In iaculis
-                      arcu eros, eget tempus orci facilisis id. Praesent lorem
-                      orci, mattis non efficitur id, ultricies vel nibh. Sed
-                      volutpat lacus vitae gravida viverra.
+                      ${descripcion}
                     </p>
                   </div>
                 </div>
@@ -266,10 +247,10 @@ function crearRechazadas(i) {
     `;
 }
 
-function crearPendientes(i) {
+function crearPendientes(i, fecha, titulo, mundial, categorias, seleccion, descripcion) {
   return `
       <div class="contenedor-publicacion">
-                <p class="id-publicacion"></p>
+                <p class="id-publicacion">${i}</p>
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
@@ -278,26 +259,15 @@ function crearPendientes(i) {
                     />
                   </div>
                   <div class="contenido-publicacion">
-                    <span class="fecha-publicacion">02/08/2025</span>
+                    <span class="fecha-publicacion">${fecha}</span>
                     <h1 class="titulo-publicacion">
-                      Argentina Campeón del mundo
+                      ${titulo}
                     </h1>
-                    <p>Mundial</p>
-                    <p>Categoría</p>
-                    <p>Selección</p>
+                    <p>${mundial}</p>
+                    <p><strong>Categorías: </strong>${categorias.map(categoria => `<span class="categoria">${categoria}</span>`).join(", ")}</p>
+                    <p><strong>Selección: </strong> ${seleccion}</p>
                     <p class="descripcion-publicacion">
-                      Lorem ipsum dolor sit amet consectetur adipiscing elit Ut
-                      et massa mi. Aliquam in hendrerit urna. Pellentesque sit
-                      amet sapien fringilla, mattis ligula consectetur, ultrices
-                      mauris. Maecenas vitae mattis tellus. Nullam quis
-                      imperdiet augue. Vestibulum auctor ornare leo, non
-                      suscipit magna interdum eu. Curabitur pellentesque nibh
-                      nibh, at maximus ante fermentum sit amet. Pellentesque
-                      commodo lacus at sodales sodales. Quisque sagittis orci ut
-                      diam condimentum, vel euismod erat placerat. In iaculis
-                      arcu eros, eget tempus orci facilisis id. Praesent lorem
-                      orci, mattis non efficitur id, ultricies vel nibh. Sed
-                      volutpat lacus vitae gravida viverra.
+                      ${descripcion}
                     </p>
                   </div>
                 </div>
@@ -311,21 +281,48 @@ function crearPendientes(i) {
 function publicacionesAprobadas() {
   let html = "";
   for (let i = 1; i <= 2; i++) {
-    html += crearAprobadas(i);
+    html += crearAprobadas(
+      i,
+      "01/10/2025",
+      "Argentina Campeón del mundo",
+      "Mundial 2026",
+      ["Jugadas", "Incidentes"],
+      "Mexicana",
+      "Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat placerat. In iaculis arcu eros, eget tempus orci facilisis id. Praesent lorem orci, mattis non efficitur id, ultricies vel nibh. Sed volutpat lacus vitae gravida viverra.",
+      "750",
+      "850",
+      "800",
+    );
   }
   return html;
 }
 function publicacionesRechazadas() {
   let html = "";
   for (let i = 1; i <= 2; i++) {
-    html += crearRechazadas(i);
+    html += crearRechazadas(
+      i,
+      "01/10/2025",
+      "Argentina Campeón del mundo",
+      "Mundial 2026",
+      ["Jugadas", "Incidentes"],
+      "Mexicana",
+      "Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat placerat. In iaculis arcu eros, eget tempus orci facilisis id. Praesent lorem orci, mattis non efficitur id, ultricies vel nibh. Sed volutpat lacus vitae gravida viverra.",
+    );
   }
   return html;
 }
 function publicacionesPendientes() {
   let html = "";
   for (let i = 1; i <= 2; i++) {
-    html += crearPendientes(i);
+    html += crearPendientes(
+      i,
+      "01/10/2025",
+      "Argentina Campeón del mundo",
+      "Mundial 2026",
+      ["Jugadas", "Incidentes"],
+      "Mexicana",
+      "Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat placerat. In iaculis arcu eros, eget tempus orci facilisis id. Praesent lorem orci, mattis non efficitur id, ultricies vel nibh. Sed volutpat lacus vitae gravida viverra.",
+    );
   }
   return html;
 }
@@ -420,7 +417,13 @@ function botonesPublicacionesRechazadas() {
   });
 }
 
-// 🔹 Al iniciar
+btnLogout.addEventListener("click", (e) => {
+  e.preventDefault();
+  sessionStorage.setItem("rol", "invitado");
+  window.location.href = "/index.html";
+});
+
+// Al iniciar
 window.addEventListener("DOMContentLoaded", () => {
   cargarPublicaciones("aprobadas");
 });

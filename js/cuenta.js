@@ -55,7 +55,6 @@ const ocultarConfirmarCotrasena = document.querySelector(
 );
 
 const btnEditar = document.querySelector(".btn-actualizar");
-const btnLogout = document.querySelector(".btn-logout");
 const btnCancelar = document.querySelector(".btn-cancelar");
 const btnGuardar = document.querySelector(".btn-guardar");
 
@@ -163,7 +162,6 @@ function ocultarElementosEditar() {
 
   // Renderiza
   btnEditar.style.display = "block";
-  btnLogout.style.display = "block";
 }
 
 // Funcion para cerrar todo de los mensajes
@@ -178,7 +176,6 @@ btnEditar.addEventListener("click", (e) => {
 
   // Oculta
   btnEditar.style.display = "none";
-  btnLogout.style.display = "none";
 
   // Renderiza
   botonImagen.style.display = "block";
@@ -677,10 +674,4 @@ document.addEventListener("click", (e) => {
     cerrarMensajes();
     ocultarElementosEditar();
   }
-});
-
-btnLogout.addEventListener("click", (e) => {
-  e.preventDefault();
-  sessionStorage.setItem("rol", "invitado");
-  window.location.href = "/index.html";
 });
