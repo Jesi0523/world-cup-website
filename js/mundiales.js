@@ -599,7 +599,8 @@ document.addEventListener("DOMContentLoaded", () => {
     actualizarPaisesSeleccionados();
     sedesSeleccionadasArray = [];
     actualizarSedesSeleccionadas();
-
+    estadiosSeleccionadosArray = [];
+    actualizarEstadiosSeleccionados();
     inputDescripcion.value = "";
     inputMascota.value = "";
     inputCampeon.value = "";
@@ -621,7 +622,7 @@ document.addEventListener("DOMContentLoaded", () => {
     errorAnio.style.display = "none";
     errorPaises.style.display = "none";
     errorSedes.style.display = "none";
-
+    errorEstadios.style.display = "none";
     errorDescripcion.style.display = "none";
     errorMascota.style.display = "none";
     errorCampeon.style.display = "none";
@@ -1004,7 +1005,20 @@ document.addEventListener("DOMContentLoaded", () => {
             inputAnio.value,
             paisesSeleccionadosArray,
             sedesSeleccionadasArray,
+            estadiosSeleccionadosArray,
             inputDescripcion.value,
+            inputMascota.value ? inputMascota.value : "No aplica",
+            inputCantante.value ? inputCantante.value : "No aplica",
+            inputCampeon.value,
+            inputSubcampeon.value,
+            inputMarcadorCampeon.value,
+            inputMarcadorSubcampeon.value,
+            inputTiempoExtra.value ? inputTiempoExtra.value : "No aplica",
+            inputPenalesCampeon.value ? inputPenalesCampeon.value : "No aplica",
+            inputPenalesSubcampeon.value
+              ? inputPenalesSubcampeon.value
+              : "No aplica",
+            inputMuerteSubita.value ? inputMuerteSubita.value : "No aplica",
             imagenURL
           );
 
@@ -1020,17 +1034,46 @@ document.addEventListener("DOMContentLoaded", () => {
           // Reset formulario
           inputNombre.value = "";
           inputAnio.value = "";
-          inputDescripcion.value = "";
           paisesSeleccionadosArray = [];
           actualizarPaisesSeleccionados();
-          errorPaises.style.display = "none";
           sedesSeleccionadasArray = [];
           actualizarSedesSeleccionadas();
-          errorSedes.style.display = "none";
+          estadiosSeleccionadosArray = [];
+          actualizarEstadiosSeleccionados();
+          inputDescripcion.value = "";
+          inputMascota.value = "";
+          inputCampeon.value = "";
+          inputSubcampeon.value = "";
+          inputMarcadorCampeon.value = "";
+          inputMarcadorSubcampeon.value = "";
+          inputCantante.value = "";
+          inputTiempoExtra.value = "";
+          inputPenalesCampeon.value = "";
+          inputPenalesSubcampeon.value = "";
+          inputMuerteSubita.value = "";
           inputImagen.value = "";
           avatar.src = "";
           avatar.style.display = "none";
           botonImagen.textContent = "Cargar foto";
+
+          // Reset de los errores
+          errorNombre.style.display = "none";
+          errorAnio.style.display = "none";
+          errorPaises.style.display = "none";
+          errorSedes.style.display = "none";
+          errorEstadios.style.display = "none";
+          errorDescripcion.style.display = "none";
+          errorMascota.style.display = "none";
+          errorCampeon.style.display = "none";
+          errorSubcampeon.style.display = "none";
+          errorMarcadorCampeon.style.display = "none";
+          errorMarcadorSubcampeon.style.display = "none";
+          errorCantante.style.display = "none";
+          errorTiempoExtra.style.display = "none";
+          errorPenalesCampeon.style.display = "none";
+          errorPenalesSubcampeon.style.display = "none";
+          errorMuerteSubita.style.display = "none";
+          errorImagen.style.display = "none";
 
           // Ocultar btn cancelar
           btnCancelarPagina.style.display = "none";
@@ -1060,7 +1103,9 @@ document.addEventListener("DOMContentLoaded", () => {
           inputMarcadorSubcampeon.value,
           inputTiempoExtra.value ? inputTiempoExtra.value : "No aplica",
           inputPenalesCampeon.value ? inputPenalesCampeon.value : "No aplica",
-          inputPenalesSubcampeon.value ? inputPenalesSubcampeon.value : "No aplica",
+          inputPenalesSubcampeon.value
+            ? inputPenalesSubcampeon.value
+            : "No aplica",
           inputMuerteSubita.value ? inputMuerteSubita.value : "No aplica",
           imagenURL
         );
@@ -1077,17 +1122,46 @@ document.addEventListener("DOMContentLoaded", () => {
         // Reset formulario
         inputNombre.value = "";
         inputAnio.value = "";
-        inputDescripcion.value = "";
         paisesSeleccionadosArray = [];
         actualizarPaisesSeleccionados();
-        errorPaises.style.display = "none";
         sedesSeleccionadasArray = [];
         actualizarSedesSeleccionadas();
-        errorSedes.style.display = "none";
+        estadiosSeleccionadosArray = [];
+        actualizarEstadiosSeleccionados();
+        inputDescripcion.value = "";
+        inputMascota.value = "";
+        inputCampeon.value = "";
+        inputSubcampeon.value = "";
+        inputMarcadorCampeon.value = "";
+        inputMarcadorSubcampeon.value = "";
+        inputCantante.value = "";
+        inputTiempoExtra.value = "";
+        inputPenalesCampeon.value = "";
+        inputPenalesSubcampeon.value = "";
+        inputMuerteSubita.value = "";
         inputImagen.value = "";
         avatar.src = "";
         avatar.style.display = "none";
         botonImagen.textContent = "Cargar foto";
+
+        // Reset de los errores
+        errorNombre.style.display = "none";
+        errorAnio.style.display = "none";
+        errorPaises.style.display = "none";
+        errorSedes.style.display = "none";
+        errorEstadios.style.display = "none";
+        errorDescripcion.style.display = "none";
+        errorMascota.style.display = "none";
+        errorCampeon.style.display = "none";
+        errorSubcampeon.style.display = "none";
+        errorMarcadorCampeon.style.display = "none";
+        errorMarcadorSubcampeon.style.display = "none";
+        errorCantante.style.display = "none";
+        errorTiempoExtra.style.display = "none";
+        errorPenalesCampeon.style.display = "none";
+        errorPenalesSubcampeon.style.display = "none";
+        errorMuerteSubita.style.display = "none";
+        errorImagen.style.display = "none";
       }
     }
   });
@@ -1147,29 +1221,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <p><strong>Estadios:</strong></p>
         <div class="estadios-mundial">
-          ${estadios.map((e) => `<div class="estadio-mundial">${e}</div>`).join("")}
+          ${estadios
+            .map((e) => `<div class="estadio-mundial">${e}</div>`)
+            .join("")}
         </div>
 
         <p><strong>Descripción:</strong></p>
-        <p>${descripcion}</p>
+        <p class="descripcion-mundial">${descripcion}</p>
 
-        <p><strong>Mascota:</strong> ${mascota}</p>
+        <p><strong>Mascota:</strong> <span class="mascota-mundial">${mascota}</span></p>
 
-        <p><strong>Cantante:</strong> ${cantante}</p>
+        <p><strong>Cantante:</strong> <span class="cantante-mundial">${cantante}</span></p>
 
-        <p><strong>Campeón:</strong> ${campeon}</p>
 
-        <p><strong>Subcampeón:</strong> ${subcampeon}</p>
+        <p><strong>Campeón:</strong> <span class="campeon-mundial">${campeon}</span></p>
 
-        <p><strong>Marcador:</strong> ${campeon} ${marcadorCampeon} - ${marcadorSubcampeon} ${subcampeon}</p>
+        <p><strong>Subcampeón:</strong> <span class="subcampeon-mundial">${subcampeon}</span></p>
 
-        <p><strong>Tiempo Extra:</strong></p>
-        <p>${tiempoExtra}</p>
 
-        <p><strong>Penales:</strong> ${campeon} ${penalesCampeon} - ${penalesSubcampeon} ${subcampeon}</p>
+        <p><strong>Marcador:</strong> 
+          <span class="marcador-campeon">${marcadorCampeon}</span> - 
+          <span class="marcador-subcampeon">${marcadorSubcampeon}</span>
+        </p>
 
-        <p><strong>Muerte Subita:</strong></p>
-        <p>${muerteSubita}</p>
+        <p><strong>Tiempo Extra:</strong> <span class="tiempo-extra">${tiempoExtra}</span></p>
+
+
+        <p><strong>Penales:</strong> 
+          <span class="penales-campeon">${penalesCampeon}</span> - 
+          <span class="penales-subcampeon">${penalesSubcampeon}</span>
+        </p>
+
+        <p><strong>Muerte Subita:</strong> <span class="muerte-subita">${muerteSubita}</span></p>
       </div>
       <button class="btn-editar-mundial">
         <p>Editar</p>
@@ -1301,12 +1384,35 @@ document.addEventListener("DOMContentLoaded", () => {
       const paisesDOM = [...card.querySelectorAll(".pais-mundial")].map((el) =>
         el.textContent.trim()
       );
+
       const sedesDOM = [...card.querySelectorAll(".sede-mundial")].map((el) =>
         el.textContent.trim()
       );
+      const estadiosDOM = [...card.querySelectorAll(".estadio-mundial")].map(
+        (el) => el.textContent.trim()
+      );
+
       const descripcion =
-        card.querySelector(".texto-mundial > p:last-of-type")?.textContent ||
-        "";
+        card.querySelector(".descripcion-mundial")?.textContent || "";
+
+      const mascota = card.querySelector(".mascota-mundial")?.textContent || "";
+      const cantante =
+        card.querySelector(".cantante-mundial")?.textContent || "";
+      const campeon = card.querySelector(".campeon-mundial")?.textContent || "";
+      const subcampeon =
+        card.querySelector(".subcampeon-mundial")?.textContent || "";
+      const marcadorCampeon =
+        card.querySelector(".marcador-campeon")?.textContent || "";
+      const marcadorSubcampeon =
+        card.querySelector(".marcador-subcampeon")?.textContent || "";
+      const tiempoExtra =
+        card.querySelector(".tiempo-extra")?.textContent || "";
+      const penalesCampeon =
+        card.querySelector(".penales-campeon")?.textContent || "";
+      const penalesSubcampeon =
+        card.querySelector(".penales-subcampeon")?.textContent || "";
+      const muerteSubita =
+        card.querySelector(".muerte-subita")?.textContent || "";
       const imagen = card.querySelector("img")?.getAttribute("src") || "";
       imagenSeleccionada = imagen;
       avatar.style.display = "block";
@@ -1318,7 +1424,23 @@ document.addEventListener("DOMContentLoaded", () => {
       actualizarPaisesSeleccionados();
       sedesSeleccionadasArray = sedesDOM;
       actualizarSedesSeleccionadas();
+      estadiosSeleccionadosArray = estadiosDOM;
+      actualizarEstadiosSeleccionados();
       inputDescripcion.value = descripcion;
+      inputMascota.value = mascota !== "No aplica" ? mascota : "";
+      inputCantante.value = cantante !== "No aplica" ? cantante : "";
+      inputCampeon.value = campeon;
+      inputSubcampeon.value = subcampeon;
+      inputMarcadorCampeon.value = marcadorCampeon;
+      inputMarcadorSubcampeon.value = marcadorSubcampeon;
+      inputTiempoExtra.value = tiempoExtra !== "No aplica" ? tiempoExtra : "";
+      inputPenalesCampeon.value =
+        penalesCampeon !== "No aplica" ? penalesCampeon : "";
+      inputPenalesSubcampeon.value =
+        penalesSubcampeon !== "No aplica" ? penalesSubcampeon : "";
+      inputMuerteSubita.value =
+        muerteSubita !== "No aplica" ? muerteSubita : "";
+
       avatar.src = imagen;
 
       // Reset de los errores
