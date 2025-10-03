@@ -148,17 +148,17 @@ form {
   color: var(--texto);
 }
 
-.campo > input::placeholder {
+input::placeholder, textarea::placeholder {
   color: var(--placeholder);
 }
 
-.contenedor-paises, .contenedor-sedes {
+/* Input de busqueda */
+.contenedor-paises, .contenedor-sedes, .contenedor-estadios, .contenedor-campeon, .contenedor-subcampeon {
   position: relative;
   width: 100%;
 }
 
-/* Input de busqueda */
-#paises, #sedes {
+#paises, #sedes, #estadios, #campeon, #subcampeon {
   height: 3.8rem;
   width: 100%;
   padding: 0.5rem 0.8rem;
@@ -169,12 +169,11 @@ form {
   color: var(--texto);
 }
 
-.lista-paises, .lista-sedes {
+.lista-paises, .lista-sedes, .lista-estadios, .lista-campeon, .lista-subcampeon {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  border: 1px solid var(--contorno-input);
   background-color: var(--fondo-input);
   color: var(--texto);
   max-height: 150px;
@@ -184,21 +183,21 @@ form {
   margin-top: 2px;
 }
 
-.item-pais, .item-sede {
+.item-pais, .item-sede, .item-estadio, .item-campeon, .item-subcampeon {
   padding: 8px 10px;
   cursor: pointer;
   font-size: 1.4rem;
 }
 
 
-.paises-seleccionadas, .sedes-seleccionadas {
+.paises-seleccionadas, .sedes-seleccionadas, .estadios-seleccionadas, .campeon-seleccionado, .subcampeon-seleccionado {
   margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.pais-chip, .sede-chip {
+.pais-chip, .sede-chip, .estadio-chip, .campeon-chip, .subcampeon-chip {
   background-color: var(--fondo-input);
   color: var(--texto);
   font-size: 1.4rem;
@@ -491,6 +490,23 @@ textarea:focus {
 }
 
 .sede-mundial {
+    color: var(--texto);
+    background-color: var(--fondo-input);
+    border: 1px solid var(--contorno-input);
+    font-size: 1.6rem;
+    padding: 0.5rem 1rem;
+    border-radius: 13px;
+}
+
+.estadios-mundial {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem; 
+    margin: 1rem 0;
+}
+
+.estadio-mundial {
     color: var(--texto);
     background-color: var(--fondo-input);
     border: 1px solid var(--contorno-input);

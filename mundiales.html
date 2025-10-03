@@ -82,184 +82,9 @@
               </div>
               <div class="campo">
                 <label for="anio">Año:</label>
-                <select name="anio" id="anio">
-                  <option value="" disabled selected>Selecciona un año</option>
-                  <option value="1930">1930</option>
-                  <option value="1934">1934</option>
-                  <option value="1938">1938</option>
-                  <option value="1950">1950</option>
-                  <option value="1954">1954</option>
-                  <option value="1958">1958</option>
-                  <option value="1962">1962</option>
-                  <option value="1966">1966</option>
-                  <option value="1970">1970</option>
-                  <option value="1974">1974</option>
-                  <option value="1978">1978</option>
-                  <option value="1982">1982</option>
-                  <option value="1986">1986</option>
-                  <option value="1990">1990</option>
-                  <option value="1994">1994</option>
-                  <option value="1998">1998</option>
-                  <option value="2002">2002</option>
-                  <option value="2006">2006</option>
-                  <option value="2010">2010</option>
-                  <option value="2014">2014</option>
-                  <option value="2018">2018</option>
-                  <option value="2022">2022</option>
-                  <option value="2026">2026</option>
-                </select>
+                <input name="anio" id="anio" type="number" placeholder="2026" />
                 <p class="error" id="error-anio">Debe llenar este campo</p>
               </div>
-              <!-- <div class="campo">
-                <p for="pais" id="pPais">Países:</p>
-                <div class="opciones-paises">
-                  <input
-                    type="checkbox"
-                    id="uruguay"
-                    name="pais[]"
-                    value="Uruguay"
-                  />
-                  <label for="uruguay">Uruguay</label>
-
-                  <input
-                    type="checkbox"
-                    id="italia"
-                    name="pais[]"
-                    value="Italia"
-                  />
-                  <label for="italia">Italia</label>
-
-                  <input
-                    type="checkbox"
-                    id="francia"
-                    name="pais[]"
-                    value="Francia"
-                  />
-                  <label for="francia">Francia</label>
-
-                  <input
-                    type="checkbox"
-                    id="suiza"
-                    name="pais[]"
-                    value="Suiza"
-                  />
-                  <label for="suiza">Suiza</label>
-
-                  <input
-                    type="checkbox"
-                    id="brasil"
-                    name="pais[]"
-                    value="Brasil"
-                  />
-                  <label for="brasil">Brasil</label>
-
-                  <input
-                    type="checkbox"
-                    id="suecia"
-                    name="pais[]"
-                    value="Suecia"
-                  />
-                  <label for="suecia">Suecia</label>
-
-                  <input
-                    type="checkbox"
-                    id="chile"
-                    name="pais[]"
-                    value="Chile"
-                  />
-                  <label for="chile">Chile</label>
-
-                  <input
-                    type="checkbox"
-                    id="inglaterra"
-                    name="pais[]"
-                    value="Inglaterra"
-                  />
-                  <label for="inglaterra">Inglaterra</label>
-
-                  <input
-                    type="checkbox"
-                    id="alemania"
-                    name="pais[]"
-                    value="Alemania"
-                  />
-                  <label for="alemania">Alemania</label>
-
-                  <input
-                    type="checkbox"
-                    id="mexico"
-                    name="pais[]"
-                    value="México"
-                  />
-                  <label for="mexico">México</label>
-
-                  <input
-                    type="checkbox"
-                    id="argentina"
-                    name="pais[]"
-                    value="Argentina"
-                  />
-                  <label for="argentina">Argentina</label>
-
-                  <input
-                    type="checkbox"
-                    id="espana"
-                    name="pais[]"
-                    value="España"
-                  />
-                  <label for="espana">España</label>
-
-                  <input
-                    type="checkbox"
-                    id="corea"
-                    name="pais[]"
-                    value="Corea del Sur"
-                  />
-                  <label for="corea">Corea del Sur</label>
-
-                  <input
-                    type="checkbox"
-                    id="japon"
-                    name="pais[]"
-                    value="Japón"
-                  />
-                  <label for="japon">Japón</label>
-
-                  <input
-                    type="checkbox"
-                    id="sudafrica"
-                    name="pais[]"
-                    value="Sudáfrica"
-                  />
-                  <label for="sudafrica">Sudáfrica</label>
-
-                  <input
-                    type="checkbox"
-                    id="rusia"
-                    name="pais[]"
-                    value="Rusia"
-                  />
-                  <label for="rusia">Rusia</label>
-
-                  <input
-                    type="checkbox"
-                    id="canada"
-                    name="pais[]"
-                    value="Canadá"
-                  />
-                  <label for="canada">Canadá</label>
-
-                  <input
-                    type="checkbox"
-                    id="usa"
-                    name="pais[]"
-                    value="Estados Unidos"
-                  />
-                  <label for="usa">Estados Unidos</label>
-                </div>
-
-                <p class="error" id="error-pais">Debe llenar este campo</p>
-              </div> -->
               <div class="campo">
                 <label for="pais">País:</label>
                 <div class="contenedor-paises">
@@ -270,7 +95,10 @@
                   />
                   <div class="lista-paises" id="lista-paises"></div>
                 </div>
-                <div class="paises-seleccionadas" id="paises-seleccionadas"></div>
+                <div
+                  class="paises-seleccionadas"
+                  id="paises-seleccionadas"
+                ></div>
                 <p class="error" id="error-paises" style="display: none">
                   Debe seleccionar al menos un país
                 </p>
@@ -291,9 +119,142 @@
                 </p>
               </div>
               <div class="campo">
+                <label for="estadios">Estadios:</label>
+                <div class="contenedor-estadios">
+                  <input
+                    type="text"
+                    id="estadios"
+                    placeholder="Escribe para buscar estadios"
+                  />
+                  <div class="lista-estadios" id="lista-estadios"></div>
+                </div>
+                <div
+                  class="estadios-seleccionadas"
+                  id="estadios-seleccionadas"
+                ></div>
+                <p class="error" id="error-estadios" style="display: none">
+                  Debe seleccionar al menos un estadio
+                </p>
+              </div>
+              <div class="campo">
                 <label for="descripcion">Descripción:</label>
                 <textarea name="descripcion" id="descripcion"></textarea>
                 <p class="error" id="error-descripcion">
+                  Debe llenar este campo
+                </p>
+              </div>
+              <div class="campo">
+                <label for="mascota">Mascota:</label>
+                <input
+                  name="mascota"
+                  id="mascota"
+                  type="text"
+                  placeholder="Ato"
+                />
+                <p class="error" id="error-mascota">Debe llenar este campo</p>
+              </div>
+              <div class="campo">
+                <label for="cantante">Cantante:</label>
+                <input
+                  name="cantante"
+                  id="cantante"
+                  type="text"
+                  placeholder="Shakira"
+                />
+                <p class="error" id="error-cantante">Debe llenar este campo</p>
+              </div>
+              <div class="campo">
+                <label for="campeon">Campeón:</label>
+                <div class="contenedor-campeon">
+                  <input
+                    type="text"
+                    id="campeon"
+                    placeholder="Escribe para buscar país campeón"
+                  />
+                  <div class="lista-campeon" id="lista-campeon"></div>
+                </div>
+                <p class="error" id="error-campeon" style="display: none">
+                  Debe seleccionar un campeón
+                </p>
+              </div>
+
+              <div class="campo">
+                <label for="subcampeon">Subcampeón:</label>
+                <div class="contenedor-subcampeon">
+                  <input
+                    type="text"
+                    id="subcampeon"
+                    placeholder="Escribe para buscar país subcampeón"
+                  />
+                  <div class="lista-subcampeon" id="lista-subcampeon"></div>
+                </div>
+                <p class="error" id="error-subcampeon" style="display: none">
+                  Debe seleccionar un subcampeón
+                </p>
+              </div>
+              <div class="campo">
+                <label for="marcador-campeon">Marcador Campeón:</label>
+                <input
+                  name="marcador-campeon"
+                  id="marcador-campeon"
+                  type="number"
+                  placeholder="2"
+                />
+                <p class="error" id="error-marcador-campeon">
+                  Debe llenar este campo
+                </p>
+              </div>
+              <div class="campo">
+                <label for="marcador-subcampeon">Marcador Subcampeón:</label>
+                <input
+                  name="marcador-subcampeon"
+                  id="marcador-subcampeon"
+                  type="number"
+                  placeholder="1"
+                />
+                <p class="error" id="error-marcador-subcampeon">
+                  Debe llenar este campo
+                </p>
+              </div>
+              <div class="campo">
+                <label for="tiempo-extra">Tiempo extra:</label>
+                <textarea name="tiempo-extra" id="tiempo-extra"></textarea>
+                <p class="error" id="error-tiempo-extra">
+                  Debe llenar este campo
+                </p>
+              </div>
+              <div class="campo">
+                <label for="penales-campeon">Penales Campeón:</label>
+                <input
+                  name="penales-campeon"
+                  id="penales-campeon"
+                  type="number"
+                  placeholder="3"
+                />
+                <p class="error" id="error-penales-campeon">
+                  Debe llenar este campo
+                </p>
+              </div>
+              <div class="campo">
+                <label for="penales-subcampeon">Penales Subcampeón:</label>
+                <input
+                  name="penales-subcampeon"
+                  id="penales-subcampeon"
+                  type="number"
+                  placeholder="2"
+                />
+                <p class="error" id="error-penales-subcampeon">
+                  Debe llenar este campo
+                </p>
+              </div>
+              <div class="campo">
+                <label for="muerte-subita">Muerte súbita:</label>
+                <textarea
+                  name="muerte-subita"
+                  id="muerte-subita"
+                  placeholder="Francia ganó con gol de oro en 1998"
+                ></textarea>
+                <p class="error" id="error-muerte-subita">
                   Debe llenar este campo
                 </p>
               </div>
@@ -315,10 +276,10 @@
                 </div>
               </div>
               <!-- <p class="error-cuenta">La cuenta que intenta ingresar no existe</p>  -->
-              
+
               <div class="contenedor-botones">
                 <button class="btn-cancelar-pagina">Cancelar</button>
-  
+
                 <button class="btn-crear-pagina" type="submit">
                   Crear Página
                 </button>
