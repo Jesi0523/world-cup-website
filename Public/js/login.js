@@ -1,4 +1,5 @@
 // <--------- VARIABLES --------->
+
 const inputCorreo = document.getElementById("correo");
 const errorCorreo = document.querySelector("#error-correo");
 
@@ -14,65 +15,65 @@ const botonLogin = document.querySelector(".btn-login");
 
 // <------ Ojos contrasenas ------>
 verCotrasena.addEventListener("click", (e) => {
-  e.preventDefault();
-  inputContrasena.type = "password";
-  verCotrasena.style.display = "none";
-  ocultarCotrasena.style.display = "flex";
+    e.preventDefault();
+    inputContrasena.type = "password";
+    verCotrasena.style.display = "none";
+    ocultarCotrasena.style.display = "flex";
 });
 
 ocultarCotrasena.addEventListener("click", (e) => {
-  e.preventDefault();
-  inputContrasena.type = "text";
-  ocultarCotrasena.style.display = "none";
-  verCotrasena.style.display = "flex";
+    e.preventDefault();
+    inputContrasena.type = "text";
+    ocultarCotrasena.style.display = "none";
+    verCotrasena.style.display = "flex";
 });
 
 // <--------- LOGIN --------->
 botonLogin.addEventListener("click", (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  let errores = false;
-  let errorScroll = false;
+    let errores = false;
+    let errorScroll = false;
 
-  // CORREO
-  if (inputCorreo.value.trim() === "") {
-    errorCorreo.style.display = "block";
-    errores = true;
-  } else {
-    errorCorreo.style.display = "none";
-  }
-
-  if (errores === true && errorScroll === false) {
-    inputCorreo.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
-
-  // CONTRASENA
-  if (inputContrasena.value.trim() === "") {
-    errorContrasena.style.display = "block";
-    errores = true;
-  } else {
-    errorContrasena.style.display = "none";
-  }
-
-  if (errores === true && errorScroll === false) {
-    inputContrasena.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
-
-  if (errores === false) {
-    const valorCorreo = inputCorreo.value.trim().toLowerCase();
-    const valorContrasena = inputContrasena.value.trim().toLowerCase();
-
-    if (valorCorreo === "admin" && valorContrasena === "admin") {
-      sessionStorage.setItem("rol", "admin");
-      window.location.href = "/index.html";
-    } else if (valorCorreo === "usuario" && valorContrasena === "usuario") {
-      sessionStorage.setItem("rol", "usuario");
-      window.location.href = "/index.html";
+    // CORREO
+    if (inputCorreo.value.trim() === "") {
+        errorCorreo.style.display = "block";
+        errores = true;
     } else {
-      sessionStorage.setItem("rol", "invitado");
-      errorCuenta.style.display = "block";
+        errorCorreo.style.display = "none";
     }
-  }
+
+    if (errores === true && errorScroll === false) {
+        inputCorreo.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
+
+    // CONTRASENA
+    if (inputContrasena.value.trim() === "") {
+        errorContrasena.style.display = "block";
+        errores = true;
+    } else {
+        errorContrasena.style.display = "none";
+    }
+
+    if (errores === true && errorScroll === false) {
+        inputContrasena.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
+
+    if (errores === false) {
+        const valorCorreo = inputCorreo.value.trim().toLowerCase();
+        const valorContrasena = inputContrasena.value.trim().toLowerCase();
+
+        if (valorCorreo === "admin" && valorContrasena === "admin") {
+            sessionStorage.setItem("rol", "admin");
+            window.location.href = `${BASE_URL}/`;
+        } else if (valorCorreo === "usuario" && valorContrasena === "usuario") {
+            sessionStorage.setItem("rol", "usuario");
+            window.location.href = `${BASE_URL}/`;
+        } else {
+            sessionStorage.setItem("rol", "invitado");
+            errorCuenta.style.display = "block";
+        }
+    }
 });

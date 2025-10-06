@@ -1,14 +1,11 @@
 <?php
 
-require 'app/core/Database.php';
-require 'app/core/config.php';
-
-use Core\Database;
+$config = require './app/core/config.php';
+require './app/core/Database.php';
 
 $apiKey = '44180c80b8c210b00a8cbc01b647ad51'; 
 
-$config = require './app/core/config.php';
-$db = new Database($config['db']['connection1']);
+$db = new app\core\Database($config['db']['connection1']);
 
 
 function llenarPaisesDesdeApi($db, $apiKey) {

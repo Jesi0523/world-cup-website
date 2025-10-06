@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>World Cup | Admin Solicitudes</title>
     <!-- Logo -->
-    <link rel="icon" href="./img/png/trofeo.png" />
+    <link rel="icon" href="/world-cup-website/Public/img/png/trofeo.png" />
 
     <!-- Preload -->
-    <link rel="preload" href="/css/normalize.css" as="style" />
-    <link rel="stylesheet" href="/css/normalize.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/normalize.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/normalize.css" />
 
     <!-- Fuente de letra -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,14 +20,14 @@
     />
 
     <!-- Estilos -->
-    <link rel="preload" href="/css/header.css" as="style" />
-    <link rel="stylesheet" href="/css/header.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/header.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/header.css" />
 
-    <link rel="preload" href="/css/footer.css" as="style" />
-    <link rel="stylesheet" href="/css/footer.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/footer.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/footer.css" />
 
-    <link rel="preload" href="/css/solicitudes.css" as="style" />
-    <link rel="stylesheet" href="/css/solicitudes.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/solicitudes.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/solicitudes.css" />
   </head>
   <body>
     <div class="contenedor">
@@ -56,14 +56,14 @@
           </p>
           <ul class="breadcrumb">
             <li>
-              <a href="/index.html">Inicio</a>
+              <a href="/world-cup-website//">Inicio</a>
             </li>
             <li>
               <!-- Es el simboolo de > -->
               <p>></p>
             </li>
             <li>
-              <a id="actual-breadcrumb" href="/solicitudes.html">Solicitudes</a>
+              <a id="actual-breadcrumb" href="/world-cup-website/solicitudes">Solicitudes</a>
             </li>
           </ul>
           <h2>Lista de publicaciones</h2>
@@ -85,7 +85,7 @@
                   <p>Fecha de la publicación</p>
                   <div class="datos-usuario">
                     <div class="foto-usuario">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario">user1</span>
                   </div>
@@ -209,8 +209,8 @@
       <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
     </footer>
 
-    <script src="/js/navegacion.js"></script>
-    <script src="/js/sidebar.js"></script>
-    <script src="/js/solicitudes.js"></script>
+    <script src="/world-cup-website/Public/js/navegacion.js"></script>
+    <script src="/world-cup-website/Public/js/sidebar.js"></script>
+    <script src="/world-cup-website/Public/js/solicitudes.js"></script>
   </body>
 </html>

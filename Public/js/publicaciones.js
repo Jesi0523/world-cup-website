@@ -1,55 +1,76 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Variables
-  const botonesCategorias = document.querySelectorAll(".secciones button");
-  const contenedorFiltros = document.querySelector(".filtros");
+    const BASE_URL = "/world-cup-website";
+    const BASE_PUBLIC_IMG_URL = `${BASE_URL}/Public/img`;
+    // Variables
+    const botonesCategorias = document.querySelectorAll(".secciones button");
+    const contenedorFiltros = document.querySelector(".filtros");
 
-  const contenedorPublicaciones = document.querySelector("#publicaciones");
-  const btnAnterior = document.querySelector(".btn-publicaciones-anterior");
-  const btnSiguiente = document.querySelector(".btn-publicaciones-siguiente");
-  const textoPaginacion = document.querySelector(".paginacion > span");
+    const contenedorPublicaciones = document.querySelector("#publicaciones");
+    const btnAnterior = document.querySelector(".btn-publicaciones-anterior");
+    const btnSiguiente = document.querySelector(".btn-publicaciones-siguiente");
+    const textoPaginacion = document.querySelector(".paginacion > span");
 
-  // Numero de publicaciones que quiero que se muestren
-  const postsPublicaciones = 15;
-  const maxPorPagina = 6; // Máximo de publicaciones por página
-  let paginaActual = 1;
+    // Numero de publicaciones que quiero que se muestren
+    const postsPublicaciones = 15;
+    const maxPorPagina = 6; // Máximo de publicaciones por página
+    let paginaActual = 1;
 
-  let publicacionId = 1; // Contador global para IDs COMO PRUEBA
+    let publicacionId = 1; // Contador global para IDs COMO PRUEBA
 
-  // Funcion de seleccion de categorias
-  botonesCategorias.forEach((boton) => {
-    boton.addEventListener("click", (e) => {
-      e.preventDefault();
-      const seleccionados = document.querySelectorAll(".secciones button.actualCategoria");
+    // Funcion de seleccion de categorias
+    botonesCategorias.forEach((boton) => {
+        boton.addEventListener("click", (e) => {
+            e.preventDefault();
+            const seleccionados = document.querySelectorAll(
+                ".secciones button.actualCategoria"
+            );
 
-      if (boton.classList.contains("actualCategoria") && seleccionados.length === 1) {
-        return; // No hace nada
-      }
+            if (
+                boton.classList.contains("actualCategoria") &&
+                seleccionados.length === 1
+            ) {
+                return; // No hace nada
+            }
 
-      boton.classList.toggle("actualCategoria");
+            boton.classList.toggle("actualCategoria");
+        });
     });
-  });
 
-  // Funcion para crear cada publicacion
-  function crearPublicacion(i, titulo, usuario, fecha, categorias, comentarios, likes, vistas) {
-    return `
+    // Funcion para crear cada publicacion
+    function crearPublicacion(
+        i,
+        titulo,
+        usuario,
+        fecha,
+        categorias,
+        comentarios,
+        likes,
+        vistas
+    ) {
+        return `
       <div class="publicacion">
                 <p class="id-publicacion">${i}</p>
-                <img src="/img/png/fondo-horizontal-copa.png" alt="imagen-publicacion-2026">
+                <img src="${BASE_PUBLIC_IMG_URL}/png/fondo-horizontal-copa.png" alt="imagen-publicacion-2026">
                 <div class="texto-publicacion">
                   <h1>${titulo}</h1>
                   <div class="info">
                     <div class="datos-usuario">
                       <div class="foto-usuario">
-                          <img src="./img/png/invitado.png" alt="foto-usuario" />
+                          <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
                       </div>
                       <span class="usuario">${usuario}</span>
                     </div>
                     <p>${fecha}</p>
                   </div>
-                  <p><strong>Categorías: </strong>${categorias.map(categoria => `<span class="categoria">${categoria}</span>`).join(", ")}</p>
+                  <p><strong>Categorías: </strong>${categorias
+                      .map(
+                          (categoria) =>
+                              `<span class="categoria">${categoria}</span>`
+                      )
+                      .join(", ")}</p>
                 </div>
                 <div class="publicacion-botones">
-                  <a class="btn-ver-publicacion" href="./publicacion.html">
+                  <a class="btn-ver-publicacion" href="${BASE_URL}/publicacion">
                     <p>Ver</p>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -142,110 +163,112 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
               </div>
     `;
-  }
+    }
 
-  // Genera todas las publicaciones y los guarda en un array
-  const publicacionesArray = [];
-  for (let i = 0; i < postsPublicaciones; i++) {
-    publicacionesArray.push(
-      crearPublicacion(
-        publicacionId++,
-        "Mundial 2026",
-        "Usuario2",
-        "20/08/2025",
-        ["Jugadas", "Incidentes"],
-        "28",
-        "100",
-        "800"
-      )
-    );
-  }
+    // Genera todas las publicaciones y los guarda en un array
+    const publicacionesArray = [];
+    for (let i = 0; i < postsPublicaciones; i++) {
+        publicacionesArray.push(
+            crearPublicacion(
+                publicacionId++,
+                "Mundial 2026",
+                "Usuario2",
+                "20/08/2025",
+                ["Jugadas", "Incidentes"],
+                "28",
+                "100",
+                "800"
+            )
+        );
+    }
 
-  function acomodoPublicaciones() {
-    // Logica para el acomodo de las tarjetas de las publicaciones
-    const totalPublicaciones =
-      contenedorPublicaciones.querySelectorAll(".publicacion");
-    const maxPorFila = 3; // máximo de publicaciones por fila
+    function acomodoPublicaciones() {
+        // Logica para el acomodo de las tarjetas de las publicaciones
+        const totalPublicaciones =
+            contenedorPublicaciones.querySelectorAll(".publicacion");
+        const maxPorFila = 3; // máximo de publicaciones por fila
 
-    totalPublicaciones.forEach((item, i) => {
-      // Posicion dentro de la fila (1, 2 o 3)
-      const posicionEnFila = (i % maxPorFila) + 1;
+        totalPublicaciones.forEach((item, i) => {
+            // Posicion dentro de la fila (1, 2 o 3)
+            const posicionEnFila = (i % maxPorFila) + 1;
 
-      // Numero de fila en la que esta esta publicacion
-      const filaActual = Math.floor(i / maxPorFila);
+            // Numero de fila en la que esta esta publicacion
+            const filaActual = Math.floor(i / maxPorFila);
 
-      // Calcula cuantas tarjetas hay en esta fila
-      const inicioFila = filaActual * maxPorFila;
-      const finFila = Math.min(
-        inicioFila + maxPorFila,
-        totalPublicaciones.length
-      );
-      const totalEnFila = finFila - inicioFila;
+            // Calcula cuantas tarjetas hay en esta fila
+            const inicioFila = filaActual * maxPorFila;
+            const finFila = Math.min(
+                inicioFila + maxPorFila,
+                totalPublicaciones.length
+            );
+            const totalEnFila = finFila - inicioFila;
 
-      // Reset columna
-      item.style.gridColumn = "span 2";
+            // Reset columna
+            item.style.gridColumn = "span 2";
 
-      // Solo 1 publicacion en la fila → centrada (columan 3 y 4)
-      if (totalEnFila === 1) {
-        item.style.gridColumn = "3 / span 2";
-      }
-      // 2 publicaciones en la fila → una en columnas 2 y 3, otra en columnas 4 y 5
-      if (totalEnFila === 2) {
-        if (posicionEnFila === 1) {
-          item.style.gridColumn = "2 / span 2";
-        }
-        if (posicionEnFila === 2) {
-          item.style.gridColumn = "4 / span 2";
-        }
-      }
+            // Solo 1 publicacion en la fila → centrada (columan 3 y 4)
+            if (totalEnFila === 1) {
+                item.style.gridColumn = "3 / span 2";
+            }
+            // 2 publicaciones en la fila → una en columnas 2 y 3, otra en columnas 4 y 5
+            if (totalEnFila === 2) {
+                if (posicionEnFila === 1) {
+                    item.style.gridColumn = "2 / span 2";
+                }
+                if (posicionEnFila === 2) {
+                    item.style.gridColumn = "4 / span 2";
+                }
+            }
 
-      // si son 3, se quedan normales (span 2 cada uno → 1-2, 3-4, 5-6)
-    });
-  }
-
-  // Funcion para renderizar una pagina
-  function renderPagina(pagina) {
-    const inicio = (pagina - 1) * maxPorPagina;
-    const fin = inicio + maxPorPagina;
-    const mostrar = publicacionesArray.slice(inicio, fin);
-
-    // Se agregan al contenedor de las publicaciones
-    contenedorPublicaciones.innerHTML = mostrar.join("");
-
-    let totalPaginas = Math.ceil(publicacionesArray.length / maxPorPagina);
-    textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
-
-    acomodoPublicaciones();
-  }
-
-  // Eventos de los botones de paginacion
-  if (btnAnterior) {
-    btnAnterior.addEventListener("click", () => {
-      if (paginaActual > 1) {
-        paginaActual--;
-        renderPagina(paginaActual);
-        contenedorFiltros.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
+            // si son 3, se quedan normales (span 2 cada uno → 1-2, 3-4, 5-6)
         });
-      }
-    });
-  }
+    }
 
-  if (btnSiguiente) {
-    btnSiguiente.addEventListener("click", () => {
-      const totalPaginas = Math.ceil(publicacionesArray.length / maxPorPagina);
-      if (paginaActual < totalPaginas) {
-        paginaActual++;
-        renderPagina(paginaActual);
-        contenedorFiltros.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
+    // Funcion para renderizar una pagina
+    function renderPagina(pagina) {
+        const inicio = (pagina - 1) * maxPorPagina;
+        const fin = inicio + maxPorPagina;
+        const mostrar = publicacionesArray.slice(inicio, fin);
+
+        // Se agregan al contenedor de las publicaciones
+        contenedorPublicaciones.innerHTML = mostrar.join("");
+
+        let totalPaginas = Math.ceil(publicacionesArray.length / maxPorPagina);
+        textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
+
+        acomodoPublicaciones();
+    }
+
+    // Eventos de los botones de paginacion
+    if (btnAnterior) {
+        btnAnterior.addEventListener("click", () => {
+            if (paginaActual > 1) {
+                paginaActual--;
+                renderPagina(paginaActual);
+                contenedorFiltros.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            }
         });
-      }
-    });
-  }
+    }
 
-  // Render inicial
-  renderPagina(paginaActual);
+    if (btnSiguiente) {
+        btnSiguiente.addEventListener("click", () => {
+            const totalPaginas = Math.ceil(
+                publicacionesArray.length / maxPorPagina
+            );
+            if (paginaActual < totalPaginas) {
+                paginaActual++;
+                renderPagina(paginaActual);
+                contenedorFiltros.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            }
+        });
+    }
+
+    // Render inicial
+    renderPagina(paginaActual);
 });

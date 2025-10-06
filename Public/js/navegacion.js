@@ -1,17 +1,18 @@
 // Variables
 const header = document.querySelector(".header");
 const sidebar = document.querySelector(".sidebar");
+const BASE_URL = "/world-cup-website";
+const BASE_PUBLIC_IMG_URL = `${BASE_URL}/Public/img`;
 
 // Obtiene el rol de sessionStorage
 const rol = sessionStorage.getItem("rol"); // "admin", "usuario" o "invitado"
 
-
 // Funcion para renderizar la navegacion segun el rol
 function renderizarNavegacion() {
-  if (!header || !sidebar) return;
+    if (!header || !sidebar) return;
 
-  if (rol === "admin") {
-    header.innerHTML = `
+    if (rol === "admin") {
+        header.innerHTML = `
     <button class="menu-hamburguesa" id="btn-menu">
           <svg
             class="header__boton--sidebar"
@@ -31,8 +32,8 @@ function renderizarNavegacion() {
           </svg>
         </button>
 
-        <a href="/index.html" class="logo">
-          <img src="./img/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
+        <a href="${BASE_URL}/" class="logo">
+          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
         </a>
 
         <button class="busqueda-cel" id="busquedaCel">
@@ -56,49 +57,49 @@ function renderizarNavegacion() {
         <nav class="navegacion-desktop">
           <ul class="navegacion__lista">
             <li class="navegacion__lista--opcion">
-              <a class="opcion_inicio" href="/index.html">Inicio</a>
+              <a class="opcion_inicio" href="${BASE_URL}/">Inicio</a>
             </li>
             <li class="navegacion__lista--opcion">
-              <a class="opcion_busqueda" href="/busqueda.html">Búsqueda</a>
+              <a class="opcion_busqueda" href="${BASE_URL}/busqueda">Búsqueda</a>
             </li>
             <li class="navegacion__lista--opcion">
               <a
                 class="opcion_crear"
-                href="/crear.html"
+                href="${BASE_URL}/crear"
                 >Crear Publicación</a
               >
             </li>
             <li class="navegacion__lista--opcion">
               <a
                 class="opcion_mundiales"
-                href="/mundiales.html"
+                href="${BASE_URL}/mundiales"
                 >Mundiales</a
               >
             </li>
             <li class="navegacion__lista--opcion">
               <a
                 class="opcion_solicitudes"
-                href="/solicitudes.html"
+                href="${BASE_URL}/solicitudes"
                 >Solicitudes</a
               >
             </li>
             <li class="navegacion__lista--opcion">
               <a
                 class="opcion_categorias"
-                href="/categorias.html"
+                href="${BASE_URL}/categorias"
                 >Categorías</a
               >
             </li>
             <li class="navegacion__lista--opcion">
-              <a href="./perfil.html" class="opcion_perfil actual-perfil">
-                <img src="/img/png/invitado.png" alt="foto-usuario" />
+              <a href="${BASE_URL}/perfil" class="opcion_perfil actual-perfil">
+                <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
               </a>
             </li>
           </ul>
         </nav>
     `;
 
-    sidebar.innerHTML = `
+        sidebar.innerHTML = `
       <button class="cerrar-sidebar" id="cerrarSidebarInvitado">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -116,7 +117,7 @@ function renderizarNavegacion() {
           </svg>
         </button>
         <div class="sidebar__logo">
-          <img src="/img/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
+          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
         </div>
         <nav class="navegacion">
           <ul class="navegacion__lista">
@@ -156,7 +157,7 @@ function renderizarNavegacion() {
                 <path d="M9 14l6 0" />
               </svg>
 
-              <a href="/crear.html" class="opcion_login">CREAR PUBLICACIÓN</a>
+              <a href="${BASE_URL}/crear" class="opcion_login">CREAR PUBLICACIÓN</a>
             </li>
             <li class="navegacion__lista--opcion">
               <svg 
@@ -172,7 +173,7 @@ function renderizarNavegacion() {
                 <path d="M17 5a12 12 0 0 1 0 14" />
               </svg>
 
-              <a href="/mundiales.html" class="opcion_mundiales">MUNDIALES</a>
+              <a href="${BASE_URL}/mundiales" class="opcion_mundiales">MUNDIALES</a>
             </li>
             <li class="navegacion__lista--opcion">
               <svg 
@@ -188,7 +189,7 @@ function renderizarNavegacion() {
                 <path d="M19 6v2l1 1" />
               </svg>
 
-              <a href="/solicitudes.html" class="opcion_solicitudes">SOLICITUDES</a>
+              <a href="${BASE_URL}/solicitudes" class="opcion_solicitudes">SOLICITUDES</a>
             </li>
             <li class="navegacion__lista--opcion">
               <svg 
@@ -202,7 +203,7 @@ function renderizarNavegacion() {
                 <rect x="13" y="13" width="8" height="8" rx="1" />
               </svg>
 
-              <a href="/categorias.html" class="opcion_categorias">CATEGORÍAS</a>
+              <a href="${BASE_URL}/categorias" class="opcion_categorias">CATEGORÍAS</a>
             </li>
             <li class="navegacion__lista--opcion">
               <svg
@@ -221,14 +222,13 @@ function renderizarNavegacion() {
                 <path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855" />
               </svg>
 
-              <a href="/perfil.html" class="opcion_signup">PERFIL</a>
+              <a href="${BASE_URL}/perfil" class="opcion_signup">PERFIL</a>
             </li>
           </ul>
         </nav>
     `;
-
-  } else if (rol === "usuario") {
-    header.innerHTML = `
+    } else if (rol === "usuario") {
+        header.innerHTML = `
       <button class="menu-hamburguesa" id="btn-menu">
           <svg
             class="header__boton--sidebar"
@@ -248,8 +248,8 @@ function renderizarNavegacion() {
           </svg>
         </button>
 
-        <a href="/index.html" class="logo">
-          <img src="./img/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
+        <a href="${BASE_URL}/" class="logo">
+          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
         </a>
 
         <button class="busqueda-cel" id="busquedaCel">
@@ -273,28 +273,28 @@ function renderizarNavegacion() {
         <nav class="navegacion-desktop">
           <ul class="navegacion__lista">
             <li class="navegacion__lista--opcion">
-              <a class="opcion_inicio" href="/index.html">Inicio</a>
+              <a class="opcion_inicio" href="${BASE_URL}/">Inicio</a>
             </li>
             <li class="navegacion__lista--opcion">
-              <a class="opcion_busqueda" href="/busqueda.html">Búsqueda</a>
+              <a class="opcion_busqueda" href="${BASE_URL}/busqueda">Búsqueda</a>
             </li>
             <li class="navegacion__lista--opcion">
               <a
                 class="opcion_crear"
-                href="/crear.html"
+                href="${BASE_URL}/crear"
                 >Crear Publicación</a
               >
             </li>
             <li class="navegacion__lista--opcion">
-              <a href="./perfil.html" class="opcion_perfil actual-perfil">
-                <img src="/img/png/invitado.png" alt="foto-usuario" />
+              <a href="${BASE_URL}/perfil" class="opcion_perfil actual-perfil">
+                <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
               </a>
             </li>
           </ul>
         </nav>
     `;
 
-    sidebar.innerHTML = `
+        sidebar.innerHTML = `
       <button class="cerrar-sidebar" id="cerrarSidebarInvitado">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -312,7 +312,7 @@ function renderizarNavegacion() {
           </svg>
         </button>
         <div class="sidebar__logo">
-          <img src="/img/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
+          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
         </div>
         <nav class="navegacion">
           <ul class="navegacion__lista">
@@ -352,7 +352,7 @@ function renderizarNavegacion() {
                 <path d="M9 14l6 0" />
               </svg>
 
-              <a href="/crear.html" class="opcion_login">CREAR PUBLICACIÓN</a>
+              <a href="${BASE_URL}/crear" class="opcion_login">CREAR PUBLICACIÓN</a>
             </li>
             <li class="navegacion__lista--opcion">
               <svg
@@ -371,14 +371,13 @@ function renderizarNavegacion() {
                 <path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855" />
               </svg>
 
-              <a href="/perfil.html" class="opcion_signup">PERFIL</a>
+              <a href="${BASE_URL}/perfil" class="opcion_signup">PERFIL</a>
             </li>
           </ul>
         </nav>
     `;
-
-  } else {
-    header.innerHTML = `
+    } else {
+        header.innerHTML = `
       <button
           class="menu-hamburguesa"
           id="btn-menu"
@@ -401,8 +400,8 @@ function renderizarNavegacion() {
           </svg>
         </button>
 
-        <a href="/index.html" class="logo">
-          <img src="./img/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
+        <a href="${BASE_URL}/" class="logo">
+          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
         </a>
 
         <button
@@ -431,28 +430,28 @@ function renderizarNavegacion() {
             <li class="navegacion__lista--opcion">
               <a
                 class="opcion_inicio"
-                href="/index.html"
+                href="${BASE_URL}/"
                 >Inicio</a
               >
             </li>
             <li class="navegacion__lista--opcion">
               <a
                 class="opcion_busqueda"
-                href="/busqueda.html"
+                href="${BASE_URL}/busqueda"
                 >Búsqueda</a
               >
             </li>
             <li class="navegacion__lista--opcion">
               <a
                 class="opcion_login"
-                href="/login.html"
+                href="${BASE_URL}/login"
                 >Inicia Sesión</a
               >
             </li>
             <li class="navegacion__lista--opcion">
               <a
                 class="opcion_signup"
-                href="/signup.html"
+                href="${BASE_URL}/signup"
                 >Regístrate</a
               >
             </li>
@@ -460,7 +459,7 @@ function renderizarNavegacion() {
         </nav>
     `;
 
-    sidebar.innerHTML = `
+        sidebar.innerHTML = `
       <button class="cerrar-sidebar" id="cerrarSidebarInvitado">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -478,7 +477,7 @@ function renderizarNavegacion() {
             </svg>
         </button>
         <div class="sidebar__logo">
-          <img src="/img/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
+          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
         </div>
         <nav class="navegacion">
           <ul class="navegacion__lista">
@@ -521,7 +520,7 @@ function renderizarNavegacion() {
                 <path d="M15 19l2 2l4 -4"></path>
               </svg>
               <a 
-              href="/login.html"
+              href="${BASE_URL}/login"
               class="opcion_login"
                 >INICIAR SESIÓN</a
               >
@@ -544,7 +543,7 @@ function renderizarNavegacion() {
                 <path d="M6 21v-2a4 4 0 0 1 4 -4h4"></path>
               </svg>
               <a 
-              href="/signup.html"
+              href="${BASE_URL}/signup"
               class="opcion_signup"
                 >REGÍSTRATE</a
               >
@@ -552,21 +551,20 @@ function renderizarNavegacion() {
           </ul>
         </nav>
     `;
-  }
-
+    }
 }
 
 function resaltarOpcionActual() {
-  const enlaces = document.querySelectorAll(".navegacion__lista a");
+    const enlaces = document.querySelectorAll(".navegacion__lista a");
 
-  enlaces.forEach((enlace) => {
-    // Compara la parte final de la URL con el href del enlace
-    if (window.location.pathname.endsWith(enlace.getAttribute("href"))) {
-      enlace.classList.add("actual"); // Clase para resaltar
-    } else {
-      enlace.classList.remove("actual");
-    }
-  });
+    enlaces.forEach((enlace) => {
+        // Compara la parte final de la URL con el href del enlace
+        if (window.location.pathname.endsWith(enlace.getAttribute("href"))) {
+            enlace.classList.add("actual"); // Clase para resaltar
+        } else {
+            enlace.classList.remove("actual");
+        }
+    });
 }
 
 // Ejecutar al cargar

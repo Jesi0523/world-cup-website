@@ -7,10 +7,10 @@ const inputContrasena = document.querySelector("#contrasena");
 const errorContrasena = document.querySelector("#error-contrasena");
 
 const inputConfirmarContrasena = document.querySelector(
-  "#confirmar-contrasena"
+    "#confirmar-contrasena"
 );
 const errorConfirmarContrasena = document.querySelector(
-  "#error-confirmar-contrasena"
+    "#error-confirmar-contrasena"
 );
 
 const inputNombre = document.querySelector("#nombre");
@@ -43,10 +43,10 @@ const verCotrasena = document.querySelector("#ver-contrasena");
 const ocultarCotrasena = document.querySelector("#ocultar-contrasena");
 
 const verConfirmarCotrasena = document.querySelector(
-  "#ver-confirmar-contrasena"
+    "#ver-confirmar-contrasena"
 );
 const ocultarConfirmarCotrasena = document.querySelector(
-  "#ocultar-confirmar-contrasena"
+    "#ocultar-confirmar-contrasena"
 );
 
 const botonRegistrar = document.querySelector(".btn-signup");
@@ -56,348 +56,365 @@ const caracteresAlfabeto = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
 
 // <------ Ojos contrasenas ------>
 verCotrasena.addEventListener("click", (e) => {
-  e.preventDefault();
-  inputContrasena.type = "password";
-  verCotrasena.style.display = "none";
-  ocultarCotrasena.style.display = "flex";
+    e.preventDefault();
+    inputContrasena.type = "password";
+    verCotrasena.style.display = "none";
+    ocultarCotrasena.style.display = "flex";
 });
 
 ocultarCotrasena.addEventListener("click", (e) => {
-  e.preventDefault();
-  inputContrasena.type = "text";
-  ocultarCotrasena.style.display = "none";
-  verCotrasena.style.display = "flex";
+    e.preventDefault();
+    inputContrasena.type = "text";
+    ocultarCotrasena.style.display = "none";
+    verCotrasena.style.display = "flex";
 });
 
 verConfirmarCotrasena.addEventListener("click", (e) => {
-  e.preventDefault();
-  inputConfirmarContrasena.type = "password";
-  verConfirmarCotrasena.style.display = "none";
-  ocultarConfirmarCotrasena.style.display = "flex";
+    e.preventDefault();
+    inputConfirmarContrasena.type = "password";
+    verConfirmarCotrasena.style.display = "none";
+    ocultarConfirmarCotrasena.style.display = "flex";
 });
 
 ocultarConfirmarCotrasena.addEventListener("click", (e) => {
-  e.preventDefault();
-  inputConfirmarContrasena.type = "text";
-  ocultarConfirmarCotrasena.style.display = "none";
-  verConfirmarCotrasena.style.display = "flex";
+    e.preventDefault();
+    inputConfirmarContrasena.type = "text";
+    ocultarConfirmarCotrasena.style.display = "none";
+    verConfirmarCotrasena.style.display = "flex";
 });
 
 // <------ SELECCIONAR FOTO ------>
 botonImagen.addEventListener("click", (e) => {
-  e.preventDefault();
-  inputImagen.click(); // Abre la ventana para seleccionar archivos
+    e.preventDefault();
+    inputImagen.click(); // Abre la ventana para seleccionar archivos
 });
 
 inputImagen.addEventListener("change", function () {
-  if (inputImagen.files.length > 0) {
-    const archivo = inputImagen.files[0];
-    botonImagen.textContent = archivo.name;
+    if (inputImagen.files.length > 0) {
+        const archivo = inputImagen.files[0];
+        botonImagen.textContent = archivo.name;
 
-    const lector = new FileReader();
-    lector.onload = function (e) {
-      const avatarImg = document.getElementById("avatar");
-      avatarImg.src = e.target.result; // Cargar imagen
-      avatarImg.style.display = "block"; // Mostrarla si estaba oculta
-    };
-    lector.readAsDataURL(archivo);
-  } else {
-    botonImagen.textContent = "Cargar foto";
-    document.getElementById("avatar").style.display = "none";
-  }
+        const lector = new FileReader();
+        lector.onload = function (e) {
+            const avatarImg = document.getElementById("avatar");
+            avatarImg.src = e.target.result; // Cargar imagen
+            avatarImg.style.display = "block"; // Mostrarla si estaba oculta
+        };
+        lector.readAsDataURL(archivo);
+    } else {
+        botonImagen.textContent = "Cargar foto";
+        document.getElementById("avatar").style.display = "none";
+    }
 });
 
 // <------ Boton Registrar ------>
 botonRegistrar.addEventListener("click", (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  let errores = false;
-  let errorScroll = false;
+    let errores = false;
+    let errorScroll = false;
 
-  let mayuscula = false;
-  let minuscula = false;
-  let numero = false;
-  let signo = false;
+    let mayuscula = false;
+    let minuscula = false;
+    let numero = false;
+    let signo = false;
 
-  // CORREO
-  if (inputCorreo.value.trim() === "") {
-    errorCorreo.textContent = "Debe llenar este campo";
-    errorCorreo.style.display = "block";
-    errores = true;
-  } else if (inputCorreo.value.trim().length > 250) {
-    errorCorreo.textContent = "No debe sobrepasar los 250 caracteres";
-    errorCorreo.style.display = "block";
-    errores = true;
-  } else if (!inputCorreo.value.includes("@")) {
-    errorCorreo.textContent = "Debe escribir un correo electrónico válido";
-    errorCorreo.style.display = "block";
-    errores = true;
-  } else {
-    errorCorreo.style.display = "none";
-  }
-
-  if (errores === true && errorScroll === false) {
-    inputCorreo.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
-
-  // CONTRASENA
-  if (inputContrasena.value.trim() === "") {
-    errorContrasena.textContent = "Debe llenar este campo";
-    errorContrasena.style.display = "block";
-    errores = true;
-  } else {
-    const contrasena = inputContrasena.value.trim();
-
-    if (contrasena.length > 250) {
-      errorContrasena.textContent =
-        "No debe sobrepasar los 250 caracteres";
-      errorContrasena.style.display = "block";
-      errores = true;
+    // CORREO
+    if (inputCorreo.value.trim() === "") {
+        errorCorreo.textContent = "Debe llenar este campo";
+        errorCorreo.style.display = "block";
+        errores = true;
+    } else if (inputCorreo.value.trim().length > 250) {
+        errorCorreo.textContent = "No debe sobrepasar los 250 caracteres";
+        errorCorreo.style.display = "block";
+        errores = true;
+    } else if (!inputCorreo.value.includes("@")) {
+        errorCorreo.textContent = "Debe escribir un correo electrónico válido";
+        errorCorreo.style.display = "block";
+        errores = true;
     } else {
-      for (let i = 0; i < contrasena.length; i++) {
-        const caracteresContrasena = contrasena[i];
-
-        if (caracteresContrasena >= "A" && caracteresContrasena <= "Z") {
-          mayuscula = true;
-        }
-
-        if (caracteresContrasena >= "a" && caracteresContrasena <= "z") {
-          minuscula = true;
-        }
-
-        if (caracteresContrasena >= "0" && caracteresContrasena <= "9") {
-          numero = true;
-        }
-
-        // Valida si es un signo de puntuación
-        if (/[^a-zA-Z0-9\s]/.test(caracteresContrasena)) {
-          signo = true;
-        }
-      }
-
-      if (contrasena.length < 8) {
-        errorContrasena.textContent =
-          "La contraseña debe tener al menos 8 caracteres";
-        errorContrasena.style.display = "block";
-        errores = true;
-      } else if (!mayuscula || !minuscula || !numero || !signo) {
-        errorContrasena.textContent =
-          "La contraseña debe tener una mayúscula, una minúscula, un número y un signo de puntuación";
-        errorContrasena.style.display = "block";
-        errores = true;
-      } else {
-        errorContrasena.style.display = "none";
-      }
+        errorCorreo.style.display = "none";
     }
-  }
 
-  if (errores === true && errorScroll === false) {
-    inputContrasena.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
+    if (errores === true && errorScroll === false) {
+        inputCorreo.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
 
-  // CONFIRMAR CONTRASENA
-  if (inputConfirmarContrasena.value.trim() === "") {
-    errorConfirmarContrasena.style.display = "block";
-    errores = true;
-  } else if (
-    inputContrasena.value.trim() !== inputConfirmarContrasena.value.trim()
-  ) {
-    errorConfirmarContrasena.textContent = "Las contraseñas no coinciden";
-    errorConfirmarContrasena.style.display = "block";
-    errores = true;
-  } else {
-    errorConfirmarContrasena.style.display = "none";
-  }
+    // CONTRASENA
+    if (inputContrasena.value.trim() === "") {
+        errorContrasena.textContent = "Debe llenar este campo";
+        errorContrasena.style.display = "block";
+        errores = true;
+    } else {
+        const contrasena = inputContrasena.value.trim();
 
-  if (errores === true && errorScroll === false) {
-    inputConfirmarContrasena.scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-    }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
+        if (contrasena.length > 250) {
+            errorContrasena.textContent =
+                "No debe sobrepasar los 250 caracteres";
+            errorContrasena.style.display = "block";
+            errores = true;
+        } else {
+            for (let i = 0; i < contrasena.length; i++) {
+                const caracteresContrasena = contrasena[i];
 
-  // NOMBRE
-  if (inputNombre.value.trim() === "") {
-    errorNombre.textContent = "Debe llenar este campo";
-    errorNombre.style.display = "block";
-    errores = true;
-  } else if (inputNombre.value.trim().length > 250) {
-    errorNombre.textContent = "No debe sobrepasar los 250 caracteres";
-    errorNombre.style.display = "block";
-    errores = true;
-  } else if (!caracteresAlfabeto.test(inputNombre.value.trim())) {
-    errorNombre.textContent = "Solo se aceptan letras, acentos y espacios";
-    errorNombre.style.display = "block";
-    errores = true;
-  } else {
-    errorNombre.style.display = "none";
-  }
+                if (
+                    caracteresContrasena >= "A" &&
+                    caracteresContrasena <= "Z"
+                ) {
+                    mayuscula = true;
+                }
 
-  if (errores === true && errorScroll === false) {
-    inputNombre.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
+                if (
+                    caracteresContrasena >= "a" &&
+                    caracteresContrasena <= "z"
+                ) {
+                    minuscula = true;
+                }
 
-  // APELLIDO PATERNO
-  if (inputApellidoPaterno.value.trim() === "") {
-    errorApellidoPaterno.textContent = "Debe llenar este campo";
-    errorApellidoPaterno.style.display = "block";
-    errores = true;
-  } else if (inputApellidoPaterno.value.trim().length > 250) {
-    errorApellidoPaterno.textContent = "No debe sobrepasar los 250 caracteres";
-    errorApellidoPaterno.style.display = "block";
-    errores = true;
-  } else if (!caracteresAlfabeto.test(inputApellidoPaterno.value.trim())) {
-    errorApellidoPaterno.textContent =
-      "Solo se aceptan letras, acentos y espacios";
-    errorApellidoPaterno.style.display = "block";
-    errores = true;
-  } else {
-    errorApellidoPaterno.style.display = "none";
-  }
+                if (
+                    caracteresContrasena >= "0" &&
+                    caracteresContrasena <= "9"
+                ) {
+                    numero = true;
+                }
 
-  if (errores === true && errorScroll === false) {
-    inputApellidoPaterno.scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-    }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
+                // Valida si es un signo de puntuación
+                if (/[^a-zA-Z0-9\s]/.test(caracteresContrasena)) {
+                    signo = true;
+                }
+            }
 
-  // APELLIDO MATERNO
-  if (inputApellidoMaterno.value.trim() === "") {
-    errorApellidoMaterno.textContent = "Debe llenar este campo";
-    errorApellidoMaterno.style.display = "block";
-    errores = true;
-  } else if (inputApellidoMaterno.value.trim().length > 250) {
-    errorApellidoMaterno.textContent = "No debe sobrepasar los 250 caracteres";
-    errorApellidoMaterno.style.display = "block";
-    errores = true;
-  } else if (!caracteresAlfabeto.test(inputApellidoMaterno.value.trim())) {
-    errorApellidoMaterno.textContent =
-      "Solo se aceptan letras, acentos y espacios";
-    errorApellidoMaterno.style.display = "block";
-    errores = true;
-  } else {
-    errorApellidoMaterno.style.display = "none";
-  }
+            if (contrasena.length < 8) {
+                errorContrasena.textContent =
+                    "La contraseña debe tener al menos 8 caracteres";
+                errorContrasena.style.display = "block";
+                errores = true;
+            } else if (!mayuscula || !minuscula || !numero || !signo) {
+                errorContrasena.textContent =
+                    "La contraseña debe tener una mayúscula, una minúscula, un número y un signo de puntuación";
+                errorContrasena.style.display = "block";
+                errores = true;
+            } else {
+                errorContrasena.style.display = "none";
+            }
+        }
+    }
 
-  if (errores === true && errorScroll === false) {
-    inputApellidoMaterno.scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-    }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
+    if (errores === true && errorScroll === false) {
+        inputContrasena.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
 
-  // FECHA NACIMIENTO
-  if (inputNacimiento.value.trim() === "") {
-    errorNacimiento.textContent = "Debe llenar este campo";
-    errorNacimiento.style.display = "block";
-    errores = true;
-  } else {
-    // Evita efectos de zona horaria:
-    const [year, month, day] = inputNacimiento.value.split("-").map(Number);
-    const fechaSeleccionada = new Date(year, month - 1, day);
-    const fechaActual = new Date();
-
-    const fechaLimite = new Date();
-    fechaLimite.setFullYear(fechaActual.getFullYear() - 150);
-
-    // Calcula la edad exacta
-    let edad = fechaActual.getFullYear() - fechaSeleccionada.getFullYear();
-    const mes = fechaActual.getMonth() - fechaSeleccionada.getMonth();
-    if (
-      mes < 0 ||
-      (mes === 0 && fechaActual.getDate() < fechaSeleccionada.getDate())
+    // CONFIRMAR CONTRASENA
+    if (inputConfirmarContrasena.value.trim() === "") {
+        errorConfirmarContrasena.style.display = "block";
+        errores = true;
+    } else if (
+        inputContrasena.value.trim() !== inputConfirmarContrasena.value.trim()
     ) {
-      edad--;
-    }
-
-    if (fechaSeleccionada > fechaActual || fechaSeleccionada < fechaLimite) {
-      errorNacimiento.textContent = "Seleccione una fecha válida";
-      errorNacimiento.style.display = "block";
-      errores = true;
-    } else if (edad < 12) {
-      errorNacimiento.textContent = "Debe tener al menos 12 años";
-      errorNacimiento.style.display = "block";
-      errores = true;
+        errorConfirmarContrasena.textContent = "Las contraseñas no coinciden";
+        errorConfirmarContrasena.style.display = "block";
+        errores = true;
     } else {
-      errorNacimiento.style.display = "none";
+        errorConfirmarContrasena.style.display = "none";
     }
-  }
 
-  if (errores === true && errorScroll === false) {
-    inputNacimiento.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
+    if (errores === true && errorScroll === false) {
+        inputConfirmarContrasena.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+        }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
 
-  // GENERO
-  if (!inputGenero.value) {
-    errorGenero.style.display = "block";
-    errores = true;
-  } else {
-    errorGenero.style.display = "none";
-  }
+    // NOMBRE
+    if (inputNombre.value.trim() === "") {
+        errorNombre.textContent = "Debe llenar este campo";
+        errorNombre.style.display = "block";
+        errores = true;
+    } else if (inputNombre.value.trim().length > 250) {
+        errorNombre.textContent = "No debe sobrepasar los 250 caracteres";
+        errorNombre.style.display = "block";
+        errores = true;
+    } else if (!caracteresAlfabeto.test(inputNombre.value.trim())) {
+        errorNombre.textContent = "Solo se aceptan letras, acentos y espacios";
+        errorNombre.style.display = "block";
+        errores = true;
+    } else {
+        errorNombre.style.display = "none";
+    }
 
-  if (errores === true && errorScroll === false) {
-    inputGenero.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
+    if (errores === true && errorScroll === false) {
+        inputNombre.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
 
-  // PAIS
-  if (!inputPais.value) {
-    errorPais.style.display = "block";
-    errores = true;
-  } else {
-    errorPais.style.display = "none";
-  }
+    // APELLIDO PATERNO
+    if (inputApellidoPaterno.value.trim() === "") {
+        errorApellidoPaterno.textContent = "Debe llenar este campo";
+        errorApellidoPaterno.style.display = "block";
+        errores = true;
+    } else if (inputApellidoPaterno.value.trim().length > 250) {
+        errorApellidoPaterno.textContent =
+            "No debe sobrepasar los 250 caracteres";
+        errorApellidoPaterno.style.display = "block";
+        errores = true;
+    } else if (!caracteresAlfabeto.test(inputApellidoPaterno.value.trim())) {
+        errorApellidoPaterno.textContent =
+            "Solo se aceptan letras, acentos y espacios";
+        errorApellidoPaterno.style.display = "block";
+        errores = true;
+    } else {
+        errorApellidoPaterno.style.display = "none";
+    }
 
-  if (errores === true && errorScroll === false) {
-    inputPais.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
+    if (errores === true && errorScroll === false) {
+        inputApellidoPaterno.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+        }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
 
-  // NACIONALIDAD
-  if (!inputNacionalidad.value) {
-    errorNacionalidad.style.display = "block";
-    errores = true;
-  } else {
-    errorNacionalidad.style.display = "none";
-  }
+    // APELLIDO MATERNO
+    if (inputApellidoMaterno.value.trim() === "") {
+        errorApellidoMaterno.textContent = "Debe llenar este campo";
+        errorApellidoMaterno.style.display = "block";
+        errores = true;
+    } else if (inputApellidoMaterno.value.trim().length > 250) {
+        errorApellidoMaterno.textContent =
+            "No debe sobrepasar los 250 caracteres";
+        errorApellidoMaterno.style.display = "block";
+        errores = true;
+    } else if (!caracteresAlfabeto.test(inputApellidoMaterno.value.trim())) {
+        errorApellidoMaterno.textContent =
+            "Solo se aceptan letras, acentos y espacios";
+        errorApellidoMaterno.style.display = "block";
+        errores = true;
+    } else {
+        errorApellidoMaterno.style.display = "none";
+    }
 
-  if (errores === true && errorScroll === false) {
-    inputNacionalidad.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
+    if (errores === true && errorScroll === false) {
+        inputApellidoMaterno.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+        }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
 
-  // FOTO
-  if (inputImagen.files.length === 0) {
-    errorImagen.style.display = "block";
-    errores = true;
-  } else {
-    errorImagen.style.display = "none";
-  }
+    // FECHA NACIMIENTO
+    if (inputNacimiento.value.trim() === "") {
+        errorNacimiento.textContent = "Debe llenar este campo";
+        errorNacimiento.style.display = "block";
+        errores = true;
+    } else {
+        // Evita efectos de zona horaria:
+        const [year, month, day] = inputNacimiento.value.split("-").map(Number);
+        const fechaSeleccionada = new Date(year, month - 1, day);
+        const fechaActual = new Date();
 
-  if (errores === true && errorScroll === false) {
-    botonImagen.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
-    errorScroll = true;
-  }
+        const fechaLimite = new Date();
+        fechaLimite.setFullYear(fechaActual.getFullYear() - 150);
 
-  // SI SE CUMPLE TODO
-  if (!errores) {
-    document.getElementById("overlay").style.display = "block";
-    document.documentElement.classList.add("no-scroll-sidebar");
-    document.getElementById("mensajeExito").style.display = "flex";
-  }
+        // Calcula la edad exacta
+        let edad = fechaActual.getFullYear() - fechaSeleccionada.getFullYear();
+        const mes = fechaActual.getMonth() - fechaSeleccionada.getMonth();
+        if (
+            mes < 0 ||
+            (mes === 0 && fechaActual.getDate() < fechaSeleccionada.getDate())
+        ) {
+            edad--;
+        }
+
+        if (
+            fechaSeleccionada > fechaActual ||
+            fechaSeleccionada < fechaLimite
+        ) {
+            errorNacimiento.textContent = "Seleccione una fecha válida";
+            errorNacimiento.style.display = "block";
+            errores = true;
+        } else if (edad < 12) {
+            errorNacimiento.textContent = "Debe tener al menos 12 años";
+            errorNacimiento.style.display = "block";
+            errores = true;
+        } else {
+            errorNacimiento.style.display = "none";
+        }
+    }
+
+    if (errores === true && errorScroll === false) {
+        inputNacimiento.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
+
+    // GENERO
+    if (!inputGenero.value) {
+        errorGenero.style.display = "block";
+        errores = true;
+    } else {
+        errorGenero.style.display = "none";
+    }
+
+    if (errores === true && errorScroll === false) {
+        inputGenero.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
+
+    // PAIS
+    if (!inputPais.value) {
+        errorPais.style.display = "block";
+        errores = true;
+    } else {
+        errorPais.style.display = "none";
+    }
+
+    if (errores === true && errorScroll === false) {
+        inputPais.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
+
+    // NACIONALIDAD
+    if (!inputNacionalidad.value) {
+        errorNacionalidad.style.display = "block";
+        errores = true;
+    } else {
+        errorNacionalidad.style.display = "none";
+    }
+
+    if (errores === true && errorScroll === false) {
+        inputNacionalidad.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+        }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
+
+    // FOTO
+    if (inputImagen.files.length === 0) {
+        errorImagen.style.display = "block";
+        errores = true;
+    } else {
+        errorImagen.style.display = "none";
+    }
+
+    if (errores === true && errorScroll === false) {
+        botonImagen.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+        errorScroll = true;
+    }
+
+    // SI SE CUMPLE TODO
+    if (!errores) {
+        document.getElementById("overlay").style.display = "block";
+        document.documentElement.classList.add("no-scroll-sidebar");
+        document.getElementById("mensajeExito").style.display = "flex";
+    }
 });
 
 // Si se le da click al overlay oculta el mensaje
 document.getElementById("overlay").addEventListener("click", () => {
-  document.getElementById("overlay").style.display = "none";
-  document.getElementById("mensajeExito").style.display = "none";
-  window.location.href = "/login.html";
+    document.getElementById("overlay").style.display = "none";
+    document.getElementById("mensajeExito").style.display = "none";
+    window.location.href = "/world-cup-website/login";
 });

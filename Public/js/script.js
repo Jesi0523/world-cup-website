@@ -1,39 +1,58 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Variables
-  const contenedorFiltros = document.querySelector(".filtros");
-  const contenedorMundiales = document.querySelector("#mundiales");
-  const btnAnterior = document.querySelector(".btn-mundiales-anterior");
-  const btnSiguiente = document.querySelector(".btn-mundiales-siguiente");
-  const textoPaginacion = document.querySelector(".paginacion > span");
+    const BASE_URL = "/world-cup-website";
+    const BASE_PUBLIC_IMG_URL = `${BASE_URL}/Public/img`;
+    // Variables
+    const contenedorFiltros = document.querySelector(".filtros");
+    const contenedorMundiales = document.querySelector("#mundiales");
+    const btnAnterior = document.querySelector(".btn-mundiales-anterior");
+    const btnSiguiente = document.querySelector(".btn-mundiales-siguiente");
+    const textoPaginacion = document.querySelector(".paginacion > span");
 
-  let mundialId = 1;
+    let mundialId = 1;
 
-  // Numero de publicaciones que quiero que se muestren
-  const postsMundiales = 15;
-  const maxPorPagina = 6; // Máximo de publicaciones por página
-  let paginaActual = 1;
+    // Numero de publicaciones que quiero que se muestren
+    const postsMundiales = 15;
+    const maxPorPagina = 6; // Máximo de publicaciones por página
+    let paginaActual = 1;
 
-  // Funcion para crear cada publicacion
-  function crearMundial(i, titulo, anio, descripcion, paises, sedes, comentarios, likes) {
-    return `
+    // Funcion para crear cada publicacion
+    function crearMundial(
+        i,
+        titulo,
+        anio,
+        descripcion,
+        paises,
+        sedes,
+        comentarios,
+        likes
+    ) {
+        return `
       <div class="mundial">
                 <p class="id-mundial">${i}</p>
-                <img src="/img/png/fondo-horizontal-copa.png" alt="imagen-mundial-2026">
+                <img src="${BASE_PUBLIC_IMG_URL}/png/fondo-horizontal-copa.png" alt="imagen-mundial-2026">
                 <div class="texto-mundial">
                   <h1>${titulo}</h1>
                   <p><strong>Año: </strong>${anio}</p>
                   <p>${descripcion}</p>
                   <p><strong>Paises: </strong></p>
                   <div class="paises-mundial">
-                    ${paises.map(pais => `<div class="pais-mundial">${pais}</div>`).join("")}
+                    ${paises
+                        .map(
+                            (pais) => `<div class="pais-mundial">${pais}</div>`
+                        )
+                        .join("")}
                   </div>
                   <p><strong>Sedes: </strong></p>
                   <div class="sedes-mundial">
-                    ${sedes.map(sede => `<div class="sede-mundial">${sede}</div>`).join("")}
+                    ${sedes
+                        .map(
+                            (sede) => `<div class="sede-mundial">${sede}</div>`
+                        )
+                        .join("")}
                   </div>
                 </div>
                 <div class="mundial-botones">
-                  <a class="btn-ver-mundial" href="./publicaciones.html">
+                  <a class="btn-ver-mundial" href="${BASE_URL}/publicaciones">
                     <p>Visitar</p>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -109,106 +128,111 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
               </div>
     `;
-  }
+    }
 
-  // Genera todos los mundiales y los guarda en un array
-  const mundialesArray = [];
-  for (let i = 0; i < postsMundiales; i++) {
-    mundialesArray.push(
-      crearMundial(
-        mundialId++,
-        "Mundial 2026",
-        2026,
-        "El Mundial de 2026 se jugará en tres países de Norteamérica.",
-        ["México", "Estados Unidos", "Canadá"],
-        ["CDMX", "Monterrey"],
-        "28",
-        "850"
-      )
-    );
-  }
+    // Genera todos los mundiales y los guarda en un array
+    const mundialesArray = [];
+    for (let i = 0; i < postsMundiales; i++) {
+        mundialesArray.push(
+            crearMundial(
+                mundialId++,
+                "Mundial 2026",
+                2026,
+                "El Mundial de 2026 se jugará en tres países de Norteamérica.",
+                ["México", "Estados Unidos", "Canadá"],
+                ["CDMX", "Monterrey"],
+                "28",
+                "850"
+            )
+        );
+    }
 
-  function acomodoMundiales() {
-    // Logica para el acomodo de las tarjetas de los mundiales
-    const totalMundiales = contenedorMundiales.querySelectorAll(".mundial");
-    const maxPorFila = 3; // máximo de publicaciones por fila
+    function acomodoMundiales() {
+        // Logica para el acomodo de las tarjetas de los mundiales
+        const totalMundiales = contenedorMundiales.querySelectorAll(".mundial");
+        const maxPorFila = 3; // máximo de publicaciones por fila
 
-    totalMundiales.forEach((item, i) => {
-      // Posicion dentro de la fila (1, 2 o 3)
-      const posicionEnFila = (i % maxPorFila) + 1;
+        totalMundiales.forEach((item, i) => {
+            // Posicion dentro de la fila (1, 2 o 3)
+            const posicionEnFila = (i % maxPorFila) + 1;
 
-      // Numero de fila en la que esta este mundial
-      const filaActual = Math.floor(i / maxPorFila);
+            // Numero de fila en la que esta este mundial
+            const filaActual = Math.floor(i / maxPorFila);
 
-      // Calcula cuantas tarjetas hay en esta fila
-      const inicioFila = filaActual * maxPorFila;
-      const finFila = Math.min(inicioFila + maxPorFila, totalMundiales.length);
-      const totalEnFila = finFila - inicioFila;
+            // Calcula cuantas tarjetas hay en esta fila
+            const inicioFila = filaActual * maxPorFila;
+            const finFila = Math.min(
+                inicioFila + maxPorFila,
+                totalMundiales.length
+            );
+            const totalEnFila = finFila - inicioFila;
 
-      // Reset columna
-      item.style.gridColumn = "span 2";
+            // Reset columna
+            item.style.gridColumn = "span 2";
 
-      // Solo 1 mundial en la fila → centrada (columan 3 y 4)
-      if (totalEnFila === 1) {
-        item.style.gridColumn = "3 / span 2";
-      }
-      // 2 mundiales en la fila → una en columnas 2 y 3, otra en columnas 4 y 5
-      if (totalEnFila === 2) {
-        if (posicionEnFila === 1) {
-          item.style.gridColumn = "2 / span 2";
-        }
-        if (posicionEnFila === 2) {
-          item.style.gridColumn = "4 / span 2";
-        }
-      }
+            // Solo 1 mundial en la fila → centrada (columan 3 y 4)
+            if (totalEnFila === 1) {
+                item.style.gridColumn = "3 / span 2";
+            }
+            // 2 mundiales en la fila → una en columnas 2 y 3, otra en columnas 4 y 5
+            if (totalEnFila === 2) {
+                if (posicionEnFila === 1) {
+                    item.style.gridColumn = "2 / span 2";
+                }
+                if (posicionEnFila === 2) {
+                    item.style.gridColumn = "4 / span 2";
+                }
+            }
 
-      // si son 3, se quedan normales (span 2 cada uno → 1-2, 3-4, 5-6)
-    });
-  }
-
-  // Funcion para renderizar una pagina
-  function renderPagina(pagina) {
-    const inicio = (pagina - 1) * maxPorPagina;
-    const fin = inicio + maxPorPagina;
-    const mostrar = mundialesArray.slice(inicio, fin);
-
-    // Se agregan al contenedor de los mundiales
-    contenedorMundiales.innerHTML = mostrar.join("");
-
-    let totalPaginas = Math.ceil(mundialesArray.length / maxPorPagina);
-    textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
-
-    acomodoMundiales();
-  }
-
-  // Eventos de los botones de paginacion
-  if (btnAnterior) {
-    btnAnterior.addEventListener("click", () => {
-      if (paginaActual > 1) {
-        paginaActual--;
-        renderPagina(paginaActual);
-        contenedorFiltros.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
+            // si son 3, se quedan normales (span 2 cada uno → 1-2, 3-4, 5-6)
         });
-      }
-    });
-  }
+    }
 
-  if (btnSiguiente) {
-    btnSiguiente.addEventListener("click", () => {
-      const totalPaginas = Math.ceil(mundialesArray.length / maxPorPagina);
-      if (paginaActual < totalPaginas) {
-        paginaActual++;
-        renderPagina(paginaActual);
-        contenedorFiltros.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
+    // Funcion para renderizar una pagina
+    function renderPagina(pagina) {
+        const inicio = (pagina - 1) * maxPorPagina;
+        const fin = inicio + maxPorPagina;
+        const mostrar = mundialesArray.slice(inicio, fin);
+
+        // Se agregan al contenedor de los mundiales
+        contenedorMundiales.innerHTML = mostrar.join("");
+
+        let totalPaginas = Math.ceil(mundialesArray.length / maxPorPagina);
+        textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
+
+        acomodoMundiales();
+    }
+
+    // Eventos de los botones de paginacion
+    if (btnAnterior) {
+        btnAnterior.addEventListener("click", () => {
+            if (paginaActual > 1) {
+                paginaActual--;
+                renderPagina(paginaActual);
+                contenedorFiltros.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            }
         });
-      }
-    });
-  }
+    }
 
-  // Render inicial
-  renderPagina(paginaActual);
+    if (btnSiguiente) {
+        btnSiguiente.addEventListener("click", () => {
+            const totalPaginas = Math.ceil(
+                mundialesArray.length / maxPorPagina
+            );
+            if (paginaActual < totalPaginas) {
+                paginaActual++;
+                renderPagina(paginaActual);
+                contenedorFiltros.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            }
+        });
+    }
+
+    // Render inicial
+    renderPagina(paginaActual);
 });

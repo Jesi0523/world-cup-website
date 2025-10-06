@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>World Cup | Log In</title>
     <!-- Logo -->
-    <link rel="icon" href="./img/png/trofeo.png">
+    <link rel="icon" href="/world-cup-website/Public/img/png/trofeo.png">
 
     <!-- Preload -->
-    <link rel="preload" href="/css/normalize.css" as="style" />
-    <link rel="stylesheet" href="/css/normalize.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/normalize.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/normalize.css" />
 
     <!-- Fuente de letra -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,14 +17,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap" rel="stylesheet">
 
     <!-- Estilos -->
-    <link rel="preload" href="/css/header.css" as="style" />
-    <link rel="stylesheet" href="/css/header.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/header.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/header.css" />
 
-    <link rel="preload" href="/css/footer.css" as="style" />
-    <link rel="stylesheet" href="/css/footer.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/footer.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/footer.css" />
 
-    <link rel="preload" href="/css/login.css" as="style" />
-    <link rel="stylesheet" href="/css/login.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/login.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/login.css" />
   </head>
   <body>
     <div class="contenedor">
@@ -43,7 +43,7 @@
         <div class="principal">
             <div class="contenedor-principal">
                 <div class="logo-form">
-                    <img src="/img/png/FIFA_Logo.png" alt="logo-fifa">
+                    <img src="/world-cup-website/Public/img/png/FIFA_Logo.png" alt="logo-fifa">
                 </div>
                 <h1>¡Bienvenido de nuevo!</h1>
                 <p>Accede para seguir escribiendo la historia de los mundiales.</p>
@@ -76,7 +76,7 @@
                     <p class="error-cuenta">La cuenta que intenta ingresar no existe</p> 
                     <button class="btn-login" type="submit">Iniciar Sesión</button>
                     <div class="campo-registrar">
-                        <p>¿No tienes una cuenta? <a href="/signup.html">Regístrate</a></p>
+                        <p>¿No tienes una cuenta? <a href="/world-cup-website/signup">Regístrate</a></p>
                     </div>
                 </form>
             </div>
@@ -87,8 +87,8 @@
       <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
     </footer>
 
-    <script src="/js/navegacion.js"></script>
-    <script src="/js/sidebar.js"></script>
-    <script src="/js/login.js"></script>
+    <script src="/world-cup-website/Public/js/navegacion.js"></script>
+    <script src="/world-cup-website/Public/js/sidebar.js"></script>
+    <script src="/world-cup-website/Public/js/login.js"></script>
   </body>
 </html>

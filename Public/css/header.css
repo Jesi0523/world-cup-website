@@ -1,4 +1,4 @@
-@import url(/css/global.css);
+@import url(/world-cup-website/Public/css/global.css);
 
 /* <----- OVERLAY -----> */
 .overlay-sidebar {
@@ -25,45 +25,45 @@
 
 /* <----- HEADER INVITADO -----> */
 .header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 6rem;
-  padding: 0 2rem;
-  background: var(--fondo);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 1000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6rem;
+    padding: 0 2rem;
+    background: var(--fondo);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
 }
 
 .header > button {
-  background-color: #00000000;
-  border: none;
-  color: var(--boton-fondo);
+    background-color: #00000000;
+    border: none;
+    color: var(--boton-fondo);
 }
 
 .header > button:hover {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 /* Boton del logo */
 .logo {
-  height: 4.5rem;
-  padding: 0.3rem;
-  background-color: rgba(0, 0, 0, 0);
-  border: none;
-  text-decoration: none;
+    height: 4.5rem;
+    padding: 0.3rem;
+    background-color: rgba(0, 0, 0, 0);
+    border: none;
+    text-decoration: none;
 }
 
 .logo:hover {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 .logo > img {
-  height: 3.8rem;
-  object-fit: contain;
+    height: 3.8rem;
+    object-fit: contain;
 }
 
 /* <----- SIDEBAR -----> */
@@ -121,169 +121,168 @@
 
 /* ul */
 .navegacion__lista {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items: start;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: start;
 }
 
 /* li */
 .navegacion__lista--opcion {
-  list-style-type: none;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 1.4rem 0;
-  padding: 0.2rem 1.5rem;
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1.4rem 0;
+    padding: 0.2rem 1.5rem;
 }
 
 .navegacion__lista--opcion > svg {
-  color: var(--texto);
+    color: var(--texto);
 }
 
 .navegacion__lista--opcion > a {
-  text-decoration: none;
-  font-size: 1.5rem;
-  padding: 5px 10px;
-  border-radius: 10px;
-  color: var(--texto);
-  text-align: start;
+    text-decoration: none;
+    font-size: 1.5rem;
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: var(--texto);
+    text-align: start;
 }
 
 .navegacion__lista--opcion > a:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 .navegacion__lista--opcion > button.opcion_logout {
-  text-decoration: none;
-  font-size: 1.5rem;
-  padding: 5px 10px;
-  border-radius: 10px;
-  color: var(--texto);
-  text-align: start;
-  background-color: #00000000;
-  border: none;
+    text-decoration: none;
+    font-size: 1.5rem;
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: var(--texto);
+    text-align: start;
+    background-color: #00000000;
+    border: none;
 }
 
 /* Para saber en que pagina esta el usuario */
 a.actual {
-  font-weight: 600;
-  text-decoration: underline;
+    font-weight: 600;
+    text-decoration: underline;
 }
 
 .lupa {
-  background-color: var(--campo);
+    background-color: var(--campo);
 }
 
 /* <----- DESKTOP DESACTIVADO -----> */
 .navegacion-desktop {
-  display: none;
+    display: none;
 }
 
 @media (min-width: 768px) {
-  /* <----- SIDEBAR DESACTIVADO -----> */
+    /* <----- SIDEBAR DESACTIVADO -----> */
     .header > button {
-      display: none;
+        display: none;
     }
 
     .sidebar {
         display: none;
     }
-    
-  /* <----- HEADER -----> */
+
+    /* <----- HEADER -----> */
     .header {
-      justify-content: center;
-      padding: 0.2rem 5rem;
+        justify-content: center;
+        padding: 0.2rem 5rem;
     }
 
     .navegacion-desktop {
-      width: 100%;
-      display: flex;
-      justify-content: center;
+        width: 100%;
+        display: flex;
+        justify-content: center;
     }
 
     /* ul */
     .navegacion__lista {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-evenly;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-evenly;
     }
-
 
     /* li */
     .navegacion__lista--opcion {
-      margin: 0;
-      padding: 0rem;
+        margin: 0;
+        padding: 0rem;
     }
 
     .navegacion__lista--opcion > a {
-      text-align: center;
+        text-align: center;
     }
 
     .navegacion__lista--opcion > button {
-      text-decoration: none;
-      font-size: 1.5rem;
-      padding: 5px 10px;
-      border-radius: 10px;
-      color: var(--texto);
-      background-color: #00000000;
-      border: none;
-      text-align: center;
+        text-decoration: none;
+        font-size: 1.5rem;
+        padding: 5px 10px;
+        border-radius: 10px;
+        color: var(--texto);
+        background-color: #00000000;
+        border: none;
+        text-align: center;
     }
 
     .navegacion__lista--opcion > button:hover {
-      text-decoration: underline;
-      cursor: pointer;
+        text-decoration: underline;
+        cursor: pointer;
     }
 
     button.actual {
-      font-weight: 600;
-      text-decoration: underline;
+        font-weight: 600;
+        text-decoration: underline;
     }
 
     /* li del input de busqueda */
     .opcion-busqueda {
-      width: 50%;
+        width: 50%;
     }
 
     /* div que tiene input y svg */
     .input-contenedor {
-      position: relative;
-      height: 3.8rem;
-      width: 100%;
-      padding: 0.5rem 0.8rem;
-      border-radius: 13px;
-      background-color: var(--fondo-input);
-      border: 2px solid var(--boton-fondo);
-      display: flex;
-      justify-content: center;
-      align-items: center;
+        position: relative;
+        height: 3.8rem;
+        width: 100%;
+        padding: 0.5rem 0.8rem;
+        border-radius: 13px;
+        background-color: var(--fondo-input);
+        border: 2px solid var(--boton-fondo);
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
     .busqueda {
-      width: 100%;
-      height: 3rem;
-      padding: 0.5rem 0.8rem;
-      border: none;
-      font-size: 1.5rem;
-      color: var(--texto);
-      background-color: var(--fondo-input);
-      border: none;
-      border-radius: 10px;
+        width: 100%;
+        height: 3rem;
+        padding: 0.5rem 0.8rem;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--texto);
+        background-color: var(--fondo-input);
+        border: none;
+        border-radius: 10px;
     }
 
     .busqueda::placeholder {
-      color: var(--placeholder);
+        color: var(--placeholder);
     }
 
     .busqueda:focus {
-      outline: none;
+        outline: none;
     }
 
     /* Opcion de signup */
     .opcion_signup {
-      background-color: var(--boton-fondo);
+        background-color: var(--boton-fondo);
     }
 
     /* <----- HEADER USUARIO -----> */
@@ -292,19 +291,19 @@ a.actual {
     } */
 
     .opcion_perfil {
-      width: 70px;
-      height: 70px;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+        width: 70px;
+        height: 70px;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
     .opcion_perfil > img {
-      border-radius: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: cover;
+        border-radius: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: cover;
     }
 
     /* a.actual-perfil {
@@ -319,6 +318,6 @@ a.actual {
 
     /* <----- HEADER ADMIN -----> */
     button.opcion_cerrar_sesion {
-      background-color: var(--boton-fondo);
+        background-color: var(--boton-fondo);
     }
 }

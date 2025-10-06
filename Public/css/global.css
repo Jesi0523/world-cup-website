@@ -1,21 +1,21 @@
 :root {
     /* Colores */
     --fondo: linear-gradient(to bottom, #171717 0%, #102016 100%);
-    --boton-fondo: #2D9951;
-    --fondo-input: #202A23;
-    --contorno-input: #2D9951;
-    --input-focus: #1BFF67;
-    --texto: #E1F7E7;
-    --texto-error: #FFB1B2;
-    --placeholder: #5B8367;
-    --fondo-input-focus: #223C29;
-    --texto-focus: #65FF98;
+    --boton-fondo: #2d9951;
+    --fondo-input: #202a23;
+    --contorno-input: #2d9951;
+    --input-focus: #1bff67;
+    --texto: #e1f7e7;
+    --texto-error: #ffb1b2;
+    --placeholder: #5b8367;
+    --fondo-input-focus: #223c29;
+    --texto-focus: #65ff98;
     --color-fondo-oscuro: #171717;
-    --fondo-titulo: #24713E;
-    --boton-rojo: #F95B5E; 
+    --fondo-titulo: #24713e;
+    --boton-rojo: #f95b5e;
     /* Imagenes */
-    --imagen-fondo-horizontal: url(/img/png/fondo-horizontal-copa.png);
-    --imagen-fondo-vertical: url(/img/png/fondo-vertical-copa.png);
+    --imagen-fondo-horizontal: url(../img/png/fondo-horizontal-copa.png);
+    --imagen-fondo-vertical: url(../img/png/fondo-vertical-copa.png);
 }
 
 * {
@@ -42,16 +42,17 @@ body {
     min-height: calc(100vh - 6rem);
 }
 
-.bebas-neue-regular, h1 {
-  font-family: "Bebas Neue", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+.bebas-neue-regular,
+h1 {
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal;
 }
 
 .lato-regular {
-  font-family: "Lato", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+    font-family: "Lato", sans-serif;
+    font-weight: 400;
+    font-style: normal;
 }
 
 .contenido {

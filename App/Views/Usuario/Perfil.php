@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>World Cup | Perfil</title>
     <!-- Logo -->
-    <link rel="icon" href="./img/png/trofeo.png" />
+    <link rel="icon" href="/world-cup-website/Public/img/png/trofeo.png" />
 
     <!-- Preload -->
-    <link rel="preload" href="/css/normalize.css" as="style" />
-    <link rel="stylesheet" href="/css/normalize.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/normalize.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/normalize.css" />
 
     <!-- Fuente de letra -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,14 +20,14 @@
     />
 
     <!-- Estilos -->
-    <link rel="preload" href="/css/header.css" as="style" />
-    <link rel="stylesheet" href="/css/header.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/header.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/header.css" />
 
-    <link rel="preload" href="/css/footer.css" as="style" />
-    <link rel="stylesheet" href="/css/footer.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/footer.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/footer.css" />
 
-    <link rel="preload" href="/css/perfil.css" as="style" />
-    <link rel="stylesheet" href="/css/perfil.css" />
+    <link rel="preload" href="/world-cup-website/Public/css/perfil.css" as="style" />
+    <link rel="stylesheet" href="/world-cup-website/Public/css/perfil.css" />
   </head>
   <body>
     <div class="contenedor">
@@ -43,14 +43,14 @@
         <section class="contenido-principal">
           <ul class="breadcrumb">
             <li>
-              <a href="/index.html">Inicio</a>
+              <a href="/world-cup-website/">Inicio</a>
             </li>
             <li>
               <!-- Es el simboolo de > -->
               <p>></p>
             </li>
             <li>
-              <a id="actual-breadcrumb" href="/perfil.html">Perfil</a>
+              <a id="actual-breadcrumb" href="/world-cup-website/perfil">Perfil</a>
             </li>
           </ul>
           <h1>Tu Perfil</h1>
@@ -59,7 +59,7 @@
             <div class="cuenta">
               <div class="datos">
                 <div class="foto-usuario-perfil">
-                  <img src="./img/png/invitado.png" alt="foto-usuario" />
+                  <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                 </div>
                 <div class="datos-usuario">
                   <span class="usuario">user1</span>
@@ -87,7 +87,7 @@
               
               <button class="btn-logout">Cerrar Sesión</button>
 
-              <a class="btn-editar-perfil" href="/cuenta.html">
+              <a class="btn-editar-perfil" href="/world-cup-website/cuenta">
                 <p>Editar Perfil</p>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -127,7 +127,7 @@
                   <p class="id-publicacion"></p>
                   <div class="multimedia-publicacion">
                     <img
-                      src="./img/png/fondo-horizontal-copa.png"
+                      src="/world-cup-website/Public/img/png/fondo-horizontal-copa.png"
                       alt="multimedia-publicacion"
                     />
                   </div>
@@ -239,80 +239,80 @@
                 <div class="personas-publicacion">
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
 
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
@@ -321,7 +321,7 @@
                 <div class="comentarios-publicacion">
                   <div class="contenedor-responder">
                     <div class="foto-usuario-responder">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <div class="contenedor-textarea">
                       <textarea
@@ -352,7 +352,7 @@
                   <div class="contenedor-comentario">
                     <div class="info-comentario">
                       <div class="foto-usuario-comentario">
-                        <img src="./img/png/invitado.png" alt="foto-usuario" />
+                        <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                       </div>
                       <span class="usuario-comentario">user1</span>
                       <svg
@@ -414,7 +414,7 @@
                   <p class="id-publicacion"></p>
                   <div class="multimedia-publicacion">
                     <img
-                      src="./img/png/fondo-horizontal-copa.png"
+                      src="/world-cup-website/Public/img/png/fondo-horizontal-copa.png"
                       alt="multimedia-publicacion"
                     />
                   </div>
@@ -526,80 +526,80 @@
                 <div class="personas-publicacion">
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
 
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="./img/png/invitado.png" alt="foto-usuario" />
+                      <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
@@ -615,7 +615,7 @@
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
-                      src="./img/png/fondo-horizontal-copa.png"
+                      src="/world-cup-website/Public/img/png/fondo-horizontal-copa.png"
                       alt="multimedia-publicacion"
                     />
                   </div>
@@ -677,7 +677,7 @@
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
-                      src="./img/png/fondo-horizontal-copa.png"
+                      src="/world-cup-website/Public/img/png/fondo-horizontal-copa.png"
                       alt="multimedia-publicacion"
                     />
                   </div>
@@ -718,8 +718,8 @@
       <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
     </footer>
 
-    <script src="/js/navegacion.js"></script>
-    <script src="/js/sidebar.js"></script>
-    <script src="/js/perfil.js"></script>
+    <script src="/world-cup-website/Public/js/navegacion.js"></script>
+    <script src="/world-cup-website/Public/js/sidebar.js"></script>
+    <script src="/world-cup-website/Public/js/perfil.js"></script>
   </body>
 </html>

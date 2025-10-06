@@ -1,274 +1,275 @@
-@import url(/css/global.css);
+@import url(/world-cup-website/Public/css/global.css);
 
 /* <----- Contenido -----> */
 .contenido-principal {
-  width: 100%;
-  padding: 3rem 5%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+    width: 100%;
+    padding: 3rem 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .contenido-principal > h1 {
-  font-size: 3rem;
-  color: var(--texto);
-  margin: 2rem 0 1rem;
-  text-align: center;
+    font-size: 3rem;
+    color: var(--texto);
+    margin: 2rem 0 1rem;
+    text-align: center;
 }
 
 /* Breadcrumb */
 .breadcrumb {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: start;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: start;
 }
 
 .breadcrumb > li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .breadcrumb > li > a,
 .breadcrumb > li > p {
-  color: var(--texto);
-  text-decoration: none;
-  margin-right: 1rem;
-  font-size: 1.5rem;
+    color: var(--texto);
+    text-decoration: none;
+    margin-right: 1rem;
+    font-size: 1.5rem;
 }
 
 .breadcrumb > li > a:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 #actual-breadcrumb {
-  text-decoration: underline;
-  font-weight: bold;
+    text-decoration: underline;
+    font-weight: bold;
 }
 
 /* <----- Cuenta -----> */
 .cuenta {
-  display: flex;
-  align-items: center;
-  /* justify-content: space-between; */
-  padding: 0 5%;
-  margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between; */
+    padding: 0 5%;
+    margin-top: 1rem;
 }
 
 .datos {
-  display: flex;
-  align-items: center;
-  flex: 0 0 70%;
+    display: flex;
+    align-items: center;
+    flex: 0 0 70%;
 }
 
 .foto-usuario-perfil {
-  width: 40px;
-  height: 40px;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .foto-usuario-perfil > img {
-  border-radius: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: cover;
+    border-radius: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
 }
 
 .datos-usuario {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
 }
 
 .datos-usuario > .usuario {
-  font-size: 2rem;
-  color: var(--texto);
-  margin-left: 1.4rem;
+    font-size: 2rem;
+    color: var(--texto);
+    margin-left: 1.4rem;
 }
 
 .contenedor-pais {
-  display: flex;
-  align-items: center;
-  margin-left: 1.2rem;
-  margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    margin-left: 1.2rem;
+    margin-top: 0.5rem;
 }
 
 .contenedor-pais > svg {
-  height: 20px;
-  width: 20px;
+    height: 20px;
+    width: 20px;
 }
 
 .contenedor-pais > span {
-  color: var(--texto);
-  font-size: 1rem;
+    color: var(--texto);
+    font-size: 1rem;
 }
 
 .btn-editar-perfil {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--boton-fondo);
-  text-decoration: none;
-  font-size: 1.2rem;
-  padding: 5px 10px;
-  border-radius: 10px;
-  color: var(--texto);
-  margin-left: 1rem;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--boton-fondo);
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: var(--texto);
+    margin-left: 1rem;
 }
 
 .btn-editar-perfil > p {
-  margin-right: 0.5rem;
+    margin-right: 0.5rem;
 }
 
 .btn-editar-perfil > svg {
-  height: 20px;
-  width: 20px;
+    height: 20px;
+    width: 20px;
 }
 
 .btn-logout {
-  flex: 1;
-  height: 3.2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #F95B5E;
-  border: 2px solid black;
-  text-decoration: none;
-  font-size: 1.5rem;
-  padding: 5px 10px;
-  border-radius: 10px;
-  color: black;
+    flex: 1;
+    height: 3.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f95b5e;
+    border: 2px solid black;
+    text-decoration: none;
+    font-size: 1.5rem;
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: black;
 }
 
 .separacion-contenido {
-  height: 2px;
-  margin-top: 2rem;
-  background-color: var(--placeholder);
-  margin: 2rem 5%;
+    height: 2px;
+    margin-top: 2rem;
+    background-color: var(--placeholder);
+    margin: 2rem 5%;
 }
 
 /* <----- Estatus ----- > */
 .estatus {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  margin: 2rem 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin: 2rem 0;
 }
 
 .estatus > button {
-  border: none;
-  background-color: #00000000;
-  color: var(--texto);
-  cursor: pointer;
-  font-size: 2rem;
+    border: none;
+    background-color: #00000000;
+    color: var(--texto);
+    cursor: pointer;
+    font-size: 2rem;
 }
 
 .estatus > button.seccion-actual {
-  text-decoration: underline;
-  font-weight: 600;
+    text-decoration: underline;
+    font-weight: 600;
 }
 
 /* <----- Publicaciones -----> */
 .publicaciones {
-  padding: 0 5%;
+    padding: 0 5%;
 }
 
 .contenedor-publicacion {
-  margin-top: 2.5rem;
+    margin-top: 2.5rem;
 }
 
 .id-publicacion {
-  display: none;
+    display: none;
 }
 
 .publicacion {
-  width: 100%;
-  margin: 0;
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
 }
 
 .multimedia-publicacion {
-  position: relative;
-  width: 100%;
-  height: 20rem;
-  margin-top: 1.5rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: 2px solid var(--placeholder);
-  border-radius: 20px;
-  overflow: hidden; /* Evita el scroll */
+    position: relative;
+    width: 100%;
+    height: 20rem;
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--placeholder);
+    border-radius: 20px;
+    overflow: hidden; /* Evita el scroll */
 }
 
 .multimedia-publicacion::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("../img/png/fondo-horizontal-copa.png") center/cover no-repeat;
-  filter: blur(20px) brightness(0.5);
-  transform: scale(1.2);
-  z-index: 0;
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../img/png/fondo-horizontal-copa.png") center/cover
+        no-repeat;
+    filter: blur(20px) brightness(0.5);
+    transform: scale(1.2);
+    z-index: 0;
 }
 
 .multimedia-publicacion > img {
-  position: relative;
-  height: 100%;
-  object-fit: contain; /* para que no se deforme */
-  z-index: 1;
+    position: relative;
+    height: 100%;
+    object-fit: contain; /* para que no se deforme */
+    z-index: 1;
 }
 
 .contenido-publicacion {
-  width: 100%;
-  margin-left: 0;
+    width: 100%;
+    margin-left: 0;
 }
 
 .fecha-publicacion {
-  color: var(--texto);
-  font-size: 1.6rem;
+    color: var(--texto);
+    font-size: 1.6rem;
 }
 
 .contenido-publicacion > h1 {
-  font-size: 3.2rem;
-  color: var(--texto);
-  margin: 0;
-  margin-top: 1rem;
+    font-size: 3.2rem;
+    color: var(--texto);
+    margin: 0;
+    margin-top: 1rem;
 }
 
 .contenido-publicacion > p {
-  font-size: 1.4rem;
-  color: white;
-  margin-top: 1rem;
+    font-size: 1.4rem;
+    color: white;
+    margin-top: 1rem;
 }
 
 /* Botones */
 
 .botones-publicacion {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 1.5rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
 }
 
 .botones-publicacion > button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: none;
-  border-radius: 20px;
-  background-color: var(--texto);
-  color: var(--texto);
-  padding: 0.2rem 1.5rem;
-  cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--texto);
+    color: var(--texto);
+    padding: 0.2rem 1.5rem;
+    cursor: pointer;
 }
 
 /* .botones-publicacion > button:hover {
@@ -278,359 +279,359 @@
 } */
 
 .botones-publicacion > button.activo {
-  background-color: var(--texto-focus);
-  color: var(--texto-focus);
+    background-color: var(--texto-focus);
+    color: var(--texto-focus);
 }
 
 .botones-publicacion > button > span {
-  font-size: 1.6rem;
-  color: var(--color-fondo-oscuro);
+    font-size: 1.6rem;
+    color: var(--color-fondo-oscuro);
 }
 
 .btn-editar-publicacion {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--boton-fondo);
-  text-decoration: none;
-  font-size: 1.2rem;
-  padding: 5px 10px;
-  border-radius: 10px;
-  color: var(--texto);
-  cursor: pointer;
-  border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--boton-fondo);
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: var(--texto);
+    cursor: pointer;
+    border: none;
 }
 
 .btn-editar-publicacion > p {
-  margin-right: 0.5rem;
+    margin-right: 0.5rem;
 }
 
 .btn-editar-publicacion > svg {
-  height: 20px;
-  width: 20px;
+    height: 20px;
+    width: 20px;
 }
 
 .separacion {
-  height: 2px;
-  margin-top: 2rem;
-  background-color: var(--placeholder);
+    height: 2px;
+    margin-top: 2rem;
+    background-color: var(--placeholder);
 }
 
 /* <----- Likes y vistas -----> */
 .personas-publicacion {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 2rem;
-  display: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
+    display: none;
 }
 
 .persona {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--fondo-input);
-  border-radius: 20px;
-  padding: 0.4rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--fondo-input);
+    border-radius: 20px;
+    padding: 0.4rem 1rem;
 }
 
 .foto-usuario-persona {
-  width: 30px;
-  height: 30px;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.foto-usuario-persona > img {
-  border-radius: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: cover;
-}
-
-.usuario-persona {
-  margin-left: 0.5rem;
-  color: var(--texto);
-}
-
-/* <----- Responder -----> */
-.comentarios-publicacion {
-  display: none;
-}
-
-.contenedor-responder {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 2rem 0;
-}
-
-.foto-usuario-responder {
-  width: 45px;
-  height: 45px;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0 1rem;
-}
-
-.foto-usuario-responder > img {
-  border-radius: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: cover;
-}
-
-/* TextArea */
-.contenedor-textarea {
-  width: 100%;
-  min-width: 15rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-radius: 2rem;
-  background-color: #202a23;
-  border: solid 2px var(--contorno-input);
-  margin-right: 1rem;
-}
-
-textarea {
-  width: 100%;
-  outline: none;
-  resize: none;
-  font-size: 1.5rem;
-  background: #202a23;
-  color: var(--texto);
-  border-radius: 2rem 0 0 2rem;
-  padding: 1rem 0 1rem 1.4rem;
-  border: solid 2px #00000000;
-}
-
-textarea::-webkit-scrollbar {
-  width: 0;
-}
-
-.btn-enviar-mensaje {
-  outline: none;
-  transition-duration: 0.2s;
-  background-color: transparent;
-  border: none;
-  border-radius: 100%;
-  width: 45px;
-  margin-right: 1rem;
-  margin-left: 0.5rem;
-}
-
-/* Para que al presionar el boton se haga animacion de pequeno a grande */
-.btn-enviar-mensaje:active {
-  padding: 0.4rem 0;
-}
-
-.btn-enviar-mensaje:hover {
-  cursor: pointer;
-}
-
-.btn-enviar-mensaje > svg {
-  height: 100%;
-  width: 100%;
-  color: var(--contorno-input);
-}
-
-textarea,
-.btn-enviar-mensaje {
-  height: 45px;
-  max-height: 75px;
-}
-
-/* <----- Comentarios -----> */
-.info-comentario {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  margin: 2rem 0 1rem;
-}
-
-.foto-usuario-comentario {
-  width: 40px;
-  height: 40px;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.foto-usuario-comentario > img {
-  border-radius: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: cover;
-}
-
-.usuario-comentario {
-  color: var(--texto);
-  font-size: 2rem;
-  margin-left: 1.5rem;
-}
-
-.info-comentario > svg {
-  height: 8px;
-  width: 8px;
-  margin-left: 1.5rem;
-}
-
-.fecha-comentario {
-  color: var(--texto);
-  font-size: 1.4rem;
-  margin-left: 1.5rem;
-}
-
-.comentario {
-  font-size: 1.4rem;
-  color: white;
-  margin: 1rem 0;
-}
-
-.botones-comentario {
-  width: 100%;
-  display: flex;
-  align-items: center;
-}
-
-.botones-comentario > button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: none;
-  border-radius: 20px;
-  background-color: var(--texto);
-  color: var(--texto);
-  padding: 0.2rem 1rem;
-}
-
-.botones-comentario > button:hover {
-  cursor: pointer;
-  background-color: var(--texto-focus);
-  color: var(--texto-focus);
-}
-
-#btn-responder-comentario {
-  margin-left: 0.5rem;
-  background-color: #00000000;
-  font-size: 1.2rem;
-}
-
-.botones-comentario > button > span {
-  font-size: 1.2rem;
-  color: var(--color-fondo-oscuro);
-}
-
-@media (min-width: 768px) {
-  /* <----- Contenido -----> */
-  .contenido-principal {
-    padding: 3rem 5rem;
-  }
-
-  .contenido-principal > h1 {
-    font-size: 4.8rem;
-    color: var(--texto);
-    margin: 0 0 1rem;
-  }
-
-  /* Breadcrumb */
-  .breadcrumb > li > a,
-  .breadcrumb > li > p {
-    font-size: 2rem;
-  }
-
-  /* <----- Cuenta -----> */
-  .cuenta {
-    margin-top: 3rem;
-  }
-
-  .foto-usuario-perfil {
-    width: 60px;
-    height: 60px;
+    width: 30px;
+    height: 30px;
     overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-  }
+}
 
-  .datos-usuario > .usuario {
-    font-size: 2.4rem;
-  }
+.foto-usuario-persona > img {
+    border-radius: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
 
-  .contenedor-pais > span {
-    font-size: 15px;
-  }
+.usuario-persona {
+    margin-left: 0.5rem;
+    color: var(--texto);
+}
 
-  .btn-editar-perfil {
+/* <----- Responder -----> */
+.comentarios-publicacion {
+    display: none;
+}
+
+.contenedor-responder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.foto-usuario-responder {
+    width: 45px;
+    height: 45px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 1rem;
+}
+
+.foto-usuario-responder > img {
+    border-radius: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+/* TextArea */
+.contenedor-textarea {
+    width: 100%;
+    min-width: 15rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 2rem;
+    background-color: #202a23;
+    border: solid 2px var(--contorno-input);
+    margin-right: 1rem;
+}
+
+textarea {
+    width: 100%;
+    outline: none;
+    resize: none;
     font-size: 1.5rem;
-  }
+    background: #202a23;
+    color: var(--texto);
+    border-radius: 2rem 0 0 2rem;
+    padding: 1rem 0 1rem 1.4rem;
+    border: solid 2px #00000000;
+}
 
-  /* <----- Publicaciones -----> */
-  .publicacion {
-    margin: 2rem 0;
-    flex-direction: row;
-  }
+textarea::-webkit-scrollbar {
+    width: 0;
+}
 
-  .multimedia-publicacion {
-    flex: 0 0 40%; /* no crece, no se encoge, ocupa 40% */
-    height: 40rem;
-  }
+.btn-enviar-mensaje {
+    outline: none;
+    transition-duration: 0.2s;
+    background-color: transparent;
+    border: none;
+    border-radius: 100%;
+    width: 45px;
+    margin-right: 1rem;
+    margin-left: 0.5rem;
+}
 
-  .contenido-publicacion {
-    flex: 0 0 60%; /* no crece, no se encoge, ocupa 60% */
-    margin-left: 2rem;
-  }
+/* Para que al presionar el boton se haga animacion de pequeno a grande */
+.btn-enviar-mensaje:active {
+    padding: 0.4rem 0;
+}
 
-  .contenido-publicacion > p {
+.btn-enviar-mensaje:hover {
+    cursor: pointer;
+}
+
+.btn-enviar-mensaje > svg {
+    height: 100%;
+    width: 100%;
+    color: var(--contorno-input);
+}
+
+textarea,
+.btn-enviar-mensaje {
+    height: 45px;
+    max-height: 75px;
+}
+
+/* <----- Comentarios -----> */
+.info-comentario {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 2rem 0 1rem;
+}
+
+.foto-usuario-comentario {
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.foto-usuario-comentario > img {
+    border-radius: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+.usuario-comentario {
+    color: var(--texto);
     font-size: 2rem;
-    margin-top: 1rem;
-  }
-
-  /* Botones */
-  .botones-publicacion {
-    justify-content: start;
-    margin-top: 0;
-  }
-
-  .btn-comentarios-publicacion,
-  .btn-vistas-publicacion {
     margin-left: 1.5rem;
-  }
+}
 
-  .btn-editar-publicacion {
-    font-size: 1.8rem;
-  }
+.info-comentario > svg {
+    height: 8px;
+    width: 8px;
+    margin-left: 1.5rem;
+}
 
-  /* <----- Likes y vistas -----> */
-  .personas-publicacion {
-    justify-content: start;
-  }
+.fecha-comentario {
+    color: var(--texto);
+    font-size: 1.4rem;
+    margin-left: 1.5rem;
+}
 
-  /* <----- Responder -----> */
-  .contenedor-responder {
-    margin: 2rem 0;
-  }
+.comentario {
+    font-size: 1.4rem;
+    color: white;
+    margin: 1rem 0;
+}
 
-  .foto-usuario-responder {
-    width: 60px;
-    height: 60px;
-  }
+.botones-comentario {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
 
-  /* <----- Comentarios -----> */
-  .foto-usuario-comentario {
-    width: 50px;
-    height: 50px;
-  }
+.botones-comentario > button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--texto);
+    color: var(--texto);
+    padding: 0.2rem 1rem;
+}
 
-  .comentario {
-    font-size: 1.8rem;
-  }
+.botones-comentario > button:hover {
+    cursor: pointer;
+    background-color: var(--texto-focus);
+    color: var(--texto-focus);
+}
+
+#btn-responder-comentario {
+    margin-left: 0.5rem;
+    background-color: #00000000;
+    font-size: 1.2rem;
+}
+
+.botones-comentario > button > span {
+    font-size: 1.2rem;
+    color: var(--color-fondo-oscuro);
+}
+
+@media (min-width: 768px) {
+    /* <----- Contenido -----> */
+    .contenido-principal {
+        padding: 3rem 5rem;
+    }
+
+    .contenido-principal > h1 {
+        font-size: 4.8rem;
+        color: var(--texto);
+        margin: 0 0 1rem;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb > li > a,
+    .breadcrumb > li > p {
+        font-size: 2rem;
+    }
+
+    /* <----- Cuenta -----> */
+    .cuenta {
+        margin-top: 3rem;
+    }
+
+    .foto-usuario-perfil {
+        width: 60px;
+        height: 60px;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .datos-usuario > .usuario {
+        font-size: 2.4rem;
+    }
+
+    .contenedor-pais > span {
+        font-size: 15px;
+    }
+
+    .btn-editar-perfil {
+        font-size: 1.5rem;
+    }
+
+    /* <----- Publicaciones -----> */
+    .publicacion {
+        margin: 2rem 0;
+        flex-direction: row;
+    }
+
+    .multimedia-publicacion {
+        flex: 0 0 40%; /* no crece, no se encoge, ocupa 40% */
+        height: 40rem;
+    }
+
+    .contenido-publicacion {
+        flex: 0 0 60%; /* no crece, no se encoge, ocupa 60% */
+        margin-left: 2rem;
+    }
+
+    .contenido-publicacion > p {
+        font-size: 2rem;
+        margin-top: 1rem;
+    }
+
+    /* Botones */
+    .botones-publicacion {
+        justify-content: start;
+        margin-top: 0;
+    }
+
+    .btn-comentarios-publicacion,
+    .btn-vistas-publicacion {
+        margin-left: 1.5rem;
+    }
+
+    .btn-editar-publicacion {
+        font-size: 1.8rem;
+    }
+
+    /* <----- Likes y vistas -----> */
+    .personas-publicacion {
+        justify-content: start;
+    }
+
+    /* <----- Responder -----> */
+    .contenedor-responder {
+        margin: 2rem 0;
+    }
+
+    .foto-usuario-responder {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* <----- Comentarios -----> */
+    .foto-usuario-comentario {
+        width: 50px;
+        height: 50px;
+    }
+
+    .comentario {
+        font-size: 1.8rem;
+    }
 }

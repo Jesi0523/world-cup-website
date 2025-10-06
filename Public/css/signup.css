@@ -1,373 +1,374 @@
-@import url(/css/global.css);
+@import url(/world-cup-website/Public/css/global.css);
 
 .contenido {
-  width: 100%;
-  min-height: calc(100vh - 6rem);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    width: 100%;
+    min-height: calc(100vh - 6rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 /* <------ Imagen ------> */
 .imagen {
-  display: none;
+    display: none;
 }
 
 /* <------ Contenido principal ------> */
 .principal {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .contenedor-principal {
-  padding: 5rem 2rem;
-  width: 90%;
+    padding: 5rem 2rem;
+    width: 90%;
 }
 
 /* logo */
 .logo-form {
-  height: 5rem;
+    height: 5rem;
 }
 
 .logo-form > img {
-  height: 5rem;
-  object-fit: contain;
+    height: 5rem;
+    object-fit: contain;
 }
 
 /* Texto */
 .contenedor-principal > h1 {
-  font-size: 4rem;
-  color: var(--texto);
-  margin: 1.5rem 0;
+    font-size: 4rem;
+    color: var(--texto);
+    margin: 1.5rem 0;
 }
 
 .contenedor-principal > p {
-  font-size: 2rem;
-  color: var(--texto);
+    font-size: 2rem;
+    color: var(--texto);
 }
 
 /* <--- Formulario ---> */
 form {
-  margin: 2.5rem 0;
+    margin: 2.5rem 0;
 }
 
 .campo {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1.2rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.2rem;
 }
 
 .campo > label {
-  font-size: 2rem;
-  color: var(--texto);
-  margin: 0.8rem 0;
+    font-size: 2rem;
+    color: var(--texto);
+    margin: 0.8rem 0;
 }
 
 .campo > input {
-  height: 3.8rem;
-  width: 100%;
-  padding: 0.5rem 0.8rem;
-  border-radius: 13px;
-  background-color: var(--fondo-input);
-  border: 2px solid var(--boton-fondo);
-  font-size: 1.5rem;
-  color: var(--texto);
+    height: 3.8rem;
+    width: 100%;
+    padding: 0.5rem 0.8rem;
+    border-radius: 13px;
+    background-color: var(--fondo-input);
+    border: 2px solid var(--boton-fondo);
+    font-size: 1.5rem;
+    color: var(--texto);
 }
 
 .campo > input::placeholder {
-  color: var(--placeholder);
+    color: var(--placeholder);
 }
 
 /* Contraseña */
 .campo-contrasena {
-  position: relative;
-  width: 100%;
+    position: relative;
+    width: 100%;
 }
 
 #contrasena {
-  height: 3.8rem;
-  width: 100%;
-  padding: 0.5rem 0.8rem;
-  padding-right: 3.5rem;
-  border-radius: 13px;
-  background-color: var(--fondo-input);
-  border: 2px solid var(--boton-fondo);
-  font-size: 1.5rem;
-  color: var(--texto);
+    height: 3.8rem;
+    width: 100%;
+    padding: 0.5rem 0.8rem;
+    padding-right: 3.5rem;
+    border-radius: 13px;
+    background-color: var(--fondo-input);
+    border: 2px solid var(--boton-fondo);
+    font-size: 1.5rem;
+    color: var(--texto);
 }
 
 #contrasena::placeholder {
-  color: var(--placeholder);
+    color: var(--placeholder);
 }
 
 #confirmar-contrasena {
-  height: 3.8rem;
-  width: 100%;
-  padding: 0.5rem 0.8rem;
-  padding-right: 3.5rem;
-  border-radius: 13px;
-  background-color: var(--fondo-input);
-  border: 2px solid var(--boton-fondo);
-  font-size: 1.5rem;
-  color: var(--texto);
+    height: 3.8rem;
+    width: 100%;
+    padding: 0.5rem 0.8rem;
+    padding-right: 3.5rem;
+    border-radius: 13px;
+    background-color: var(--fondo-input);
+    border: 2px solid var(--boton-fondo);
+    font-size: 1.5rem;
+    color: var(--texto);
 }
 
 #confirmar-contrasena::placeholder {
-  color: var(--placeholder);
+    color: var(--placeholder);
 }
 
 .btn-ojo {
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  right: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 24px;
-  height: 24px;
-  background-color: #00000000;
-  border: none;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background-color: #00000000;
+    border: none;
 }
 
 .btn-ojo:hover {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 .ojo {
-  color: var(--boton-fondo);
+    color: var(--boton-fondo);
 }
 
-#ver-contrasena, #ver-confirmar-contrasena {
-  display: none;
+#ver-contrasena,
+#ver-confirmar-contrasena {
+    display: none;
 }
 
 .campo > select {
-  height: 3.8rem;
-  padding: 0.5rem 0.8rem;
-  font-size: 1.5rem;
-  text-align: start;
-  color: var(--texto);
-  background-color: var(--fondo-input);
-  border: 2px solid var(--boton-fondo);
-  border-radius: 13px;
+    height: 3.8rem;
+    padding: 0.5rem 0.8rem;
+    font-size: 1.5rem;
+    text-align: start;
+    color: var(--texto);
+    background-color: var(--fondo-input);
+    border: 2px solid var(--boton-fondo);
+    border-radius: 13px;
 }
 
 .campo > select:hover {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 .campo > select:focus {
-  outline: none;
+    outline: none;
 }
 
 .campo > select > option {
-  font-size: 1.5rem;
-  padding: 0.5rem 0.8rem;
-  color: var(--texto);
-  background-color: var(--fondo-input);
-  border: 2px solid var(--boton-fondo);
+    font-size: 1.5rem;
+    padding: 0.5rem 0.8rem;
+    color: var(--texto);
+    background-color: var(--fondo-input);
+    border: 2px solid var(--boton-fondo);
 }
 
 /* Al parecer solo en algunos navegadores lo detecta */
 .campo > select > option:hover {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 .contenedor-foto {
-  margin: 3rem 0 1.5rem;
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
+    margin: 3rem 0 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
 }
 
 .avatar {
-  flex: 1;
-  max-width: 50%;
-  background-color: aliceblue;
-  aspect-ratio: 1 / 1; /* Hace que el ancho y alto sean iguales */
-  border-radius: 100%;
-  overflow: hidden; /* Para que la imagen no se salga del circulo */
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    flex: 1;
+    max-width: 50%;
+    background-color: aliceblue;
+    aspect-ratio: 1 / 1; /* Hace que el ancho y alto sean iguales */
+    border-radius: 100%;
+    overflow: hidden; /* Para que la imagen no se salga del circulo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .avatar > img {
-  width:100%; 
-  height:100%; 
-  border-radius:100%; 
-  object-fit:cover; 
-  display:none;
+    width: 100%;
+    height: 100%;
+    border-radius: 100%;
+    object-fit: cover;
+    display: none;
 }
 
 .campo-foto {
-  flex: 1;
-  max-width: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+    flex: 1;
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .campo-foto > label {
-  font-size: 2rem;
-  color: var(--texto);
-  margin-bottom: 0.6rem;
+    font-size: 2rem;
+    color: var(--texto);
+    margin-bottom: 0.6rem;
 }
 
 .campo-foto > button {
-  font-size: 2rem;
-  color: var(--texto);
-  margin-top: 0.8rem;
-  width: 90%;
-  height: 3.8rem;
-  padding: 0.6rem;
-  border-radius: 13px;
-  background-color: var(--boton-fondo);
-  border: 2px solid var(--boton-fondo);
-  font-size: 1.8rem;
-  cursor: pointer;
+    font-size: 2rem;
+    color: var(--texto);
+    margin-top: 0.8rem;
+    width: 90%;
+    height: 3.8rem;
+    padding: 0.6rem;
+    border-radius: 13px;
+    background-color: var(--boton-fondo);
+    border: 2px solid var(--boton-fondo);
+    font-size: 1.8rem;
+    cursor: pointer;
 }
 
 /* Botones */
 .btn-signup {
-  height: 4.5rem;
-  width: 100%;
-  margin-top: 2.5rem;
-  padding: 0.6rem;
-  border-radius: 13px;
-  background-color: var(--boton-fondo);
-  border: 2px solid var(--boton-fondo);
-  font-size: 2.2rem;
-  color: var(--texto);
+    height: 4.5rem;
+    width: 100%;
+    margin-top: 2.5rem;
+    padding: 0.6rem;
+    border-radius: 13px;
+    background-color: var(--boton-fondo);
+    border: 2px solid var(--boton-fondo);
+    font-size: 2.2rem;
+    color: var(--texto);
 }
 
 .btn-signup:hover {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 .campo-login {
-  margin-top: 3rem;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    margin-top: 3rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .campo-login > p {
-  font-size: 1.8rem;
-  color: var(--texto);
+    font-size: 1.8rem;
+    color: var(--texto);
 }
 
 .campo-login > p > a {
-  font-size: 1.8rem;
-  font-weight: 500;
-  color: var(--boton-fondo);
-  transition: color 0.2s ease; /* Animacion */
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--boton-fondo);
+    transition: color 0.2s ease; /* Animacion */
 }
 
 .campo-login > p > a:hover {
-  cursor: pointer;
-  color: var(--texto-focus);
+    cursor: pointer;
+    color: var(--texto-focus);
 }
 
 /* <----- Errores -----> */
 
 .error {
-  display: none;
-  margin-top: 10px;
-  color: var(--texto-error);
-  font-size: 1.4rem;
+    display: none;
+    margin-top: 10px;
+    color: var(--texto-error);
+    font-size: 1.4rem;
 }
 
 #error-contrasena {
-  display: block;
+    display: block;
 }
 
 /* Overlay oscuro */
 .overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1001;
-  background: rgba(0,0,0,0.6);
-  display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1001;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
 }
 
 /* Mensaje de éxito */
 .mensaje-exito {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  padding: 2rem;
-  border-radius: 13px;
-  border: 2px solid var(--boton-fondo);
-  background: var(--fondo);
-  text-align: center;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-  display: none;
-  z-index: 1001;
-  width: 70%;
-  min-height: 12rem;
-  align-items: center;
-  justify-content: center;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 2rem;
+    border-radius: 13px;
+    border: 2px solid var(--boton-fondo);
+    background: var(--fondo);
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 1001;
+    width: 70%;
+    min-height: 12rem;
+    align-items: center;
+    justify-content: center;
 }
 
 .mensaje-exito p {
-  font-size: 1.5rem;
-  color: var(--texto);
+    font-size: 1.5rem;
+    color: var(--texto);
 }
 
 /* Botón cerrar */
 .cerrar-mensaje {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  text-decoration: none;
-  color: var(--boton-fondo);
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    text-decoration: none;
+    color: var(--boton-fondo);
 }
 
 @media (min-width: 768px) {
     .contenido {
-      align-items: stretch; /* hijos igual de altos */
+        align-items: stretch; /* hijos igual de altos */
     }
 
     /* <------ Imagen ------> */
     .imagen {
-      display: flex;
-      flex: 1;
-      max-width: 50%;
-      background-image: url("/img/png/fondo-vertical-copa.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+        display: flex;
+        flex: 1;
+        max-width: 50%;
+        background-image: url("/world-cup-website/Public/img/png/fondo-vertical-copa.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
     }
 
     /* <------ Contenido principal ------> */
     .principal {
-      flex: 1;
-      max-width: 50%;
+        flex: 1;
+        max-width: 50%;
     }
 
     .contenedor-principal {
-      padding: 5rem 2rem;
-      width: 70%;
+        padding: 5rem 2rem;
+        width: 70%;
     }
 
     /* Mensaje de éxito */
     .mensaje-exito {
-      width: 40%;
-      min-height: 15rem;
+        width: 40%;
+        min-height: 15rem;
     }
 
     .mensaje-exito p {
-      font-size: 2rem;
+        font-size: 2rem;
     }
 }
