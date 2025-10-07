@@ -1,6 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const BASE_URL = "/world-cup-website";
-    const BASE_PUBLIC_IMG_URL = `${BASE_URL}/Public/img`;
     // Variables
     const contenedorFiltros = document.querySelector(".filtros");
     const contenedorMundiales = document.querySelector("#mundiales");
@@ -29,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return `
       <div class="mundial">
                 <p class="id-mundial">${i}</p>
-                <img src="${BASE_PUBLIC_IMG_URL}/png/fondo-horizontal-copa.png" alt="imagen-mundial-2026">
+                <img src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png" alt="imagen-mundial-2026">
                 <div class="texto-mundial">
                   <h1>${titulo}</h1>
                   <p><strong>Año: </strong>${anio}</p>

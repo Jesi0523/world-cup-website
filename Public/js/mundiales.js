@@ -1,7 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
     // <------ Variables ------>
-    const BASE_URL = "/world-cup-website";
-    const BASE_PUBLIC_IMG_URL = `${BASE_URL}/Public/img`;
     // Formulario
     const inputNombre = document.querySelector("#nombre");
     const errorNombre = document.querySelector("#error-nombre");
@@ -1350,7 +1348,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 4,
                 2,
                 "No",
-                `${BASE_PUBLIC_IMG_URL}/png/fondo-horizontal-copa.png`
+                `${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png`
             )
         );
     }

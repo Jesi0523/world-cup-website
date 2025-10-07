@@ -19,7 +19,7 @@ function crearAprobadas(
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
-                      src="${BASE_PUBLIC_IMG_URL}/png/fondo-horizontal-copa.png"
+                      src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png"
                       alt="multimedia-publicacion"
                     />
                   </div>
@@ -125,80 +125,80 @@ function crearAprobadas(
                 <div class="personas-publicacion">
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
 
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
                   <div class="persona">
                     <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario-persona">prueba1</span>
                   </div>
@@ -224,7 +224,7 @@ function crearRechazadas(
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
-                      src="${BASE_PUBLIC_IMG_URL}/png/fondo-horizontal-copa.png"
+                      src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png"
                       alt="multimedia-publicacion"
                     />
                   </div>
@@ -290,7 +290,7 @@ function crearPendientes(
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
                     <img
-                      src="${BASE_PUBLIC_IMG_URL}/png/fondo-horizontal-copa.png"
+                      src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png"
                       alt="multimedia-publicacion"
                     />
                   </div>

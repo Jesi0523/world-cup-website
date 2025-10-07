@@ -1,8 +1,6 @@
 // Variables
 const header = document.querySelector(".header");
 const sidebar = document.querySelector(".sidebar");
-const BASE_URL = "/world-cup-website";
-const BASE_PUBLIC_IMG_URL = `${BASE_URL}/Public/img`;
 
 // Obtiene el rol de sessionStorage
 const rol = sessionStorage.getItem("rol"); // "admin", "usuario" o "invitado"
@@ -33,7 +31,7 @@ function renderizarNavegacion() {
         </button>
 
         <a href="${BASE_URL}/" class="logo">
-          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
+          <img src="${BASE_PUBLIC_URL}/img//png/FIFA_Logo.png" alt="imagen-logo-fifa" />
         </a>
 
         <button class="busqueda-cel" id="busquedaCel">
@@ -92,7 +90,7 @@ function renderizarNavegacion() {
             </li>
             <li class="navegacion__lista--opcion">
               <a href="${BASE_URL}/perfil" class="opcion_perfil actual-perfil">
-                <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                <img src="${BASE_PUBLIC_URL}/img//png/invitado.png" alt="foto-usuario" />
               </a>
             </li>
           </ul>
@@ -117,7 +115,7 @@ function renderizarNavegacion() {
           </svg>
         </button>
         <div class="sidebar__logo">
-          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
+          <img src="${BASE_PUBLIC_URL}/img//png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
         </div>
         <nav class="navegacion">
           <ul class="navegacion__lista">
@@ -249,7 +247,7 @@ function renderizarNavegacion() {
         </button>
 
         <a href="${BASE_URL}/" class="logo">
-          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
+          <img src="${BASE_PUBLIC_URL}/img//png/FIFA_Logo.png" alt="imagen-logo-fifa" />
         </a>
 
         <button class="busqueda-cel" id="busquedaCel">
@@ -287,7 +285,7 @@ function renderizarNavegacion() {
             </li>
             <li class="navegacion__lista--opcion">
               <a href="${BASE_URL}/perfil" class="opcion_perfil actual-perfil">
-                <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                <img src="${BASE_PUBLIC_URL}/img//png/invitado.png" alt="foto-usuario" />
               </a>
             </li>
           </ul>
@@ -312,7 +310,7 @@ function renderizarNavegacion() {
           </svg>
         </button>
         <div class="sidebar__logo">
-          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
+          <img src="${BASE_PUBLIC_URL}/img//png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
         </div>
         <nav class="navegacion">
           <ul class="navegacion__lista">
@@ -401,7 +399,7 @@ function renderizarNavegacion() {
         </button>
 
         <a href="${BASE_URL}/" class="logo">
-          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="imagen-logo-fifa" />
+          <img src="${BASE_PUBLIC_URL}/img//png/FIFA_Logo.png" alt="imagen-logo-fifa" />
         </a>
 
         <button
@@ -477,7 +475,7 @@ function renderizarNavegacion() {
             </svg>
         </button>
         <div class="sidebar__logo">
-          <img src="${BASE_PUBLIC_IMG_URL}/png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
+          <img src="${BASE_PUBLIC_URL}/img//png/FIFA_Logo.png" alt="logo-fifa" loading="lazy" />
         </div>
         <nav class="navegacion">
           <ul class="navegacion__lista">

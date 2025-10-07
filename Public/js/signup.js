@@ -416,5 +416,5 @@ botonRegistrar.addEventListener("click", (e) => {
 document.getElementById("overlay").addEventListener("click", () => {
     document.getElementById("overlay").style.display = "none";
     document.getElementById("mensajeExito").style.display = "none";
-    window.location.href = "/world-cup-website/login";
+    window.location.href = "${BASE_URL}/login";
 });

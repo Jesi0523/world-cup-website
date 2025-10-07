@@ -1,14 +1,2 @@
-# reescritura de URL
 RewriteEngine On
-
-# carpeta base
-RewriteBase /world-cup-website/
-
-# NO existe el archivo
-RewriteCond %{REQUEST_FILENAME} !-f
-
-# No carpeta existente
-RewriteCond %{REQUEST_FILENAME} !-d
-
-# redirige a index.php si no existe archivo o carpeta
-RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]
+RewriteRule (.*) public/$1

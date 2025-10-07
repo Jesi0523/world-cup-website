@@ -1,7 +1,4 @@
 // <------- Variables ------->
-const BASE_URL = "/world-cup-website";
-const BASE_PUBLIC_IMG_URL = `${BASE_URL}/Public/img`;
-
 const botonImagen = document.querySelector("#btn-cargar-foto");
 const inputImagen = document.querySelector("#foto");
 const errorImagen = document.querySelector("#error-imagen");
@@ -217,7 +214,7 @@ btnCancelar.addEventListener("click", (e) => {
     e.preventDefault();
 
     inputImagen.value = "";
-    avatar.src = "${BASE_PUBLIC_IMG_URL}/png/invitado.png";
+    avatar.src = "${BASE_PUBLIC_URL}/img/png/invitado.png";
     errorImagen.style.display = "none";
     botonImagen.textContent = "Cargar foto";
 
@@ -617,7 +614,7 @@ document.addEventListener("click", (e) => {
         // Se regresan los datos originales
 
         inputImagen.value = "";
-        avatar.src = "${BASE_PUBLIC_IMG_URL}/png/invitado.png";
+        avatar.src = "${BASE_PUBLIC_URL}/img/png/invitado.png";
         errorImagen.style.display = "none";
         botonImagen.textContent = "Cargar foto";
 

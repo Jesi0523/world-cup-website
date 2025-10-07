@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>World Cup | Cuenta</title>
   <!-- Logo -->
-  <link rel="icon" href="/world-cup-website/Public/img/png/trofeo.png" />
+  <link rel="icon" href="<?php echo $config['app']['public_url']; ?>/img/png/trofeo.png" />
 
   <!-- Preload -->
-  <link rel="preload" href="/world-cup-website/Public/css/normalize.css" as="style" />
-  <link rel="stylesheet" href="/world-cup-website/Public/css/normalize.css" />
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" />
 
   <!-- Fuente de letra -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,14 +18,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap" rel="stylesheet" />
 
   <!-- Estilos -->
-  <link rel="preload" href="/world-cup-website/Public/css/header.css" as="style" />
-  <link rel="stylesheet" href="/world-cup-website/Public/css/header.css" />
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/header.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/header.css" />
 
-  <link rel="preload" href="/world-cup-website/Public/css/footer.css" as="style" />
-  <link rel="stylesheet" href="/world-cup-website/Public/css/footer.css" />
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" />
 
-  <link rel="preload" href="/world-cup-website/Public/css/cuenta.css" as="style" />
-  <link rel="stylesheet" href="/world-cup-website/Public/css/cuenta.css" />
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/cuenta.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/cuenta.css" />
 </head>
 
 <body>
@@ -42,21 +42,21 @@
       <section class="contenido-principal">
         <ul class="breadcrumb">
           <li>
-            <a href="/world-cup-website/">Inicio</a>
+            <a href="<?php echo $config['app']['base_url']; ?>/">Inicio</a>
           </li>
           <li>
             <!-- Es el simboolo de > -->
             <p>></p>
           </li>
           <li>
-            <a href="/world-cup-website/perfil">Perfil</a>
+            <a href="<?php echo $config['app']['base_url']; ?>/perfil">Perfil</a>
           </li>
           <li>
             <!-- Es el simboolo de > -->
             <p>></p>
           </li>
           <li>
-            <a id="actual-breadcrumb" href="/world-cup-website/cuenta">Cuenta</a>
+            <a id="actual-breadcrumb" href="<?php echo $config['app']['base_url']; ?>/cuenta">Cuenta</a>
           </li>
         </ul>
         <h1>Edita tus datos</h1>
@@ -65,7 +65,7 @@
             <div class="datos-principales">
               <div class="contenedor-foto">
                 <div class="avatar">
-                  <img id="avatar" src="/world-cup-website/Public/img/png/invitado.png" alt="Foto de usuario">
+                  <img id="avatar" src="<?php echo $config['app']['public_url']; ?>/img/png/invitado.png" alt="Foto de usuario">
                 </div>
                 <div class="campo-foto">
                   <input type="file" id="foto" name="foto" accept="image/*" style="display: none" />
@@ -245,9 +245,13 @@
     <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
   </footer>
 
-  <script src="/world-cup-website/Public/js/navegacion.js"></script>
-  <script src="/world-cup-website/Public/js/sidebar.js"></script>
-  <script src="/world-cup-website/Public/js/cuenta.js"></script>
+  <script>
+        const BASE_URL = "<?php echo $config['app']['base_url']; ?>";
+        const BASE_PUBLIC_URL = "<?php echo $config['app']['public_url']; ?>";
+    </script>
+    <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/cuenta.js"></script>
 </body>
 
 </html>

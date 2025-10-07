@@ -1,13 +1,47 @@
 <?php
 
+/**
+ * este archivo se encarga de la configuracion principal de la aplicacion
+ * conexion a la base de datos y la definicion de las URLs base
+ */
+
+// determina si la conexion es HTTPS o HTTP
+$protocolo = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https://" : "http://";
+
+//nombre del host (ej: localhost o www.////.com)
+$host = $_SERVER['HTTP_HOST'];
+
+// define la URL base del proyecto dependiendo del entorno
+if ($host === 'localhost') {
+    // Si estamos en XAMPP, la URL base incluye la carpeta del proyecto
+    $baseUrl = $protocolo . $host . '/world-cup-website';
+} else {
+    // si estamos en un servidor de produccion la URL base es simplemente el dominio (no lo he probado en un servidor real, pero deberia funcionar (o no))
+    $baseUrl = $protocolo . $host;
+}
+
+// devuelve un array asociativo(de q con nombres) con toda la configuracion
 return [
+    /**
+     * configuracion de la BD
+     * aqui se definen los parámetros para conectarse a MySQL, aqui le cambias tu usuario y contraseña, 2050205 2050328
+     */
     'db' => [
         'connection1' => [
             'host' => 'localhost',
             'dbname' => 'db_world_cup',
             'username' => 'root',
-            'password' => '2050328',
+            'password' => '2050328', 
             'charset' => 'utf8mb4',
         ]
+    ],
+    
+    /**
+     * configuracion de la aplicacion
+     * contiene las URLs base que se usaran en las vistas y el codigo
+     */
+    'app' => [
+        'base_url' => $baseUrl,
+        'public_url' => $baseUrl . '/public'
     ]
 ];

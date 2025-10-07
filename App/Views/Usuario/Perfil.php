@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>World Cup | Perfil</title>
     <!-- Logo -->
-    <link rel="icon" href="/world-cup-website/Public/img/png/trofeo.png" />
+    <link rel="icon" href="<?php echo $config['app']['public_url']; ?>/img/png/trofeo.png" />
 
     <!-- Preload -->
-    <link rel="preload" href="/world-cup-website/Public/css/normalize.css" as="style" />
-    <link rel="stylesheet" href="/world-cup-website/Public/css/normalize.css" />
+    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" as="style" />
+    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" />
 
     <!-- Fuente de letra -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,14 +20,14 @@
     />
 
     <!-- Estilos -->
-    <link rel="preload" href="/world-cup-website/Public/css/header.css" as="style" />
-    <link rel="stylesheet" href="/world-cup-website/Public/css/header.css" />
+    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/header.css" as="style" />
+    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/header.css" />
 
-    <link rel="preload" href="/world-cup-website/Public/css/footer.css" as="style" />
-    <link rel="stylesheet" href="/world-cup-website/Public/css/footer.css" />
+    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" as="style" />
+    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" />
 
-    <link rel="preload" href="/world-cup-website/Public/css/perfil.css" as="style" />
-    <link rel="stylesheet" href="/world-cup-website/Public/css/perfil.css" />
+    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/perfil.css" as="style" />
+    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/perfil.css" />
   </head>
   <body>
     <div class="contenedor">
@@ -43,14 +43,14 @@
         <section class="contenido-principal">
           <ul class="breadcrumb">
             <li>
-              <a href="/world-cup-website/">Inicio</a>
+              <a href="<?php echo $config['app']['base_url']; ?>/">Inicio</a>
             </li>
             <li>
               <!-- Es el simboolo de > -->
               <p>></p>
             </li>
             <li>
-              <a id="actual-breadcrumb" href="/world-cup-website/perfil">Perfil</a>
+              <a id="actual-breadcrumb" href="<?php echo $config['app']['base_url']; ?>/perfil">Perfil</a>
             </li>
           </ul>
           <h1>Tu Perfil</h1>
@@ -59,7 +59,7 @@
             <div class="cuenta">
               <div class="datos">
                 <div class="foto-usuario-perfil">
-                  <img src="/world-cup-website/Public/img/png/invitado.png" alt="foto-usuario" />
+                  <img src="<?php echo $config['app']['public_url']; ?>/img/png/invitado.png" alt="foto-usuario" />
                 </div>
                 <div class="datos-usuario">
                   <span class="usuario">user1</span>
@@ -87,7 +87,7 @@
               
               <button class="btn-logout">Cerrar Sesión</button>
 
-              <a class="btn-editar-perfil" href="/world-cup-website/cuenta">
+              <a class="btn-editar-perfil" href="<?php echo $config['app']['base_url']; ?>/cuenta">
                 <p>Editar Perfil</p>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -718,8 +718,12 @@
       <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
     </footer>
 
-    <script src="/world-cup-website/Public/js/navegacion.js"></script>
-    <script src="/world-cup-website/Public/js/sidebar.js"></script>
-    <script src="/world-cup-website/Public/js/perfil.js"></script>
+    <script>
+        const BASE_URL = "<?php echo $config['app']['base_url']; ?>";
+        const BASE_PUBLIC_URL = "<?php echo $config['app']['public_url']; ?>";
+    </script>
+    <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
+    <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
+    <script src="<?php echo $config['app']['public_url']; ?>/js/perfil.js"></script>
   </body>
 </html>

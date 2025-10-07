@@ -1,6 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const BASE_URL = "/world-cup-website";
-    const BASE_PUBLIC_IMG_URL = `${BASE_URL}/Public/img`;
     // Variables
     const contenedorFiltros = document.querySelector(".filtros");
 
@@ -20,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="publicacion">
                 <span class="id-publicacion">id</span>
                 <img
-                  src="${BASE_PUBLIC_IMG_URL}/png/fondo-horizontal-copa.png"
+                  src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png"
                   alt="imagen-publicacion-2026"
                 />
                 <div class="texto-publicacion">
@@ -28,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   <div class="info">
                     <div class="datos-usuario">
                       <div class="foto-usuario">
-                        <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                        <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                       </div>
                       <span class="usuario">user1</span>
                     </div>
@@ -36,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   </div>
                 </div>
                 <div class="publicacion-botones">
-                  <a class="btn-ver-publicacion" href="/world-cup-website/publicacion">
+                  <a class="btn-ver-publicacion" href="${BASE_URL}/publicacion">
                     <p>Ver</p>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"

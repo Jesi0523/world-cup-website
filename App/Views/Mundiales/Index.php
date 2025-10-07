@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>World Cup</title>
     <!-- Logo -->
-    <link rel="icon" href="/world-cup-website/Public/img/png/trofeo.png">
+    <link rel="icon" href="<?php echo $config['app']['public_url']; ?>/img/png/trofeo.png">
 
     <!-- Preload -->
-    <link rel="preload" href="/world-cup-website/Public/css/normalize.css" as="style" />
-    <link rel="stylesheet" href="/world-cup-website/Public/css/normalize.css" />
+    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" as="style" />
+    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" />
 
     <!-- Fuente de letra -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,14 +17,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap" rel="stylesheet">
 
     <!-- Estilos -->
-    <link rel="preload" href="/world-cup-website/Public/css/header.css" as="style" />
-    <link rel="stylesheet" href="/world-cup-website/Public/css/header.css" />
+    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/header.css" as="style" />
+    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/header.css" />
 
-    <link rel="preload" href="/world-cup-website/Public/css/footer.css" as="style" />
-    <link rel="stylesheet" href="/world-cup-website/Public/css/footer.css" />
+    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" as="style" />
+    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" />
 
-    <link rel="preload" href="/world-cup-website/Public/css/style.css" as="style" />
-    <link rel="stylesheet" href="/world-cup-website/Public/css/style.css" />
+    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/style.css" as="style" />
+    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/style.css" />
+
   </head>
   <body>
     <div class="contenedor">
@@ -246,8 +247,12 @@
       <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
     </footer>
 
-    <script src="/world-cup-website/Public/js/navegacion.js"></script>
-    <script src="/world-cup-website/Public/js/sidebar.js"></script>
-    <script src="/world-cup-website/Public/js/script.js"></script>
+    <script>
+        const BASE_URL = "<?php echo $config['app']['base_url']; ?>";
+        const BASE_PUBLIC_URL = "<?php echo $config['app']['public_url']; ?>";
+    </script>
+    <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
+    <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
+    <script src="<?php echo $config['app']['public_url']; ?>/js/script.js"></script>
   </body>
 </html>

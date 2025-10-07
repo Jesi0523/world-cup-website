@@ -1,6 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const BASE_URL = "/world-cup-website";
-    const BASE_PUBLIC_IMG_URL = `${BASE_URL}/Public/img`;
     // Variables
     const overlay = document.getElementById("overlay");
     const mensajeAprobar = document.getElementById("mensajeAprobar");
@@ -122,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="publicacion">
                 <span class="id-publicacion">${i}</span>
                 <img
-                  src="${BASE_PUBLIC_IMG_URL}/png/fondo-horizontal-copa.png"
+                  src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png"
                   alt="imagen-mundial-2026"
                 />
                 <div class="datos-publicacion">
@@ -138,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   <p><strong>Fecha de la publicación: </strong>${fecha}</p>
                   <div class="datos-usuario">
                     <div class="foto-usuario">
-                      <img src="${BASE_PUBLIC_IMG_URL}/png/invitado.png" alt="foto-usuario" />
+                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
                     </div>
                     <span class="usuario">${usuario}</span>
                   </div>
