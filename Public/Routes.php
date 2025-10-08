@@ -15,4 +15,7 @@ $router->addRoute('/mundiales', ['controller' => 'AdminController', 'action' => 
 $router->addRoute('/solicitudes', ['controller' => 'AdminController', 'action' => 'solicitudes']);
 $router->addRoute("/{controller}/{action}");
 
+// rutas para la API
+$router->addRoute('/api/paises/obtener-todos', ['controller' => 'Api\PaisController', 'action' => 'obtenerTodos']);
+
 return $router;

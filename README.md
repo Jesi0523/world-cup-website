@@ -24,7 +24,8 @@ Este es un paso que se realiza una sola vez para llenar la tabla de países con 
 
 -   Configurar API Key
 -   Ejecutar el Script:
-    -   seed_paises.php
+    -   php seed_paises.php
+
 
 ## Estructura del Proyecto
 

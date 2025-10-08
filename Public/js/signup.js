@@ -418,3 +418,44 @@ document.getElementById("overlay").addEventListener("click", () => {
     document.getElementById("mensajeExito").style.display = "none";
     window.location.href = "${BASE_URL}/login";
 });
+
+// cargar Paises y Nacionalidades desde el API
+
+// lamma al API y rellena los dropdowns
+function cargarPaises() {
+    // dropdowns
+    const dropdownPais = document.querySelector("#pais");
+    const dropdownNacionalidad = document.querySelector("#nacionalidad");
+
+    fetch(`${BASE_URL}/api/paises/obtener-todos`)
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error("La respuesta de la red no fue exitosa.");
+            }
+            return response.json();
+        })
+        .then((paises) => {
+            // limpiar opciones dejando solo el placeholder
+            dropdownPais.innerHTML =
+                '<option value="" disabled selected>Selecciona un país</option>';
+            dropdownNacionalidad.innerHTML =
+                '<option value="" disabled selected>Selecciona una nacionalidad</option>';
+
+            // recorrer array del api
+            paises.forEach((pais) => {
+                // nuevo elemento <option>
+                const option = document.createElement("option");
+                option.value = pais.pais_id; // valor -> ID del pais
+                option.textContent = pais.nombre; // texto -> nombre
+
+                // cloneNode(true) para crear una copia exacta para el segundo dropdown
+                dropdownPais.appendChild(option);
+                dropdownNacionalidad.appendChild(option.cloneNode(true));
+            });
+        })
+        .catch((error) => {
+            console.error("Error al cargar la lista de países:", error);
+        });
+}
+
+document.addEventListener("DOMContentLoaded", cargarPaises);

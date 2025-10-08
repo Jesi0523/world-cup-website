@@ -151,10 +151,6 @@
               <label for="pais">País de nacimiento:</label>
               <select name="pais" id="pais">
                 <option value="" disabled selected>Selecciona un país</option>
-                <option value="mexico">México</option>
-                <option value="mexico">China</option>
-                <option value="mexico">Italia</option>
-                <option value="qatar">Qatar</option>
               </select>
               <p class="error" id="error-pais">Debe llenar este campo</p>
             </div>
@@ -162,8 +158,6 @@
               <label for="nacionalidad">Nacionalidad:</label>
               <select name="nacionalidad" id="nacionalidad">
                 <option value="" disabled selected>Selecciona una nacionalidad</option>
-                <option value="mexicano">Mexicano</option>
-                <option value="estadounidense">Estadounidense</option>
               </select>
               <p class="error" id="error-nacionalidad">Debe llenar este campo</p>
             </div>
