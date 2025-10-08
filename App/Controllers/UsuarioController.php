@@ -18,11 +18,6 @@ class UsuarioController extends Controller
      * accion para la pagina de login
      */
 
-    // NOTA: dentro de las acciones se obtendran los ddatos reales del modelo
-    // $publicaciones = $this->publicacionModel->obtenerTodos();
-    // se le pasaria los datos que la vista necesita para mostrar
-    // $this->vista('Publicaciones/Index', ['publicaciones' => $publicaciones]); algo asi
-
     public function login()
     {
         $this->vista('Usuario/Login');

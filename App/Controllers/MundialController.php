@@ -25,11 +25,6 @@ class MundialController extends Controller
      */
     public function index()
     {
-        // NOTA: aqui es donde se obtendran los datos reales del modelo
-        // $mundiales = $this->mundialModel->obtenerTodos(); de q asi se haria
-        
-        // se le pasaria los datos que la vista necesita para mostrar
-        // $this->vista('Mundiales/Index', ['mundiales' => $mundiales]); algo asi
 
         $this->vista('Mundiales/Index');
     }

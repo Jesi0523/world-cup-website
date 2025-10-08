@@ -17,6 +17,12 @@ class PaisController extends Controller
 
     public function obtenerTodos()
     {        
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            http_response_code(405); // Method Not Allowed
+            echo json_encode(['error' => 'Este endpoint solo acepta peticiones GET.']);
+        return;
+        }
+
         $paises = $this->paisModel->obtenerPaises();
         
         if ($paises) {

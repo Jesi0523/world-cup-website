@@ -50,6 +50,7 @@ const ocultarConfirmarCotrasena = document.querySelector(
 );
 
 const botonRegistrar = document.querySelector(".btn-signup");
+const formularioRegistro = document.getElementById("registroForm");
 
 // Contiene caracteres permitidos
 const caracteresAlfabeto = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
@@ -108,7 +109,7 @@ inputImagen.addEventListener("change", function () {
 });
 
 // <------ Boton Registrar ------>
-botonRegistrar.addEventListener("click", (e) => {
+formularioRegistro.addEventListener("submit", (e) => {
     e.preventDefault();
 
     let errores = false;
@@ -406,9 +407,46 @@ botonRegistrar.addEventListener("click", (e) => {
 
     // SI SE CUMPLE TODO
     if (!errores) {
-        document.getElementById("overlay").style.display = "block";
-        document.documentElement.classList.add("no-scroll-sidebar");
-        document.getElementById("mensajeExito").style.display = "flex";
+        botonRegistrar.disabled = true;
+        const datosFormulario = new FormData(formularioRegistro);
+
+        fetch(`${BASE_URL}/api/usuario/registrar-nuevo`, {
+            method: "POST",
+            body: datosFormulario,
+        })
+            .then((response) => response.json())
+            .then((data) => {
+                if (data.success) {
+                    document.getElementById("overlay").style.display = "block";
+                    document.documentElement.classList.add("no-scroll-sidebar");
+                    document.getElementById("mensajeExito").style.display =
+                        "flex";
+                } else {
+                    if (data.errors) {
+                        document
+                            .querySelectorAll(".error")
+                            .forEach((p) => (p.style.display = "none"));
+
+                        Object.keys(data.errors).forEach((campo) => {
+                            const errorElement = document.querySelector(
+                                `#error-${campo}`
+                            );
+                            if (errorElement) {
+                                errorElement.textContent = data.errors[campo];
+                                errorElement.style.display = "block";
+                            }
+                        });
+                    } else {
+                        alert(data.mensaje || "Ocurrió un error inesperado.");
+                    }
+                }
+            })
+            .catch((error) => {
+                console.error("Error fetch:", error);
+            })
+            .finally(() => {
+                botonRegistrar.disabled = false;
+            });
     }
 });
 

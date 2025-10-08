@@ -17,11 +17,6 @@ class PublicacionController extends Controller
      * accion (creo q asi se llaman, de q, los metodos en los controladores) para la pagina de busqueda
      */
 
-    // NOTA: dentro de las acciones se obtendran los ddatos reales del modelo
-    // $publicaciones = $this->publicacionModel->obtenerTodos();
-    // se le pasaria los datos que la vista necesita para mostrar
-    // $this->vista('Publicaciones/Index', ['publicaciones' => $publicaciones]); algo asi
-
     public function busqueda()
     {
         $this->vista('Publicaciones/Busqueda');

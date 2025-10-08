@@ -17,5 +17,6 @@ $router->addRoute("/{controller}/{action}");
 
 // rutas para la API
 $router->addRoute('/api/paises/obtener-todos', ['controller' => 'Api\PaisController', 'action' => 'obtenerTodos']);
+$router->addRoute('/api/usuario/registrar-nuevo', ['controller' => 'Api\UsuarioController', 'action' => 'registrarNuevo']);
 
 return $router;

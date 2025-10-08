@@ -49,7 +49,7 @@
           </div>
           <h1>¡Únete a la comunidad!</h1>
           <p>Regístrate y ayuda a escribir la historia de los mundiales.</p>
-          <form action="#" method="post" enctype="multipart/form-data">
+          <form action="#" method="post" enctype="multipart/form-data" id="registroForm">
             <div class="campo">
               <label for="correo">Correo electrónico:</label>
               <input name="correo" id="correo" type="text" placeholder="ejemplo@gmail.com" />
@@ -140,10 +140,10 @@
             <div class="campo">
               <label for="genero">Género:</label>
               <select name="genero" id="genero">
-                <option value="" disabled selected>Selecciona un género</option>
-                <option value="hombre">Hombre</option>
-                <option value="mujer">Mujer</option>
-                <option value="no-especificar">Prefiero no decir</option>
+                  <option value="" disabled selected>Selecciona un género</option>
+                  <option value="Masculino">Hombre</option>
+                  <option value="Femenino">Mujer</option>
+                  <option value="Prefiero no decirlo">Prefiero no decir</option>
               </select>
               <p class="error" id="error-genero">Debe llenar este campo</p>
             </div>
@@ -183,7 +183,7 @@
 
           <div id="overlay" class="overlay"></div>
           <div id="mensajeExito" class="mensaje-exito">
-            <a class="cerrar-mensaje" href="/login.html">
+            <a class="cerrar-mensaje" href="<?php echo $config['app']['base_url']; ?>/login">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-linecap="round" stroke-linejoin="round" width="24" height="24" stroke-width="3">
                 <path d="M18 6l-12 12"></path>

@@ -16,11 +16,6 @@ class AdminController extends Controller
      * @param array $config el array de configuracion que se le pasa desde el Dispatcher
      */
 
-    // NOTA: dentro de las acciones se obtendran los ddatos reales del modelo
-    // $mundiales = $this->mundialModel->obtenerTodos(); de q asi se haria, pero con categorias y los otros modelos
-    // se le pasaria los datos que la vista necesita para mostrar
-    // $this->vista('Mundiales/Index', ['mundiales' => $mundiales]); algo asi
-
     public function __construct(array $config) {
         parent::__construct($config);
         $this->categoriaModel = $this->modelo('Categoria');
