@@ -1,5 +1,4 @@
 <?php
-// en app/controllers/Controller.php
 
 // AHORA PERTENECE AL MISMO NAMESPACE QUE LOS OTROS CONTROLADORES
 namespace App\Controllers;

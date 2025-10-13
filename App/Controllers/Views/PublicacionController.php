@@ -1,5 +1,6 @@
 <?php
-namespace App\Controllers;
+namespace App\Controllers\Views;
+use App\Controllers\Controller;
 
 /**
  * Class PublicacionController
