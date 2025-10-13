@@ -554,11 +554,14 @@ function renderizarNavegacion() {
 
 function resaltarOpcionActual() {
     const enlaces = document.querySelectorAll(".navegacion__lista a");
+    
+    const pathActual = window.location.pathname.split("/").filter(Boolean).pop();
 
     enlaces.forEach((enlace) => {
-        // Compara la parte final de la URL con el href del enlace
-        if (window.location.pathname.endsWith(enlace.getAttribute("href"))) {
-            enlace.classList.add("actual"); // Clase para resaltar
+        const href = enlace.getAttribute("href").split("/").filter(Boolean).pop();
+
+        if (pathActual === href) {
+            enlace.classList.add("actual");
         } else {
             enlace.classList.remove("actual");
         }

@@ -239,11 +239,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 5px;
 }
 
-.btn-ver-mundial {
-    width: 55%;
-    padding: 0.2rem 0;
+.btn-ver-mundial, .btn-detalles {
+    width: 28%;
+    padding: 0.2rem 0.5rem;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -253,17 +254,20 @@
     text-decoration: none;
 }
 
-.btn-ver-mundial:hover {
+.btn-ver-mundial:hover, .btn-detalles:hover {
     cursor: pointer;
 }
 
-.btn-ver-mundial > p {
+.btn-ver-mundial > p, .btn-detalles > p {
     text-decoration: none;
     font-size: 18px;
     color: white;
+    display: inline-block; /* clave: solo ocupa el ancho del texto */
+    margin: 0;             /* elimina márgenes de <p> que expanden el width */
+    line-height: 1.2em;
 }
 
-.btn-ver-mundial > svg {
+.btn-ver-mundial > svg, .btn-detalles > svg {
     color: white;
     margin-left: 0.5rem;
 }
