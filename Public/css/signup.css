@@ -285,10 +285,10 @@ form {
     font-size: 1.4rem;
 }
 
-#error-contrasena {
+/* #error-contrasena {
     display: block;
 }
-
+ */
 /* Overlay oscuro */
 .overlay {
     position: fixed;

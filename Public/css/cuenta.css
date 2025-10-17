@@ -154,7 +154,7 @@ form {
     width: 100%;
 }
 
-#contrasena {
+#contrasena-actual {
     height: 3.8rem;
     width: 100%;
     padding: 0.5rem 0.8rem;
@@ -166,11 +166,11 @@ form {
     color: var(--texto);
 }
 
-#contrasena::placeholder {
+#contrasena-actual::placeholder {
     color: var(--placeholder);
 }
 
-#confirmar-contrasena {
+#contrasena-nueva {
     height: 3.8rem;
     width: 100%;
     padding: 0.5rem 0.8rem;
@@ -182,7 +182,23 @@ form {
     color: var(--texto);
 }
 
-#confirmar-contrasena::placeholder {
+#contrasena-nueva::placeholder {
+    color: var(--placeholder);
+}
+
+#confirmar-nueva {
+    height: 3.8rem;
+    width: 100%;
+    padding: 0.5rem 0.8rem;
+    padding-right: 3.5rem;
+    border-radius: 13px;
+    background-color: var(--fondo-input);
+    border: 2px solid var(--boton-fondo);
+    font-size: 1.5rem;
+    color: var(--texto);
+}
+
+#confirmar-nueva::placeholder {
     color: var(--placeholder);
 }
 
@@ -252,7 +268,8 @@ form {
 }
 
 .btn-actualizar,
-.btn-guardar {
+.btn-guardar,
+.btn-eliminar-cuenta {
     height: 4.5rem;
     width: 100%;
     margin-top: 2.5rem;
@@ -265,6 +282,28 @@ form {
     cursor: pointer;
 }
 
+.cancelar,
+.btn-eliminar-cuenta {
+    background-color: #f95b5e !important;
+    border: 2px solid #f95b5e !important;
+    color: var(--color-fondo-oscuro) !important;
+}
+#mostrar-campos-password {
+    height: 3.5rem;
+    width: 45%;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding: 0.6rem;
+    border-radius: 13px;
+    background-color: var(--boton-fondo);
+    border: 2px solid var(--boton-fondo);
+    font-size: 1.5rem;
+    color: var(--texto);
+    cursor: pointer;
+    display: none;
+    transition: all 0.3s ease;
+}
+
 .btn-logout,
 .btn-cancelar {
     height: 4.5rem;
@@ -273,9 +312,9 @@ form {
     padding: 0.6rem;
     border-radius: 13px;
     background-color: #f95b5e;
-    border: 2px solid black;
+    border: 2px solid #f95b5e;
     font-size: 2.2rem;
-    color: black;
+    color: var(--color-fondo-oscuro);
     cursor: pointer;
 }
 
@@ -319,6 +358,7 @@ form {
 
 .mensaje-aprobar > h2 {
     font-size: 1.6rem;
+    font-weight: normal;
     color: var(--texto);
     margin-bottom: 1rem;
 }
@@ -346,7 +386,7 @@ form {
     width: 100%;
     font-size: 1.5rem;
     border-radius: 10px;
-    border: 1px solid black;
+    border: 1px solid var(--boton-fondo);
     background-color: var(--texto);
     color: black;
     height: 3rem;
@@ -356,6 +396,11 @@ form {
 .botones-mensaje-aprobar button:nth-child(2) {
     background-color: var(--boton-fondo);
     color: white;
+}
+
+#btn-cancelar-accion {
+    border: var(--texto);
+    color: black;
 }
 
 /* Botón cerrar */
@@ -383,7 +428,12 @@ form {
 }
 
 .contenedor-contrasena,
-.contenedor-confirmar-contrasena {
+.contenedor-confirmar-contrasena,
+.contenedor-nueva-contrasena {
+    display: flex;
+}
+
+#contenedor-password {
     display: none;
 }
 

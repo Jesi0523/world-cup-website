@@ -26,7 +26,6 @@ Este es un paso que se realiza una sola vez para llenar la tabla de países con 
 -   Ejecutar el Script:
     -   php seed_paises.php
 
-
 ## Estructura del Proyecto
 
 -   /app: Contiene toda la lógica del back-end (Controladores, Modelos, Vistas, Router, apis, etc.).

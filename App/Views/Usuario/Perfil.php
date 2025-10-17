@@ -59,10 +59,11 @@
             <div class="cuenta">
               <div class="datos">
                 <div class="foto-usuario-perfil">
-                  <img src="<?php echo $config['app']['public_url']; ?>/img/png/invitado.png" alt="foto-usuario" />
+                  <!-- <img alt="foto-usuario" id="img-usuario"> -->
+                   <img src="<?= $this->config['app']['base_url'] . '/api/usuario/avatar' ?>" alt="Avatar">
                 </div>
                 <div class="datos-usuario">
-                  <span class="usuario">user1</span>
+                  <span class="usuario"><?= htmlspecialchars($usuario->nombre_completo) ?></span>
                   <div class="contenedor-pais">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -80,7 +81,7 @@
                         d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"
                       />
                     </svg>
-                    <span class="pais">México</span>
+                    <span class="pais">&nbsp;<?= htmlspecialchars(string: $usuario->pais_nacimiento) ?></span>
                   </div>
                 </div>
               </div>

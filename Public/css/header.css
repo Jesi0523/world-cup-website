@@ -291,19 +291,24 @@ a.actual {
     } */
 
     .opcion_perfil {
-        width: 70px;
-        height: 70px;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
         overflow: hidden;
         display: flex;
         justify-content: center;
         align-items: center;
+        aspect-ratio: 1 / 1;
+        padding: 0%;
     }
 
     .opcion_perfil > img {
         border-radius: 100%;
-        max-width: 100%;
-        max-height: 100%;
+        width: 100%;
         object-fit: cover;
+        display: block;
+        aspect-ratio: 1 / 1;
+        margin: 0;
     }
 
     /* a.actual-perfil {

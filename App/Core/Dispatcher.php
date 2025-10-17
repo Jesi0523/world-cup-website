@@ -1,7 +1,10 @@
 <?php
 
 namespace App\Core;
-
+use App\Middlewares\AuthMiddleware;
+use App\Middlewares\RoleMiddleware;
+use App\Middlewares\InvitadoMiddleware;
+use App\Middlewares\MethodMiddleware;
 
 // importa la clase ReflectionMethod una herramienta
 // analiza el codigo de un metodo como los parametros que espera. creo q esta deprecado, pero ps asi venia en el tutorial JDKASJDAs
@@ -35,11 +38,36 @@ class Dispatcher {
      */
     public function handle(string $path)
     {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
         // le pide al router que encuentre una coincidencia para la ruta
         $params = $this->router->match($path);
 
         if ($params === false) {
             exit("No route matched");
+        }
+
+        if (isset($params['method'])) {
+            (new MethodMiddleware())->handle($params['method']);
+        }
+
+        if (isset($params['middleware'])) {
+            
+            switch ($params['middleware']) {
+                case 'auth':
+                    (new AuthMiddleware($this->config))->handle();
+                    break;
+
+                case 'admin':
+                    (new AuthMiddleware($this->config))->handle();
+                    (new RoleMiddleware($this->config))->handle('Admin');
+                    break;
+
+                case 'guest':
+                    (new InvitadoMiddleware($this->config))->handle();
+                    break;
+            }
         }
 
         // obtiene los nombres del controlador y de la accion a ejecutar

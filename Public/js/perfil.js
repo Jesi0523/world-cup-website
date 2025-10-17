@@ -1,5 +1,6 @@
 // <------- Variables ------->
 const btnLogout = document.querySelector(".btn-logout");
+
 // Plantilla de las publicaciones
 function crearAprobadas(
     i,
@@ -458,8 +459,21 @@ function botonesPublicacionesRechazadas() {
 
 btnLogout.addEventListener("click", (e) => {
     e.preventDefault();
-    sessionStorage.setItem("rol", "invitado");
-    window.location.href = `${BASE_URL}/`;
+
+    fetch(`${BASE_URL}/api/usuario/logout`, {
+        method: "POST",
+    })
+        .then((response) => response.json())
+        .then((data) => {
+            if (data.success) {
+                localStorage.clear();
+                window.location.href = `${BASE_URL}/`;
+            }
+        })
+        .catch((error) => {
+            console.error("Error al intentar cerrar sesión:", error);
+            alert("No se pudo cerrar la sesión. Inténtalo de nuevo.");
+        });
 });
 
 // Al iniciar

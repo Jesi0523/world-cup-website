@@ -21,7 +21,6 @@ class MundialController extends Controller
     }
 
      /**
-     * accion (creo q asi se llaman, de q, los metodos en los controladores) para la pagina de inicio.
      * index se encarga de mostrar la vista principal de los mundiales
      */
     public function index()

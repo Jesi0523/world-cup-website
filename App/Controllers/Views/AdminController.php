@@ -24,7 +24,6 @@ class AdminController extends Controller
     }
 
     /**
-     * accion (creo q asi se llaman, de q, los metodos en los controladores) para la pagina de gestion de categorias.
      * categorias se encarga de mostrar la vista principal de las categorias
      */   
     public function categorias()
@@ -33,7 +32,6 @@ class AdminController extends Controller
     }
 
     /**
-     * accion (creo q asi se llaman, de q, los metodos en los controladores) para la pagina de gestion de mundiales.
      * mundiales se encarga de mostrar la vista para la gestion de los mundiales
      */   
     public function mundiales()
@@ -42,7 +40,6 @@ class AdminController extends Controller
     }
 
     /**
-     * accion (creo q asi se llaman, de q, los metodos en los controladores) para la pagina de gestion de solicitudes.
      * solicitudes se encarga de mostrar la vista principal de las solicitudes
      */   
     public function solicitudes()

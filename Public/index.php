@@ -1,6 +1,9 @@
 <?php
-define('ROOT_PATH', dirname(__DIR__));
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
+define('ROOT_PATH', dirname(__DIR__));
 // Se encarga de encontrar LAS CLASES
 spl_autoload_register(function ($class_name) {
     $path = str_replace('\\', '/', $class_name) . '.php';

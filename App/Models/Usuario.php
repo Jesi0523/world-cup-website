@@ -1,6 +1,7 @@
 <?php
 namespace App\Models;
 use PDO;
+use PDOException;
 
 /**
  * Class Usuario
@@ -11,7 +12,6 @@ use PDO;
  */
 class Usuario extends Model
 {
-    private $usuarioModel;
 
     public function registrarUsuario($datos, $avatar){
         $this->db->query("Call sp_registrar_usuario
@@ -20,29 +20,135 @@ class Usuario extends Model
         :p_contrasena, :p_genero, :p_fecha_nacimiento)");
 
         //vinculamos cada variable
-        $this->db->bind(':p_pais_nacimiento_id', $datos['pais'], PDO::PARAM_INT);
-        $this->db->bind(':p_nacionalidad_id', $datos['nacionalidad'], PDO::PARAM_INT);
-        $this->db->bind(':p_avatar', $avatar, PDO::PARAM_LOB); //blob
-        $this->db->bind(':p_nombre', $datos['nombre'], PDO::PARAM_STR);
-        $this->db->bind(':p_apellido_paterno', $datos['apellido-paterno'], PDO::PARAM_STR);
-        $this->db->bind(':p_apellido_materno', $datos['apellido-materno'], PDO::PARAM_STR);
-        $this->db->bind(':p_email', $datos['correo'], PDO::PARAM_STR);
-        $this->db->bind(':p_contrasena', $datos['contrasena'], PDO::PARAM_STR);
-        $this->db->bind(':p_genero', $datos['genero'], PDO::PARAM_STR);
-        $this->db->bind(':p_fecha_nacimiento', $datos['nacimiento'], PDO::PARAM_STR);
+        $this->db->bind(':p_pais_nacimiento_id', $datos['pais_nacimiento_id'], PDO::PARAM_INT);
+        $this->db->bind(':p_nacionalidad_id',  $datos['nacionalidad_id'], PDO::PARAM_INT);
+        $this->db->bind(':p_avatar',            $avatar, PDO::PARAM_LOB); //blob
+        $this->db->bind(':p_nombre',            $datos['nombre'], PDO::PARAM_STR);
+        $this->db->bind(':p_apellido_paterno',  $datos['apellido_paterno'], PDO::PARAM_STR);
+        $this->db->bind(':p_apellido_materno',  $datos['apellido_materno'], PDO::PARAM_STR);
+        $this->db->bind(':p_email',             $datos['email'], PDO::PARAM_STR); 
+        $this->db->bind(':p_contrasena',        $datos['contrasena'], PDO::PARAM_STR);
+        $this->db->bind(':p_genero',            $datos['genero'], PDO::PARAM_STR);
+        $this->db->bind(':p_fecha_nacimiento',  $datos['fecha_nacimiento'], PDO::PARAM_STR);
 
-        if($this->db->execute()){
-            return true;
-        } else {
-            return false;
+        $resultado = $this->db->registro();
+
+        if (!$resultado) {
+            return ['exito' => false, 'mensaje' => 'La ejecución en la base de datos falló.'];
+        }
+
+        return $resultado;
+    }
+
+    public function obtenerDatosLogin(string $email)
+    {
+        $this->db->query("CALL sp_auth_login(:p_email)");
+        $this->db->bind(':p_email', $email);
+        
+        $resultado = $this->db->registro();
+
+        if (!$resultado) {
+            return ['exito' => false, 'mensaje' => 'La ejecución en la base de datos falló.'];
+        }
+
+        return $resultado;
+    }
+
+    public function obtenerAvatarPorId()
+    {
+        $this->db->query(sql: "CALL sp_obtener_avatar_usuario(:id)");
+        $this->db->bind(':id', $_SESSION['usuario_id'], PDO::PARAM_INT);
+        return $this->db->registro();
+    }
+
+    public function obtenerPerfilPorId(int $id, string $tipoVista)
+    {
+        $this->db->query(sql: "CALL sp_obtener_usuario_por_id(:id, :tipoVista)");
+        $this->db->bind(':id', $id, PDO::PARAM_INT);
+        $this->db->bind(':tipoVista', $tipoVista, PDO::PARAM_STR);
+
+        return $this->db->registro();
+    }
+
+    // Este es un método de prueba simple que no usa la sesión.
+
+
+    public function obtenerHashPorId(int $id)
+    {
+        $this->db->query("CALL sp_obtener_usuario_por_id(:id, 'contrasena')");
+        $this->db->bind(':id', $id);
+        
+        $resultado_sp = $this->db->registro();
+
+        if ($resultado_sp && $resultado_sp->exito) {
+            $datos = json_decode($resultado_sp->datos);
+
+            return $datos->contrasena;
+        }
+
+        return false;
+    }
+
+    public function actualizarUsuario(array $datos) {
+
+        $nuevoHash = null;
+        if (isset($datos['contrasena_actual']) && !empty($datos['contrasena_actual'])) {
+        $hashGuardado = $this->obtenerHashPorId($datos['usuario_id']);
+
+            if (!$hashGuardado || !password_verify($datos['contrasena_actual'], $hashGuardado)) {
+                return (object)[
+                    'exito' => false,
+                    'mensaje' => 'la contrasena actual es incorrecta.'
+                ];
+            }
+            
+            $nuevoHash = password_hash($datos['contrasena_nueva'], PASSWORD_DEFAULT);
+        }
+        
+        try {
+        $this->db->query("CALL sp_actualizar_usuario(
+            :p_usuario_id,
+            :p_pais_nacimiento_id,
+            :p_nacionalidad_id,
+            :p_avatar,
+            :p_nombre,
+            :p_apellido_paterno,
+            :p_apellido_materno,
+            :p_email,
+            :p_genero,
+            :p_fecha_nacimiento,
+            :p_nueva_contrasena_hash
+        )");
+
+            $this->db->bind(':p_usuario_id', $datos['usuario_id']);
+            $this->db->bind(':p_pais_nacimiento_id', $datos['pais_nacimiento_id'] ?? null);
+            $this->db->bind(':p_nacionalidad_id', $datos['nacionalidad_id'] ?? null);
+            $this->db->bind(':p_nombre', $datos['nombre'] ?? null);
+            $this->db->bind(':p_apellido_paterno', $datos['apellido_paterno'] ?? null);
+            $this->db->bind(':p_apellido_materno', $datos['apellido_materno'] ?? null);
+            $this->db->bind(':p_email', $datos['email'] ?? null);
+            $this->db->bind(':p_genero', $datos['genero'] ?? null);
+            $this->db->bind(':p_fecha_nacimiento', $datos['fecha_nacimiento'] ?? null);
+            $this->db->bind(':p_nueva_contrasena_hash', $nuevoHash);
+
+            $this->db->bind(':p_avatar', $datos['avatar'] ?? null, PDO::PARAM_LOB);
+
+            return $this->db->registro();
+
+        } catch (PDOException $e) {
+            return (object)[
+                'exito' => false,
+                'mensaje' => 'error de base de datos: ' . $e->getMessage()
+            ];
         }
     }
 
-    public function emailExiste($email){
-        $this->db->query("Call sp_verificar_email_existente(:email)");
-        $this->db->bind(':email', $email, PDO::PARAM_STR);
-        $resutlado = $this->db->registro();
-        return $resutlado !== false; // devuelve 1 si existe, se hace esa comparacion para que devuelva booleanos
+    public function desactivarUsuario(int $id)
+    {
+        $this->db->query("CALL sp_desactivar_usuario(:id)");
+        $this->db->bind(':id', $id);
+        return $this->db->registro();
     }
+
 }
 ?>

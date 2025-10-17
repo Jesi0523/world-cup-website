@@ -2,16 +2,15 @@
 const header = document.querySelector(".header");
 const sidebar = document.querySelector(".sidebar");
 
-// Obtiene el rol de sessionStorage
-const rol = sessionStorage.getItem("rol"); // "admin", "usuario" o "invitado"
-
+// Obtiene el rol de localStorage
 // Funcion para renderizar la navegacion segun el rol
 function renderizarNavegacion() {
     if (!header || !sidebar) return;
 
-    if (rol === "admin") {
+    const rol = localStorage.getItem("rol"); // "Admin", "usuario" o "invitado"
+    if (rol === "Admin") {
         header.innerHTML = `
-    <button class="menu-hamburguesa" id="btn-menu">
+        <button class="menu-hamburguesa" id="btn-menu">
           <svg
             class="header__boton--sidebar"
             xmlns="http://www.w3.org/2000/svg"
@@ -90,7 +89,7 @@ function renderizarNavegacion() {
             </li>
             <li class="navegacion__lista--opcion">
               <a href="${BASE_URL}/perfil" class="opcion_perfil actual-perfil">
-                <img src="${BASE_PUBLIC_URL}/img//png/invitado.png" alt="foto-usuario" />
+                <img id="img-usuario" src="" alt="foto-usuario" />
               </a>
             </li>
           </ul>
@@ -225,7 +224,7 @@ function renderizarNavegacion() {
           </ul>
         </nav>
     `;
-    } else if (rol === "usuario") {
+    } else if (rol === "Usuario") {
         header.innerHTML = `
       <button class="menu-hamburguesa" id="btn-menu">
           <svg
@@ -285,7 +284,7 @@ function renderizarNavegacion() {
             </li>
             <li class="navegacion__lista--opcion">
               <a href="${BASE_URL}/perfil" class="opcion_perfil actual-perfil">
-                <img src="${BASE_PUBLIC_URL}/img//png/invitado.png" alt="foto-usuario" />
+                <img id="img-usuario" src="" alt="foto-usuario" />
               </a>
             </li>
           </ul>
@@ -376,7 +375,7 @@ function renderizarNavegacion() {
     `;
     } else {
         header.innerHTML = `
-      <button
+        <button
           class="menu-hamburguesa"
           id="btn-menu"
         >
@@ -550,15 +549,30 @@ function renderizarNavegacion() {
         </nav>
     `;
     }
+    if (rol === "Admin" || rol === "Usuario") {
+        const usuarioId = localStorage.getItem("usuario_id");
+        const imgUsuario = document.getElementById("img-usuario");
+
+        if (usuarioId && imgUsuario) {
+            imgUsuario.src = `${BASE_URL}/api/usuario/avatar`;
+        }
+    }
 }
 
 function resaltarOpcionActual() {
     const enlaces = document.querySelectorAll(".navegacion__lista a");
-    
-    const pathActual = window.location.pathname.split("/").filter(Boolean).pop();
+
+    const pathActual = window.location.pathname
+        .split("/")
+        .filter(Boolean)
+        .pop();
 
     enlaces.forEach((enlace) => {
-        const href = enlace.getAttribute("href").split("/").filter(Boolean).pop();
+        const href = enlace
+            .getAttribute("href")
+            .split("/")
+            .filter(Boolean)
+            .pop();
 
         if (pathActual === href) {
             enlace.classList.add("actual");
@@ -568,6 +582,29 @@ function resaltarOpcionActual() {
     });
 }
 
+async function verificar() {
+    try {
+        const response = await fetch(`${BASE_URL}/api/session/status`, {
+            method: "GET",
+        });
+        const respuesta = await response.json();
+
+        if (respuesta.data.logueado) {
+            localStorage.setItem("usuario_id", respuesta.data.usuario.id);
+            localStorage.setItem("nombre", respuesta.data.usuario.nombre);
+            localStorage.setItem("rol", respuesta.data.usuario.rol);
+        } else {
+            localStorage.clear();
+        }
+    } catch (error) {
+        console.error("Error al verificar la sesión:", error);
+        localStorage.clear();
+    }
+
+    renderizarNavegacion();
+    inicializarEventosSidebar();
+}
+
 // Ejecutar al cargar
-renderizarNavegacion();
+document.addEventListener("DOMContentLoaded", verificar);
 resaltarOpcionActual();

@@ -10,6 +10,20 @@ class Controller extends ControllerPrincipal {
         header('Content-Type: application/json');
     }
 
+    /**
+     * Envía una respuesta JSON estandarizada.
+     *
+     * @param int   $codigoHttp codigo de estado HTTP (200, 400, 404)
+     * @param array $payload    los datos a enviar en el cuerpo JSON
+     */
+    protected function responderJson(int $codigoHttp, array $payload)
+    {
+        header('Content-Type: application/json');
+        http_response_code($codigoHttp);
+        echo json_encode($payload);
+        exit(); 
+    }
+
 }
 
 ?>

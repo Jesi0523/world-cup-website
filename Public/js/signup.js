@@ -423,6 +423,7 @@ formularioRegistro.addEventListener("submit", (e) => {
                         "flex";
                 } else {
                     if (data.errors) {
+                        let primerErrorEncontrado = false;
                         document
                             .querySelectorAll(".error")
                             .forEach((p) => (p.style.display = "none"));
@@ -434,6 +435,13 @@ formularioRegistro.addEventListener("submit", (e) => {
                             if (errorElement) {
                                 errorElement.textContent = data.errors[campo];
                                 errorElement.style.display = "block";
+                                if (!primerErrorEncontrado) {
+                                    errorElement.scrollIntoView({
+                                        behavior: "smooth",
+                                        block: "center",
+                                    });
+                                    primerErrorEncontrado = true;
+                                }
                             }
                         });
                     } else {
@@ -454,45 +462,56 @@ formularioRegistro.addEventListener("submit", (e) => {
 document.getElementById("overlay").addEventListener("click", () => {
     document.getElementById("overlay").style.display = "none";
     document.getElementById("mensajeExito").style.display = "none";
-    window.location.href = "${BASE_URL}/login";
+    window.location.href = `${BASE_URL}/login`;
 });
 
 // cargar Paises y Nacionalidades desde el API
 
-// lamma al API y rellena los dropdowns
 function cargarPaises() {
-    // dropdowns
     const dropdownPais = document.querySelector("#pais");
     const dropdownNacionalidad = document.querySelector("#nacionalidad");
 
-    fetch(`${BASE_URL}/api/paises/obtener-todos`)
+    fetch(`${BASE_URL}/api/paises/obtener-todos`, {
+        method: "GET",
+    })
         .then((response) => {
             if (!response.ok) {
                 throw new Error("La respuesta de la red no fue exitosa.");
             }
             return response.json();
         })
-        .then((paises) => {
-            // limpiar opciones dejando solo el placeholder
-            dropdownPais.innerHTML =
-                '<option value="" disabled selected>Selecciona un país</option>';
-            dropdownNacionalidad.innerHTML =
-                '<option value="" disabled selected>Selecciona una nacionalidad</option>';
+        .then((respuesta) => {
+            /*
+                {
+                "exito": 1,
+                "mensaje": "Paises obtenidos con exito",
+                "datos": [{\"nombre\": \"Albania\", \"pais_id\": 1}]
+                }
+            */
 
-            // recorrer array del api
-            paises.forEach((pais) => {
-                // nuevo elemento <option>
-                const option = document.createElement("option");
-                option.value = pais.pais_id; // valor -> ID del pais
-                option.textContent = pais.nombre; // texto -> nombre
+            if (respuesta.exito) {
+                // limpiar los dropdowns
 
-                // cloneNode(true) para crear una copia exacta para el segundo dropdown
-                dropdownPais.appendChild(option);
-                dropdownNacionalidad.appendChild(option.cloneNode(true));
-            });
+                dropdownPais.innerHTML =
+                    '<option value="" disabled selected>Selecciona un país</option>';
+                dropdownNacionalidad.innerHTML =
+                    '<option value="" disabled selected>Selecciona una nacionalidad</option>';
+
+                // se itera sobre el array de paises q es el de datos
+                respuesta.datos.forEach((pais) => {
+                    const option = document.createElement("option");
+                    option.value = pais.pais_id;
+                    option.textContent = pais.nombre;
+
+                    dropdownPais.appendChild(option);
+                    dropdownNacionalidad.appendChild(option.cloneNode(true));
+                });
+            } else {
+                console.error("Error reportado por la API:", respuesta.mensaje);
+            }
         })
         .catch((error) => {
-            console.error("Error al cargar la lista de países:", error);
+            console.error("Error al procesar la petición de países:", error);
         });
 }
 

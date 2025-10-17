@@ -7,6 +7,8 @@ use App\Controllers\Controller;
  * se encarga de manejar toda la logica relacionada con la visualizacion de los usuarios
  */
 
+
+
 class UsuarioController extends Controller 
 {
     private $usuarioModel;
@@ -44,16 +46,34 @@ class UsuarioController extends Controller
      * accion para la pagina de cuenta
      */
     public function cuenta()
-    {        
-        $this->vista('Usuario/Cuenta');
+    {   
+        $resultado_sp = $this->usuarioModel->obtenerPerfilPorId($_SESSION['usuario_id'], 'completo'); 
+
+        if ($resultado_sp && $resultado_sp->exito) {
+            $datos_usuario = json_decode(json: $resultado_sp->datos);
+            $this->vista('Usuario/Cuenta', ['usuario' => $datos_usuario]);
+            return;
+        } else {
+            header('Location: ' . $this->config['app']['base_url'] . '/');
+            exit();
+        }
     }
 
      /**
      * accion para la pagina de perfil
      */
     public function perfil()
-    {        
-        $this->vista('Usuario/Perfil');
+    {    
+        $resultado_sp = $this->usuarioModel->obtenerPerfilPorId($_SESSION['usuario_id'], 'simple'); 
+
+        if ($resultado_sp && $resultado_sp->exito) {
+            $datos_usuario = json_decode($resultado_sp->datos);
+            $this->vista('Usuario/Perfil', ['usuario' => $datos_usuario]);
+            return;
+        } else {
+            header('Location: ' . $this->config['app']['base_url'] . '/');
+            exit();
+        }
     }
 
 }

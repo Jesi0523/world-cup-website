@@ -24,7 +24,7 @@ class PublicacionController extends Controller
     }
 
     /**
-     * accion (creo q asi se llaman, de q, los metodos en los controladores) para la pagina de publicaciones
+     * accion para la pagina de publicaciones
      */
 
     public function publicaciones()
@@ -33,7 +33,7 @@ class PublicacionController extends Controller
     }
 
     /**
-     * accion (creo q asi se llaman, de q, los metodos en los controladores) para la pagina de detalle de la publi
+     * accion para la pagina de detalle de la publi
      */
     public function publicacion()
     {

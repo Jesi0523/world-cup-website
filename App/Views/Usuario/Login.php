@@ -47,7 +47,7 @@
                 </div>
                 <h1>¡Bienvenido de nuevo!</h1>
                 <p>Accede para seguir escribiendo la historia de los mundiales.</p>
-                <form action="#" method="post" enctype="multipart/form-data">
+                <form id="formulario-login" action="#" method="post" enctype="multipart/form-data">
                     <div class="campo">
                         <label for="correo">Correo electrónico:</label>
                         <input name="correo" id="correo" type="text" placeholder="ejemplo@gmail.com">
