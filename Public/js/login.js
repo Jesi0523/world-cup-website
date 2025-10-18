@@ -76,20 +76,16 @@ function manejarSubmitLogin(event) {
     // PREPARAR Y ENVIAR DATOS A LA API
     const correo = inputCorreo.value.trim();
     const contrasena = inputContrasena.value.trim();
+    const formData = new FormData();
 
-    const datosLogin = {
-        correo: correo,
-        contrasena: contrasena,
-    };
+    formData.append("correo", correo);
+    formData.append("contrasena", contrasena);
 
     botonLogin.disabled = true;
 
     fetch(`${BASE_URL}/api/usuario/login`, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(datosLogin),
+        body: formData,
     })
         .then(async (response) => {
             const data = await response.json();

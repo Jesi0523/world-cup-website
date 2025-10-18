@@ -82,8 +82,7 @@ Class UsuarioController extends Controller{
     {
         // se leen los datos del cuerpo de la peticion
         // los datos vienen como json, true para q sea un array asociativo
-        $datos = json_decode(file_get_contents('php://input'), true) ?? [];
-        
+        $datos = $_POST;        
         //se validan los datos
         $errors = $this->validator->validarLogin($datos);
         
