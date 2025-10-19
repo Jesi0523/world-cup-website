@@ -23,12 +23,8 @@ class InvitadoMiddleware
         }
 
         if (isset($_SESSION['usuario_id'])) {
-            http_response_code(403); // 403 Forbidden
-            echo json_encode([
-                'success' => false,
-                'mensaje' => 'Ya has iniciado sesión. No puedes realizar esta acción.'
-            ]);
-            exit();
+             $baseUrl = $this->config['app']['base_url'];
+            header('Location: ' . $baseUrl . '/');
         }
     }
-}
+}   

@@ -31,7 +31,7 @@ return [
             'host' => 'localhost',
             'dbname' => 'db_world_cup',
             'username' => 'root',
-            'password' => '2050328', 
+            'password' => '2050205', 
             'charset' => 'utf8mb4',
         ]
     ],
