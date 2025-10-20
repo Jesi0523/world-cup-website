@@ -245,6 +245,7 @@
 .btn-ver-mundial, .btn-detalles {
     width: 28%;
     padding: 0.2rem 0.5rem;
+    min-height: 4.5rem;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -258,9 +259,18 @@
     cursor: pointer;
 }
 
-.btn-ver-mundial > p, .btn-detalles > p {
+.btn-ver-mundial > p {
     text-decoration: none;
     font-size: 18px;
+    color: white;
+    display: inline-block; /* clave: solo ocupa el ancho del texto */
+    margin: 0;             /* elimina márgenes de <p> que expanden el width */
+    line-height: 1.2em;
+}
+
+.btn-detalles > p {
+    text-decoration: none;
+    font-size: 16px;
     color: white;
     display: inline-block; /* clave: solo ocupa el ancho del texto */
     margin: 0;             /* elimina márgenes de <p> que expanden el width */

@@ -28,5 +28,13 @@ class MundialController extends Controller
 
         $this->vista('Mundiales/Index');
     }
+
+    /**
+     * accion para la pagina de Detalle
+     */
+    public function detalle()
+    {        
+        $this->vista('Mundiales/Detalle');
+    }
 }
 ?>

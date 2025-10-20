@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
                       <path d="M15 8l4 4" />
                     </svg>
                   </a>
-                  <a class="btn-detalles" href="${BASE_URL}/detalles">
+                  <a class="btn-detalles" href="${BASE_URL}/detalle">
                     <p>Detalles Mundial</p>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"

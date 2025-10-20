@@ -134,7 +134,7 @@ function renderizarNavegacion() {
                 <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"></path>
                 <path d="M10 12h4v4h-4z"></path>
               </svg>
-              <a class="opcion_inicio" href="#Inicio">INICIO</a>
+              <a class="opcion_inicio" href="${BASE_URL}/">INICIO</a>
             </li>
             <li class="navegacion__lista--opcion">
               <svg
@@ -329,7 +329,7 @@ function renderizarNavegacion() {
                 <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"></path>
                 <path d="M10 12h4v4h-4z"></path>
               </svg>
-              <a class="opcion_inicio" href="#Inicio">INICIO</a>
+              <a class="opcion_inicio" href="${BASE_URL}/">INICIO</a>
             </li>
             <li class="navegacion__lista--opcion">
               <svg
@@ -496,7 +496,7 @@ function renderizarNavegacion() {
               </svg>
               <a
                 class="opcion_inicio"
-                href="#Inicio"
+                href="${BASE_URL}/"
                 >INICIO</a
               >
             </li>
