@@ -1,36 +1,34 @@
-// Variables
 const contenedorComentarios = document.querySelector(
   ".comentarios-publicacion"
 );
 const comentarios = document.querySelectorAll(".contenedor-comentario");
-
 const btnLikes = document.querySelector(".btn-like-publicacion");
 const btnComentarios = document.querySelector(".btn-comentarios-publicacion");
-
 const btnLikesComentarios = document.querySelectorAll(".btn-like-comentario");
 const btnEliminarComentarios = document.querySelectorAll(
   ".btn-eliminar-comentario"
 );
 
 const contenedorResponder = document.querySelector(".contenedor-responder");
-const textarea = document.querySelector("textarea");
+const textarea = document.querySelector(".contenedor-responder textarea");
+const btnEnviarComentario = document.querySelector(".btn-enviar-mensaje");
 
 const overlay = document.getElementById("overlay");
 const mensajeEliminar = document.getElementById("mensajeEliminar");
 
-const rolActual = sessionStorage.getItem("rol"); // "admin", "usuario" o "invitado"
+const rolActual = localStorage.getItem("rol"); // "Admin", "Usuario" o "invitado"
 
-// Funcion para cerrar todo de los mensajes
+// Cerrar mensaje eliminar
 function cerrarMensajes() {
   overlay.style.display = "none";
   mensajeEliminar.style.display = "none";
-  document.documentElement.classList.remove('no-scroll-sidebar');
+  document.documentElement.classList.remove("no-scroll-sidebar");
 }
 
-
+// --- EVENTOS BÁSICOS ---
 btnLikes.addEventListener("click", (e) => {
   e.preventDefault();
-  if (rolActual !== "admin" && rolActual !== "usuario") {
+  if (rolActual !== "Admin" && rolActual !== "Usuario") {
     window.location.href = "/login.html";
   } else {
     btnLikes.classList.toggle("activo");
@@ -39,96 +37,202 @@ btnLikes.addEventListener("click", (e) => {
 
 btnComentarios.addEventListener("click", (e) => {
   e.preventDefault();
-  if (contenedorComentarios.style.display === "block") {
-    contenedorComentarios.style.display = "none";
-    btnComentarios.classList.remove("activo");
-    if ((rolActual === "usuario" && contenedorResponder) || (rolActual === "admin" && contenedorResponder)) {
-      contenedorResponder.style.display = "none";
-    }
-  } else {
-    contenedorComentarios.style.display = "block";
-    btnComentarios.classList.add("activo");
-    if ((rolActual === "usuario" && contenedorResponder) || (rolActual === "admin" && contenedorResponder)) {
-      contenedorResponder.style.display = "flex";
-    }
+  const visible = contenedorComentarios.style.display === "block";
+  contenedorComentarios.style.display = visible ? "none" : "block";
+  btnComentarios.classList.toggle("activo", !visible);
+  if (rolActual === "Admin" || rolActual === "Usuario") {
+    contenedorResponder.style.display = visible ? "none" : "flex";
   }
 });
 
-btnLikesComentarios.forEach((btn) => {
-  btn.addEventListener("click", (e) => {
+document.addEventListener("click", (e) => {
+  // Si se hace click en un botón de like de comentario
+  const btnLikeComentario = e.target.closest(".btn-like-comentario");
+  if (btnLikeComentario) {
     e.preventDefault();
-
-    btn.classList.toggle("activo");
-  });
-});
-
-textarea.addEventListener("input", (e) => {
-  // Altura mínima base
-  const minHeight = 45;
-
-  // Reset para que calcule bien el scrollHeight
-  e.target.style.height = `${minHeight}px`;
-
-  const newHeight = e.target.scrollHeight;
-
-  // Ajusta entre el mínimo y el máximo (75px)
-  if (newHeight > minHeight) {
-    e.target.style.height = `${Math.min(newHeight, 75)}px`;
-  } else {
-    e.target.style.height = `${minHeight}px`;
+    btnLikeComentario.classList.toggle("activo");
   }
 });
 
+// Ajustar altura del textarea dinámicamente
+document.addEventListener("input", (e) => {
+  if (e.target.tagName === "TEXTAREA") {
+    const minHeight = 45;
+    e.target.style.height = `${minHeight}px`;
+    const newHeight = e.target.scrollHeight;
+    e.target.style.height = `${Math.min(newHeight, 75)}px`;
+  }
+});
+
+// --- Mostrar botones según rol ---
 comentarios.forEach((comentario) => {
   const btnEliminar = comentario.querySelector(".btn-eliminar-comentario");
   const btnResponder = comentario.querySelector(".btn-responder-comentario");
   const btnLikeComentario = comentario.querySelector(".btn-like-comentario");
 
-  if (rolActual === "admin") {
-    if (btnEliminar) btnEliminar.style.display = "block";
-    if (btnResponder) btnResponder.style.display = "block";
-    if (btnLikeComentario) btnLikeComentario.style.display = "flex";
-  } else if (rolActual === "usuario") {
-    if (btnEliminar) btnEliminar.style.display = "none";
-    if (btnResponder) btnResponder.style.display = "block";
-    if (btnLikeComentario) btnLikeComentario.style.display = "flex";
+  if (rolActual === "Admin") {
+    btnEliminar.style.display = "block";
+    btnResponder.style.display = "block";
+    btnLikeComentario.style.display = "flex";
+  } else if (rolActual === "Usuario") {
+    btnEliminar.style.display = "none";
+    btnResponder.style.display = "block";
+    btnLikeComentario.style.display = "flex";
   } else {
-    if (btnEliminar) btnEliminar.style.display = "none";
-    if (btnResponder) btnResponder.style.display = "none";
-    if (btnLikeComentario) btnLikeComentario.style.display = "none";
+    btnEliminar.style.display = "none";
+    btnResponder.style.display = "none";
+    btnLikeComentario.style.display = "none";
   }
 });
 
+// --- Mostrar mensaje eliminar ---
 btnEliminarComentarios.forEach((btn) => {
   btn.addEventListener("click", (e) => {
     e.preventDefault();
-
     overlay.style.display = "block";
     mensajeEliminar.style.display = "flex";
-    document.documentElement.classList.add('no-scroll-sidebar');
+    document.documentElement.classList.add("no-scroll-sidebar");
   });
 });
 
-// Delegacion de eventos
+// --- Crear bloque de comentario o respuesta ---
+function crearComentario(usuario, texto, esRespuesta = false) {
+  const contenedor = document.createElement("div");
+  contenedor.classList.add("contenedor-comentario");
+  if (esRespuesta) contenedor.classList.add("respuesta");
+
+  contenedor.innerHTML = `
+    <span class="id-comentario">${Math.random()
+      .toString(36)
+      .substr(2, 9)}</span>
+    <div class="info-comentario">
+      <div class="foto-usuario-comentario">
+        <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+      </div>
+      <span class="usuario-comentario">${usuario}</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#E1F7E7" stroke="#E1F7E7" viewBox="0 0 24 24" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+      </svg>
+      <span class="fecha-comentario">${new Date().toLocaleDateString()}</span>
+    </div>
+    <div class="comentario">
+      <span class="texto-comentario">${texto}</span>
+    </div>
+    <div class="botones-comentario">
+      <button class="btn-like-comentario">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="#171717" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"/>
+        </svg>
+        <span class="numero-likes-publicacion">0</span>
+      </button>
+      <button class="btn-responder-comentario">Responder</button>
+      ${
+        rolActual === "Admin"
+          ? '<button class="btn-eliminar-comentario">Eliminar</button>'
+          : ""
+      }
+    </div>
+  `;
+  return contenedor;
+}
+
+// --- Delegación de eventos global ---
 document.addEventListener("click", (e) => {
-  // Botones cerrar (X o Cancelar)
+  //  Cerrar mensajes
   if (
     e.target.closest(".cerrar-mensaje") ||
-    (e.target.tagName === "BUTTON" && e.target.textContent === "Cancelar")
+    (e.target.tagName === "BUTTON" && e.target.textContent === "Cancelar") ||
+    (e.target.tagName === "BUTTON" &&
+      e.target.textContent === "Eliminar comentario") ||
+    e.target === overlay
   ) {
     cerrarMensajes();
   }
 
-  // Boton eliminar mensaje
-  if (
-    e.target.closest(".cerrar-mensaje") ||
-    (e.target.tagName === "BUTTON" && e.target.textContent === "Eliminar comentario")
-  ) {
-    cerrarMensajes();
+  //  Crear área de respuesta
+  const btnResponder = e.target.closest(".btn-responder-comentario");
+  if (btnResponder) {
+    e.preventDefault();
+    const comentarioPadre = btnResponder.closest(".contenedor-comentario");
+
+    // Si ya existe un textarea abierto, lo eliminamos
+    const existente = comentarioPadre.querySelector(".area-responder");
+    if (existente) {
+      existente.remove();
+      return;
+    }
+
+    // Crear área de respuesta
+    const areaResponder = document.createElement("div");
+    areaResponder.classList.add("area-responder");
+    areaResponder.innerHTML = `
+      <div class="foto-usuario-responder">
+        <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+      </div>
+      <div class="contenedor-textarea">
+        <textarea placeholder="Responder"></textarea>
+        <button class="btn-enviar-respuesta">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" stroke-width="1.5" stroke="#202A23" fill="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0 -18" />
+            <path d="M16 12l-4 -4" />
+            <path d="M16 12h-8" />
+            <path d="M12 16l4 -4" />
+          </svg>
+        </button>
+      </div>
+    `;
+
+    // Si ya hay respuestas, insertarlo antes de la primera
+    const primeraRespuesta = comentarioPadre.querySelector(".respuesta");
+    if (primeraRespuesta) {
+      comentarioPadre.insertBefore(areaResponder, primeraRespuesta);
+    } else {
+      comentarioPadre.appendChild(areaResponder);
+    }
   }
 
-  // Cerrar al hacer clic en overlay
-  if (e.target === overlay) {
-    cerrarMensajes();
+  //  Enviar respuesta
+  const btnEnviar = e.target.closest(".btn-enviar-respuesta");
+  if (btnEnviar) {
+    const area = btnEnviar.closest(".area-responder");
+    const texto = area.querySelector("textarea").value.trim();
+    if (texto === "") return;
+
+    const nuevaRespuesta = crearComentario(
+      localStorage.getItem("nombre") || "Invitado",
+      texto,
+      true
+    );
+
+    // Insertar respuesta al inicio (debajo del área)
+    const comentarioPadre = area.closest(".contenedor-comentario");
+    const respuestas = comentarioPadre.querySelectorAll(".respuesta");
+    if (respuestas.length > 0) {
+      comentarioPadre.insertBefore(nuevaRespuesta, respuestas[0]);
+    } else {
+      comentarioPadre.appendChild(nuevaRespuesta);
+    }
+
+    area.remove();
   }
+});
+
+//  Agregar nuevo comentario desde el input principal
+btnEnviarComentario.addEventListener("click", (e) => {
+  e.preventDefault();
+  const texto = textarea.value.trim();
+  if (texto === "") return;
+
+  const nuevoComentario = crearComentario(
+    localStorage.getItem("nombre") || "Invitado",
+    texto
+  );
+  // Insertar al inicio (más reciente)
+  contenedorComentarios.insertBefore(
+    nuevoComentario,
+    contenedorComentarios.firstChild
+  );
+  textarea.value = "";
+  textarea.style.height = "45px";
 });

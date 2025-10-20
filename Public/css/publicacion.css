@@ -2,193 +2,192 @@
 
 /* <----- Contenido -----> */
 .contenido-principal {
-    width: 100%;
-    padding: 3rem 5%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  width: 100%;
+  padding: 3rem 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 /* Breadcrumb */
 .breadcrumb {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: start;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: start;
 }
 
 .breadcrumb > li {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .breadcrumb > li > a,
 .breadcrumb > li > p {
-    color: var(--texto);
-    text-decoration: none;
-    margin-right: 1rem;
-    font-size: 1.5rem;
+  color: var(--texto);
+  text-decoration: none;
+  margin-right: 1rem;
+  font-size: 1.5rem;
 }
 
 .breadcrumb > li > a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 #actual-breadcrumb {
-    text-decoration: underline;
-    font-weight: bold;
+  text-decoration: underline;
+  font-weight: bold;
 }
 
 /* <----- Publicaciones -----> */
 .publicaciones {
-    width: 100%;
+  width: 100%;
 }
 
 .contenedor-publicacion {
-    margin-top: 2.5rem;
+  margin-top: 2.5rem;
 }
 
 .id-publicacion {
-    display: none;
+  display: none;
 }
 
 .info {
-    display: flex;
-    align-items: center;
-    width: 100%;
+  display: flex;
+  align-items: center;
+  width: 100%;
 }
 
 .foto-usuario {
-    width: 45px;
-    height: 45px;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  width: 45px;
+  height: 45px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .foto-usuario > img {
-    border-radius: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: cover;
+  border-radius: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
 }
 
 .usuario {
-    color: var(--texto);
-    font-size: 2.4rem;
-    margin-left: 1.5rem;
+  color: var(--texto);
+  font-size: 2.4rem;
+  margin-left: 1.5rem;
 }
 
 .info > svg {
-    height: 10px;
-    width: 10px;
-    margin-left: 1.5rem;
+  height: 10px;
+  width: 10px;
+  margin-left: 1.5rem;
 }
 
 .fecha-publicacion {
-    color: var(--texto);
-    font-size: 1.6rem;
-    margin-left: 1.5rem;
+  color: var(--texto);
+  font-size: 1.6rem;
+  margin-left: 1.5rem;
 }
 
 .publicacion {
-    width: 100%;
-    margin: 2rem 0;
+  width: 100%;
+  margin: 2rem 0;
 }
 
 .publicacion > h1 {
-    font-size: 3rem;
-    color: var(--texto);
-    margin: 0;
+  font-size: 3rem;
+  color: var(--texto);
+  margin: 0;
 }
 
 .publicacion > p {
-    font-size: 1.4rem;
-    color: white;
-    margin-top: 1rem;
+  font-size: 1.4rem;
+  color: white;
+  margin-top: 1rem;
 }
 
 /* Botones anterior y siguiente */
 .contenedor-multimedia {
-    display: flex;
-    align-items: center;
-    margin: 2rem 0;
+  display: flex;
+  align-items: center;
+  margin: 2rem 0;
 }
 
 .btn-multimedia {
-    display: block;
-    background-color: var(--fondo-input);
-    border: 2px solid var(--boton-fondo);
-    color: var(--boton-fondo);
-    border-radius: 100%;
+  display: block;
+  background-color: var(--fondo-input);
+  border: 2px solid var(--boton-fondo);
+  color: var(--boton-fondo);
+  border-radius: 100%;
 }
 
 .btn-multimedia:hover {
-    cursor: pointer;
-    background-color: var(--boton-fondo);
-    color: #ffffff;
+  cursor: pointer;
+  background-color: var(--boton-fondo);
+  color: #ffffff;
 }
 
 .btn-multimedia-anterior {
-    margin-right: 2rem;
+  margin-right: 2rem;
 }
 
 .btn-multimedia-siguiente {
-    margin-left: 2rem;
+  margin-left: 2rem;
 }
 
 .multimedia-publicacion {
-    position: relative;
-    width: 100%;
-    height: 20rem;
-    margin-top: 1.5rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 2px solid var(--placeholder);
-    border-radius: 20px;
-    overflow: hidden; /* Evita el scroll */
+  position: relative;
+  width: 100%;
+  height: 20rem;
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--placeholder);
+  border-radius: 20px;
+  overflow: hidden; /* Evita el scroll */
 }
 
 .multimedia-publicacion::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url("../img/png/fondo-horizontal-copa.png") center/cover
-        no-repeat;
-    filter: blur(20px) brightness(0.5);
-    transform: scale(1.2);
-    z-index: 0;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/png/fondo-horizontal-copa.png") center/cover no-repeat;
+  filter: blur(20px) brightness(0.5);
+  transform: scale(1.2);
+  z-index: 0;
 }
 
 .multimedia-publicacion > img {
-    position: relative;
-    height: 100%;
-    object-fit: contain; /* para que no se deforme */
-    z-index: 1;
+  position: relative;
+  height: 100%;
+  object-fit: contain; /* para que no se deforme */
+  z-index: 1;
 }
 
 .botones-publicacion {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    margin-top: 1.5rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  margin-top: 1.5rem;
 }
 
 .botones-publicacion > button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: none;
-    border-radius: 20px;
-    background-color: var(--texto);
-    color: var(--texto);
-    padding: 0.2rem 1.5rem;
-    cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 20px;
+  background-color: var(--texto);
+  color: var(--texto);
+  padding: 0.2rem 1.5rem;
+  cursor: pointer;
 }
 
 /* .botones-publicacion > button:hover {
@@ -197,379 +196,413 @@
 } */
 
 .botones-publicacion > button.activo {
-    background-color: var(--texto-focus);
-    color: var(--texto-focus);
+  background-color: var(--texto-focus);
+  color: var(--texto-focus);
 }
 
 .btn-comentarios-publicacion {
-    margin-left: 0;
+  margin-left: 0;
 }
 
 .botones-publicacion > button > span {
-    font-size: 1.6rem;
-    color: var(--color-fondo-oscuro);
+  font-size: 1.6rem;
+  color: var(--color-fondo-oscuro);
 }
 
 /* <----- Responder -----> */
 .comentarios-publicacion {
-    margin: 2rem 0;
-    display: none;
-    height: auto; /* altura automática según el contenido */
-    max-height: 40rem; /* altura máxima permitida */
-    overflow-y: auto; /* agrega scroll vertical si el contenido excede max-height */
+  margin: 2rem 0;
+  display: none;
+  height: auto; /* altura automática según el contenido */
+  max-height: 40rem; /* altura máxima permitida */
+  overflow-y: auto; /* agrega scroll vertical si el contenido excede max-height */
 }
 
 .id-comentario {
-    display: none;
+  display: none;
 }
 
 .contenedor-responder {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 2rem 0;
-    display: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+  display: none;
 }
 
 .foto-usuario-responder {
-    width: 50px;
-    height: 50px;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 1rem;
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 1rem;
 }
 
 .foto-usuario-responder > img {
-    border-radius: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: cover;
+  border-radius: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
 }
 
 /* TextArea */
 .contenedor-textarea {
-    width: 100%;
-    min-width: 15rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-radius: 2rem;
-    background-color: #202a23;
-    border: solid 2px var(--contorno-input);
-    margin-right: 1rem;
+  width: 100%;
+  min-width: 15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 2rem;
+  background-color: #202a23;
+  border: solid 2px var(--contorno-input);
+  margin-right: 1rem;
 }
 
 textarea {
-    width: 100%;
-    outline: none;
-    resize: none;
-    font-size: 1.5rem;
-    background: #202a23;
-    color: var(--texto);
-    border-radius: 2rem 0 0 2rem;
-    padding: 1rem 0 1rem 1.4rem;
-    border: solid 2px #00000000;
+  width: 100%;
+  outline: none;
+  resize: none;
+  font-size: 1.5rem;
+  background: #202a23;
+  color: var(--texto);
+  border-radius: 2rem 0 0 2rem;
+  padding: 1rem 0 1rem 1.4rem;
+  border: solid 2px #00000000;
 }
 
 textarea::-webkit-scrollbar {
-    width: 0;
+  width: 0;
 }
 
 .btn-enviar-mensaje {
-    outline: none;
-    transition-duration: 0.2s;
-    background-color: transparent;
-    border: none;
-    border-radius: 100%;
-    width: 45px;
-    margin-right: 1rem;
-    margin-left: 0.5rem;
+  outline: none;
+  transition-duration: 0.2s;
+  background-color: transparent;
+  border: none;
+  border-radius: 100%;
+  width: 45px;
+  margin-right: 1rem;
+  margin-left: 0.5rem;
 }
 
 /* Para que al presionar el boton se haga animacion de pequeno a grande */
 .btn-enviar-mensaje:active {
-    padding: 0.4rem 0;
+  padding: 0.4rem 0;
 }
 
 .btn-enviar-mensaje:hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .btn-enviar-mensaje > svg {
-    height: 100%;
-    width: 100%;
-    color: var(--contorno-input);
+  height: 100%;
+  width: 100%;
+  color: var(--contorno-input);
 }
 
 textarea,
 .btn-enviar-mensaje {
-    height: 45px;
-    max-height: 75px;
+  height: 45px;
+  max-height: 75px;
 }
 
 /* <----- Comentarios -----> */
 .info-comentario {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    margin: 2rem 0 1rem;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 2rem 0 1rem;
 }
 
 .foto-usuario-comentario {
-    width: 40px;
-    height: 40px;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .foto-usuario-comentario > img {
-    border-radius: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: cover;
+  border-radius: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
 }
 
 .usuario-comentario {
-    color: var(--texto);
-    font-size: 2rem;
-    margin-left: 1.5rem;
+  color: var(--texto);
+  font-size: 2rem;
+  margin-left: 1.5rem;
 }
 
 .info-comentario > svg {
-    height: 8px;
-    width: 8px;
-    margin-left: 1.5rem;
+  height: 8px;
+  width: 8px;
+  margin-left: 1.5rem;
 }
 
 .fecha-comentario {
-    color: var(--texto);
-    font-size: 1.4rem;
-    margin-left: 1.5rem;
+  color: var(--texto);
+  font-size: 1.4rem;
+  margin-left: 1.5rem;
 }
 
 .comentario {
-    font-size: 1.4rem;
-    color: white;
-    margin: 1rem 0;
+  font-size: 1.4rem;
+  color: white;
+  margin: 1rem 0;
 }
 
 .botones-comentario {
-    width: 100%;
-    display: flex;
-    align-items: center;
+  width: 100%;
+  display: flex;
+  align-items: center;
 }
 
 .botones-comentario > button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: none;
-    border-radius: 20px;
-    background-color: var(--texto);
-    color: var(--texto);
-    padding: 0.2rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 20px;
+  background-color: var(--texto);
+  color: var(--texto);
+  padding: 0.2rem 1rem;
 }
 
 .botones-comentario > button:hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .btn-like-comentario.activo {
-    background-color: var(--texto-focus);
-    color: var(--texto-focus);
+  background-color: var(--texto-focus);
+  color: var(--texto-focus);
 }
 
 .botones-comentario > .btn-responder-comentario,
 .botones-comentario > .btn-eliminar-comentario {
-    margin-left: 0.5rem;
-    background-color: #00000000;
-    font-size: 1.2rem;
+  margin-left: 0.5rem;
+  background-color: #00000000;
+  font-size: 1.2rem;
 }
 
 .botones-comentario > button > span {
-    font-size: 1.2rem;
-    color: var(--color-fondo-oscuro);
+  font-size: 1.2rem;
+  color: var(--color-fondo-oscuro);
 }
 
 .botones-comentario > .btn-eliminar-comentario {
-    text-align: start;
-    margin-left: 0.5rem;
-    padding: 0;
-    display: none;
+  text-align: start;
+  margin-left: 0.5rem;
+  padding: 0;
+  display: none;
 }
 
 /* Overlay oscuro */
 .overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1001;
-    background: rgba(0, 0, 0, 0.6);
-    display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1001;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
 }
 
 /* Mensaje de éxito */
 .mensaje-eliminar {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 2rem;
-    border-radius: 13px;
-    border: 2px solid var(--boton-fondo);
-    background: var(--fondo);
-    text-align: center;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-    display: none;
-    z-index: 1001;
-    width: 70%;
-    min-height: 20rem;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2rem;
+  border-radius: 13px;
+  border: 2px solid var(--boton-fondo);
+  background: var(--fondo);
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  display: none;
+  z-index: 1001;
+  width: 70%;
+  min-height: 20rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .mensaje-eliminar > h2 {
-    font-size: 1.6rem;
-    color: var(--texto);
-    margin-bottom: 1rem;
+  font-size: 1.6rem;
+  color: var(--texto);
+  margin-bottom: 1rem;
 }
 
 .mensaje-eliminar span {
-    font-size: 1.6rem;
-    color: var(--boton-fondo);
+  font-size: 1.6rem;
+  color: var(--boton-fondo);
 }
 
 .mensaje-eliminar > p {
-    font-size: 1.5rem;
-    color: var(--texto);
+  font-size: 1.5rem;
+  color: var(--texto);
 }
 
 .botones-mensaje-eliminar {
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    margin-top: 1.2rem;
-    width: 100%;
-    gap: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  margin-top: 1.2rem;
+  width: 100%;
+  gap: 20px;
 }
 
 .botones-mensaje-eliminar button {
-    width: 100%;
-    font-size: 1.5rem;
-    border-radius: 10px;
-    border: 1px solid black;
-    background-color: var(--texto);
-    color: black;
-    height: 3rem;
-    cursor: pointer;
+  width: 100%;
+  font-size: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid black;
+  background-color: var(--texto);
+  color: black;
+  height: 3rem;
+  cursor: pointer;
 }
 
 .botones-mensaje-eliminar button:nth-child(2) {
-    background-color: #f95b5e;
-    color: black;
+  background-color: #f95b5e;
+  color: black;
+}
+
+/* Respuestas */
+.respuesta {
+  margin-left: 40px;
+  border-left: 2px solid var(--boton-fondo);
+  padding-left: 10px;
+  margin-top: 10px;
+}
+
+.area-responder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0 40px;
+}
+
+.area-responder button {
+  outline: none;
+  transition-duration: 0.2s;
+  background-color: transparent;
+  border: none;
+  border-radius: 100%;
+  width: 45px;
+  margin-right: 1rem;
+  margin-left: 0.5rem;
+}
+
+.area-responder button svg {
+  height: 100%;
+  width: 100%;
+  color: var(--contorno-input);
 }
 
 /* Botón cerrar */
 .cerrar-mensaje {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    text-decoration: none;
-    color: var(--boton-fondo);
-    background-color: #00000000;
-    border: none;
-    cursor: pointer;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  text-decoration: none;
+  color: var(--boton-fondo);
+  background-color: #00000000;
+  border: none;
+  cursor: pointer;
 }
 
 @media (min-width: 768px) {
-    /* <----- Contenido -----> */
-    .contenido-principal {
-        padding: 3rem 5rem;
-    }
+  /* <----- Contenido -----> */
+  .contenido-principal {
+    padding: 3rem 5rem;
+  }
 
-    /* Breadcrumb */
-    .breadcrumb > li > a,
-    .breadcrumb > li > p {
-        font-size: 2rem;
-    }
+  /* Breadcrumb */
+  .breadcrumb > li > a,
+  .breadcrumb > li > p {
+    font-size: 2rem;
+  }
 
-    /* <----- Publicaciones -----> */
-    .publicaciones {
-        padding: 0 5%;
-        width: auto;
-    }
+  /* <----- Publicaciones -----> */
+  .publicaciones {
+    padding: 0 5%;
+    width: auto;
+  }
 
-    .foto-usuario {
-        width: 60px;
-        height: 60px;
-    }
+  .foto-usuario {
+    width: 60px;
+    height: 60px;
+  }
 
-    .publicacion > h1 {
-        font-size: 3.2rem;
-    }
+  .publicacion > h1 {
+    font-size: 3.2rem;
+  }
 
-    .publicacion > p {
-        font-size: 2rem;
-    }
+  .publicacion > p {
+    font-size: 2rem;
+  }
 
-    .multimedia-publicacion {
-        height: 40rem;
-    }
+  .multimedia-publicacion {
+    height: 40rem;
+  }
 
-    .contenido-publicacion {
-        flex: 0 0 60%; /* no crece, no se encoge, ocupa 60% */
-        margin-left: 2rem;
-    }
+  .contenido-publicacion {
+    flex: 0 0 60%; /* no crece, no se encoge, ocupa 60% */
+    margin-left: 2rem;
+  }
 
-    .contenido-publicacion > p {
-        font-size: 2rem;
-        margin-top: 1rem;
-    }
+  .contenido-publicacion > p {
+    font-size: 2rem;
+    margin-top: 1rem;
+  }
 
-    /* Botones */
-    .botones-publicacion {
-        justify-content: start;
-        margin-top: 0;
-    }
+  /* Botones */
+  .botones-publicacion {
+    justify-content: start;
+    margin-top: 0;
+  }
 
-    .btn-comentarios-publicacion {
-        margin-left: 1.5rem;
-    }
+  .btn-comentarios-publicacion {
+    margin-left: 1.5rem;
+  }
 
-    /* <----- Responder -----> */
-    .contenedor-responder {
-        margin: 4rem 0 2rem;
-    }
+  /* <----- Responder -----> */
+  .contenedor-responder {
+    margin: 4rem 0 2rem;
+  }
 
-    .foto-usuario-responder {
-        width: 60px;
-        height: 60px;
-    }
+  .foto-usuario-responder {
+    width: 60px;
+    height: 60px;
+  }
 
-    /* <----- Comentarios -----> */
-    .foto-usuario-comentario {
-        width: 50px;
-        height: 50px;
-    }
+  /* <----- Comentarios -----> */
+  .foto-usuario-comentario {
+    width: 50px;
+    height: 50px;
+  }
 
-    .comentario {
-        font-size: 1.8rem;
-    }
+  .comentario {
+    font-size: 1.8rem;
+    padding-left: 5px;
+  }
 
-    /* Mensaje de éxito */
-    .mensaje-eliminar {
-        width: 40%;
-        min-height: 20rem;
-    }
+  /* Mensaje de éxito */
+  .mensaje-eliminar {
+    width: 40%;
+    min-height: 20rem;
+  }
 
-    .botones-mensaje-eliminar {
-        padding: 0 10%;
-    }
+  .botones-mensaje-eliminar {
+    padding: 0 10%;
+  }
 }

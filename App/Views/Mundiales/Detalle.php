@@ -39,8 +39,8 @@
 
       <main class="contenido">
         <section class="encabezado">
-          <h1>La pasión de los Mundiales en un solo lugar</h1>
-          <p> Un espacio para los fanáticos del fútbol: encuentra datos, revive partidos y comparte tus publicaciones sobre el mayor espectáculo del fútbol.</p>
+          <h1>Detalles de los Mundiales</h1>
+          <p>Explora cada edición de la Copa del Mundo: sedes, campeones, estadísticas que marcaron la historia del fútbol mundial y mucho más.</p>
         </section>
         <section class="contenido-principal">
           <ul class="breadcrumb">
