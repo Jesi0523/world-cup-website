@@ -208,19 +208,32 @@ Class UsuarioController extends Controller{
         // se pide al modelo el avatar del usuario actual
         $resultado = $this->usuarioModel->obtenerAvatarPorId($_SESSION['usuario_id']);
 
-        if ($resultado && !empty($resultado->avatar) ) {
+        if ($resultado && $resultado->exito) {
+            $datos_usuario = json_decode(json: $resultado->datos);
+            
+            // string Base64 que viene de la bd
+            $stringBase64Completo = $datos_usuario->avatar;
 
+            // si tiene un prefijo
+            $separador = strpos($stringBase64Completo, ',') !== false ? ',' : ':';
+            
+            $partes = explode($separador, $stringBase64Completo);
+
+            // solo aggaramos lo ultimo que es el Base64 puro
+            $base64Puro = end($partes);
+            $avatarBinario = base64_decode($base64Puro);          
+            
             // se usa finfo para determinar el tipo de imagen (jpeg, png) a partir de sus datos binarios
             $finfo = finfo_open(FILEINFO_MIME_TYPE);
-            $mimeType = finfo_buffer($finfo, $resultado->avatar);
+            $mimeType = finfo_buffer($finfo, $avatarBinario);
             finfo_close($finfo);
 
             // se envian las cabeceras http correctas para q el navegador sepa q es una imagen
             header("Content-Type: " . $mimeType);
-            header('Content-Length: ' . strlen($resultado->avatar)); 
+            header('Content-Length: ' . strlen($avatarBinario));
             
             // se imprime el contenido binario de la imagen
-            echo $resultado->avatar;
+            echo $avatarBinario;
         } else { // si no tiene avatar por x razon
             $rutaImagenDefault = ROOT_PATH . '/Public/img/png/invitado.png';
             header('Content-Type: image/png');
