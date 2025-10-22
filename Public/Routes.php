@@ -4,6 +4,7 @@ $router = new \App\Core\Router;
 $router->addRoute('/', ['controller' => 'Views\MundialController', 'action' => 'index']);
 $router->addRoute('/detalle', ['controller' => 'Views\MundialController', 'action' => 'detalle']);
 $router->addRoute('/login', ['controller' => 'Views\UsuarioController', 'action' => 'login', 'middleware' => 'guest']);
+$router->addRoute('/detalles', ['controller' => 'Views\MundialController', 'action' => 'detalle']);
 $router->addRoute('/signup', ['controller' => 'Views\UsuarioController', 'action' => 'signup', 'middleware' => 'guest']);
 $router->addRoute('/busqueda', ['controller' => 'Views\PublicacionController', 'action' => 'busqueda']);
 $router->addRoute('/publicaciones', ['controller' => 'Views\PublicacionController', 'action' => 'publicaciones']); // lista de publacuines dependiendo del nundial
