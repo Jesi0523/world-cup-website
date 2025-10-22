@@ -237,6 +237,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const listaSubcampeon = document.querySelector("#lista-subcampeon");
   const errorSubcampeon = document.querySelector("#error-subcampeon");
 
+  const inputTercer = document.querySelector("#tercer-lugar");
+  const listaTercer = document.querySelector("#lista-tercer");
+  const errorTercer = document.querySelector("#error-tercer");
+
+  const inputCuarto = document.querySelector("#cuarto-lugar");
+  const listaCuarto = document.querySelector("#lista-cuarto");
+  const errorCuarto = document.querySelector("#error-cuarto");
+
+  const inputLiderGoleo = document.querySelector("#lider-goleo");
+  const errorLiderGoleo = document.querySelector("#error-lider-goleo");
+
   const inputMarcadorCampeon = document.querySelector("#marcador-campeon");
   const errorMarcadorCampeon = document.querySelector(
     "#error-marcador-campeon"
@@ -269,6 +280,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const inputMuerteSubita = document.querySelector("#muerte-subita");
   const errorMuerteSubita = document.querySelector("#error-muerte-subita");
 
+  const botonLogo = document.querySelector("#btn-cargar-logo-form");
+  const inputLogo = document.querySelector("#logo-input");
+  const logoImagen = document.querySelector("#logo-imagen");
+  const errorlogo = document.querySelector("#error-logo-form");
+
   const botonImagen = document.querySelector("#btn-cargar-foto");
   const inputImagen = document.querySelector("#foto");
   const avatar = document.querySelector("#avatar");
@@ -285,6 +301,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let mundialesId = 1; // Contador global para IDs COMO PRUEBA
   let idMundialEnEdicion = null;
   let imagenSeleccionada = "";
+  let logoSeleccionado = "";
 
   const btnAnterior = document.querySelector(".btn-mundiales-anterior");
   const btnSiguiente = document.querySelector(".btn-mundiales-siguiente");
@@ -564,6 +581,88 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // <------ TERCER LUGAR ------>
+  function mostrarListaTercer() {
+    const valor = inputTercer.value.toLowerCase();
+    listaTercer.innerHTML = "";
+
+    const filtrados = paises.filter((pais) =>
+      pais.toLowerCase().includes(valor)
+    );
+
+    filtrados.forEach((pais) => {
+      const div = document.createElement("div");
+      div.textContent = pais;
+      div.classList.add("item-pais");
+      div.addEventListener("click", () => {
+        inputTercer.value = pais;
+        listaTercer.innerHTML = "";
+        errorTercer.style.display = "none";
+      });
+      listaTercer.appendChild(div);
+    });
+  }
+
+  inputTercer.addEventListener("input", mostrarListaTercer);
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".contenedor-tercer")) {
+      listaTercer.innerHTML = "";
+    }
+  });
+
+  // <------ CUARTO LUGAR ------>
+  function mostrarListaCuarto() {
+    const valor = inputCuarto.value.toLowerCase();
+    listaCuarto.innerHTML = "";
+
+    const filtrados = paises.filter((pais) =>
+      pais.toLowerCase().includes(valor)
+    );
+
+    filtrados.forEach((pais) => {
+      const div = document.createElement("div");
+      div.textContent = pais;
+      div.classList.add("item-pais");
+      div.addEventListener("click", () => {
+        inputCuarto.value = pais;
+        listaCuarto.innerHTML = "";
+        errorCuarto.style.display = "none";
+      });
+      listaCuarto.appendChild(div);
+    });
+  }
+
+  inputCuarto.addEventListener("input", mostrarListaCuarto);
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".contenedor-cuarto")) {
+      listaCuarto.innerHTML = "";
+    }
+  });
+
+  // <------ SELECCIONAR LOGO ------>
+  botonLogo.addEventListener("click", (e) => {
+    e.preventDefault();
+    inputLogo.click(); // Abre la ventana para seleccionar archivos
+  });
+
+  inputLogo.addEventListener("change", function () {
+    if (inputLogo.files.length > 0) {
+      const archivo = inputLogo.files[0];
+      botonLogo.textContent = archivo.name;
+
+      const lector = new FileReader();
+      lector.onload = function (e) {
+        logoImagen.src = e.target.result; // Cargar imagen
+        logoImagen.style.display = "block";
+      };
+      lector.readAsDataURL(archivo);
+    } else {
+      botonLogo.textContent = "Cargar logo";
+      logoImagen.src = "";
+      logoImagen.style.display = "none";
+    }
+  });
+
   // <------ SELECCIONAR FOTO ------>
   botonImagen.addEventListener("click", (e) => {
     e.preventDefault();
@@ -604,6 +703,9 @@ document.addEventListener("DOMContentLoaded", () => {
     inputMascota.value = "";
     inputCampeon.value = "";
     inputSubcampeon.value = "";
+    inputTercer.value = "";
+    inputCuarto.value = "";
+    inputLiderGoleo.value = "";
     inputMarcadorCampeon.value = "";
     inputMarcadorSubcampeon.value = "";
     inputCantante.value = "";
@@ -615,6 +717,10 @@ document.addEventListener("DOMContentLoaded", () => {
     avatar.src = "";
     avatar.style.display = "none";
     botonImagen.textContent = "Cargar foto";
+    inputLogo.value = "";
+    logoImagen.src = "";
+    logoImagen.style.display = "none";
+    botonLogo.textContent = "Cargar logo";
 
     // Reset de los errores
     errorNombre.style.display = "none";
@@ -626,6 +732,9 @@ document.addEventListener("DOMContentLoaded", () => {
     errorMascota.style.display = "none";
     errorCampeon.style.display = "none";
     errorSubcampeon.style.display = "none";
+    errorTercer.style.display = "none";
+    errorCuarto.style.display = "none";
+    errorLiderGoleo.style.display = "none";
     errorMarcadorCampeon.style.display = "none";
     errorMarcadorSubcampeon.style.display = "none";
     errorCantante.style.display = "none";
@@ -634,6 +743,7 @@ document.addEventListener("DOMContentLoaded", () => {
     errorPenalesSubcampeon.style.display = "none";
     errorMuerteSubita.style.display = "none";
     errorImagen.style.display = "none";
+    errorlogo.style.display = "none";
 
     // Ocultar btn cancelar
     btnCancelarPagina.style.display = "none";
@@ -644,6 +754,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Limpiar ID en edición
     idMundialEnEdicion = null;
     imagenSeleccionada = "";
+    logoSeleccionado = "";
   });
 
   // <------ CREAR MUNDIAL ------>
@@ -839,9 +950,9 @@ document.addEventListener("DOMContentLoaded", () => {
       errorSubcampeon.textContent = "No debe sobrepasar los 250 caracteres.";
       errorSubcampeon.style.display = "block";
       errores = true;
-    } else if (inputSubcampeon.value.trim() === inputCampeon.value.trim()) {
+    } else if (inputSubcampeon.value.trim() === inputCampeon.value.trim() || inputSubcampeon.value.trim() === inputTercer.value.trim() || inputSubcampeon.value.trim() === inputCuarto.value.trim()) {
       errorSubcampeon.textContent =
-        "El subcampeón no puede ser el mismo que el campeón.";
+        "El subcampeón no puede ser el mismo que los otros lugares.";
       errorSubcampeon.style.display = "block";
       errores = true;
     } else {
@@ -853,6 +964,84 @@ document.addEventListener("DOMContentLoaded", () => {
         behavior: "smooth",
         block: "center",
       });
+      errorScroll = true;
+    }
+
+    // TERCER LUGAR
+    if (inputTercer.value.trim() === "") {
+      errorTercer.textContent = "Debe ingresar el tercer lugar.";
+      errorTercer.style.display = "block";
+      errores = true;
+    } else if (!paises.includes(inputTercer.value.trim())) {
+      errorTercer.textContent = "El tercer lugar debe ser un país válido.";
+      errorTercer.style.display = "block";
+      errores = true;
+    } else if (inputTercer.value.trim().length > 250) {
+      errorTercer.textContent = "No debe sobrepasar los 250 caracteres.";
+      errorTercer.style.display = "block";
+      errores = true;
+    } else if (inputTercer.value.trim() === inputCampeon.value.trim() || inputTercer.value.trim() === inputSubcampeon.value.trim() || inputTercer.value.trim() === inputCuarto.value.trim()) {
+      errorTercer.textContent =
+        "El tercer lugar no puede ser el mismo que los otros lugares";
+      errorTercer.style.display = "block";
+      errores = true;
+    } else {
+      errorTercer.style.display = "none";
+    }
+
+    if (errores === true && errorScroll === false) {
+      inputTercer.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      errorScroll = true;
+    }
+
+    // CUARTO LUGAR
+    if (inputCuarto.value.trim() === "") {
+      errorCuarto.textContent = "Debe ingresar el cuarto lugar.";
+      errorCuarto.style.display = "block";
+      errores = true;
+    } else if (!paises.includes(inputCuarto.value.trim())) {
+      errorCuarto.textContent = "El cuarto lugar debe ser un país válido.";
+      errorCuarto.style.display = "block";
+      errores = true;
+    } else if (inputCuarto.value.trim().length > 250) {
+      errorCuarto.textContent = "No debe sobrepasar los 250 caracteres.";
+      errorCuarto.style.display = "block";
+      errores = true;
+    } else if (inputCuarto.value.trim() === inputCampeon.value.trim() || inputCuarto.value.trim() === inputSubcampeon.value.trim() || inputCuarto.value.trim() === inputTercer.value.trim()) {
+      errorCuarto.textContent =
+        "El cuarto lugar no puede ser el mismo que los otros lugares";
+      errorCuarto.style.display = "block";
+      errores = true;
+    } else {
+      errorCuarto.style.display = "none";
+    }
+
+    if (errores === true && errorScroll === false) {
+      inputCuarto.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      errorScroll = true;
+    }
+
+    // LIDER GOLEO
+    if (inputLiderGoleo.value.trim() === "") {
+      errorLiderGoleo.textContent = "Debe llenar este campo.";
+      errorLiderGoleo.style.display = "block";
+      errores = true;
+    } else if (inputLiderGoleo.value.trim().length > 250) {
+      errorLiderGoleo.textContent = "No debe sobrepasar los 250 caracteres.";
+      errorLiderGoleo.style.display = "block";
+      errores = true;
+    } else {
+      errorLiderGoleo.style.display = "none";
+    }
+
+    if (errores === true && errorScroll === false) {
+      inputLiderGoleo.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
       errorScroll = true;
     }
 
@@ -1110,6 +1299,19 @@ document.addEventListener("DOMContentLoaded", () => {
       errorPenalesSubcampeon.style.display = "none";
     }
 
+    // LOGO
+    if (!logoImagen.src || logoImagen.src === window.location.href) {
+      errorlogo.style.display = "block";
+      errores = true;
+    } else {
+      errorlogo.style.display = "none";
+    }
+
+    if (errores === true && errorScroll === false) {
+      botonLogo.scrollIntoView({ behavior: "smooth", block: "center" }); // Desplaza hacia el campo
+      errorScroll = true;
+    }
+
     // FOTO
     if (!avatar.src || avatar.src === window.location.href) {
       errorImagen.style.display = "block";
@@ -1126,8 +1328,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // SI TODO ESTA BIEN
     if (!errores) {
       let imagenURL = imagenSeleccionada; // Por defecto la imagen que estaba
+      let logoURL = logoSeleccionado;
+
       if (inputImagen.files.length > 0) {
         imagenURL = URL.createObjectURL(inputImagen.files[0]);
+      }
+      if (inputLogo.files.length > 0) {
+        logoURL = URL.createObjectURL(inputLogo.files[0]);
       }
 
       if (
@@ -1152,6 +1359,9 @@ document.addEventListener("DOMContentLoaded", () => {
             inputCantante.value ? inputCantante.value : "No aplica",
             inputCampeon.value,
             inputSubcampeon.value,
+            inputTercer.value,
+            inputCuarto.value,
+            inputLiderGoleo.value,
             inputMarcadorCampeon.value,
             inputMarcadorSubcampeon.value,
             inputTiempoExtra.value ? inputTiempoExtra.value : "No aplica",
@@ -1160,7 +1370,8 @@ document.addEventListener("DOMContentLoaded", () => {
               ? inputPenalesSubcampeon.value
               : "No aplica",
             inputMuerteSubita.value ? inputMuerteSubita.value : "No aplica",
-            imagenURL
+            imagenURL,
+            logoURL
           );
 
           // Renderiza la pagina actual
@@ -1185,6 +1396,9 @@ document.addEventListener("DOMContentLoaded", () => {
           inputMascota.value = "";
           inputCampeon.value = "";
           inputSubcampeon.value = "";
+          inputTercer.value = "";
+          inputCuarto.value = "";
+          inputLiderGoleo.value = "";
           inputMarcadorCampeon.value = "";
           inputMarcadorSubcampeon.value = "";
           inputCantante.value = "";
@@ -1196,6 +1410,10 @@ document.addEventListener("DOMContentLoaded", () => {
           avatar.src = "";
           avatar.style.display = "none";
           botonImagen.textContent = "Cargar foto";
+          inputLogo.value = "";
+          logoImagen.src = "";
+          logoImagen.style.display = "none";
+          botonLogo.textContent = "Cargar logo";
 
           // Reset de los errores
           errorNombre.style.display = "none";
@@ -1207,6 +1425,9 @@ document.addEventListener("DOMContentLoaded", () => {
           errorMascota.style.display = "none";
           errorCampeon.style.display = "none";
           errorSubcampeon.style.display = "none";
+          errorTercer.style.display = "none";
+          errorCuarto.style.display = "none";
+          errorLiderGoleo.style.display = "none";
           errorMarcadorCampeon.style.display = "none";
           errorMarcadorSubcampeon.style.display = "none";
           errorCantante.style.display = "none";
@@ -1215,6 +1436,7 @@ document.addEventListener("DOMContentLoaded", () => {
           errorPenalesSubcampeon.style.display = "none";
           errorMuerteSubita.style.display = "none";
           errorImagen.style.display = "none";
+          errorlogo.style.display = "none";
 
           // Ocultar btn cancelar
           btnCancelarPagina.style.display = "none";
@@ -1225,6 +1447,7 @@ document.addEventListener("DOMContentLoaded", () => {
           // Limpiar ID en edición
           idMundialEnEdicion = null;
           imagenSeleccionada = "";
+          logoSeleccionado = "";
         }
       } else {
         // Código para crear un nuevo mundial
@@ -1240,6 +1463,9 @@ document.addEventListener("DOMContentLoaded", () => {
           inputCantante.value ? inputCantante.value : "No aplica",
           inputCampeon.value,
           inputSubcampeon.value,
+          inputTercer.value,
+          inputCuarto.value,
+          inputLiderGoleo.value,
           inputMarcadorCampeon.value,
           inputMarcadorSubcampeon.value,
           inputTiempoExtra.value ? inputTiempoExtra.value : "No aplica",
@@ -1248,7 +1474,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ? inputPenalesSubcampeon.value
             : "No aplica",
           inputMuerteSubita.value ? inputMuerteSubita.value : "No aplica",
-          imagenURL
+          imagenURL,
+          logoURL
         );
 
         mundialesArray.push(nuevoMundial);
@@ -1273,6 +1500,9 @@ document.addEventListener("DOMContentLoaded", () => {
         inputMascota.value = "";
         inputCampeon.value = "";
         inputSubcampeon.value = "";
+        inputTercer.value = "";
+        inputCuarto.value = "";
+        inputLiderGoleo.value = "";
         inputMarcadorCampeon.value = "";
         inputMarcadorSubcampeon.value = "";
         inputCantante.value = "";
@@ -1284,6 +1514,10 @@ document.addEventListener("DOMContentLoaded", () => {
         avatar.src = "";
         avatar.style.display = "none";
         botonImagen.textContent = "Cargar foto";
+        inputLogo.value = "";
+        logoImagen.src = "";
+        logoImagen.style.display = "none";
+        botonLogo.textContent = "Cargar logo";
 
         // Reset de los errores
         errorNombre.style.display = "none";
@@ -1295,6 +1529,9 @@ document.addEventListener("DOMContentLoaded", () => {
         errorMascota.style.display = "none";
         errorCampeon.style.display = "none";
         errorSubcampeon.style.display = "none";
+        errorTercer.style.display = "none";
+        errorCuarto.style.display = "none";
+        errorLiderGoleo.style.display = "none";
         errorMarcadorCampeon.style.display = "none";
         errorMarcadorSubcampeon.style.display = "none";
         errorCantante.style.display = "none";
@@ -1303,6 +1540,7 @@ document.addEventListener("DOMContentLoaded", () => {
         errorPenalesSubcampeon.style.display = "none";
         errorMuerteSubita.style.display = "none";
         errorImagen.style.display = "none";
+        errorlogo.style.display = "none";
       }
     }
   });
@@ -1334,18 +1572,34 @@ document.addEventListener("DOMContentLoaded", () => {
     cantante,
     campeon,
     subcampeon,
+    tercer,
+    cuarto,
+    liderGoleo,
     marcadorCampeon,
     marcadorSubcampeon,
     tiempoExtra,
     penalesCampeon,
     penalesSubcampeon,
     muerteSubita,
-    imagenURL
+    imagenURL,
+    logoURL
   ) {
     return `
     <div class="mundial">
       <span class="id-mundial">${id}</span>
-      <img src="${imagenURL}" alt="imagen-mundial-${anio}" />
+
+      <div class="contenedor-imagenes-mundial">
+        <div class="portada-contenedor">
+          <p class="titulo-imagen">Portada:</p>
+          <img class="imagen-portada" src="${imagenURL}" alt="imagen-mundial-${anio}" />
+        </div>
+
+        <div class="logo-contenedor">
+          <p class="titulo-imagen">Logo:</p>
+          <img class="imagen-logo" src="${logoURL}" alt="logo-mundial-${anio}" />
+        </div>
+      </div>
+
       <div class="texto-mundial">
         <h1>${nombre}</h1>
         <p><strong>Año:</strong> ${anio}</p>
@@ -1376,6 +1630,12 @@ document.addEventListener("DOMContentLoaded", () => {
         <p><strong>Campeón:</strong> <span class="campeon-mundial">${campeon}</span></p>
 
         <p><strong>Subcampeón:</strong> <span class="subcampeon-mundial">${subcampeon}</span></p>
+
+        <p><strong>Tercer Lugar:</strong> <span class="tercer-mundial">${tercer}</span></p>
+
+        <p><strong>Cuarto Lugar:</strong> <span class="cuarto-mundial">${cuarto}</span></p>
+
+        <p><strong>Lider Goleo:</strong> <span class="lider-goleo-mundial">${liderGoleo}</span></p>
 
         <p><strong>Marcador:</strong> 
           <span class="marcador-campeon">${marcadorCampeon}</span> - 
@@ -1433,13 +1693,17 @@ document.addEventListener("DOMContentLoaded", () => {
         "Jungkook (BTS)",
         "Argentina",
         "Francia",
+        "Croacia",
+        "Marruecos",
+        "Kylian Mbappé",
         3,
         3,
         "Sí",
         4,
         2,
         "No",
-        `${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png`
+        `${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png`,
+        `${BASE_PUBLIC_URL}/img/png/trofeo.png`
       )
     );
   }
@@ -1544,23 +1808,29 @@ document.addEventListener("DOMContentLoaded", () => {
       const campeon = card.querySelector(".campeon-mundial")?.textContent || "";
       const subcampeon =
         card.querySelector(".subcampeon-mundial")?.textContent || "";
+      const tercer =
+        card.querySelector(".tercer-mundial")?.textContent || "";
+      const cuarto =
+        card.querySelector(".cuarto-mundial")?.textContent || "";
+      const LiderGoleo =
+        card.querySelector(".lider-goleo-mundial")?.textContent || "";
       const marcadorCampeon =
         card.querySelector(".marcador-campeon")?.textContent || "";
       const marcadorSubcampeon =
         card.querySelector(".marcador-subcampeon")?.textContent || "";
       const tiempoExtra =
         card.querySelector(".tiempo-extra")?.textContent || "";
-      //   const penalesCampeon =
-      //     card.querySelector(".penales-campeon")?.textContent || "";
-      //   const penalesSubcampeon =
-      //     card.querySelector(".penales-subcampeon")?.textContent || "";
       const penalesTexto =
         card.querySelector(".penales-mundial")?.textContent || "";
       const muerteSubita =
         card.querySelector(".muerte-subita")?.textContent || "";
-      const imagen = card.querySelector("img")?.getAttribute("src") || "";
+      const imagen = card.querySelector(".imagen-portada")?.getAttribute("src") || "";
       imagenSeleccionada = imagen;
       avatar.style.display = "block";
+
+      const logo = card.querySelector(".imagen-logo")?.getAttribute("src") || "";
+      logoSeleccionado = logo;
+      logoImagen.style.display = "block";
 
       // Rellena el formulario
       inputNombre.value = nombre;
@@ -1576,6 +1846,9 @@ document.addEventListener("DOMContentLoaded", () => {
       inputCantante.value = cantante !== "No aplica" ? cantante : "";
       inputCampeon.value = campeon;
       inputSubcampeon.value = subcampeon;
+      inputTercer.value = tercer;
+      inputCuarto.value = cuarto;
+      inputLiderGoleo.value = LiderGoleo;
       inputMarcadorCampeon.value = marcadorCampeon;
       inputMarcadorSubcampeon.value = marcadorSubcampeon;
       inputTiempoExtra.value = tiempoExtra !== "No aplica" ? tiempoExtra : "";
@@ -1596,6 +1869,7 @@ document.addEventListener("DOMContentLoaded", () => {
         muerteSubita !== "No aplica" ? muerteSubita : "";
 
       avatar.src = imagen;
+      logoImagen.src = logo;
 
       // Reset de los errores
       errorNombre.style.display = "none";
@@ -1607,6 +1881,9 @@ document.addEventListener("DOMContentLoaded", () => {
       errorMascota.style.display = "none";
       errorCampeon.style.display = "none";
       errorSubcampeon.style.display = "none";
+      errorTercer.style.display = "none";
+      errorCuarto.style.display = "none";
+      errorLiderGoleo.style.display = "none";
       errorMarcadorCampeon.style.display = "none";
       errorMarcadorSubcampeon.style.display = "none";
       errorCantante.style.display = "none";
@@ -1615,6 +1892,7 @@ document.addEventListener("DOMContentLoaded", () => {
       errorPenalesSubcampeon.style.display = "none";
       errorMuerteSubita.style.display = "none";
       errorImagen.style.display = "none";
+      errorlogo.style.display = "none";
 
       // Guardar ID del mundial editado
       idMundialEnEdicion = id;

@@ -101,9 +101,21 @@
   display: none;
 }
 
-.mundial > img {
+.contenedor-imagenes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2rem; /* espacio entre imágenes */
   width: 100%;
+  overflow: hidden; /* evita que se salgan del contenedor */
+  margin-bottom: 3rem;
+}
+
+.contenedor-imagenes img {
   height: 20rem;
+  width: 100%; /* mantiene proporción */
+  object-fit: contain; /* asegura que no se distorsione */
   border-radius: 10px;
 }
 
@@ -212,14 +224,12 @@
     width: 70%;
   }
 
-  .mundiales > .mundial {
-    margin: 0;
-    grid-column: span 2; /* default */
+  .contenedor-imagenes {
+    flex-direction: row;
   }
 
-  .mundial > img {
-    width: 100%;
-    height: auto;
+  .contenedor-imagenes img {
+    height: 30rem;
   }
 
   .mundial > .texto-mundial > h1 {

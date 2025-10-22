@@ -192,6 +192,48 @@
                   Debe seleccionar un subcampeón
                 </p>
               </div>
+
+              <div class="campo">
+                <label for="tercer-lugar">Tercer Lugar:</label>
+                <div class="contenedor-tercer">
+                  <input
+                    type="text"
+                    id="tercer-lugar"
+                    placeholder="Escribe para buscar el tercer lugar"
+                  />
+                  <div class="lista-tercer" id="lista-tercer"></div>
+                </div>
+                <p class="error" id="error-tercer" style="display: none">
+                  Debe seleccionar un tercer lugar
+                </p>
+              </div>
+
+              <div class="campo">
+                <label for="cuarto-lugar">Cuarto Lugar:</label>
+                <div class="contenedor-cuarto">
+                  <input
+                    type="text"
+                    id="cuarto-lugar"
+                    placeholder="Escribe para buscar el cuarto lugar"
+                  />
+                  <div class="lista-cuarto" id="lista-cuarto"></div>
+                </div>
+                <p class="error" id="error-cuarto" style="display: none">
+                  Debe seleccionar un cuarto lugar
+                </p>
+              </div>
+
+              <div class="campo">
+                <label for="lider-golero">Líder Goleo:</label>
+                <input
+                  name="lider-goleo"
+                  id="lider-goleo"
+                  type="text"
+                  placeholder="Escriba el nombre del Líder Goleo"
+                />
+                <p class="error" id="error-lider-goleo">Debe llenar este campo</p>
+              </div>
+
               <div class="campo">
                 <label for="marcador-campeon">Marcador Campeón:</label>
                 <input
@@ -257,6 +299,23 @@
                 <p class="error" id="error-muerte-subita">
                   Debe llenar este campo
                 </p>
+              </div>
+              <div class="contenedor-logo-form">
+                <div class="logo-form">
+                  <img id="logo-imagen" src="" alt="Logo del mundial" />
+                </div>
+                <div class="campo-logo-form">
+                  <label for="logo-form">Logo del Mundial</label>
+                  <input
+                    type="file"
+                    id="logo-input"
+                    name="logo"
+                    accept="image/*"
+                    style="display: none"
+                  />
+                  <button id="btn-cargar-logo-form">Cargar logo</button>
+                  <p class="error" id="error-logo-form">Debe cargar un logo</p>
+                </div>
               </div>
               <div class="contenedor-foto">
                 <div class="avatar">

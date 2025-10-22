@@ -5,6 +5,7 @@ const mundial = {
   nombre: "Copa Mundial de la FIFA 2022",
   anio: 2022,
   imagenURL: "../img/png/fondo-horizontal-copa.png",
+  logoURL: "../img/png/trofeo.png",
   paises: ["Qatar"],
   sedes: ["Doha", "Lusail", "Al Wakrah"],
   estadios: ["Lusail Stadium", "Al Bayt Stadium", "974 Stadium"],
@@ -14,6 +15,9 @@ const mundial = {
   cantante: "Jungkook (BTS)",
   campeon: "Argentina",
   subcampeon: "Francia",
+  tercer: "Croacia",
+  cuarto: "Marruecos",
+  liderGoleo: "Kylian Mbappé",
   marcadorCampeon: 3,
   marcadorSubcampeon: 3,
   tiempoExtra: "Sí",
@@ -31,8 +35,16 @@ function safeValue(valor) {
 const html = `
   <div class="mundial">
     <span class="id-mundial">${safeValue(mundial.id)}</span>
-    <img src="${safeValue(BASE_PUBLIC_URL)}/img/png/fondo-horizontal-copa.png" 
+
+    <div class="contenedor-imagenes">
+      <img class="portada" src="${safeValue(BASE_PUBLIC_URL)}/img/png/fondo-horizontal-copa.png" 
          alt="imagen-mundial-${safeValue(mundial.anio)}" />
+
+      <img src="${safeValue(BASE_PUBLIC_URL)}/img/png/trofeo.png" 
+         alt="logo-mundial-${safeValue(mundial.anio)}" />
+    </div>
+
+    
     
     <div class="texto-mundial">
       <h1>${safeValue(mundial.nombre)}</h1>
@@ -96,11 +108,6 @@ const html = `
           )}</span></p>
         </div>
         <div class="grupo">
-          <p><strong>Subcampeón:</strong> <span class="subcampeon-mundial">${safeValue(
-            mundial.subcampeon
-          )}</span></p>
-        </div>
-        <div class="grupo">
           <p><strong>Marcador:</strong> 
             <span class="marcador-campeon">${safeValue(
               mundial.marcadorCampeon
@@ -109,6 +116,29 @@ const html = `
               mundial.marcadorSubcampeon
             )}</span>
           </p>
+        </div>
+        <div class="grupo">
+          <p><strong>Subcampeón:</strong> <span class="subcampeon-mundial">${safeValue(
+            mundial.subcampeon
+          )}</span></p>
+        </div>
+      </div>
+
+      <div class="grupos-mundial">
+        <div class="grupo">
+          <p><strong>Tercer Lugar:</strong> <span class="tercer-mundial">${safeValue(
+            mundial.tercer
+          )}</span></p>
+        </div>
+        <div class="grupo">
+          <p><strong>Cuarto Lugar:</strong> <span class="cuarto-mundial">${safeValue(
+            mundial.cuarto
+          )}</span></p>
+        </div>
+        <div class="grupo">
+          <p><strong>Líder Goleo:</strong> <span class="lider-goleo-mundial">${safeValue(
+            mundial.liderGoleo
+          )}</span></p>
         </div>
       </div>
       
