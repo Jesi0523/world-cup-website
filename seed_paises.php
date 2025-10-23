@@ -44,7 +44,7 @@ function llenarPaisesDesdeApi($db, $apiKey) {
             die("No se recibieron países del API. Revisa tu API Key o los créditos disponibles.\n");
         }
 
-        $sql = "INSERT INTO pais (nombre, codigo, bandera_url) VALUES (:nombre, :codigo, :bandera_url)";
+        $sql = "INSERT INTO pais (nombre, codigo) VALUES (:nombre, :codigo)";
         $contador = 0;
 
         foreach ($data['response'] as $pais) {
@@ -53,7 +53,6 @@ function llenarPaisesDesdeApi($db, $apiKey) {
                     $db->query($sql);
                     $db->bind(':nombre', $pais['name']);
                     $db->bind(':codigo', $pais['code']);
-                    $db->bind(':bandera_url', $pais['flag']);
                     $db->execute();
                     
                     $contador++;

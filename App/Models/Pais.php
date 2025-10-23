@@ -6,7 +6,7 @@ Class Pais extends Model{
 
     public function obtenerPaises(){
         $this->db->query("Call sp_obtener_paises()");
-        return $this->db->registros();
+        return $this->db->registro();
     }
 
 }

@@ -27,27 +27,27 @@ class PaisController extends Controller
                     'datos'   => null
                 ]);
             }
-            $row = $resultado[0];
             
             // pq la base de datos devuelve un string json en el campo datos
-            if (is_string($row->datos)) {
-                $row->datos = json_decode($row->datos);
+
+            if (is_string($resultado->datos)) {
+                $resultado->datos = json_decode($resultado->datos);
                 // se comprueba si hubo un error durante la conversion del json
                 if (json_last_error() !== JSON_ERROR_NONE) {
                     // si hubo un error, se lanza una excepcion para que la capture el catch
                     throw new \Exception('error al decodificar los datos json de la base de datos');
                 }
             }
-            if ($row->exito) {
+            if ($resultado->exito) {
                 $this->responderJson(200, [
                     'exito' => true,
-                    'mensaje' => $row->mensaje,
-                    'datos'   => $row->datos
+                    'mensaje' => $resultado->mensaje,
+                    'datos'   => $resultado->datos
                 ]);
             } else {
                 $this->responderJson(500, [
                     'exito' => false,
-                    'mensaje' => $row->mensaje,
+                    'mensaje' => $resultado->mensaje,
                     'datos'   => null
                 ]);
             }
