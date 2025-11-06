@@ -1,11 +1,16 @@
+/* 
+DETERMINISTIC cuando se jura que nunca va a cambiar si se le pasan los mismos parametros, como un 2+2
+NO DETERMINISTIC default segun yo, que puede cambiar el resultado con los mismos parametros. como en un select
+*/
+
 -- CONTAR LIKES
 DELIMITER $$
 DROP FUNCTION IF EXISTS f_contar_likes_mundial$$
 CREATE FUNCTION f_contar_likes_mundial(
 	p_mundial_id INT
 )
-RETURNS INT
-READS SQL DATA
+RETURNS INT 
+READS SQL DATA -- indica que solo lee
 BEGIN
 	DECLARE v_likes_totales INT;
     
@@ -15,7 +20,7 @@ BEGIN
     JOIN publicacion_reaccion AS pr ON p.publicacion_id = pr.publicacion_id
     WHERE p.mundial_id = p_mundial_id;
     
-    RETURN IFNULL(v_likes_totales, 0);
+    RETURN IFNULL(v_likes_totales, 0); -- devuelve el conteo, si es null devuelve 0
 END$$
 
 DELIMITER ;

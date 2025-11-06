@@ -30,7 +30,7 @@ BEGIN
     
     SET v_categoria_id = LAST_INSERT_ID();
     
-    IF v_categoria_id > 0 THEN
+    IF v_categoria_id > 0 THEN -- id valido
         SET v_exito = TRUE;
         SET v_mensaje = 'Categoria creada con éxito.';
         COMMIT;
@@ -49,7 +49,7 @@ DROP PROCEDURE IF EXISTS sp_obtener_categorias;
 CREATE PROCEDURE sp_obtener_categorias()
 BEGIN
 	DECLARE v_exito BOOLEAN DEFAULT FALSE;
-    DECLARE v_mensaje VARCHAR(255) DEFAULT "No se encontraron mundiales.";
+    DECLARE v_mensaje VARCHAR(255) DEFAULT "No se encontraron categorias";
     DECLARE v_datos JSON DEFAULT NULL;
     DECLARE v_error_info TEXT;
     
