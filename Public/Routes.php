@@ -16,15 +16,23 @@ $router->addRoute('/mundiales', ['controller' => 'Views\AdminController', 'actio
 $router->addRoute('/solicitudes', ['controller' => 'Views\AdminController', 'action' => 'solicitudes', 'middleware' => 'admin']);
 
 // rutas para la API
-$router->addRoute('/api/paises/obtener-todos', ['controller' => 'Api\PaisController', 'action' => 'obtenerTodos', ' method' => 'GET']);
+//$router->addRoute('/api/paises/obtener-todos', ['controller' => 'Api\PaisController', 'action' => 'obtenerTodos', ' method' => 'GET']);
+
 $router->addRoute('/api/usuario/registrar-nuevo', ['controller' => 'Api\UsuarioController', 'action' => 'registrarNuevo', 'middleware' => 'guest', 'method' => 'POST']);
 $router->addRoute('/api/usuario/login', ['controller' => 'Api\UsuarioController', 'action' => 'login', 'middleware' => 'guest', 'method' => 'POST']);
 $router->addRoute('/api/usuario/logout', ['controller' => 'Api\UsuarioController', 'action' => 'logout', 'middleware' => 'auth', 'method'=> 'POST']);
 $router->addRoute('/api/usuario/avatar', ['controller' => 'Api\UsuarioController', 'action' => 'obtenerAvatar', 'middleware' => 'auth', 'method'=> 'GET']);
 $router->addRoute('/api/usuario/actualizarPerfil', ['controller' => 'Api\UsuarioController', 'action' => 'actualizarPerfil', 'middleware' => 'auth']);
 $router->addRoute('/api/usuario/eliminarCuenta', ['controller' => 'Api\UsuarioController', 'action' => 'eliminarCuenta', 'middleware' => 'auth' , 'method'=> 'PATCH']);
+
 $router->addRoute('/api/session/status', ['controller' => 'Api\SessionController', 'action' => 'status', 'method'=> 'GET']);
 
+$router->addRoute('/api/mundial/obtener-ciudades', ['controller' => 'Api\MundialController', 'action' => 'obtenerCiudades', 'method'=> 'POST']);
+$router->addRoute('/api/mundial/obtener-estadios', ['controller' => 'Api\MundialController', 'action' => 'obtenerEstadios', 'method'=> 'POST']);
+
+$router->addRoute('/api/mundial/crear', ['controller' => 'Api\MundialController', 'action' => 'crearMundial', 'method'=> 'POST']);
+$router->addRoute('/api/mundial/actualizar', ['controller' => 'Api\MundialController', 'action' => 'actualizarMundial']);
+$router->addRoute('/api/mundial/obtener', ['controller' => 'Api\MundialController', 'action' => 'obtenerMundial' , 'method'=> 'POST']);
 
 
 /* PARA DEPURAR, NO USAR*/

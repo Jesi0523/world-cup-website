@@ -10,12 +10,14 @@ Class UsuarioController extends Controller{
 
     // propiedad para guardar la instancia del modelo de usuario.
     private $usuarioModel;
+    private $paisModel;
     // propiedad para guardar la instancia del validador de usuario.
     private $validator;
-
+    private $apiService;
     public function __construct(array $config){
         parent::__construct($config);
         $this->usuarioModel = $this->modelo('Usuario');
+        $this->paisModel = $this->modelo('Pais');
         $this->validator = new UsuarioValidator();
     }
 
@@ -34,17 +36,28 @@ Class UsuarioController extends Controller{
             $this->responderJson(400, ['success' => false, 'errors' => $errors]);
         }
         
-        // si la validacion pasa, se continua con el proceso
         // se lee el contenido binario de la imagen subida
         $avatarData = file_get_contents($_FILES['foto']['tmp_name']);
 
         // se crea un hash seguro para la contraseña 
         $contrasenaHash = password_hash(trim($_POST['contrasena']), PASSWORD_DEFAULT);
 
+        /* PREPARAR ID DE PAIS Y NACIONALIDAD */
+        $id_pais_nacimiento = $this->obtenerPaisId($_POST['pais'], $this->paisModel);
+        $id_nacionalidad = $this->obtenerPaisId($_POST['nacionalidad'], $this->paisModel);
+
+        if ($id_pais_nacimiento === null || $id_nacionalidad === null) {
+            $this->responderJson(400, [
+                'success' => false, 
+                'mensaje' => 'El formato del país o la nacionalidad es incorrecto.'
+            ]);
+            return; 
+        }
+
         // se preparan los datos para el stored procedure. los datos tienen q coincidir con el nombre q viene en el forms y con los nombres del SP
         $datosParaSp = [
-            'pais_nacimiento_id' => $_POST['pais'], 
-            'nacionalidad_id'    => $_POST['nacionalidad'], 
+            'pais_nacimiento_id' => $id_pais_nacimiento, 
+            'nacionalidad_id'    => $id_nacionalidad, 
             'nombre'             => trim($_POST['nombre']), 
             'apellido_paterno'   => trim($_POST['apellido-paterno']),
             'apellido_materno'   => trim($_POST['apellido-materno']),
@@ -70,7 +83,7 @@ Class UsuarioController extends Controller{
             if (strpos($resultado->mensaje, 'El correo electronico ya esta registrado') !== false) {
                 $this->responderJson(409, ['success' => false, 'errors' => ['correo' => $resultado->mensaje]]);
             }
-            $this->responderJson(500, ['success' => false, 'mensaje' => 'Error inesperado al registrar el usuario.']);
+            $this->responderJson(500, ['success' => false, 'mensaje' =>  $resultado->mensaje]);
         }
     }
 
@@ -162,6 +175,20 @@ Class UsuarioController extends Controller{
 
         $datos['avatar'] = $avatarData;
         $datos['usuario_id'] = $idUsuario;
+
+        $id_pais_nacimiento = $this->obtenerPaisId($datos['pais_nacimiento_id'], $this->paisModel);
+        $id_nacionalidad = $this->obtenerPaisId($datos['nacionalidad_id'], $this->paisModel);
+
+        if ($id_pais_nacimiento === null || $id_nacionalidad === null) {
+            $this->responderJson(400, [
+                'success' => false, 
+                'mensaje' => 'El formato del país o la nacionalidad es incorrecto.'
+            ]);
+            return; 
+        }
+
+        $datos['nacionalidad_id'] = $id_nacionalidad;
+        $datos['pais_nacimiento_id'] = $id_pais_nacimiento;
 
         $resultado_update = $this->usuarioModel->actualizarUsuario($datos);
 
@@ -266,7 +293,7 @@ Class UsuarioController extends Controller{
         
         $baseUrl = $this->config['app']['base_url'];
         header('Refresh: 2; URL=' . $baseUrl . '/login');
-        exit();
+        exit(); 
     }
 
 }

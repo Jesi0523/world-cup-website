@@ -120,19 +120,47 @@
               </select>
               <p class="error" id="error-genero">Debe llenar este campo</p>
             </div>
+            
             <div class="campo">
               <label for="pais">País de nacimiento:</label>
               <select name="pais" id="pais">
-                <option value="" disabled selected>Selecciona un país</option>
+                <?php if (!empty($paises)):?>
+                  <option value="" disabled selected>Selecciona un país</option>
+
+                  <?php foreach ($paises as $pais): ?>
+                    <?php 
+                      $valor_api_compuesto = htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']);  
+                      $valor_usuario_compuesto = htmlspecialchars($usuario->codigo_pais_nacimiento) . '|' . htmlspecialchars($usuario->nombre_pais_nacimiento);
+                      $es_seleccionado = ($valor_api_compuesto === $valor_usuario_compuesto);
+                    ?>
+                    <option value="<?= $valor_api_compuesto ?>" <?= $es_seleccionado ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($pais['nombre']) ?>
+                    </option>
+                  <?php endforeach; ?>
+                  
+                <?php endif; ?>
               </select>
               <p class="error" id="error-pais">Debe llenar este campo</p>
             </div>
+
             <div class="campo">
               <label for="nacionalidad">Nacionalidad:</label>
               <select name="nacionalidad" id="nacionalidad">
-                <option value="" disabled selected>Selecciona una nacionalidad</option>
-                <option value="mexicano">Mexicano</option>
-                <option value="estadounidense">Estadounidense</option>
+                <?php if (!empty($paises)):?>
+                  <option value="" disabled selected>Selecciona una Nacionalidad</option>
+
+                  <?php foreach ($paises as $pais): ?>
+                    <?php 
+                      $valor_api_compuesto = htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']);  
+                      $valor_usuario_compuesto = htmlspecialchars($usuario->codigo_nacionalidad) . '|' . htmlspecialchars($usuario->nombre_nacionalidad);
+                      $es_seleccionado = ($valor_api_compuesto === $valor_usuario_compuesto);
+                    ?>
+                    <option value="<?= $valor_api_compuesto ?>" <?= $es_seleccionado ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($pais['nombre']) ?>
+                    </option>
+                  <?php endforeach; ?>
+                  
+                <?php endif; ?>
               </select>
               <p class="error" id="error-nacionalidad">Debe llenar este campo</p>
             </div>

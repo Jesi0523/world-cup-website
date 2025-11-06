@@ -5,6 +5,10 @@
  * conexion a la base de datos y la definicion de las URLs base
  */
 
+$env = parse_ini_file(filename: '.env');
+$db_password = $env["DATABASE_PASSWORD"];
+$apiFootballKey = $env["API_FOOTBALL_KEY"];
+
 // determina si la conexion es HTTPS o HTTP
 $protocolo = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https://" : "http://";
 
@@ -31,7 +35,7 @@ return [
             'host' => 'localhost',
             'dbname' => 'db_world_cup',
             'username' => 'root',
-            'password' => '2050205', 
+            'password' => $db_password,
             'charset' => 'utf8mb4',
         ]
     ],
@@ -43,5 +47,13 @@ return [
     'app' => [
         'base_url' => $baseUrl,
         'public_url' => $baseUrl . '/public'
-    ]
+    ],
+
+    'api' => [
+        'base_url' => 'https://v3.football.api-sports.io/',
+        'headers' => [
+            'x-apisports-key' => $apiFootballKey
+        ]
+
+    ],
 ];

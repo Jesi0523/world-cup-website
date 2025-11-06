@@ -1040,7 +1040,7 @@ if (btnCerrarMensaje) {
     btnCerrarMensaje.addEventListener("click", manejarCierreMensajeFinal);
 }
 
-function cargarPaises() {
+/* function cargarPaises() {
     const dropdownPais = document.querySelector("#pais");
     const dropdownNacionalidad = document.querySelector("#nacionalidad");
     fetch(`${BASE_URL}/api/paises/obtener-todos`, {
@@ -1059,7 +1059,7 @@ function cargarPaises() {
                 "mensaje": "Paises obtenidos con exito",
                 "datos": [{\"nombre\": \"Albania\", \"pais_id\": 1}]
                 }
-            */
+            /
 
             if (respuesta.exito) {
                 // limpiar los dropdowns
@@ -1117,4 +1117,4 @@ function cargarPaises() {
 
 document.addEventListener("DOMContentLoaded", () => {
     cargarPaises();
-});
+}); */

@@ -6,161 +6,150 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnSiguiente = document.querySelector(".btn-mundiales-siguiente");
     const textoPaginacion = document.querySelector(".paginacion > span");
 
-    let mundialId = 1;
+    const dropDownOrdenar = document.querySelector("#orden");
+    const dropDownFiltrar = document.querySelector("#pais");
 
     // Numero de publicaciones que quiero que se muestren
-    const postsMundiales = 15;
     const maxPorPagina = 6; // Máximo de publicaciones por página
     let paginaActual = 1;
 
-    // Funcion para crear cada publicacion
-    function crearMundial(
-        i,
-        titulo,
-        anio,
-        descripcion,
-        paises,
-        sedes,
-        comentarios,
-        likes
-    ) {
-        return `
-      <div class="mundial">
-                <p class="id-mundial">${i}</p>
-                <img src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png" alt="imagen-mundial-2026">
-                <div class="texto-mundial">
-                  <h1>${titulo}</h1>
-                  <p><strong>Año: </strong>${anio}</p>
-                  <p>${descripcion}</p>
-                  <p><strong>Paises: </strong></p>
-                  <div class="paises-mundial">
-                    ${paises
-                        .map(
-                            (pais) => `<div class="pais-mundial">${pais}</div>`
-                        )
-                        .join("")}
-                  </div>
-                  <p><strong>Sedes: </strong></p>
-                  <div class="sedes-mundial">
-                    ${sedes
-                        .map(
-                            (sede) => `<div class="sede-mundial">${sede}</div>`
-                        )
-                        .join("")}
-                  </div>
-                </div>
-                <div class="mundial-botones">
-                  <a class="btn-ver-mundial" href="${BASE_URL}/publicaciones">
-                    <p>Visitar</p>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M5 12l14 0" />
-                      <path d="M15 16l4 -4" />
-                      <path d="M15 8l4 4" />
-                    </svg>
-                  </a>
-                  <a class="btn-detalles" href="${BASE_URL}/detalle">
-                    <p>Detalles Mundial</p>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M5 12l14 0" />
-                      <path d="M15 16l4 -4" />
-                      <path d="M15 8l4 4" />
-                    </svg>
-                  </a>
-                  <div class="btn-comentarios-mundial">
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="32"
-                    height="32"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"
-                      fill="gray"
-                    />
-                    <circle
-                      cx="8"
-                      cy="11"
-                      r="1"
-                      fill="#fff"
-                      stroke="none"
-                    />
-                    <circle
-                      cx="12"
-                      cy="11"
-                      r="1"
-                      fill="#fff"
-                      stroke="none"
-                    />
-                    <circle
-                      cx="16"
-                      cy="11"
-                      r="1"
-                      fill="#fff"
-                      stroke="none"
-                    />
-                  </svg>
-                    <span class="numero-guardar-mundial">${comentarios}</span>
-                  </div>
-                  <div class="btn-likes-mundial">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      stroke="#fff"
-                      stroke-width="1"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3" />
-                    </svg>
-                    <span class="numero-likes-mundial">${likes}</span>
-                  </div>
-                </div>
-              </div>
-    `;
-    }
+    let ordenar_por = "cronologia";
+    let filtrar_por = null;
 
-    // Genera todos los mundiales y los guarda en un array
-    const mundialesArray = [];
-    for (let i = 0; i < postsMundiales; i++) {
-        mundialesArray.push(
-            crearMundial(
-                mundialId++,
-                "Mundial 2026",
-                2026,
-                "El Mundial de 2026 se jugará en tres países de Norteamérica.",
-                ["México", "Estados Unidos", "Canadá"],
-                ["CDMX", "Monterrey"],
-                "28",
-                "850"
-            )
-        );
+    // Funcion para crear cada publicacion
+    function crearMundial(mundial) {
+        // portada
+        const portadaMime = mundial.portada_mime_type || "image/png";
+        const portadaURL = `data:${portadaMime};base64,${mundial.portada}`;
+
+        // arrays de países y sedes
+        const paisesAnfitriones = mundial.paises
+            ? mundial.paises.split("|")
+            : ["No registrados"];
+
+        const sedes = mundial.ciudades
+            ? mundial.ciudades.split("|")
+            : ["No registradas"];
+
+        // HTML con las variables correctas
+        return `
+          <div class="mundial">
+          <p class="id-mundial">${mundial.mundial_id}</p> 
+          <img src="${portadaURL}" alt="imagen-mundial-${mundial.anio}">
+          <div class="texto-mundial">
+            <h1>${mundial.titulo}</h1>
+            <p><strong>Año: </strong>${mundial.anio}</p>
+            <p>${mundial.descripcion}</p>
+            <p><strong>Paises: </strong></p>
+            <div class="paises-mundial">
+              ${paisesAnfitriones
+                  .map((pais) => `<div class="pais-mundial">${pais}</div>`)
+                  .join("")}
+            </div>
+            <p><strong>Sedes: </strong></p>
+            <div class="sedes-mundial">
+              ${sedes
+                  .map((sede) => `<div class="sede-mundial">${sede}</div>`)
+                  .join("")}
+            </div>
+          </div>
+          <div class="mundial-botones">
+            <a class="btn-ver-mundial" href="${BASE_URL}/publicaciones">
+              <p>Visitar</p>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                  <path d="M5 12l14 0" />
+                  <path d="M15 16l4 -4" />
+                  <path d="M15 8l4 4" />
+                </svg>
+              </a>
+              <a class="btn-detalles" href="${BASE_URL}/detalle">
+                <p>Detalles Mundial</p>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12l14 0" />
+                  <path d="M15 16l4 -4" />
+                  <path d="M15 8l4 4" />
+                </svg>
+              </a>
+              <div class="btn-comentarios-mundial">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"
+                    fill="gray"
+                  />
+                  <circle
+                    cx="8"
+                    cy="11"
+                    r="1"
+                    fill="#fff"
+                    stroke="none"
+                  />
+                  <circle
+                    cx="12"
+                    cy="11"
+                    r="1"
+                    fill="#fff"
+                    stroke="none"
+                  />
+                  <circle
+                    cx="16"
+                    cy="11"
+                    r="1"
+                    fill="#fff"
+                    stroke="none"
+                  />
+                </svg>
+                <span class="numero-guardar-mundial">${
+                    mundial.total_comentarios
+                }</span>
+              </div>
+              <div class="btn-likes-mundial">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="#fff"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3" />
+                </svg>
+                <span class="numero-likes-mundial">${mundial.total_likes}</span>
+              </div>
+            </div>
+          </div>
+      `;
     }
 
     function acomodoMundiales() {
@@ -249,6 +238,68 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    async function cargarMundiales(
+        $ordenarPor = "cronologia",
+        $filtrarPor = null
+    ) {
+        try {
+            const respuesta = await fetch(`${BASE_URL}/api/mundial/obtener`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    vista: "todos_simple",
+                    mundial_id: null,
+                    ordenar_por: $ordenarPor,
+                    p_filtro_pais: $filtrarPor,
+                }),
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok || !resultado.success) {
+                throw new Error(
+                    resultado.mensaje || "Error al cargar mundiales"
+                );
+            }
+
+            if (resultado.datos && Object.keys(resultado.datos).length > 0) {
+                mundialesArray = [];
+
+                Object.values(resultado.datos).forEach((mundial) => {
+                    const mundialHTML = crearMundial(mundial);
+                    mundialesArray.push(mundialHTML);
+                });
+            } else {
+                mundialesArray = [];
+            }
+        } catch (error) {
+            console.error("Error al cargar mundiales:", error);
+            if (contenedorMundiales) {
+                contenedorMundiales.innerHTML =
+                    "<p>Error al cargar los mundiales.</p>";
+            }
+        } finally {
+            renderPagina(paginaActual);
+        }
+    }
+
+    dropDownOrdenar.addEventListener("change", () => {
+        const ordenarPor = dropDownOrdenar.value;
+        paginaActual = 1;
+        ordenar_por = ordenarPor;
+        const filtro_a_enviar = filtrar_por === "" ? null : filtrar_por;
+        cargarMundiales(ordenar_por, filtro_a_enviar);
+    });
+
+    dropDownFiltrar.addEventListener("change", () => {
+        const filtrarPor = dropDownFiltrar.value;
+        paginaActual = 1;
+        filtrar_por = filtrarPor;
+
+        const filtro_a_enviar = filtrar_por === "" ? null : filtrar_por;
+        cargarMundiales(ordenar_por, filtro_a_enviar);
+    });
+
     // Render inicial
-    renderPagina(paginaActual);
+    cargarMundiales();
 });

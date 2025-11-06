@@ -244,6 +244,17 @@ textarea::placeholder {
     gap: 5px;
 }
 
+.mensajeWait {
+    margin-top: 1rem;
+    font-size: 1.4rem;
+    color: var(--texto);
+    display: none;
+    border-radius: 15px;
+    border: 1px solid var(--fondo-input);
+    padding: 10px;
+    text-align: center;
+}
+
 .remove-chip {
     cursor: pointer;
     font-weight: bold;
@@ -299,14 +310,16 @@ textarea:focus {
     cursor: pointer;
 }
 
-.contenedor-foto, .contenedor-logo-form {
+.contenedor-foto,
+.contenedor-logo-form {
     margin: 3rem 0 1.5rem;
     display: flex;
     justify-content: center;
     align-items: stretch;
 }
 
-.avatar, .logo-form {
+.avatar,
+.logo-form {
     flex: 1;
     max-width: 50%;
     background-color: aliceblue;
@@ -318,14 +331,16 @@ textarea:focus {
     align-items: center;
 }
 
-.avatar > img, .logo-form > img  {
+.avatar > img,
+.logo-form > img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: none;
 }
 
-.campo-foto, .campo-logo-form {
+.campo-foto,
+.campo-logo-form {
     flex: 1;
     max-width: 50%;
     display: flex;
@@ -334,13 +349,15 @@ textarea:focus {
     align-items: center;
 }
 
-.campo-foto > label, .campo-logo-form > label {
+.campo-foto > label,
+.campo-logo-form > label {
     font-size: 2rem;
     color: var(--texto);
     margin-bottom: 0.6rem;
 }
 
-.campo-foto > button, .campo-logo-form > button {
+.campo-foto > button,
+.campo-logo-form > button {
     font-size: 2rem;
     color: var(--texto);
     margin-top: 0.8rem;
@@ -483,41 +500,40 @@ textarea:focus {
 }
 
 .contenedor-imagenes-mundial {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
 }
 
 .portada-contenedor,
 .logo-contenedor {
-  background-color: #1a1a1a;
-  border-radius: 10px;
-  color: white;
-  text-align: center;
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
 }
 
 .titulo-imagen {
-  font-weight: bold;
-  font-size: 1.2rem;
-  margin-bottom: 0.8rem;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
 }
 
 .imagen-portada {
-  width: 100%;
-  height: 18rem;
-  border-radius: 10px;
-  object-fit: cover;
+    width: 100%;
+    height: 18rem;
+    border-radius: 10px;
+    object-fit: cover;
 }
 
 .imagen-logo {
-  width: 10rem;
-  height: auto;
-  border-radius: 10px;
-  background: white;
-  padding: 0.5rem;
-  object-fit: contain;
+    width: 10rem;
+    height: auto;
+    border-radius: 10px;
+    background: white;
+    padding: 0.5rem;
+    object-fit: contain;
 }
-
 
 /* .mundial > img {
     width: 100%;

@@ -97,6 +97,13 @@ class Database {
      */
     public function rowCount() {
         return $this->stmt->rowCount();
-    }   
+    } 
+    
+    public function closeCursor() {
+        if ($this->stmt) {
+            $this->stmt->closeCursor();
+        }
+    }
+
 }
 ?>

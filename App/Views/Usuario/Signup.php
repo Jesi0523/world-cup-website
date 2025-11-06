@@ -148,19 +148,42 @@
               <p class="error" id="error-genero">Debe llenar este campo</p>
             </div>
             <div class="campo">
+
               <label for="pais">País de nacimiento:</label>
               <select name="pais" id="pais">
-                <option value="" disabled selected>Selecciona un país</option>
+                <?php if (!empty($paises)): ?>
+                  <option value="" disabled selected>Selecciona un país</option>
+                  
+                  <?php foreach ($paises as $pais):?>
+                      <option value="<?= htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']) ?>">
+                          <?= htmlspecialchars($pais['nombre']) ?>
+                      </option>
+                  <?php endforeach; ?>
+                <?php else:?>
+                  <option value="">Error al cargar paises</option>
+                <?php endif;?>
               </select>
               <p class="error" id="error-pais">Debe llenar este campo</p>
             </div>
             <div class="campo">
+
               <label for="nacionalidad">Nacionalidad:</label>
               <select name="nacionalidad" id="nacionalidad">
-                <option value="" disabled selected>Selecciona una nacionalidad</option>
+                <?php if (!empty($paises)): ?>
+                  <option value="" disabled selected>Selecciona una Nacionalidad</option>
+                  
+                  <?php foreach ($paises as $pais):?>
+                      <option value="<?= htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']) ?>">
+                          <?= htmlspecialchars($pais['nombre']) ?>
+                      </option>
+                  <?php endforeach; ?>
+                <?php else:?>
+                  <option value="">Error al cargar paises</option>
+                <?php endif;?>
               </select>
               <p class="error" id="error-nacionalidad">Debe llenar este campo</p>
             </div>
+
             <div class="contenedor-foto">
               <div class="avatar">
                 <img id="avatar" src="" alt="Foto de usuario">

@@ -50,13 +50,22 @@
                <div class="contenedor-pais">
                  <label for="pais">País:</label>
                  <select name="pais" id="pais">
-                   <option value="todos">Todos</option>
-                   <option value="mexico">México</option>
-                   <option value="inglaterra">Inglaterra</option>
-                   <option value="estadosunidos">Estados Unidos</option>
-                   <option value="argentina">Argentina</option>
-                   <option value="arabia">Arabia</option>
-                   <option value="japon">Japón</option>
+                   <?php if (!empty($paises)):?>
+                    <option value="" disabled selected>Selecciona un país</option>
+                    <option value="" >Ninguno</option>
+
+                    <?php foreach ($paises as $pais): ?>
+                      <?php 
+                        $valor_api_compuesto = htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']);  
+                        $valor_usuario_compuesto = htmlspecialchars($usuario->codigo_pais_nacimiento) . '|' . htmlspecialchars($usuario->nombre_pais_nacimiento);
+                        $es_seleccionado = ($valor_api_compuesto === $valor_usuario_compuesto);
+                      ?>
+                      <option value="<?= $valor_api_compuesto ?>" <?= $es_seleccionado ? 'selected' : '' ?>>
+                          <?= htmlspecialchars($pais['nombre']) ?>
+                      </option>
+                    <?php endforeach; ?>
+                    
+                  <?php endif; ?>
                  </select>
                </div>
 

@@ -16,6 +16,7 @@ class Model {
      * es protected para que las clases hijas puedan acceder a ella
      */
     protected $db;
+    protected $api;
 
     public function __construct()
     {
@@ -24,5 +25,6 @@ class Model {
 
         // crea una nueva instancia de la clase Database 
         $this->db = new \App\Core\Database($config['db']['connection1']);
+        $this->api = $config['api'];
     }
 }

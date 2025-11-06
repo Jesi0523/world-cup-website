@@ -86,55 +86,67 @@
                 <p class="error" id="error-anio">Debe llenar este campo</p>
               </div>
               <div class="campo">
-                <label for="pais">País:</label>
-                <div class="contenedor-paises">
-                  <input
-                    type="text"
-                    id="paises"
-                    placeholder="Escribe para buscar paises"
-                  />
-                  <div class="lista-paises" id="lista-paises"></div>
-                </div>
-                <div
-                  class="paises-seleccionadas"
-                  id="paises-seleccionadas"
-                ></div>
-                <p class="error" id="error-paises" style="display: none">
-                  Debe seleccionar al menos un país
-                </p>
+                  <label for="paises">País:</label>
+                  <div class="contenedor-paises">
+                    <select name="paises" id="paises">
+                      <?php if (!empty($paises)): ?>
+                        <option value="" disabled selected>Selecciona un país</option>
+                        
+                        <?php foreach ($paises as $pais):?>
+                            <option value="<?= htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']) ?>">
+                                <?= htmlspecialchars($pais['nombre']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                      <?php else:?>
+                        <option value="">Error al cargar paises</option>
+                      <?php endif;?>
+                    </select>
+                  </div>
+                  
+                  <div class="paises-seleccionadas" id="paises-seleccionadas">
+                      </div>
+
+                  <p class="error" id="error-paises" style="display: none">
+                      Debe seleccionar al menos un país
+                  </p>
               </div>
-              <div class="campo">
-                <label for="sedes">Sedes:</label>
-                <div class="contenedor-sedes">
-                  <input
-                    type="text"
-                    id="sedes"
-                    placeholder="Escribe para buscar sedes"
-                  />
-                  <div class="lista-sedes" id="lista-sedes"></div>
-                </div>
-                <div class="sedes-seleccionadas" id="sedes-seleccionadas"></div>
-                <p class="error" id="error-sedes" style="display: none">
-                  Debe seleccionar al menos una sede
-                </p>
+
+              <div class="campo" id="campo-sedes">
+                  <label for="sedes">Sedes:</label>
+                  <div class="contenedor-sedes">
+                      
+                      <select id="sedes" name="sedes" disabled>
+                          <option value="">Selecciona un país primero</option>
+                      </select>
+
+                  </div>
+                  
+                  <div class="mensajeWait" id="mensajeWait-ciudades"></div>
+                  <div class="sedes-seleccionadas" id="sedes-seleccionadas">
+                      </div>
+
+                  <p class="error" id="error-sedes" style="display: none">
+                      Debe seleccionar al menos una sede
+                  </p>
               </div>
-              <div class="campo">
-                <label for="estadios">Estadios:</label>
-                <div class="contenedor-estadios">
-                  <input
-                    type="text"
-                    id="estadios"
-                    placeholder="Escribe para buscar estadios"
-                  />
-                  <div class="lista-estadios" id="lista-estadios"></div>
-                </div>
-                <div
-                  class="estadios-seleccionadas"
-                  id="estadios-seleccionadas"
-                ></div>
-                <p class="error" id="error-estadios" style="display: none">
-                  Debe seleccionar al menos un estadio
-                </p>
+
+              <div class="campo" id="campo-estadios">
+                  <label for="estadios">Estadios:</label>
+                  <div class="contenedor-estadios">
+                      
+                      <select id="estadios" name="estadios" disabled>
+                          <option value="">Selecciona una sede primero</option>
+                      </select>
+                      
+                  </div>
+
+                  <div class="mensajeWait" id="mensajeWait-estadios"></div>
+                  <div class="estadios-seleccionadas" id="estadios-seleccionadas">
+                      </div>
+
+                  <p class="error" id="error-estadios" style="display: none">
+                      Debe seleccionar al menos un estadio
+                  </p>
               </div>
               <div class="campo">
                 <label for="descripcion">Descripción:</label>
@@ -163,16 +175,22 @@
                 />
                 <p class="error" id="error-cantante">Debe llenar este campo</p>
               </div>
+
               <div class="campo">
                 <label for="campeon">Campeón:</label>
-                <div class="contenedor-campeon">
-                  <input
-                    type="text"
-                    id="campeon"
-                    placeholder="Escribe para buscar país campeón"
-                  />
-                  <div class="lista-campeon" id="lista-campeon"></div>
-                </div>
+                <select name="campeon" id="campeon">
+                  <?php if (!empty($paises)): ?>
+                    <option value="" disabled selected>Selecciona un país</option>
+                    
+                    <?php foreach ($paises as $pais):?>
+                        <option value="<?= htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']) ?>">
+                            <?= htmlspecialchars($pais['nombre']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                  <?php else:?>
+                    <option value="">Error al cargar paises</option>
+                  <?php endif;?>
+                </select>
                 <p class="error" id="error-campeon" style="display: none">
                   Debe seleccionar un campeón
                 </p>
@@ -180,14 +198,19 @@
 
               <div class="campo">
                 <label for="subcampeon">Subcampeón:</label>
-                <div class="contenedor-subcampeon">
-                  <input
-                    type="text"
-                    id="subcampeon"
-                    placeholder="Escribe para buscar país subcampeón"
-                  />
-                  <div class="lista-subcampeon" id="lista-subcampeon"></div>
-                </div>
+                    <select name="subcampeon" id="subcampeon">
+                  <?php if (!empty($paises)): ?>
+                    <option value="" disabled selected>Selecciona un país</option>
+                    
+                    <?php foreach ($paises as $pais):?>
+                        <option value="<?= htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']) ?>">
+                            <?= htmlspecialchars($pais['nombre']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                  <?php else:?>
+                    <option value="">Error al cargar paises</option>
+                  <?php endif;?>
+                </select>
                 <p class="error" id="error-subcampeon" style="display: none">
                   Debe seleccionar un subcampeón
                 </p>
@@ -195,14 +218,19 @@
 
               <div class="campo">
                 <label for="tercer-lugar">Tercer Lugar:</label>
-                <div class="contenedor-tercer">
-                  <input
-                    type="text"
-                    id="tercer-lugar"
-                    placeholder="Escribe para buscar el tercer lugar"
-                  />
-                  <div class="lista-tercer" id="lista-tercer"></div>
-                </div>
+                <select name="tercer-lugar" id="tercer-lugar">
+                  <?php if (!empty($paises)): ?>
+                    <option value="" disabled selected>Selecciona un país</option>
+                    
+                    <?php foreach ($paises as $pais):?>
+                        <option value="<?= htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']) ?>">
+                            <?= htmlspecialchars($pais['nombre']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                  <?php else:?>
+                    <option value="">Error al cargar paises</option>
+                  <?php endif;?>
+                </select>
                 <p class="error" id="error-tercer" style="display: none">
                   Debe seleccionar un tercer lugar
                 </p>
@@ -210,14 +238,19 @@
 
               <div class="campo">
                 <label for="cuarto-lugar">Cuarto Lugar:</label>
-                <div class="contenedor-cuarto">
-                  <input
-                    type="text"
-                    id="cuarto-lugar"
-                    placeholder="Escribe para buscar el cuarto lugar"
-                  />
-                  <div class="lista-cuarto" id="lista-cuarto"></div>
-                </div>
+                <select name="cuarto-lugar" id="cuarto-lugar">
+                  <?php if (!empty($paises)): ?>
+                    <option value="" disabled selected>Selecciona un país</option>
+                    
+                    <?php foreach ($paises as $pais):?>
+                        <option value="<?= htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']) ?>">
+                            <?= htmlspecialchars($pais['nombre']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                  <?php else:?>
+                    <option value="">Error al cargar paises</option>
+                  <?php endif;?>
+                </select>
                 <p class="error" id="error-cuarto" style="display: none">
                   Debe seleccionar un cuarto lugar
                 </p>

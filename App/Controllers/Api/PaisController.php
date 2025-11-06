@@ -60,6 +60,7 @@ class PaisController extends Controller
             ]);
         }
     }
+
 }
 
 ?>

@@ -13,6 +13,7 @@ class Controller {
      * protected para que las clases hijas puedan acceder a ella
      */
     protected $config;
+    protected $api;
 
     /**
      * recibe la configuracion desde el Dispatcher y la guarda.
@@ -22,6 +23,7 @@ class Controller {
 
     public function __construct(array $config) {
         $this->config = $config;
+        $this->api = $config['api'];
     }
 
     /**
@@ -72,6 +74,39 @@ class Controller {
             die("Error: El archivo del modelo no existe en la ruta: " . $rutaModelo);
         }
     }
+
+    protected function obtenerPaisId($valorCompuesto, $paisModel){
+        $partes = explode("|", $valorCompuesto);
+        $id_pais = $partes[0];
+        $nombre_pais = $partes[1];
+
+        // Llama al modelo para obtener el ID del país
+        $resultado = $paisModel->obtenerCrearPais($id_pais, $nombre_pais);
+        if ($resultado && $resultado->exito) {
+            return json_decode($resultado->datos)->pais_id;
+        }
+
+        return null;
+    }
+
+    protected function obtenerCiudadId($id_pais, $nombre_ciudad, $paisModel){
+        $resultado = $paisModel->obtenerCrearCiudad($id_pais, $nombre_ciudad);
+        if ($resultado && $resultado->exito) {
+            return json_decode($resultado->datos)->ciudad_id;
+        }
+
+        return null;
+    }
+    
+    protected function obtenerEstadioId($id_api_externa, $ciudad_id, $nombre_estadio, $paisModel){
+        $resultado = $paisModel->obtenerCrearEstadio($id_api_externa, $ciudad_id, $nombre_estadio);
+        if ($resultado && $resultado->exito) {
+            return json_decode($resultado->datos)->estadio_id;
+        }
+
+        return null;
+    }
+    
 
 }
 ?>

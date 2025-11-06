@@ -467,7 +467,7 @@ document.getElementById("overlay").addEventListener("click", () => {
 
 // cargar Paises y Nacionalidades desde el API
 
-function cargarPaises() {
+/* function cargarPaises() {
     const dropdownPais = document.querySelector("#pais");
     const dropdownNacionalidad = document.querySelector("#nacionalidad");
 
@@ -487,7 +487,7 @@ function cargarPaises() {
                 "mensaje": "Paises obtenidos con exito",
                 "datos": [{\"nombre\": \"Albania\", \"pais_id\": 1}]
                 }
-            */
+            /
 
             if (respuesta.exito) {
                 // limpiar los dropdowns
@@ -516,3 +516,4 @@ function cargarPaises() {
 }
 
 document.addEventListener("DOMContentLoaded", cargarPaises);
+ */
