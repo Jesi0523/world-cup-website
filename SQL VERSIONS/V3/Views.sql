@@ -70,3 +70,10 @@ FROM
 WHERE
     estado = 1;
 
+-- CATEGORIAS ACTIVAS
+CREATE OR REPLACE VIEW v_categorias_activas AS
+SELECT
+	categoria_id,
+	nombre
+FROM categoria
+WHERE estado = 1;

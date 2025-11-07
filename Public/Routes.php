@@ -20,26 +20,31 @@ $router->addRoute('/solicitudes', ['controller' => 'Views\AdminController', 'act
 
 $router->addRoute('/api/usuario/registrar-nuevo', ['controller' => 'Api\UsuarioController', 'action' => 'registrarNuevo', 'middleware' => 'guest', 'method' => 'POST']);
 $router->addRoute('/api/usuario/login', ['controller' => 'Api\UsuarioController', 'action' => 'login', 'middleware' => 'guest', 'method' => 'POST']);
-$router->addRoute('/api/usuario/logout', ['controller' => 'Api\UsuarioController', 'action' => 'logout', 'middleware' => 'auth', 'method'=> 'POST']);
-$router->addRoute('/api/usuario/avatar', ['controller' => 'Api\UsuarioController', 'action' => 'obtenerAvatar', 'middleware' => 'auth', 'method'=> 'GET']);
+$router->addRoute('/api/usuario/logout', ['controller' => 'Api\UsuarioController', 'action' => 'logout', 'middleware' => 'auth', 'method' => 'POST']);
+$router->addRoute('/api/usuario/avatar', ['controller' => 'Api\UsuarioController', 'action' => 'obtenerAvatar', 'middleware' => 'auth', 'method' => 'GET']);
 $router->addRoute('/api/usuario/actualizarPerfil', ['controller' => 'Api\UsuarioController', 'action' => 'actualizarPerfil', 'middleware' => 'auth']);
-$router->addRoute('/api/usuario/eliminarCuenta', ['controller' => 'Api\UsuarioController', 'action' => 'eliminarCuenta', 'middleware' => 'auth' , 'method'=> 'PATCH']);
+$router->addRoute('/api/usuario/eliminarCuenta', ['controller' => 'Api\UsuarioController', 'action' => 'eliminarCuenta', 'middleware' => 'auth', 'method' => 'PATCH']);
 
-$router->addRoute('/api/session/status', ['controller' => 'Api\SessionController', 'action' => 'status', 'method'=> 'GET']);
+$router->addRoute('/api/session/status', ['controller' => 'Api\SessionController', 'action' => 'status', 'method' => 'GET']);
 
-$router->addRoute('/api/mundial/obtener-ciudades', ['controller' => 'Api\MundialController', 'action' => 'obtenerCiudades', 'method'=> 'POST']);
-$router->addRoute('/api/mundial/obtener-estadios', ['controller' => 'Api\MundialController', 'action' => 'obtenerEstadios', 'method'=> 'POST']);
+$router->addRoute('/api/mundial/obtener-ciudades', ['controller' => 'Api\MundialController', 'action' => 'obtenerCiudades', 'method' => 'POST']);
+$router->addRoute('/api/mundial/obtener-estadios', ['controller' => 'Api\MundialController', 'action' => 'obtenerEstadios', 'method' => 'POST']);
 
-$router->addRoute('/api/mundial/crear', ['controller' => 'Api\MundialController', 'action' => 'crearMundial', 'method'=> 'POST']);
+$router->addRoute('/api/mundial/crear', ['controller' => 'Api\MundialController', 'action' => 'crearMundial', 'method' => 'POST']);
 $router->addRoute('/api/mundial/actualizar', ['controller' => 'Api\MundialController', 'action' => 'actualizarMundial']);
-$router->addRoute('/api/mundial/obtener', ['controller' => 'Api\MundialController', 'action' => 'obtenerMundial' , 'method'=> 'POST']);
-$router->addRoute('/api/categoria/obtener-categorias', ['controller' => 'Api\CategoriaController', 'action' => 'obtenerCategorias' , 'method'=> 'GET']);
+$router->addRoute('/api/mundial/obtener', ['controller' => 'Api\MundialController', 'action' => 'obtenerMundial', 'method' => 'POST']);
+
+$router->addRoute('/api/categoria/obtener-categorias', ['controller' => 'Api\CategoriaController', 'action' => 'obtenerCategorias', 'method' => 'GET']);
+$router->addRoute('/api/categoria/crear', ['controller' => 'Api\CategoriaController', 'action' => 'crearCategoria', 'method' => 'POST']);
+$router->addRoute('/api/categoria/renombrar-categoria', ['controller' => 'Api\CategoriaController', 'action' => 'renombrarCategoria', 'method' => 'POST']);
+$router->addRoute('/api/categoria/desactivar-categoria', ['controller' => 'Api\CategoriaController', 'action' => 'desactivarCategoria', 'method' => 'POST']);
+
 
 
 /* PARA DEPURAR, NO USAR*/
 $router->addRoute('/forzar-logout', [
     'controller' => 'Api\UsuarioController',
-    'action'     => 'forzarLogout' 
+    'action' => 'forzarLogout'
 ]);
 
 return $router;

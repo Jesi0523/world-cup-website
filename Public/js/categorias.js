@@ -23,6 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const mensajeEditar = document.getElementById("mensajeEditar");
     const mensajeEliminar = document.getElementById("mensajeEliminar");
 
+    const modalExito = document.getElementById("mensajeExito");
+    const mensajeExito = document.getElementById("mensajeExitoError");
+
     let categoriasArray = [];
 
     btnCrearCategoria.addEventListener("click", async (e) => {
@@ -48,10 +51,46 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (!errores) {
-            inputCategoria.value = "";
+            try {
+                const response = await fetch(
+                    `${BASE_URL}/api/categoria/crear`,
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            nombre: inputCategoria.value,
+                        }),
+                    }
+                );
 
-            paginaActual = Math.ceil(categoriasArray.length / maxPorPagina);
-            renderPagina(paginaActual);
+                const respuesta = await response.json();
+                if (!response.ok || !respuesta.exito) throw respuesta.mensaje;
+
+                modalExito.style.display = "block";
+                mensajeExito.textContent = respuesta.mensaje;
+                document.getElementById("overlay").style.display = "block";
+                document.documentElement.classList.add("no-scroll-sidebar");
+                modalExito.style.display = "flex";
+                btnCrearCategoria.disabled = true;
+
+                inputCategoria.value = "";
+                await cargarCategoria();
+                paginaActual = Math.ceil(categoriasArray.length / maxPorPagina);
+                renderPagina(paginaActual);
+
+            } catch (error) {
+                console.log(error);
+                modalExito.style.display = "block";
+                mensajeExito.textContent = error;
+                document.getElementById("overlay").style.display = "block";
+                document.documentElement.classList.add("no-scroll-sidebar");
+                modalExito.style.display = "flex";
+
+            } /* finally {
+                inputCategoria.value = "";
+                paginaActual = Math.ceil(categoriasArray.length / maxPorPagina);
+                cargarCategoria();
+            } */
         }
     });
 
@@ -145,6 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${BASE_URL}/api/categoria/obtener-categorias`
             );
 
+            categoriasArray = [];
             const data = await response.json();
 
             if (!response.ok || !data.exito) throw data.mensaje;
@@ -154,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 datos.forEach((categoria) => {
                     const categoriaHtml = crearCategoria(categoria);
                     categoriasArray.push(categoriaHtml);
-                    console.log(categoriaHtml);
+                    //console.log(categoriaHtml);
                 });
             } else {
                 categoriasArray = [];
@@ -247,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Render inicial
-    renderPagina(paginaActual);
+    //renderPagina(paginaActual);
 
     // Cerrar todos los mensajes
     function cerrarMensajes() {
@@ -255,6 +295,10 @@ document.addEventListener("DOMContentLoaded", () => {
         mensajeEditar.style.display = "none";
         mensajeEliminar.style.display = "none";
         document.documentElement.classList.remove("no-scroll-sidebar");
+
+        modalExito.style.display = "none";
+        document.documentElement.classList.remove("no-scroll-sidebar");
+        btnCrearCategoria.disabled = false;
     }
 
     function regresarEstiloInput(categoria) {
@@ -283,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Delegación de eventos (escucha clicks en todo el documento)
-    document.addEventListener("click", (e) => {
+    document.addEventListener("click", async (e) => {
         // Boton editar
         if (e.target.closest(".btn-editar-categoria")) {
             const categoria = e.target.closest(".categoria");
@@ -366,7 +410,72 @@ document.addEventListener("DOMContentLoaded", () => {
             cerrarMensajes();
             const categoria = document.querySelector(".categoria.editar");
             if (categoria) {
-                regresarEstiloInput(categoria);
+                const categoria = categoriaEditandoMensaje;
+
+                if (!categoria) {
+                    cerrarMensajes();
+                    return;
+                }
+
+                // id y nombre del input
+                const id = parseInt(
+                    categoria.querySelector(".id-categoria").textContent,
+                    10
+                );
+                const nuevoNombre = categoria
+                    .querySelector("input")
+                    .value.trim();
+
+                cerrarMensajes();
+
+                try {
+                    const respuesta = await fetch(
+                        `${BASE_URL}/api/categoria/renombrar-categoria`,
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify({
+                                categoria_id: id,
+                                nombre: nuevoNombre,
+                            }),
+                        }
+                    );
+
+                    const data = await respuesta.json();
+
+                    if (!respuesta.ok || !data.exito) {
+                        throw data;
+                    }
+
+                    mensajeExito.textContent =
+                        data.mensaje || "¡Categoría renombrada!";
+
+                    modalExito.style.display = "flex";
+                    overlay.style.display = "block";
+
+                    categoria.dataset.textoOriginal = nuevoNombre;
+
+                    await cargarCategoria();
+                    regresarEstiloInput(categoria);
+                    categoriaEditandoMensaje = null;
+                    paginaActual = Math.ceil(categoriasArray.length / maxPorPagina);
+                    renderPagina(paginaActual);
+                } catch (error) {
+                    console.error("Error al renombrar:", error);
+
+                    mensajeExito.textContent =
+                        error.mensaje || "No se pudo renombrar la categoría.";
+                    modalExito.style.display = "flex";
+                    overlay.style.display = "block";
+
+                    categoria.querySelector("input").value =
+                        categoria.dataset.textoOriginal;
+                } /* finally {
+                    regresarEstiloInput(categoria);
+                    categoriaEditandoMensaje = null;
+                } */
             }
         }
 
@@ -396,20 +505,28 @@ document.addEventListener("DOMContentLoaded", () => {
                     10
                 );
 
-                // Busca la categoria en el array y la elimina
-                const index = categoriasArray.findIndex((categoria) =>
-                    categoria.includes(
-                        `<span class="id-categoria">${id}</span>`
-                    )
-                );
+                try{
+                    const respuesta = await fetch(`${BASE_URL}/api/categoria/desactivar-categoria`, {
+                        method: 'POST',
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            categoria_id: id
+                        })
+                    });
 
-                if (index !== -1) {
-                    categoriasArray.splice(index, 1);
+                    const resultado = await respuesta.json();
+
+                    if(!respuesta.ok || !resultado.exito) throw new Error(resultado.mensaje || 'No se pudo desactivar la categoría');
+
+                }catch(error){
+                    console.error('Error al desactivar la categoría:', error);
+                }finally{
+                    cargarCategoria();
+                    renderPagina(paginaActual);
+    
+                    categoriaSeleccionada = null;
                 }
 
-                renderPagina(paginaActual);
-
-                categoriaSeleccionada = null;
             }
 
             cerrarMensajes();
