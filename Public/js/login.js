@@ -30,7 +30,7 @@ ocultarCotrasena.addEventListener("click", (e) => {
 });
 
 // <--------- LOGIN --------->
-function manejarSubmitLogin(event) {
+async function manejarSubmitLogin(event) {
     event.preventDefault();
 
     let errores = false;
@@ -83,55 +83,39 @@ function manejarSubmitLogin(event) {
 
     botonLogin.disabled = true;
 
-    fetch(`${BASE_URL}/api/usuario/login`, {
-        method: "POST",
-        body: formData,
-    })
-        .then(async (response) => {
-            const data = await response.json();
-            if (!response.ok) {
-                throw data;
-            }
-            return data;
-        })
-
-        .then((data) => {
-            // login exitoso
-            if (data.success) {
-                localStorage.setItem("rol", data.usuario.rol);
-                localStorage.setItem("usuario_id", data.usuario.id);
-                window.location.href = data.redirectUrl || `${BASE_URL}/`;
-            }
-        })
-        .catch((error) => {
-            // mensaje de error
-            if (error.errors) {
-                Object.keys(error.errors).forEach((campo) => {
-                    // Buscamos el span de error para ese campo (ej. #error-correo)
-                    const errorElement = document.querySelector(
-                        `#error-${campo}`
-                    );
-                    if (errorElement) {
-                        errorElement.textContent = error.errors[campo];
-                        errorElement.style.display = "block";
-                    }
-                });
-            }
-            // Si no hay errores específicos, buscamos un mensaje de error general.
-            else if (error.mensaje) {
-                errorCuenta.textContent = error.mensaje;
-                errorCuenta.style.display = "block";
-            }
-            // Si no hay nada de lo anterior, mostramos un error genérico.
-            else {
-                errorCuenta.textContent =
-                    "Ocurrió un error inesperado. Inténtalo de nuevo.";
-                errorCuenta.style.display = "block";
-            }
-        })
-        .finally(() => {
-            botonLogin.disabled = false;
+    try {
+        const respuesta = await fetch(`${BASE_URL}/api/usuario/login`, {
+            method: "POST",
+            body: formData,
         });
+
+        const data = await respuesta.json();
+
+        if (!respuesta.ok || !data.success) throw data;
+
+        localStorage.setItem("rol", data.usuario.rol);
+        localStorage.setItem("usuario_id", data.usuario.id);
+        window.location.href = data.redirectUrl || `${BASE_URL}/`;
+    } catch (error) {
+        if (error.errors) {
+            Object.keys(error.errors).forEach((campo) => {
+                const errorElement = document.querySelector(`#error-${campo}`);
+                if (errorElement) {
+                    errorElement.textContent = error.errors[campo];
+                    errorElement.style.display = "block";
+                }
+            });
+        } else if (error.mensaje) {
+            errorCuenta.textContent = error.mensaje;
+            errorCuenta.style.display = "block";
+        } else {
+            errorCuenta.textContent =
+                "Ocurrió un error inesperado. Inténtalo de nuevo.";
+            errorCuenta.style.display = "block";
+        }
+    } finally {
+        botonLogin.disabled = false;
+    }
 }
 
 formularioLogin.addEventListener("submit", manejarSubmitLogin);

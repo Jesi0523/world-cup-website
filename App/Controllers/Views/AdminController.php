@@ -30,7 +30,7 @@ class AdminController extends Controller
      */   
     public function categorias()
     {
-        $this->vista('Admin/Categorias');
+        $this->vista('Admin/Categorias');;
     }
 
     /**

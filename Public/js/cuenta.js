@@ -114,32 +114,30 @@ btnEliminarCuenta.addEventListener("click", (e) => {
     document.documentElement.classList.add("no-scroll-sidebar");
 });
 
-btnAceptar.addEventListener("click", () => {
+btnAceptar.addEventListener("click", async () => {
     const accion = mensajeAprobar.dataset.action;
     if (accion === "eliminar") {
         btnAceptar.disabled = true;
+        try {
+            const respuesta = await fetch(
+                `${BASE_URL}/api/usuario/eliminarCuenta`,
+                { method: "PATCH" }
+            );
 
-        fetch(`${BASE_URL}/api/usuario/eliminarCuenta`, {
-            method: "PATCH",
-        })
-            .then((response) => response.json())
-            .then((data) => {
-                if (data.success) {
-                    localStorage.clear();
-                    sessionStorage.clear();
+            const resultado = await respuesta.json();
 
-                    window.location.href = BASE_URL + "/";
-                } else {
-                    alert(data.mensaje || "No se pudo eliminar la cuenta.");
-                }
-            })
-            .catch((error) => {
-                console.error("Error al eliminar la cuenta:", error);
-            })
-            .finally(() => {
-                btnAceptar.disabled = false;
-                cerrarModalConfirmacion();
-            });
+            if (!respuesta.ok || !resultado.success)
+                throw resultado.mensaje || "Error en la solicitud";
+
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = BASE_URL + "/";
+        } catch (error) {
+            console.log("Error al eliminar la cuenta: ", error);
+        } finally {
+            btnAceptar.disabled = false;
+            cerrarModalConfirmacion();
+        }
     } else {
         cerrarModalConfirmacion();
     }
@@ -372,7 +370,7 @@ btnCancelar.addEventListener("click", (e) => {
     ocultarElementosEditar();
 });
 
-btnGuardar.addEventListener("click", (e) => {
+btnGuardar.addEventListener("click", async (e) => {
     e.preventDefault();
 
     let errores = false;
@@ -839,133 +837,51 @@ btnGuardar.addEventListener("click", (e) => {
         }
 
         // api
-        fetch(`${BASE_URL}/api/usuario/actualizarPerfil`, fetchOptions)
-            .then(async (response) => {
-                const data = await response.json();
-                if (!response.ok) throw data;
-                return data;
-            })
-            .then((data) => {
-                const textoMensaje =
-                    document.querySelector("#mensajeAprobar h2");
-                const botonesMensaje = document.querySelector(
-                    ".botones-mensaje-aprobar"
-                );
+        try {
+            const respuesta = await fetch(
+                `${BASE_URL}/api/usuario/actualizarPerfil`,
+                fetchOptions
+            );
 
-                textoMensaje.textContent =
-                    data.mensaje || "¡Perfil actualizado con éxito!";
-                botonesMensaje.style.display = "none";
-                mensajeAprobar.dataset.status = "success";
+            const resultado = await respuesta.json();
 
-                overlay.style.display = "block";
-                mensajeAprobar.style.display = "flex";
-                document.documentElement.classList.add("no-scroll-sidebar");
-            })
-            .catch((error) => {
-                console.error("Error al guardar:", error);
-                const textoMensaje =
-                    document.querySelector("#mensajeAprobar h2");
-                const botonesMensaje = document.querySelector(
-                    ".botones-mensaje-aprobar"
-                );
+            if (!respuesta.ok || !resultado.success)
+                throw resultado.mensaje || "Error en la solicitud";
 
-                textoMensaje.textContent =
-                    error.mensaje || "Ocurrió un error inesperado al guardar.";
-                botonesMensaje.style.display = "none";
+            const textoMensaje = document.querySelector("#mensajeAprobar h2");
+            const botonesMensaje = document.querySelector(
+                ".botones-mensaje-aprobar"
+            );
 
-                mensajeAprobar.dataset.status = "error";
+            textoMensaje.textContent =
+                resultado.mensaje || "¡Perfil actualizado con éxito!";
+            botonesMensaje.style.display = "none";
+            mensajeAprobar.dataset.status = "success";
 
-                overlay.style.display = "block";
-                mensajeAprobar.style.display = "flex";
-                document.documentElement.classList.add("no-scroll-sidebar");
-            })
-            .finally(() => {
-                btnGuardar.disabled = false;
-            });
+            overlay.style.display = "block";
+            mensajeAprobar.style.display = "flex";
+            document.documentElement.classList.add("no-scroll-sidebar");
+        } catch (error) {
+            console.error("Error al guardar:", error);
+            const textoMensaje = document.querySelector("#mensajeAprobar h2");
+            const botonesMensaje = document.querySelector(
+                ".botones-mensaje-aprobar"
+            );
+
+            textoMensaje.textContent =
+                error || "Ocurrió un error inesperado al guardar.";
+            botonesMensaje.style.display = "none";
+
+            mensajeAprobar.dataset.status = "error";
+
+            overlay.style.display = "block";
+            mensajeAprobar.style.display = "flex";
+            document.documentElement.classList.add("no-scroll-sidebar");
+        } finally {
+            btnGuardar.disabled = false;
+        }
     }
 });
-
-// Delegacion de eventos para el mensaje
-/* document.addEventListener("click", (e) => {
-    // Botones cerrar (X o Cancelar)
-    if (
-        e.target.closest(".cerrar-mensaje") ||
-        (e.target.tagName === "BUTTON" && e.target.textContent === "Cancelar")
-    ) {
-        // Se regresan los datos originales
-
-        inputImagen.value = "";
-        avatar.src = "${BASE_URL}/api/usuario/avatar";
-        errorImagen.style.display = "none";
-        botonImagen.textContent = "Cargar foto";
-
-        inputNombre.setAttribute("readonly", true);
-        errorNombre.style.display = "none";
-
-        inputApellidoPaterno.setAttribute("readonly", true);
-        errorApellidoPaterno.style.display = "none";
-
-        inputApellidoMaterno.setAttribute("readonly", true);
-        errorApellidoMaterno.style.display = "none";
-
-        inputCorreo.setAttribute("readonly", true);
-        errorCorreo.style.display = "none";
-
-        inputContrasena.setAttribute("readonly", true);
-        errorContrasena.style.display = "none";
-        inputContrasena.type = "password";
-        verCotrasena.style.display = "none";
-        ocultarCotrasena.style.display = "flex";
-
-        inputConfirmarContrasena.setAttribute("readonly", true);
-        errorConfirmarContrasena.style.display = "none";
-        inputConfirmarContrasena.type = "password";
-        verConfirmarCotrasena.style.display = "none";
-        ocultarConfirmarCotrasena.style.display = "flex";
-        verNuevaContrasena.style.display = "none";
-        ocultarNuevaContrasena.style.display = "flex";
-
-        inputNacimiento.disabled = true;
-        errorNacimiento.style.display = "none";
-
-        inputGenero.disabled = true;
-        errorGenero.style.display = "none";
-
-        inputPais.disabled = true;
-        errorPais.style.display = "none";
-
-        inputNacionalidad.disabled = true;
-        errorNacionalidad.style.display = "none";
-
-        cerrarMensajes();
-        ocultarElementosEditar();
-    }
-
-    // Boton aprobar mensaje
-    if (
-        e.target.closest(".cerrar-mensaje") ||
-        (e.target.tagName === "BUTTON" && e.target.textContent === "Aceptar")
-    ) {
-        cerrarMensajes();
-        ocultarElementosEditar();
-    }
-
-    // Boton rechazar mensaje
-    if (
-        e.target.closest(".cerrar-mensaje") ||
-        (e.target.tagName === "BUTTON" && e.target.textContent === "Rechazar")
-    ) {
-        cerrarMensajes();
-        ocultarElementosEditar();
-    }
-
-    // Cerrar al hacer clic en overlay
-    if (e.target === overlay) {
-        cerrarMensajes();
-        ocultarElementosEditar();
-    }
-});
- */
 
 function manejarCierreMensajeFinal() {
     const status = mensajeAprobar.dataset.status;
@@ -1039,82 +955,3 @@ const btnCerrarMensaje = document.querySelector(".cerrar-mensaje");
 if (btnCerrarMensaje) {
     btnCerrarMensaje.addEventListener("click", manejarCierreMensajeFinal);
 }
-
-/* function cargarPaises() {
-    const dropdownPais = document.querySelector("#pais");
-    const dropdownNacionalidad = document.querySelector("#nacionalidad");
-    fetch(`${BASE_URL}/api/paises/obtener-todos`, {
-        method: "GET",
-    })
-        .then((response) => {
-            if (!response.ok) {
-                throw new Error("La respuesta de la red no fue exitosa.");
-            }
-            return response.json();
-        })
-        .then((respuesta) => {
-            /*
-                {
-                "exito": 1,
-                "mensaje": "Paises obtenidos con exito",
-                "datos": [{\"nombre\": \"Albania\", \"pais_id\": 1}]
-                }
-            /
-
-            if (respuesta.exito) {
-                // limpiar los dropdowns
-
-                dropdownPais.innerHTML =
-                    '<option value="" disabled selected>Selecciona un país</option>';
-                dropdownNacionalidad.innerHTML =
-                    '<option value="" disabled selected>Selecciona una nacionalidad</option>';
-
-                // se itera sobre el array de paises q es el de datos
-                respuesta.datos.forEach((pais) => {
-                    const option = document.createElement("option");
-                    option.value = pais.pais_id;
-                    option.textContent = pais.nombre;
-
-                    dropdownPais.appendChild(option);
-                    dropdownNacionalidad.appendChild(option.cloneNode(true));
-                });
-
-                if (DATOS_INICIALES_USUARIO.pais_nacimiento_id) {
-                    for (let i = 0; i < dropdownPais.options.length; i++) {
-                        if (
-                            dropdownPais.options[i].value ===
-                            DATOS_INICIALES_USUARIO.pais_nacimiento_id.toString()
-                        ) {
-                            dropdownPais.options[i].selected = true;
-                            break;
-                        }
-                    }
-                }
-
-                if (DATOS_INICIALES_USUARIO.nacionalidad_id) {
-                    for (
-                        let i = 0;
-                        i < dropdownNacionalidad.options.length;
-                        i++
-                    ) {
-                        if (
-                            dropdownNacionalidad.options[i].value ===
-                            DATOS_INICIALES_USUARIO.nacionalidad_id.toString()
-                        ) {
-                            dropdownNacionalidad.options[i].selected = true;
-                            break;
-                        }
-                    }
-                }
-            } else {
-                console.error("Error reportado por la API:", respuesta.mensaje);
-            }
-        })
-        .catch((error) => {
-            console.error("Error al procesar la petición de países:", error);
-        });
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    cargarPaises();
-}); */

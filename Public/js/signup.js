@@ -109,7 +109,7 @@ inputImagen.addEventListener("change", function () {
 });
 
 // <------ Boton Registrar ------>
-formularioRegistro.addEventListener("submit", (e) => {
+formularioRegistro.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     let errores = false;
@@ -409,52 +409,54 @@ formularioRegistro.addEventListener("submit", (e) => {
     if (!errores) {
         botonRegistrar.disabled = true;
         const datosFormulario = new FormData(formularioRegistro);
-
-        fetch(`${BASE_URL}/api/usuario/registrar-nuevo`, {
-            method: "POST",
-            body: datosFormulario,
-        })
-            .then((response) => response.json())
-            .then((data) => {
-                if (data.success) {
-                    document.getElementById("overlay").style.display = "block";
-                    document.documentElement.classList.add("no-scroll-sidebar");
-                    document.getElementById("mensajeExito").style.display =
-                        "flex";
-                } else {
-                    if (data.errors) {
-                        let primerErrorEncontrado = false;
-                        document
-                            .querySelectorAll(".error")
-                            .forEach((p) => (p.style.display = "none"));
-
-                        Object.keys(data.errors).forEach((campo) => {
-                            const errorElement = document.querySelector(
-                                `#error-${campo}`
-                            );
-                            if (errorElement) {
-                                errorElement.textContent = data.errors[campo];
-                                errorElement.style.display = "block";
-                                if (!primerErrorEncontrado) {
-                                    errorElement.scrollIntoView({
-                                        behavior: "smooth",
-                                        block: "center",
-                                    });
-                                    primerErrorEncontrado = true;
-                                }
-                            }
-                        });
-                    } else {
-                        alert(data.mensaje || "Ocurrió un error inesperado.");
-                    }
+        try {
+            const response = await fetch(
+                `${BASE_URL}/api/usuario/registrar-nuevo`,
+                {
+                    method: "POST",
+                    body: datosFormulario,
                 }
-            })
-            .catch((error) => {
-                console.error("Error fetch:", error);
-            })
-            .finally(() => {
-                botonRegistrar.disabled = false;
-            });
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) throw data;
+
+            document.getElementById("overlay").style.display = "block";
+            document.documentElement.classList.add("no-scroll-sidebar");
+            document.getElementById("mensajeExito").style.display = "flex";
+        } catch (error) {
+            if (error && error.errors) {
+                let primerErrorEncontrado = false;
+                document
+                    .querySelectorAll(".error")
+                    .forEach((p) => (p.style.display = "none"));
+
+                Object.keys(error.errors).forEach((campo) => {
+                    const errorElement = document.querySelector(
+                        `#error-${campo}`
+                    );
+                    if (errorElement) {
+                        errorElement.textContent = error.errors[campo];
+                        errorElement.style.display = "block";
+                        if (!primerErrorEncontrado) {
+                            errorElement.scrollIntoView({
+                                behavior: "smooth",
+                                block: "center",
+                            });
+                            primerErrorEncontrado = true;
+                        }
+                    }
+                });
+            } else if (error && error.mensaje) {
+                console.log(error.mensaje || "Ocurrió un error inesperado.");
+            } else {
+                console.log("Error de red o conexión. Inténtalo de nuevo.");
+            }
+        } finally {
+            // --- Lógica de FINALLY (sin cambios) ---
+            botonRegistrar.disabled = false;
+        }
     }
 });
 
@@ -464,56 +466,3 @@ document.getElementById("overlay").addEventListener("click", () => {
     document.getElementById("mensajeExito").style.display = "none";
     window.location.href = `${BASE_URL}/login`;
 });
-
-// cargar Paises y Nacionalidades desde el API
-
-/* function cargarPaises() {
-    const dropdownPais = document.querySelector("#pais");
-    const dropdownNacionalidad = document.querySelector("#nacionalidad");
-
-    fetch(`${BASE_URL}/api/paises/obtener-todos`, {
-        method: "GET",
-    })
-        .then((response) => {
-            if (!response.ok) {
-                throw new Error("La respuesta de la red no fue exitosa.");
-            }
-            return response.json();
-        })
-        .then((respuesta) => {
-            /*
-                {
-                "exito": 1,
-                "mensaje": "Paises obtenidos con exito",
-                "datos": [{\"nombre\": \"Albania\", \"pais_id\": 1}]
-                }
-            /
-
-            if (respuesta.exito) {
-                // limpiar los dropdowns
-
-                dropdownPais.innerHTML =
-                    '<option value="" disabled selected>Selecciona un país</option>';
-                dropdownNacionalidad.innerHTML =
-                    '<option value="" disabled selected>Selecciona una nacionalidad</option>';
-
-                // se itera sobre el array de paises q es el de datos
-                respuesta.datos.forEach((pais) => {
-                    const option = document.createElement("option");
-                    option.value = pais.pais_id;
-                    option.textContent = pais.nombre;
-
-                    dropdownPais.appendChild(option);
-                    dropdownNacionalidad.appendChild(option.cloneNode(true));
-                });
-            } else {
-                console.error("Error reportado por la API:", respuesta.mensaje);
-            }
-        })
-        .catch((error) => {
-            console.error("Error al procesar la petición de países:", error);
-        });
-}
-
-document.addEventListener("DOMContentLoaded", cargarPaises);
- */

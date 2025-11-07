@@ -862,7 +862,7 @@ BEGIN
     -- Usamos un CASE para decidir qué consulta ejecutar
     CASE p_vista
     
-        -- --- CASO 1: TRAER SOLO UN MUNDIAL (PARA EDITAR) ---
+        -- --- TRAER SOLO UN MUNDIAL (PARA EDITAR) ---
         WHEN 'id' THEN
             SELECT JSON_OBJECT(
                 'mundial_id', m.mundial_id, 'titulo', m.titulo, 'anio', m.anio,
@@ -901,8 +901,8 @@ BEGIN
             LEFT JOIN pais p_subcampeon ON m.subcampeon_id = p_subcampeon.pais_id
             LEFT JOIN pais p_tercer ON m.tercer_lugar_id = p_tercer.pais_id
             LEFT JOIN pais p_cuarto ON m.cuarto_lugar_id = p_cuarto.pais_id
-            WHERE m.mundial_id = p_mundial_id; -- <-- El filtro de ID
-
+            WHERE m.mundial_id = p_mundial_id;
+            
         -- TODOS LOS MUNDIALES --
         WHEN 'todos_completo' THEN
             SELECT JSON_ARRAYAGG(

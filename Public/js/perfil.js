@@ -457,23 +457,28 @@ function botonesPublicacionesRechazadas() {
     });
 }
 
-btnLogout.addEventListener("click", (e) => {
+btnLogout.addEventListener("click", async (e) => {
     e.preventDefault();
 
-    fetch(`${BASE_URL}/api/usuario/logout`, {
-        method: "POST",
-    })
-        .then((response) => response.json())
-        .then((data) => {
-            if (data.success) {
-                localStorage.clear();
-                window.location.href = `${BASE_URL}/`;
-            }
-        })
-        .catch((error) => {
-            console.error("Error al intentar cerrar sesión:", error);
-            alert("No se pudo cerrar la sesión. Inténtalo de nuevo.");
+    try {
+        const respuesta = await fetch(`${BASE_URL}/api/usuario/logout`, {
+            method: "POST",
         });
+
+        const data = await respuesta.json();
+
+        if (!respuesta.ok || !data.success) {
+            throw data.mensaje || "Error en la solicitud";
+        }
+
+        localStorage.clear();
+        window.location.href = `${BASE_URL}/`;
+    } catch (error) {
+        console.error("Error al intentar cerrar sesión:", error.message);
+        alert(
+            error.message || "No se pudo cerrar la sesión. Inténtalo de nuevo."
+        );
+    }
 });
 
 // Al iniciar

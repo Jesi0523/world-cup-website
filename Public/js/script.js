@@ -256,11 +256,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const resultado = await respuesta.json();
 
-            if (!respuesta.ok || !resultado.success) {
-                throw new Error(
-                    resultado.mensaje || "Error al cargar mundiales"
-                );
-            }
+            if (!respuesta.ok || !resultado.success)
+                throw resultado.mensaje || "Error en la solicitud";
 
             if (resultado.datos && Object.keys(resultado.datos).length > 0) {
                 mundialesArray = [];

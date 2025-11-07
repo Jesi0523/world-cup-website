@@ -279,11 +279,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             );
 
-            if (!response.ok) {
-                throw new Error("Error en la respuesta de la API de sedes");
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+                throw data.mensaje || "Error en API de ciudades";
             }
 
-            const ciudades = await response.json();
+            const ciudades = data.datos;
             const valoresSedeValidos = ciudades.map(
                 // ciudad|pais
                 (c) => `${c.ciudad}|${c.pais}`
@@ -455,12 +456,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             );
 
-            if (!response.ok) throw new Error("Error en API de estadios");
+            const data = await response.json();
+            if (!response.ok || !data.success)
+                throw data.mensaje || "Error en API de estadios";
 
             // [{id, nombre, pais, ciudad},]
-            const estadios = await response.json();
-
-            const valoresEstadioValidos = estadios.map(
+            const ciudades = data.datos;
+            const valoresEstadioValidos = ciudades.map(
                 (e) => `${e.id}|${e.nombre}|${e.ciudad}|${e.pais}`
             );
 
@@ -470,7 +472,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             actualizarEstadiosSeleccionados();
-            popularDropdownEstadios(estadios);
+            popularDropdownEstadios(ciudades);
         } catch (error) {
             console.error("Error al obtener estadios:", error);
             dropdownEstadios.innerHTML =
@@ -1333,59 +1335,54 @@ document.addEventListener("DOMContentLoaded", () => {
                     formData.append("estadios[]", estadio.valor); // id|nombre|ciudad|pais
                 });
 
-                //URL
-                let url = `${BASE_URL}/api/mundial/crear`;
-                let metodo = "POST";
+                try {
+                    //URL
+                    let url = `${BASE_URL}/api/mundial/crear`;
+                    let metodo = "POST";
 
-                fetch(url, {
-                    method: metodo,
-                    body: formData,
-                })
-                    .then(async (response) => {
-                        const data = await response.json();
-                        if (!response.ok) throw data;
-                        return data;
-                    })
-                    .then((data) => {
-                        // para que el array tenga los datos nuevos
-                        cargarMundiales().then(() => {
-                            renderPagina(paginaActual);
-                        });
-
-                        // mensaje de éxito
-                        textoMensajeExito.textContent =
-                            data.mensaje || "¡Página creada con éxito!";
-                        document.getElementById("overlay").style.display =
-                            "block";
-                        document.documentElement.classList.add(
-                            "no-scroll-sidebar"
-                        );
-                        document.getElementById("mensajeExito").style.display =
-                            "flex";
-
-                        // reset formulario
-                        btnCancelarPagina.click();
-                    })
-                    .catch((error) => {
-                        console.error("Error:", error);
-
-                        if (error && error.errors && error.errors.anio) {
-                            errorAnio.textContent = error.errors.anio;
-                            errorAnio.style.display = "block";
-                            inputAnio.scrollIntoView({
-                                behavior: "smooth",
-                                block: "center",
-                            });
-                        } else if (error && error.mensaje) {
-                            alert(error.mensaje);
-                        } else {
-                            alert("Error de red. No se pudo conectar.");
-                        }
-                    })
-                    .finally(() => {
-                        btnCrearPagina.disabled = false;
+                    const respuesta = await fetch(url, {
+                        method: metodo,
+                        body: formData,
                     });
 
+                    const data = await respuesta.json();
+                    if (!respuesta.ok || !data.success) {
+                        throw data;
+                    }
+
+                    // esperamos a que los mundiales se recarguen
+                    await cargarMundiales();
+                    // y ya luego renderiza la página
+                    renderPagina(paginaActual);
+
+                    // mensaje de éxito
+                    textoMensajeExito.textContent =
+                        data.mensaje || "¡Página creada con éxito!";
+                    document.getElementById("overlay").style.display = "block";
+                    document.documentElement.classList.add("no-scroll-sidebar");
+                    document.getElementById("mensajeExito").style.display =
+                        "flex";
+
+                    // Reset
+                    btnCancelarPagina.click();
+                } catch (error) {
+                    console.error("Error:", error);
+
+                    if (error && error.errors && error.errors.anio) {
+                        errorAnio.textContent = error.errors.anio;
+                        errorAnio.style.display = "block";
+                        inputAnio.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center",
+                        });
+                    } else if (error && error.mensaje) {
+                        alert(error.mensaje);
+                    } else {
+                        alert("Error de red. No se pudo conectar.");
+                    }
+                } finally {
+                    btnCrearPagina.disabled = false;
+                }
                 // --- PARA ACTUALIZAR ---
             } else {
                 let datosModificados = {};
@@ -1635,7 +1632,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 try {
                     const response = await fetch(url, fetchOptions);
                     const resultado = await response.json();
-                    if (!response.ok) throw resultado;
+                    if (!response.ok || !resultado.success) throw resultado;
 
                     textoMensajeExito.textContent =
                         resultado.mensaje || "¡Página actualizada con éxito!";
@@ -1705,9 +1702,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const resultado = await respuesta.json();
 
             if (!respuesta.ok || !resultado.success) {
-                throw new Error(
-                    resultado.mensaje || "Error al cargar mundiales"
-                );
+                throw resultado.mensaje || "Error al obtener los mundiales.";
             }
 
             if (resultado.datos && Object.keys(resultado.datos).length > 0) {
@@ -1977,9 +1972,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const resultado = await respuesta.json();
 
                 if (!respuesta.ok || !resultado.success) {
-                    throw new Error(
-                        resultado.mensaje || "Error cargando mundial"
-                    );
+                    throw resultado.mensaje || "Error al obtener el mundial.";
                 }
 
                 DATOS_INICIALES_MUNDIAL = resultado.datos;

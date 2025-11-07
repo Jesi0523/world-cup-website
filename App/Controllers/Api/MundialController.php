@@ -31,16 +31,16 @@ class MundialController extends Controller
         $nombresPaises = $data['paises'] ?? [];
 
         if (empty($nombresPaises)) {
-            $this->responderJson(200, []);
+            $this->responderJson(200, ['success' => true, 'datos' => []]);
             return;
         }
 
         $ciudades = $this->apiService->obtenerCiudadesPorPaises($nombresPaises);
 
         if ($ciudades !== null) {
-            $this->responderJson(200, $ciudades);
+            $this->responderJson(200, ['success' => true, 'datos' => $ciudades]);
         } else {
-            $this->responderJson(500, ['error' => 'No se pudieron obtener las sedes']);
+            $this->responderJson(500, ['success' => false, 'mensaje' => 'No se pudieron obtener las sedes']);
         }
     }
 
@@ -52,16 +52,16 @@ class MundialController extends Controller
 
         $nombresCiudades = $data['ciudades'] ?? [];
         if (empty($nombresCiudades)) {
-            $this->responderJson(200, []);
+            $this->responderJson(200, ['success' => true, 'datos' => []]);
             return;
         }
 
         $estadios = $this->apiService->obtenerEstadiosPorCiudades($nombresCiudades);
 
         if ($estadios !== null) {
-            $this->responderJson(200, $estadios);
+            $this->responderJson(200, ['success' => true, 'datos' => $estadios]);
         } else {
-            $this->responderJson(500, ['error' => 'No se pudieron obtener los estadios']);
+            $this->responderJson(500, ['success' => false, 'mensaje' => 'No se pudieron obtener los estadios']);
         }
     }
     
@@ -188,7 +188,7 @@ class MundialController extends Controller
             $this->responderJson(500, ['success' => false, 'mensaje' =>  $resultado->mensaje]);
         }
 
-        $this->responderJson(200, ['mensaje' => 'Mundial creado exitosamente']);
+        $this->responderJson(200, ['success' => true, 'mensaje' => 'Mundial creado exitosamente']);
     }
 
     public function obtenerMundial(){
@@ -368,10 +368,21 @@ class MundialController extends Controller
 
         } catch (Exception $e) {
             if (strpos($e->getMessage(), 'El año del mundial ya está en uso') !== false) {
-                 $this->responderJson(409, ['success' => false, 'errors' => ['anio' => $e->getMessage()]]);
+                 $this->responderJson(409, ['success' => false, 'mensaje' => ['anio' => $e->getMessage()]]);
             } else {
                  $this->responderJson(500, ['success' => false, 'mensaje' => $e->getMessage()]);
             }
+        }
+    }
+
+    public function obtenerCategrias(){
+        $resultado = $this->mundialModel->obtenerCategorias(); 
+
+        if($resultado && $resultado->exito){
+            $data = json_decode($resultado->datos);
+            $this->responderJson(200, ['success' => true, 'datos' => $data]);
+        } else {
+            $this->responderJson(200, ['success' => false, 'mensaje' => $resultado->mensaje]);
         }
     }
 }
