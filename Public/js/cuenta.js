@@ -126,7 +126,7 @@ btnAceptar.addEventListener("click", async () => {
 
             const resultado = await respuesta.json();
 
-            if (!respuesta.ok || !resultado.success)
+            if (!respuesta.ok || !resultado.exito)
                 throw resultado.mensaje || "Error en la solicitud";
 
             localStorage.clear();
@@ -845,7 +845,7 @@ btnGuardar.addEventListener("click", async (e) => {
 
             const resultado = await respuesta.json();
 
-            if (!respuesta.ok || !resultado.success)
+            if (!respuesta.ok || !resultado.exito)
                 throw resultado.mensaje || "Error en la solicitud";
 
             const textoMensaje = document.querySelector("#mensajeAprobar h2");

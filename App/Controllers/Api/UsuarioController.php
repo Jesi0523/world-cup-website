@@ -33,7 +33,7 @@ Class UsuarioController extends Controller{
         
         // si el array de errores no esta vacio, significa q algo fallo en la validacion -- ERROR --
         if (!empty($errors)) {
-            $this->responderJson(400, ['success' => false, 'errors' => $errors]);
+            $this->responderJson(400, ['exito' => false, 'errors' => $errors]);
         }
         
         // se lee el contenido binario de la imagen subida
@@ -48,7 +48,7 @@ Class UsuarioController extends Controller{
 
         if ($id_pais_nacimiento === null || $id_nacionalidad === null) {
             $this->responderJson(400, [
-                'success' => false, 
+                'exito' => false, 
                 'mensaje' => 'El formato del país o la nacionalidad es incorrecto.'
             ]);
             return; 
@@ -72,7 +72,7 @@ Class UsuarioController extends Controller{
 
         // si exito devuelve true. El exito es lo q devuelve el sp
         if ($resultado->exito) { // -- EXITO --
-            $this->responderJson(201, ['success' => true, 'mensaje' => $resultado->mensaje]);
+            $this->responderJson(201, ['exito' => true, 'mensaje' => $resultado->mensaje]);
         } else { // -- ERROR --
             // manejo del correo duplicado con mensaje especifico
             /*
@@ -81,9 +81,9 @@ Class UsuarioController extends Controller{
             */
 
             if (strpos($resultado->mensaje, 'El correo electronico ya esta registrado') !== false) {
-                $this->responderJson(409, ['success' => false, 'errors' => ['correo' => $resultado->mensaje]]);
+                $this->responderJson(409, ['exito' => false, 'errors' => ['correo' => $resultado->mensaje]]);
             }
-            $this->responderJson(500, ['success' => false, 'mensaje' =>  $resultado->mensaje]);
+            $this->responderJson(500, ['exito' => false, 'mensaje' =>  $resultado->mensaje]);
         }
     }
 
@@ -101,7 +101,7 @@ Class UsuarioController extends Controller{
         
         // si hay errores, se devuelve 400
         if (!empty($errors)) {
-            $this->responderJson(400, ['success' => false, 'errors' => $errors]);
+            $this->responderJson(400, ['exito' => false, 'errors' => $errors]);
         }
         
         // se manda a llamar el metodo para obtener los datos del usuario pasandp su correo
@@ -112,7 +112,7 @@ Class UsuarioController extends Controller{
 
         // -- ERROR --
         if (!$resultado_sp || !$resultado_sp->exito) {
-            $this->responderJson(401, ['success' => false, 'mensaje' => $mensajeError]);
+            $this->responderJson(401, ['exito' => false, 'mensaje' => $mensajeError]);
         }
 
         // se decodifica la cadena json q devolvio el modelo para tener los datos del usuario
@@ -126,7 +126,7 @@ Class UsuarioController extends Controller{
 
             // se prepara una respuesta para el cliente con algunos datos del usuario
             $payload = [
-                'success' => true,
+                'exito' => true,
                 'usuario' => ['nombre' => $datos_usuario->nombre, 'rol' => $datos_usuario->rol]
             ];
 
@@ -134,7 +134,7 @@ Class UsuarioController extends Controller{
             $this->responderJson(200, $payload);
 
         } else { // -- ERROR --
-            $this->responderJson(401, ['success' => false, 'mensaje' => $mensajeError]);
+            $this->responderJson(401, ['exito' => false, 'mensaje' => $mensajeError]);
         }
     }
 
@@ -148,7 +148,7 @@ Class UsuarioController extends Controller{
         session_destroy(); // destruye la sesion completa
 
         // -- EXITO --
-        $this->responderJson(200, ['success' => true, 'mensaje' => 'Cierre de sesion exitosa']);
+        $this->responderJson(200, ['exito' => true, 'mensaje' => 'Cierre de sesion exitosa']);
     }
 
     /**
@@ -181,7 +181,7 @@ Class UsuarioController extends Controller{
 
         if ($id_pais_nacimiento === null || $id_nacionalidad === null) {
             $this->responderJson(400, [
-                'success' => false, 
+                'exito' => false, 
                 'mensaje' => 'El formato del país o la nacionalidad es incorrecto.'
             ]);
             return; 
@@ -193,12 +193,12 @@ Class UsuarioController extends Controller{
         $resultado_update = $this->usuarioModel->actualizarUsuario($datos);
 
         if ($resultado_update && $resultado_update->exito) {
-            $this->responderJson(200, ['success' => true, 'mensaje' => '¡perfil actualizado con exito!']);
+            $this->responderJson(200, ['exito' => true, 'mensaje' => '¡perfil actualizado con exito!']);
         } else {
             $mensajeError = $resultado_update->mensaje ?? 'error al actualizar los datos.';
             // se usa el codigo de error especifico para correo duplicado
             $codigoHttp = (strpos($mensajeError, 'correo') !== false) ? 409 : 400;
-            $this->responderJson($codigoHttp, ['success' => false, 'mensaje' => $mensajeError]);
+            $this->responderJson($codigoHttp, ['exito' => false, 'mensaje' => $mensajeError]);
         }
     }
 
@@ -218,9 +218,9 @@ Class UsuarioController extends Controller{
             // destruye la sesion antes de enviar la respuesta final
             session_unset();
             session_destroy();
-            $this->responderJson(200, ['success' => true, 'mensaje' => 'Cuenta eliminada con éxito.']);
+            $this->responderJson(200, ['exito' => true, 'mensaje' => 'Cuenta eliminada con éxito.']);
         } else { // -- ERROR --
-            $this->responderJson(500, ['success' => false, 'mensaje' => 'Hubo un error al intentar eliminar tu cuenta.']);
+            $this->responderJson(500, ['exito' => false, 'mensaje' => 'Hubo un error al intentar eliminar tu cuenta.']);
         }
     }
 

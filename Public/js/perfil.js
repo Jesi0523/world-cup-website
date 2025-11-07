@@ -467,7 +467,7 @@ btnLogout.addEventListener("click", async (e) => {
 
         const data = await respuesta.json();
 
-        if (!respuesta.ok || !data.success) {
+        if (!respuesta.ok || !data.exito) {
             throw data.mensaje || "Error en la solicitud";
         }
 

@@ -22,7 +22,7 @@ class PaisController extends Controller
             // se comprueba si el modelo devolvio una respuesta valida
             if (!$resultado || empty($resultado)) {
                 $this->responderJson(500, [
-                    'success' => false,
+                    'exito' => false,
                     'mensaje' => 'error: no se recibio una respuesta valida de la base de datos',
                     'datos'   => null
                 ]);

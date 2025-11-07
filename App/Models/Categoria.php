@@ -1,6 +1,6 @@
 <?php
 namespace App\Models;
-use PDO;
+use PDOException;
 
 /**
  * Class Categoria
@@ -12,6 +12,24 @@ use PDO;
 
 class Categoria extends Model
 {
-   
+   public function obtenerCategorias(){
+        try{
+           $this->db->query("CALL sp_obtener_categorias()");
+           $resultado = $this->db->registro();
+           $this->db->closeCursor();
+            
+            if(!$resultado){
+                return (object)['exito' => false, 'mensaje' => 'La ejecución del SP de obtener categorias falló.'];
+            }
+
+            return $resultado;
+
+        } catch(PDOException $e){
+            return(object)[
+                'exito' => false,
+                'mensaje' => 'Error en el SP de obtener categorias: '.$e->getMessage()
+            ];
+        }
+    }
 }
 ?>

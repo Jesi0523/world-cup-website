@@ -13,7 +13,7 @@ class MethodMiddleware {
             http_response_code(405); // Method Not Allowed
             header('Content-Type: application/json');
             echo json_encode([
-                'success' => false,
+                'exito' => false,
                 'mensaje' => 'Método no permitido. Se esperaba ' . $method . ' pero se recibió ' . $_SERVER['REQUEST_METHOD'] . '.'
             ]);
             exit();

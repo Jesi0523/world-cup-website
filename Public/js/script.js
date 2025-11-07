@@ -256,7 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const resultado = await respuesta.json();
 
-            if (!respuesta.ok || !resultado.success)
+            if (!respuesta.ok || !resultado.exito)
                 throw resultado.mensaje || "Error en la solicitud";
 
             if (resultado.datos && Object.keys(resultado.datos).length > 0) {

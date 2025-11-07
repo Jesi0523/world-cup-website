@@ -15,7 +15,7 @@ class SessionController extends Controller
     {
         if (isset($_SESSION['usuario_id'])) {
             $payload = [
-                'success' => true,
+                'exito' => true,
                 'data'    => [
                     'logueado' => true,
                     'usuario'  => [
@@ -29,7 +29,7 @@ class SessionController extends Controller
             $this->responderJson(200, $payload);
         } else {
            $payload = [
-                'success' => true,
+                'exito' => true,
                 'data'    => [
                     'logueado' => false
                 ]

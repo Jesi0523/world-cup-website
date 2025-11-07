@@ -420,7 +420,7 @@ formularioRegistro.addEventListener("submit", async (e) => {
 
             const data = await response.json();
 
-            if (!response.ok || !data.success) throw data;
+            if (!response.ok || !data.exito) throw data;
 
             document.getElementById("overlay").style.display = "block";
             document.documentElement.classList.add("no-scroll-sidebar");

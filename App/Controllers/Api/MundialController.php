@@ -31,16 +31,16 @@ class MundialController extends Controller
         $nombresPaises = $data['paises'] ?? [];
 
         if (empty($nombresPaises)) {
-            $this->responderJson(200, ['success' => true, 'datos' => []]);
+            $this->responderJson(200, ['exito' => true, 'datos' => []]);
             return;
         }
 
         $ciudades = $this->apiService->obtenerCiudadesPorPaises($nombresPaises);
 
         if ($ciudades !== null) {
-            $this->responderJson(200, ['success' => true, 'datos' => $ciudades]);
+            $this->responderJson(200, ['exito' => true, 'datos' => $ciudades]);
         } else {
-            $this->responderJson(500, ['success' => false, 'mensaje' => 'No se pudieron obtener las sedes']);
+            $this->responderJson(500, ['exito' => false, 'mensaje' => 'No se pudieron obtener las sedes']);
         }
     }
 
@@ -52,16 +52,16 @@ class MundialController extends Controller
 
         $nombresCiudades = $data['ciudades'] ?? [];
         if (empty($nombresCiudades)) {
-            $this->responderJson(200, ['success' => true, 'datos' => []]);
+            $this->responderJson(200, ['exito' => true, 'datos' => []]);
             return;
         }
 
         $estadios = $this->apiService->obtenerEstadiosPorCiudades($nombresCiudades);
 
         if ($estadios !== null) {
-            $this->responderJson(200, ['success' => true, 'datos' => $estadios]);
+            $this->responderJson(200, ['exito' => true, 'datos' => $estadios]);
         } else {
-            $this->responderJson(500, ['success' => false, 'mensaje' => 'No se pudieron obtener los estadios']);
+            $this->responderJson(500, ['exito' => false, 'mensaje' => 'No se pudieron obtener los estadios']);
         }
     }
     
@@ -109,7 +109,7 @@ class MundialController extends Controller
 
             if ($codigo_pais === null) {
                 $this->responderJson(400, [
-                    'success' => false, 
+                    'exito' => false, 
                     'mensaje' => "Error de lógica: El país '$nombre_pais' del estadio no se encontró en la lista de países anfitriones."
                 ]);
                 return;
@@ -174,21 +174,21 @@ class MundialController extends Controller
             }
 
             if ($vinculacion_exitosa) {
-                $this->responderJson(201, ['success' => true, 'mensaje' => $resultado->mensaje]);
+                $this->responderJson(201, ['exito' => true, 'mensaje' => $resultado->mensaje]);
             } else {
-                $this->responderJson(500, ['success' => false, 'mensaje' => $mensaje_error_vinculacion]);
+                $this->responderJson(500, ['exito' => false, 'mensaje' => $mensaje_error_vinculacion]);
             }
 
         } else {
 
             if (strpos($resultado->mensaje, 'Ya existe un mundial registrado con ese año') !== false) {
-                $this->responderJson(409, ['success' => false, 'errors' => ['anio' => $resultado->mensaje]]);
+                $this->responderJson(409, ['exito' => false, 'errors' => ['anio' => $resultado->mensaje]]);
             }
 
-            $this->responderJson(500, ['success' => false, 'mensaje' =>  $resultado->mensaje]);
+            $this->responderJson(500, ['exito' => false, 'mensaje' =>  $resultado->mensaje]);
         }
 
-        $this->responderJson(200, ['success' => true, 'mensaje' => 'Mundial creado exitosamente']);
+        $this->responderJson(200, ['exito' => true, 'mensaje' => 'Mundial creado exitosamente']);
     }
 
     public function obtenerMundial(){
@@ -202,13 +202,13 @@ class MundialController extends Controller
         
         // error si la vista es uno pero no hay id
         if ($tipoVista === 'id' && empty($mundial_id)) {
-            $this->responderJson(400, ['success' => false, 'mensaje' => 'ID de mundial requerido para la vista "uno".']);
+            $this->responderJson(400, ['exito' => false, 'mensaje' => 'ID de mundial requerido para la vista "uno".']);
             return;
         }
         
 
         if ($tipoVista !== 'id' && $tipoVista !== 'todos_completo' && $tipoVista !== 'todos_simple') {
-            $this->responderJson(400, ['success' => false, 'mensaje' => 'Tipo de vista no válido.']);
+            $this->responderJson(400, ['exito' => false, 'mensaje' => 'Tipo de vista no válido.']);
             return;
         }
 
@@ -216,9 +216,9 @@ class MundialController extends Controller
 
         if ($resultado && $resultado->exito) {
             $datosDecodificados = json_decode($resultado->datos);
-            $this->responderJson(200, ['success' => true, 'datos' => $datosDecodificados]);
+            $this->responderJson(200, ['exito' => true, 'datos' => $datosDecodificados]);
         } else {
-            $this->responderJson(500, ['success' => false, 'mensaje' => $resultado->mensaje]);
+            $this->responderJson(500, ['exito' => false, 'mensaje' => $resultado->mensaje]);
         }
     }
 
@@ -364,25 +364,16 @@ class MundialController extends Controller
                 $mensaje_final = 'Estadios del mundial actualizados con éxito.';
             }
 
-            $this->responderJson(200, ['success' => true, 'mensaje' => $mensaje_final]);
+            $this->responderJson(200, ['exito' => true, 'mensaje' => $mensaje_final]);
 
         } catch (Exception $e) {
             if (strpos($e->getMessage(), 'El año del mundial ya está en uso') !== false) {
-                 $this->responderJson(409, ['success' => false, 'mensaje' => ['anio' => $e->getMessage()]]);
+                 $this->responderJson(409, ['exito' => false, 'mensaje' => ['anio' => $e->getMessage()]]);
             } else {
-                 $this->responderJson(500, ['success' => false, 'mensaje' => $e->getMessage()]);
+                 $this->responderJson(500, ['exito' => false, 'mensaje' => $e->getMessage()]);
             }
         }
     }
 
-    public function obtenerCategrias(){
-        $resultado = $this->mundialModel->obtenerCategorias(); 
-
-        if($resultado && $resultado->exito){
-            $data = json_decode($resultado->datos);
-            $this->responderJson(200, ['success' => true, 'datos' => $data]);
-        } else {
-            $this->responderJson(200, ['success' => false, 'mensaje' => $resultado->mensaje]);
-        }
-    }
+    
 }

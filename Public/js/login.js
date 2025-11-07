@@ -91,7 +91,7 @@ async function manejarSubmitLogin(event) {
 
         const data = await respuesta.json();
 
-        if (!respuesta.ok || !data.success) throw data;
+        if (!respuesta.ok || !data.exito) throw data;
 
         localStorage.setItem("rol", data.usuario.rol);
         localStorage.setItem("usuario_id", data.usuario.id);

@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             const data = await response.json();
-            if (!response.ok || !data.success) {
+            if (!response.ok || !data.exito) {
                 throw data.mensaje || "Error en API de ciudades";
             }
 
@@ -457,7 +457,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             const data = await response.json();
-            if (!response.ok || !data.success)
+            if (!response.ok || !data.exito)
                 throw data.mensaje || "Error en API de estadios";
 
             // [{id, nombre, pais, ciudad},]
@@ -551,15 +551,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function actualizarEstadiosSeleccionados() {
         estadiosSeleccionadas.innerHTML = "";
 
-        /* if (
-            estadiosSeleccionadosArray.length === 0 &&
-            !dropdownEstadios.disabled
-        ) {
-            errorEstadios.style.display = "block";
-        } else {
-            errorEstadios.style.display = "none";
-        } */
-
         estadiosSeleccionadosArray.forEach((estadio) => {
             const opcionEstadio = document.createElement("div");
             opcionEstadio.textContent = estadio.texto;
@@ -580,7 +571,6 @@ document.addEventListener("DOMContentLoaded", () => {
             opcionEstadio.appendChild(btnEliminar);
             estadiosSeleccionadas.appendChild(opcionEstadio);
         });
-        /* mensajeWaitEstadios.style.display = "none"; */
     }
 
     // <------ SELECCIONAR LOGO ------>
@@ -1346,7 +1336,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     });
 
                     const data = await respuesta.json();
-                    if (!respuesta.ok || !data.success) {
+                    if (!respuesta.ok || !data.exito) {
                         throw data;
                     }
 
@@ -1632,7 +1622,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 try {
                     const response = await fetch(url, fetchOptions);
                     const resultado = await response.json();
-                    if (!response.ok || !resultado.success) throw resultado;
+                    if (!response.ok || !resultado.exito) throw resultado;
 
                     textoMensajeExito.textContent =
                         resultado.mensaje || "¡Página actualizada con éxito!";
@@ -1701,7 +1691,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const resultado = await respuesta.json();
 
-            if (!respuesta.ok || !resultado.success) {
+            if (!respuesta.ok || !resultado.exito) {
                 throw resultado.mensaje || "Error al obtener los mundiales.";
             }
 
@@ -1971,7 +1961,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const resultado = await respuesta.json();
 
-                if (!respuesta.ok || !resultado.success) {
+                if (!respuesta.ok || !resultado.exito) {
                     throw resultado.mensaje || "Error al obtener el mundial.";
                 }
 

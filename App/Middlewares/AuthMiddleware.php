@@ -28,7 +28,7 @@ class AuthMiddleware
             if ($esRutaApi) {
                 http_response_code(403); // 403 Forbidden
                 echo json_encode([
-                    'success' => false,
+                    'exito' => false,
                     'mensaje' => 'Acceso no autorizado. Debes iniciar sesión.'
                 ]);
             } else {

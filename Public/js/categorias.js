@@ -23,6 +23,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const mensajeEditar = document.getElementById("mensajeEditar");
     const mensajeEliminar = document.getElementById("mensajeEliminar");
 
+    let categoriasArray = [];
+
     btnCrearCategoria.addEventListener("click", async (e) => {
         e.preventDefault();
 
@@ -46,10 +48,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (!errores) {
-            const response = await fetch(
-                `${BASE_URL}/api/mundial/obtener-todos`
-            );
-
             inputCategoria.value = "";
 
             paginaActual = Math.ceil(categoriasArray.length / maxPorPagina);
@@ -58,11 +56,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Funcion para crear cada categoria
-    function crearCategoria(i, categoria) {
+    function crearCategoria(categoria) {
         return `
       <div class="categoria">
-                <span class="id-categoria">${i}</span>
-                <input type="text" value="${categoria}" disabled />
+                <span class="id-categoria">${categoria.categoria_id}</span>
+                <input type="text" value="${categoria.nombre}" disabled />
                 <button class="btn-editar-categoria">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -141,11 +139,33 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
     }
 
-    // Genera todas las publicaciones y los guarda en un array
-    const categoriasArray = [];
-    for (let i = 0; i < postsCategorias; i++) {
-        categoriasArray.push(crearCategoria(categoriaId++, "Categoria"));
+    async function cargarCategoria() {
+        try {
+            const response = await fetch(
+                `${BASE_URL}/api/categoria/obtener-categorias`
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.exito) throw data.mensaje;
+            const datos = data.datos;
+
+            if (datos.length > 0) {
+                datos.forEach((categoria) => {
+                    const categoriaHtml = crearCategoria(categoria);
+                    categoriasArray.push(categoriaHtml);
+                    console.log(categoriaHtml);
+                });
+            } else {
+                categoriasArray = [];
+            }
+        } catch (error) {
+            console.log(error);
+        } finally {
+            renderPagina(paginaActual);
+        }
     }
+    cargarCategoria();
 
     function acomodoCategorias() {
         // Logica para el acomodo de las tarjetas de las categorias
