@@ -79,7 +79,7 @@
 
           <div class="categorias" id="categorias">
 
-            <div class="categoria">
+            <!-- <div class="categoria">
               <span class="id-categoria"></span>
               <input type="text" value="Categoría" disabled />
               <button class="btn-editar-categoria">
@@ -116,7 +116,7 @@
                 </svg>
 
               </button>
-            </div>
+            </div> -->
 
           </div>
 

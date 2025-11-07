@@ -251,6 +251,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Funcion para renderizar una pagina
     function renderPagina(pagina) {
+
+        if (categoriasArray.length === 0) {
+            contenedorCategorias.innerHTML = `
+                <p class="datos-vacios">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                        <path d="M12 9v4" />
+                        <path d="M12 16v.01" />
+                    </svg>
+                    No hay categorias registradas
+                </p>`;            
+            if (textoPaginacion && textoPaginacion.parentElement) {
+                textoPaginacion.parentElement.style.display = 'none';
+            }
+            return;
+        }
+
         const inicio = (pagina - 1) * maxPorPagina;
         const fin = inicio + maxPorPagina;
         const mostrar = categoriasArray.slice(inicio, fin);
@@ -260,6 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let totalPaginas = Math.ceil(categoriasArray.length / maxPorPagina);
         textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
+        textoPaginacion.parentElement.style.display = 'flex';
 
         acomodoCategorias();
     }
