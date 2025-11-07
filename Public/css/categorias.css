@@ -404,6 +404,10 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
+.ocultar {
+    display: none !important;
+}
+
 @media (min-width: 768px) {
     /* <----- Contenido -----> */
     .contenido > h1 {

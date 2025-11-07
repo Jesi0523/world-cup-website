@@ -1895,8 +1895,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Funcion para renderizar una pagina
     function renderPagina(pagina) {
+        const paginacion = document.querySelector(".paginacion");
 
         if (mundialesArray.length === 0) {
+            paginacion.classList.add("ocultar");
             contenedorMundiales.innerHTML = `
                 <p class="datos-vacios">
                     <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1912,6 +1914,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             return;
         }
+
+        paginacion.classList.remove("ocultar");
+
 
         const inicio = (pagina - 1) * maxPorPagina;
         const fin = inicio + maxPorPagina;
