@@ -159,10 +159,26 @@ form {
     display: none;
 }
 
+.opciones-categorias label {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: var(--fondo-input);
+    color: var(--texto);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease-out;
+}
+
+.opciones-categorias input[type="checkbox"]:not(:checked) + label:hover {
+    background-color: var(--fondo-input-focus); 
+}
+
 .opciones-categorias input[type="checkbox"]:checked + label {
     background-color: var(--boton-fondo);
     color: white;
+    border-color: var(--boton-fondo);
 }
+
 
 textarea {
     width: 100%;

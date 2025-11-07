@@ -149,10 +149,12 @@
     border-radius: 10px;
     color: var(--texto);
     text-align: start;
+    transition: color 0.3s ease;
 }
 
 .navegacion__lista--opcion > a:hover {
     text-decoration: underline;
+    color: var(--input-focus);
 }
 
 .navegacion__lista--opcion > button.opcion_logout {
