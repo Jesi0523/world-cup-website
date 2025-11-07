@@ -10,20 +10,21 @@ use App\Services\ApiFootballService;
 
 
 
-class UsuarioController extends Controller 
+class UsuarioController extends Controller
 {
     private $usuarioModel;
     private $paisModel;
     private $apiService;
 
-    
-    public function __construct(array $config) {
+
+    public function __construct(array $config)
+    {
         parent::__construct($config);
         $this->usuarioModel = $this->modelo('Usuario');
         $this->paisModel = $this->modelo('Pais');
         $this->apiService = new ApiFootballService($this->config['api']);
     }
-    
+
 
     /**
      * accion para la pagina de login
@@ -38,8 +39,8 @@ class UsuarioController extends Controller
      * accion para la pagina de signup
      */
     public function signup()
-    {   
-        $paises_para_view = []; 
+    {
+        $paises_para_view = [];
         $msg_error = null;
 
         $paises_para_view = $this->apiService->obtenerPaisesParaDropdown();
@@ -56,21 +57,13 @@ class UsuarioController extends Controller
     }
 
     /**
-     * accion para la pagina de crear usuario
-     */
-    public function crear()
-    {        
-        $this->vista('Usuario/Crear');
-    }
-
-    /**
      * accion para la pagina de cuenta
      */
     public function cuenta()
-    {   
-        $resultado_sp = $this->usuarioModel->obtenerPerfilPorId($_SESSION['usuario_id'], 'completo'); 
+    {
+        $resultado_sp = $this->usuarioModel->obtenerPerfilPorId($_SESSION['usuario_id'], 'completo');
 
-        $paises_para_view = []; 
+        $paises_para_view = [];
         $msg_error = null;
 
         $paises_para_view = $this->apiService->obtenerPaisesParaDropdown();
@@ -90,12 +83,12 @@ class UsuarioController extends Controller
         }
     }
 
-     /**
+    /**
      * accion para la pagina de perfil
      */
     public function perfil()
-    {    
-        $resultado_sp = $this->usuarioModel->obtenerPerfilPorId($_SESSION['usuario_id'], 'simple'); 
+    {
+        $resultado_sp = $this->usuarioModel->obtenerPerfilPorId($_SESSION['usuario_id'], 'simple');
 
         if ($resultado_sp && $resultado_sp->exito) {
             $datos_usuario = json_decode($resultado_sp->datos);

@@ -10,3 +10,5 @@ TRUNCATE TABLE categoria;
 TRUNCATE TABLE mundial;
 TRUNCATE TABLE mundial_estadio;
 SET FOREIGN_KEY_CHECKS = 1;
+
+call sp_obtener_mundiales('todos_minimo', null, null, null);

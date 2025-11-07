@@ -127,10 +127,11 @@ DELIMITER ;
 
 
 -- OBTENER LOS MUNDIALES
+
 DELIMITER $$
 DROP PROCEDURE IF EXISTS sp_obtener_mundiales$$
 CREATE PROCEDURE sp_obtener_mundiales(
-    IN p_vista ENUM('id', 'todos_completo', 'todos_simple'),
+    IN p_vista ENUM('id', 'todos_completo', 'todos_simple', 'todos_minimo'),
     IN p_mundial_id INT, -- solo se usa el id en la vista 'id'
     IN p_ordenar_por ENUM('cronologia', 'likes', 'comentarios'), -- para ordenamiento
     IN p_filtro_pais VARCHAR(100) -- para filtro
@@ -296,6 +297,22 @@ BEGIN
 				)
 			)
 		) AS sub;
+        
+        WHEN 'todos_minimo' THEN -- titulo, año e id
+			SELECT JSON_OBJECTAGG(idx, jsonObject) -- lo mismo, con obj para ordenar
+			INTO v_datos
+			FROM (
+			SELECT 
+				ROW_NUMBER() OVER ( -- para el indice
+					ORDER BY v.anio DESC
+				) - 1 AS idx, 
+				JSON_OBJECT( -- tarjeta
+					'mundial_id', v.mundial_id,
+					'titulo', v.titulo,
+					'anio', v.anio
+				) AS jsonObject
+			FROM v_mundiales_tarjeta_simple AS v -- de la vista
+		) AS sub;
             
 		END CASE;
 
@@ -312,7 +329,6 @@ BEGIN
 
 END$$
 DELIMITER ;
-
 
 
 -- ACTUALIZAR MUNDIAL --

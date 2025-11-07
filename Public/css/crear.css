@@ -372,6 +372,37 @@ textarea:focus {
     color: var(--boton-fondo);
 }
 
+.datos-vacios {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    border-radius: 1rem;
+
+    background-color: var(--fondo-input); 
+    border: 2px dashed var(--placeholder); 
+
+    font-size: 2.2rem; 
+    color: var(--texto);
+    font-weight: normal;
+    
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.datos-vacios svg {
+    display: block;
+    margin: 0 auto 1.5rem auto; 
+    width: 60px;
+    height: 60px;
+    stroke: var(--input-focus);
+    opacity: 0.8;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 @media (min-width: 768px) {
     /* <----- Contenido -----> */
     .contenido-principal {

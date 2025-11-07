@@ -92,9 +92,13 @@ BEGIN
     INTO v_datos
     FROM v_categorias_activas AS c;
     
-    IF v_datos IS NOT NULL THEN
+    IF v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0 THEN
 		SET v_exito = TRUE;
         SET v_mensaje = 'Categorias encontradas.';
+	ELSE
+		SET v_exito = TRUE;
+        SET v_mensaje = 'No se encontraron categorias.';
+        SET v_datos = JSON_ARRAY(); -- Devuelve [] en vez de NULL
 	END IF;
     
 	SELECT v_exito as exito, v_mensaje as mensaje, v_datos as datos;

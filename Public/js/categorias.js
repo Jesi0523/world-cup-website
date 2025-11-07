@@ -252,7 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Funcion para renderizar una pagina
     function renderPagina(pagina) {
 
-            const paginacion = document.querySelector(".paginacion");
+        const paginacion = document.querySelector(".paginacion");
 
         if (categoriasArray.length === 0) {
             paginacion.classList.add("ocultar");

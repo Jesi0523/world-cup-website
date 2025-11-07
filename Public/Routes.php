@@ -9,7 +9,7 @@ $router->addRoute('/busqueda', ['controller' => 'Views\PublicacionController', '
 $router->addRoute('/publicaciones', ['controller' => 'Views\PublicacionController', 'action' => 'publicaciones']); // lista de publacuines dependiendo del nundial
 $router->addRoute('/publicacion', ['controller' => 'Views\PublicacionController', 'action' => 'publicacion']); //es el detalle de una publi
 $router->addRoute('/categorias', ['controller' => 'Views\AdminController', 'action' => 'categorias', 'middleware' => 'admin']);
-$router->addRoute('/crear', ['controller' => 'Views\UsuarioController', 'action' => 'crear', 'middleware' => 'auth']);
+$router->addRoute('/crear', ['controller' => 'Views\PublicacionController', 'action' => 'crear', 'middleware' => 'auth']);
 $router->addRoute('/perfil', ['controller' => 'Views\UsuarioController', 'action' => 'perfil', 'middleware' => 'auth']);
 $router->addRoute('/cuenta', ['controller' => 'Views\UsuarioController', 'action' => 'cuenta', 'middleware' => 'auth']);
 $router->addRoute('/mundiales', ['controller' => 'Views\AdminController', 'action' => 'mundiales', 'middleware' => 'admin']);

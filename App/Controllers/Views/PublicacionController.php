@@ -1,17 +1,27 @@
 <?php
 namespace App\Controllers\Views;
 use App\Controllers\Controller;
+use App\Services\ApiFootballService;
+use Exception;
 
 /**
  * Class PublicacionController
  * se encarga de manejar toda la logica relacionada con la visualizacion de las publicaciones
  */
-class PublicacionController extends Controller 
+class PublicacionController extends Controller
 {
     private $publicacionModel;
-    public function __construct(array $config) {
+    private $apiService;
+
+    private $mundialModel;
+    private $categoriaModel;
+    public function __construct(array $config)
+    {
         parent::__construct($config);
         $this->publicacionModel = $this->modelo('Publicacion');
+        $this->mundialModel = $this->modelo('Mundial');
+        $this->categoriaModel = $this->modelo('Categoria');
+        $this->apiService = new ApiFootballService($this->config['api']);
     }
 
     /**
@@ -38,6 +48,76 @@ class PublicacionController extends Controller
     public function publicacion()
     {
         $this->vista('Publicaciones/Publicacion');
+    }
+
+    /**
+     * accion para la pagina de crear publicacion
+     */
+    public function crear()
+    {
+        $datos_para_vista = [
+            'paises' => [],
+            'mundiales' => [],
+            'categorias' => [],
+            'mensaje' => null
+        ];
+
+        try {
+
+            // PARA PAISES
+            $paises = $this->apiService->obtenerPaisesParaDropdown();
+
+            if ($paises === null) {
+                $datos_para_vista['mensaje'] = 'Error al cargar la lista de países.';
+            } else {
+                $datos_para_vista['paises'] = $paises;
+            }
+
+            // PARA MUNDIALES
+            $resultado_mundiales = $this->mundialModel->obtenerMundial('todos_minimo', null, null, null);
+
+            if (!$resultado_mundiales || !$resultado_mundiales->exito) {
+                $datos_para_vista['mensaje'] = $resultado_mundiales->mensaje ?? 'Error cargando la lista de mundiales';
+            } else {
+
+                $datos_objeto = json_decode($resultado_mundiales->datos);
+
+                if ($datos_objeto && count(get_object_vars($datos_objeto)) > 0) {
+                    $lista_mundiales = [];
+                    foreach ($datos_objeto as $mundial) {
+                        $lista_mundiales[] = [
+                            'mundial_id' => $mundial->mundial_id,
+                            'titulo' => $mundial->titulo
+                        ];
+                    }
+                    $datos_para_vista['mundiales'] = $lista_mundiales;
+                }
+            }
+
+            // PARA CATEGORIAS
+            $resultado_categorias = $this->categoriaModel->obtenerCategorias();
+
+            if (!$resultado_categorias || !$resultado_categorias->exito) {
+                $datos_para_vista['mensaje'] = $resultado_categorias->mensaje ?? 'Error cargando la lista de categorias';
+            } else {
+                $datos_categorias = json_decode($resultado_categorias->datos);
+                if ($datos_categorias && count($datos_categorias) > 0) {
+                    $lista_categorias = [];
+                    foreach ($datos_categorias as $categoria) {
+                        $lista_categorias[] = [
+                            'categoria_id' => $categoria->categoria_id,
+                            'nombre' => $categoria->nombre
+                        ];
+                    }
+                    $datos_para_vista['categorias'] = $lista_categorias;
+                }
+            }
+
+        } catch (Exception $e) {
+            $datos_para_vista['mensaje'] = 'Error crítico al cargar la página: ' . $e->getMessage();
+        }
+
+        $this->vista('Publicaciones/crear', $datos_para_vista);
     }
 }
 ?>
