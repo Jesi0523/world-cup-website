@@ -74,6 +74,8 @@ class Categoria extends Model
                 'mensaje' => 'Error en el SP de desactivar usuario'
             ];
         }
+
+        return $resultado;
     }
 
 }

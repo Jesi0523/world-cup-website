@@ -1,0 +1,121 @@
+<?php
+namespace App\Controllers\Api;
+
+use PDO;
+use PDOException;
+
+/**
+ * Class PublicacionController
+ * API de publicaciones
+ */
+
+class PublicacionController extends Controller
+{
+    private $publicacionModel;
+    private $paisModel;
+
+    public function __construct(array $config)
+    {
+        parent::__construct($config);
+        $this->publicacionModel = $this->modelo('Publicacion');
+        $this->paisModel = $this->modelo('Pais');
+    }
+
+    // En: App/Controllers/Api/PublicacionController.php
+
+    public function crearPublicacion()
+    {
+        try {
+
+            $valor_seleccion = $_POST['seleccion'] ?? null;
+            $seleccion_id = null;
+
+            if ($valor_seleccion) {
+                $seleccion_id = $this->obtenerPaisId($valor_seleccion, $this->paisModel);
+            }
+
+            $data = [
+                'usuario_id' => $_SESSION['usuario_id'],
+                'mundial_id' => $_POST['mundial'] ?? null,
+                'seleccion_id' => $seleccion_id,
+                'titulo' => $_POST['titulo'] ?? null,
+                'descripcion' => $_POST['descripcion'] ?? null,
+                'categorias' => $_POST['categoria'] ?? []
+            ];
+
+            if (empty($data['titulo']) || empty($data['mundial_id']) || empty($data['categorias'])) {
+                return $this->responderJson(400, [
+                    'exito' => false,
+                    'mensaje' => 'Datos incompletos. Título, Mundial y Categorías son requeridos.'
+                ]);
+            }
+
+
+            $multimedia_para_sp = [];
+            if (isset($_FILES['multimedia']) && !empty($_FILES['multimedia']['name'][0])) {
+
+                $archivos = $_FILES['multimedia'];
+                $cantidad_archivos = count($archivos['name']);
+
+                if ($cantidad_archivos < 1 || $cantidad_archivos > 3) {
+                    return $this->responderJson(400, [
+                        'exito' => false,
+                        'mensaje' => 'Se requiere un mínimo de 1 y un máximo de 3 archivos multimedia.'
+                    ]);
+                }
+
+                for ($i = 0; $i < $cantidad_archivos; $i++) {
+
+                    if ($archivos['error'][$i] === UPLOAD_ERR_OK) {
+
+                        $tmp_name = $archivos['tmp_name'][$i];
+                        $mime_type = $archivos['type'][$i];
+
+                        $blob_data = file_get_contents($tmp_name);
+                        $blob_base64 = base64_encode($blob_data);
+
+                        $tipo = 'Imagen';
+                        if (strpos($mime_type, 'video/') === 0) {
+                            $tipo = 'Video';
+                        }
+
+                        $multimedia_para_sp[] = [
+                            'tipo_contenido' => $tipo,
+                            'blob' => $blob_base64,
+                            'mime' => $mime_type
+                        ];
+                    }
+                }
+
+            } else {
+                return $this->responderJson(400, [
+                    'exito' => false,
+                    'mensaje' => 'Se requiere al menos 1 archivo multimedia.'
+                ]);
+            }
+
+
+            $resultado = $this->publicacionModel->crearPublicacion($data, $multimedia_para_sp);
+
+            if ($resultado && $resultado->exito) {
+                return $this->responderJson(201, [
+                    'exito' => true,
+                    'mensaje' => $resultado->mensaje,
+                    'id' => $resultado->id
+                ]);
+            } else {
+                return $this->responderJson(500, [
+                    'exito' => false,
+                    'mensaje' => $resultado->mensaje ?? 'Error desconocido al crear la publicación.'
+                ]);
+            }
+
+        } catch (PDOException $e) {
+            return $this->responderJson(500, [
+                'exito' => false,
+                'mensaje' => 'Error crítico en el controlador: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+}

@@ -28,6 +28,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let categoriasArray = [];
 
+    let flagCatExt = false;
+
     btnCrearCategoria.addEventListener("click", async (e) => {
         e.preventDefault();
 
@@ -315,14 +317,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Cerrar todos los mensajes
     function cerrarMensajes() {
+        if(flagCatExt){
+            //overlay.style.display = "none";
+            mensajeEditar.style.display = "none";
+            mensajeEliminar.style.display = "none";
+            //document.documentElement.classList.remove("no-scroll-sidebar");
+            return;
+        }
         overlay.style.display = "none";
         mensajeEditar.style.display = "none";
         mensajeEliminar.style.display = "none";
-        document.documentElement.classList.remove("no-scroll-sidebar");
 
         modalExito.style.display = "none";
         document.documentElement.classList.remove("no-scroll-sidebar");
         btnCrearCategoria.disabled = false;
+
     }
 
     function regresarEstiloInput(categoria) {
@@ -416,6 +425,7 @@ document.addEventListener("DOMContentLoaded", () => {
             (e.target.tagName === "BUTTON" &&
                 e.target.textContent === "Cancelar")
         ) {
+            flagCatExt = false;
             cerrarMensajes();
 
             if (categoriaEditandoMensaje) {
@@ -431,12 +441,14 @@ document.addEventListener("DOMContentLoaded", () => {
             e.target.tagName === "BUTTON" &&
             e.target.textContent === "Editar"
         ) {
+            flagCatExt = false;
             cerrarMensajes();
             const categoria = document.querySelector(".categoria.editar");
             if (categoria) {
                 const categoria = categoriaEditandoMensaje;
 
                 if (!categoria) {
+                    flagCatExt = false;
                     cerrarMensajes();
                     return;
                 }
@@ -450,6 +462,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     .querySelector("input")
                     .value.trim();
 
+                flagCatExt = false;
                 cerrarMensajes();
 
                 try {
@@ -489,8 +502,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 } catch (error) {
                     console.error("Error al renombrar:", error);
 
-                    mensajeExito.textContent =
-                        error.mensaje || "No se pudo renombrar la categoría.";
+                    
                     modalExito.style.display = "flex";
                     overlay.style.display = "block";
 
@@ -543,7 +555,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     if(!respuesta.ok || !resultado.exito) throw new Error(resultado.mensaje || 'No se pudo desactivar la categoría');
 
                 }catch(error){
-                    console.error('Error al desactivar la categoría:', error);
+                    flagCatExt = true;
+                    
+                    modalExito.style.display = "block";
+                    mensajeExito.textContent = error.message || 'No se pudo desactivar la categoría.'; 
+                    document.getElementById("overlay").style.display = "block";
+                    document.documentElement.classList.add("no-scroll-sidebar");
+                    modalExito.style.display = "flex";
+                    btnCrearCategoria.disabled = true;
                 }finally{
                     cargarCategoria();
                     renderPagina(paginaActual);
@@ -558,6 +577,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Cerrar al hacer click en el overlay
         if (e.target === overlay) {
+            flagCatExt = false;
             cerrarMensajes();
         }
     });

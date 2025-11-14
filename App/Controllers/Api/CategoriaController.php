@@ -102,7 +102,7 @@ class CategoriaController extends Controller
         $data = json_decode($json, true);
 
         if ($data === null || !isset($data['categoria_id'])) {
-            return $this->responderJson(200, [
+            return $this->responderJson(400, [
                 'exito' => false,
                 'mensaje' => 'Datos incompletos o JSON invalido'
             ]);
@@ -117,10 +117,11 @@ class CategoriaController extends Controller
             ]);
         }
 
-        return $this->responderJson(500, [
+        return $this->responderJson(409, [
             'exito' => false,
             'mensaje' => $resultado->mensaje
         ]);
+
     }
 
 }

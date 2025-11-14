@@ -151,7 +151,8 @@
             <div class="contenedor-multimedia">
               <div class="campo-multimedia">
                 <label for="multimedia">Multimedia a cargar:</label>
-                <input type="file" id="multimedia" name="multimedia" accept="image/*,video/*" style="display: none" />
+                <input type="file" id="multimedia" name="multimedia" accept="image/*,video/*" style="display: none"
+                  multiple />
                 <button id="btn-cargar-multimedia">Cargar multimedia</button>
               </div>
               <div class="espacio-multimedia" id="espacio-multimedia">

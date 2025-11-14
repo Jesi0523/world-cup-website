@@ -39,6 +39,7 @@ $router->addRoute('/api/categoria/crear', ['controller' => 'Api\CategoriaControl
 $router->addRoute('/api/categoria/renombrar-categoria', ['controller' => 'Api\CategoriaController', 'action' => 'renombrarCategoria', 'method' => 'POST']);
 $router->addRoute('/api/categoria/desactivar-categoria', ['controller' => 'Api\CategoriaController', 'action' => 'desactivarCategoria', 'method' => 'POST']);
 
+$router->addRoute('/api/publicacion/crear-publicacion', ['controller' => 'Api\PublicacionController', 'action' => 'crearPublicacion', 'method' => 'POST']);
 
 
 /* PARA DEPURAR, NO USAR*/

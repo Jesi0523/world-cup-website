@@ -120,7 +120,7 @@ CREATE TABLE IF NOT EXISTS multimedia(
     multimedia_id INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador único de contenido multimedia',
     tipo_contenido ENUM('Imagen','Video') NOT NULL COMMENT 'Tipo de contenido: Imagen o Video',
     imagen MEDIUMBLOB NULL COMMENT 'Archivo de imagen si aplica',
-    video VARCHAR(255) NULL COMMENT 'URL o ruta del video si aplica',
+    video LONGBLOB NULL COMMENT 'BLOB del video si aplica',
     mime_type VARCHAR(50) NULL COMMENT 'Tipo MIME del contenido (image/png, video/mp4)',
     
     CONSTRAINT pk_multimedia PRIMARY KEY (multimedia_id),
@@ -129,6 +129,8 @@ CREATE TABLE IF NOT EXISTS multimedia(
         (tipo_contenido='Video' AND imagen IS NULL AND video IS NOT NULL)
     )
 );
+
+-- ALTER TABLE multimedia MODIFY video LONGBLOB;
 
 CREATE TABLE IF NOT EXISTS comentario(
     comentario_id INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador único del comentario',
