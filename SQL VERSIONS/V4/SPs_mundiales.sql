@@ -127,14 +127,14 @@ DELIMITER ;
 
 
 -- OBTENER LOS MUNDIALES
-
+CALL sp_obtener_mundiales('todos_simple', 0, 'cronologia', 'dasdsa');
 DELIMITER $$
 DROP PROCEDURE IF EXISTS sp_obtener_mundiales$$
 CREATE PROCEDURE sp_obtener_mundiales(
     IN p_vista ENUM('id', 'todos_completo', 'todos_simple', 'todos_minimo'),
-    IN p_mundial_id INT, -- solo se usa el id en la vista 'id'
-    IN p_ordenar_por ENUM('cronologia', 'likes', 'comentarios'), -- para ordenamiento
-    IN p_filtro_pais VARCHAR(100) -- para filtro
+    IN p_mundial_id INT,
+    IN p_ordenar_por ENUM('cronologia', 'likes', 'comentarios'),
+    IN p_filtro_pais VARCHAR(100)
 )
 BEGIN
     DECLARE v_exito BOOLEAN DEFAULT FALSE;
@@ -142,184 +142,83 @@ BEGIN
     DECLARE v_datos JSON DEFAULT NULL;
     DECLARE v_error_info TEXT;
     
-    -- Errores genericos
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
-        SELECT
-            FALSE AS exito,
-            CONCAT('Ocurrió un error inesperado: ', v_error_info) as mensaje,
-            NULL AS datos;
+        SELECT FALSE AS exito, CONCAT('Ocurrió un error: ', v_error_info) as mensaje, NULL AS datos;
     END;
 
     CASE p_vista
-        WHEN 'id' THEN -- un mundial solo
-            SELECT JSON_OBJECT(
-                'mundial_id', m.mundial_id, 'titulo', m.titulo, 'anio', m.anio,
-                'descripcion', m.descripcion, 
-                'mascota', m.mascota, 
-                'cantante', m.cantante,
-                'lider_goleo', m.lider_goleo, 
-                'marcador_campeon', m.marcador_campeon, 'marcador_subcampeon', m.marcador_subcampeon, 
-                'tiempo_extra', m.tiempo_extra,
-                'penales_campeon', m.penales_campeon, 'penales_subcampeon', m.penales_subcampeon,
-                'muerte_subita', m.muerte_subita,
-                
-                'logo', TO_BASE64(m.logo), 'logo_mime', m.logo_mime_type, 
-                'portada', TO_BASE64(m.portada), 'portada_mime', m.portada_mime_type,
-                
-                'campeon_valor_compuesto', CONCAT(p_campeon.codigo, '|', p_campeon.nombre),
-                'subcampeon_valor_compuesto', CONCAT(p_subcampeon.codigo, '|', p_subcampeon.nombre),
-                'tercer_lugar_valor_compuesto', CONCAT(p_tercer.codigo, '|', p_tercer.nombre),
-                'cuarto_lugar_valor_compuesto', CONCAT(p_cuarto.codigo, '|', p_cuarto.nombre),
-                'estadios', ( -- subcunsulta array json para los estadios, usa la view que tiene los datos ya seleccionados
-                    SELECT JSON_ARRAYAGG(
-                        JSON_OBJECT(
-                            'valor', CONCAT(v.api_externa_id, '|', v.estadio_nombre, '|', v.ciudad_nombre, '|', v.pais_nombre),
-                            'texto', CONCAT(v.estadio_nombre, ' (', v.ciudad_nombre, ')'),
-                            'pais_codigo', v.pais_codigo
-                        )
-                    )
-                    FROM mundial_estadio AS me
-                    JOIN v_estadios_info_completa AS v ON me.estadio_id = v.estadio_id 
-                    WHERE me.mundial_id = m.mundial_id
-                )
-            )
+		WHEN 'id' THEN
+            SELECT vmjc.json_data 
             INTO v_datos
-            FROM mundial m
+            FROM v_mundiales_json_completo AS vmjc
+            WHERE vmjc.mundial_id = p_mundial_id; 
             
-            -- joins para los paises de los podios
-            LEFT JOIN pais p_campeon ON m.campeon_id = p_campeon.pais_id
-            LEFT JOIN pais p_subcampeon ON m.subcampeon_id = p_subcampeon.pais_id
-            LEFT JOIN pais p_tercer ON m.tercer_lugar_id = p_tercer.pais_id
-            LEFT JOIN pais p_cuarto ON m.cuarto_lugar_id = p_cuarto.pais_id
-            WHERE m.mundial_id = p_mundial_id; 
-            
-		WHEN 'todos_completo' THEN -- todos los mundiales + filtros y ordenamiento (cronologia por default)
-            SELECT JSON_OBJECTAGG(idx, jsonObject) -- es jsonObjectAgg pq el arrayAgg no respeta el ordenby
+		WHEN 'todos_completo' THEN
+            SELECT JSON_OBJECTAGG(idx, vmjc.json_data) 
             INTO v_datos
             FROM (
                 SELECT 
-                    ids_ordenados.idx, -- los indices para el objeto
-                    JSON_OBJECT( -- json de cada mundial
-                        'mundial_id', m.mundial_id, 'titulo', m.titulo, 'anio', m.anio,
-                        'descripcion', m.descripcion, 
-                        'mascota', m.mascota, 
-                        'cantante', m.cantante,
-                        'lider_goleo', m.lider_goleo, 
-                        'marcador_campeon', m.marcador_campeon, 'marcador_subcampeon', m.marcador_subcampeon, 
-                        'tiempo_extra', m.tiempo_extra,
-                        'penales_campeon', m.penales_campeon, 'penales_subcampeon', m.penales_subcampeon,
-                        'muerte_subita', m.muerte_subita, 
-                        
-                        'logo', TO_BASE64(m.logo), 'logo_mime', m.logo_mime_type,
-                        'portada', TO_BASE64(m.portada), 'portada_mime', m.portada_mime_type,
-                        
-                        'campeon_valor_compuesto', CONCAT(p_campeon.codigo, '|', p_campeon.nombre),
-                        'subcampeon_valor_compuesto', CONCAT(p_subcampeon.codigo, '|', p_subcampeon.nombre),
-                        'tercer_lugar_valor_compuesto', CONCAT(p_tercer.codigo, '|', p_tercer.nombre),
-                        'cuarto_lugar_valor_compuesto', CONCAT(p_cuarto.codigo, '|', p_cuarto.nombre),
-                        
-                        'estadios', ( -- subcunsulta array json para los estadios, usa la view que tiene los datos ya seleccionados
-                            SELECT JSON_ARRAYAGG(
-                                JSON_OBJECT(
-                                    'valor', CONCAT(ve.api_externa_id, '|', ve.estadio_nombre, '|', ve.ciudad_nombre, '|', ve.pais_nombre),
-                                    'texto', CONCAT(ve.estadio_nombre),
-                                    'pais_codigo', ve.pais_codigo
-                                )
-                            )
-                            FROM mundial_estadio AS me
-                            JOIN v_estadios_info_completa AS ve ON me.estadio_id = ve.estadio_id 
-                            WHERE me.mundial_id = m.mundial_id
-                        )
-                    ) AS jsonObject
-                
-                FROM ( -- sub consulta para el sorted ids
-                    SELECT  -- filtra y ordena con datos mas ligeros, la vista simple, para evitar que expote la memoria
-                        m.mundial_id,
-                        ROW_NUMBER() OVER ( -- genera el numero de fila
-                            ORDER BY 
-                                CASE WHEN p_ordenar_por = 'likes' THEN v.total_likes END DESC,
-                                CASE WHEN p_ordenar_por = 'comentarios' THEN v.total_comentarios END DESC,
-                                CASE WHEN p_ordenar_por = 'cronologia' THEN m.anio END DESC
-                        ) - 1 AS idx
-                    FROM mundial m
-                    LEFT JOIN v_mundiales_tarjeta_simple v ON m.mundial_id = v.mundial_id -- tmb sirve la view para ordenar por los likes y comentariso
-                    WHERE ( -- para filtrar
-						p_filtro_pais IS NULL OR -- si es null no filtra
-						v.paises LIKE CONCAT( -- si no no es nullo aja, se busca el nombre, puede ser de q MX|Mexico o solo de q, Mexico
-							'%', 
-							SUBSTRING_INDEX(p_filtro_pais, '|', -1), 
-							'%'
-						)
-					)
-                ) AS ids_ordenados
-                
-                -- para podios
-                JOIN mundial m ON ids_ordenados.mundial_id = m.mundial_id
-                LEFT JOIN pais p_campeon ON m.campeon_id = p_campeon.pais_id
-                LEFT JOIN pais p_subcampeon ON m.subcampeon_id = p_subcampeon.pais_id
-                LEFT JOIN pais p_tercer ON m.tercer_lugar_id = p_tercer.pais_id
-                LEFT JOIN pais p_cuarto ON m.cuarto_lugar_id = p_cuarto.pais_id
-                
-            ) AS sub;
+                    m.mundial_id,
+                    ROW_NUMBER() OVER (
+                        ORDER BY 
+                            CASE WHEN p_ordenar_por = 'likes' THEN v.total_likes END DESC,
+                            CASE WHEN p_ordenar_por = 'comentarios' THEN v.total_comentarios END DESC,
+                            CASE WHEN p_ordenar_por = 'cronologia' THEN m.anio END DESC
+                    ) - 1 AS idx
+                FROM mundial m
+                LEFT JOIN v_mundiales_tarjeta_simple v ON m.mundial_id = v.mundial_id
+                WHERE (
+                    p_filtro_pais IS NULL OR
+                    v.paises LIKE CONCAT('%', SUBSTRING_INDEX(p_filtro_pais, '|', -1), '%')
+                )
+            ) AS ids_ordenados
+            JOIN v_mundiales_json_completo AS vmjc ON ids_ordenados.mundial_id = vmjc.mundial_id;
 		
-        WHEN 'todos_simple' THEN -- tarjetas simples para el mundial
-			SELECT JSON_OBJECTAGG(idx, jsonObject) -- lo mismo, con obj para ordenar
+        WHEN 'todos_simple' THEN
+			SELECT JSON_OBJECTAGG(idx, jsonObject)
 			INTO v_datos
 			FROM (
-			SELECT 
-				ROW_NUMBER() OVER ( -- para el indice
-					ORDER BY
-						CASE WHEN p_ordenar_por = 'likes' THEN v.total_likes END DESC,
-						CASE WHEN p_ordenar_por = 'comentarios' THEN v.total_comentarios END DESC,
-						CASE WHEN p_ordenar_por = 'cronologia' THEN v.anio END DESC
-				) - 1 AS idx, 
-				JSON_OBJECT( -- tarjeta
-					'mundial_id', v.mundial_id,
-					'titulo', v.titulo,
-					'anio', v.anio,
-					'descripcion', v.descripcion, 
-					'portada', TO_BASE64(v.portada), 
-					'portada_mime', v.portada_mime_type,
-					'paises', v.paises,
-					'ciudades', v.ciudades,
-					'total_likes', v.total_likes,
-					'total_comentarios', v.total_comentarios
-				) AS jsonObject
-			FROM v_mundiales_tarjeta_simple AS v -- de la vista
-            WHERE (
-				p_filtro_pais IS NULL OR
-				v.paises LIKE CONCAT(
-					'%', 
-					SUBSTRING_INDEX(p_filtro_pais, '|', -1), 
-					'%'
-				)
-			)
-		) AS sub;
+    			SELECT 
+    				ROW_NUMBER() OVER (
+    					ORDER BY
+    						CASE WHEN p_ordenar_por = 'likes' THEN v.total_likes END DESC,
+    						CASE WHEN p_ordenar_por = 'comentarios' THEN v.total_comentarios END DESC,
+    						CASE WHEN p_ordenar_por = 'cronologia' THEN v.anio END DESC
+    				) - 1 AS idx, 
+    				JSON_OBJECT(
+    					'mundial_id', v.mundial_id, 'titulo', v.titulo, 'anio', v.anio,
+    					'descripcion', v.descripcion, 'portada', TO_BASE64(v.portada), 
+    					'portada_mime', v.portada_mime_type, 'paises', v.paises,
+    					'ciudades', v.ciudades, 'total_likes', v.total_likes,
+    					'total_comentarios', v.total_comentarios
+    				) AS jsonObject
+    			FROM v_mundiales_tarjeta_simple AS v
+                WHERE (
+    				p_filtro_pais IS NULL OR
+    				v.paises LIKE CONCAT('%', SUBSTRING_INDEX(p_filtro_pais, '|', -1), '%')
+    			)
+		    ) AS sub;
         
-        WHEN 'todos_minimo' THEN -- titulo, año e id
-			SELECT JSON_OBJECTAGG(idx, jsonObject) -- lo mismo, con obj para ordenar
+        WHEN 'todos_minimo' THEN
+			SELECT JSON_OBJECTAGG(idx, jsonObject)
 			INTO v_datos
 			FROM (
-			SELECT 
-				ROW_NUMBER() OVER ( -- para el indice
-					ORDER BY v.anio DESC
-				) - 1 AS idx, 
-				JSON_OBJECT( -- tarjeta
-					'mundial_id', v.mundial_id,
-					'titulo', v.titulo,
-					'anio', v.anio
-				) AS jsonObject
-			FROM v_mundiales_tarjeta_simple AS v -- de la vista
-		) AS sub;
+    			SELECT 
+    				ROW_NUMBER() OVER (ORDER BY v.anio DESC) - 1 AS idx, 
+    				JSON_OBJECT(
+    					'mundial_id', v.mundial_id, 'titulo', v.titulo, 'anio', v.anio
+    				) AS jsonObject
+    			FROM v_mundiales_tarjeta_simple AS v
+		    ) AS sub;
             
 		END CASE;
 
-    IF v_datos IS NOT NULL THEN -- si no es null, todo bien
+    IF v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0 THEN
         SET v_exito = TRUE;
         SET v_mensaje = 'Mundiales obtenidos con éxito.';
-    ELSEIF (p_vista = 'todos_completo' OR p_vista = 'todos_simple') THEN -- si es null, pero la vista son esas, ps nomas no hay
+    ELSE
         SET v_exito = TRUE;
         SET v_datos = JSON_OBJECT();
         SET v_mensaje = 'No se encontraron mundiales.';
@@ -330,9 +229,7 @@ BEGIN
 END$$
 DELIMITER ;
 
-
 -- ACTUALIZAR MUNDIAL --
-
 DELIMITER $$
 DROP PROCEDURE IF EXISTS sp_actualizar_mundial$$
 CREATE PROCEDURE sp_actualizar_mundial(

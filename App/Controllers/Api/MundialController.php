@@ -192,8 +192,8 @@ class MundialController extends Controller
                 $data = json_decode($json, true);
         */
         $tipoVista = $_GET['vista'] ?? null;
-        $mundial_id = $_GET['mundial_id'] ?? null;
-        $ordenar_por = $_GET['ordenar_por'] ?? null;
+        $mundial_id = $_GET['mundial_id'] ?? 0;
+        $ordenar_por = $_GET['ordenar_por'] ?? 'cronologia';
         $filtrar_por = $_GET['p_filtro_pais'] ?? null;
 
         // error si la vista es uno pero no hay id
@@ -201,7 +201,6 @@ class MundialController extends Controller
             $this->responderJson(400, ['exito' => false, 'mensaje' => 'ID de mundial requerido para la vista "uno".']);
             return;
         }
-
 
         if ($tipoVista !== 'id' && $tipoVista !== 'todos_completo' && $tipoVista !== 'todos_simple') {
             $this->responderJson(400, ['exito' => false, 'mensaje' => 'Tipo de vista no válido.']);

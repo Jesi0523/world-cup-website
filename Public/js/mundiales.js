@@ -1749,37 +1749,35 @@ document.addEventListener("DOMContentLoaded", () => {
      */
 
     function crearMundial(mundial) {
-        // Convertir BLOB
         const logoMime = mundial.logo_mime || "image/png";
         const portadaMime = mundial.portada_mime || "image/png";
 
         const logoURL = `data:${logoMime};base64,${mundial.logo}`;
         const portadaURL = `data:${portadaMime};base64,${mundial.portada}`;
 
-        let paisesAnfitriones = [];
-        let sedes = [];
-        if (mundial.estadios && mundial.estadios.length > 0) {
-            // mundial.estadios es [{valor: "id|nombre|ciudad|pais", texto: "nombre (ciudad)"}, ...]
+
+        let paisesAnfitriones = ["No registrados"];
+        let sedes = ["No registradas"];
+        let estadiosTextos = ["No registrados"]; 
+
+        const estadiosArray = mundial.estadios ? Object.values(mundial.estadios) : [];
+
+        if (estadiosArray.length > 0) {
             const paisesSet = new Set();
             const sedesSet = new Set();
+            const textosSet = new Set(); 
 
-            mundial.estadios.forEach((estadio) => {
+            estadiosArray.forEach((estadio) => {
                 const partes = estadio.valor.split("|"); // [id, nombre, ciudad, pais]
                 sedesSet.add(partes[2]); // ciudad
                 paisesSet.add(partes[3]); // país
+                textosSet.add(estadio.texto);
             });
 
             paisesAnfitriones = [...paisesSet];
             sedes = [...sedesSet];
-        } else {
-            paisesAnfitriones = ["No registrados"];
-            sedes = ["No registradas"];
+            estadiosTextos = [...textosSet];
         }
-
-        const estadiosTextos =
-            mundial.estadios && mundial.estadios.length > 0
-                ? mundial.estadios.map((e) => e.texto)
-                : ["No registrados"];
 
         // agarrar los nombres de los campeones
         const campeonNombre = mundial.campeon_valor_compuesto
@@ -1994,10 +1992,10 @@ document.addEventListener("DOMContentLoaded", () => {
             estaEditando = true;
 
             try {
-                const respuesta = await fetch(
+                /* const respuesta = await fetch(
                     `${BASE_URL}/api/mundial/obtener`,
                     {
-                        method: "POST",
+                        method: "GET",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
                             vista: "id",
@@ -2006,6 +2004,16 @@ document.addEventListener("DOMContentLoaded", () => {
                             filtrar_por: null,
                         }),
                     }
+                ); */
+
+                const params = new URLSearchParams();
+                params.append("vista", "id");
+                params.append("mundial_id", id);
+                params.append("ordenar_por", "cronologia");
+                /* params.append("filtrar_por", null); */
+
+                const respuesta = await fetch(
+                    `${BASE_URL}/api/mundial/obtener?${params.toString()}`
                 );
 
                 const resultado = await respuesta.json();
@@ -2026,7 +2034,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 inputLiderGoleo.value = mundial.lider_goleo || "";
                 inputMarcadorCampeon.value = mundial.marcador_campeon ?? "";
                 inputMarcadorSubcampeon.value =
-                    mundial.marcador_subcampeon ?? "";
+                mundial.marcador_subcampeon ?? "";
                 inputTiempoExtra.value = mundial.tiempo_extra || "";
 
                 inputMuerteSubita.value = mundial.muerte_subita || "";
@@ -2067,15 +2075,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 const paisesSet = new Set();
                 const sedesSet = new Set();
 
-                estadiosSeleccionadosArray = mundial.estadios || []; // Chips de estadios
+                const estadiosArray = mundial.estadios ? Object.values(mundial.estadios) : [];
 
-                if (estadiosSeleccionadosArray.length > 0) {
-                    estadiosSeleccionadosArray.forEach((estadio) => {
+                estadiosSeleccionadosArray = estadiosArray; // Chips de estadios
+                
+                if (estadiosArray.length > 0) {
+                    estadiosArray.forEach((estadio) => {
                         const partes = estadio.valor.split("|"); // [id, nombre, ciudad, pais]
                         const pais_codigo = estadio.pais_codigo;
 
                         const valorPais = `${pais_codigo}|${partes[3]}`; // MX|Mexico
-
                         const textoPais = partes[3];
 
                         const valorSede = `${partes[2]}|${partes[3]}`; // Guadalajara|Mexico
@@ -2108,7 +2117,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 DATOS_INICIALES_MUNDIAL.estadios = estadiosSeleccionadosArray;
 
                 // RELLENAR CHIPS Y DROPWDOWNS
-                actualizarPaisesSeleccionados(); // chips de pais
+                actualizarPaisesSeleccionados();
                 /* actualizarSedesSeleccionadas(); // chips de sede
                 actualizarEstadiosSeleccionados(); // chips de estadio */
 

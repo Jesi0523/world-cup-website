@@ -102,3 +102,165 @@ END$$
 DELIMITER ;
 
 
+-- OBTENER PUBLICACIONES
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_obtener_publicaciones$$
+CREATE PROCEDURE sp_obtener_publicaciones(
+    IN p_vista ENUM(
+        'pendientes', 
+        'aprobadas_por_mundial', 
+        'aprobadas_por_usuario', 
+        'rechazadas_por_usuario',
+        'pendientes_por_usuario'
+    ),
+    IN p_mundial_id INT, -- Opcional
+    IN p_usuario_id INT, -- Opcional
+    IN p_ordenar_por ENUM('fecha_reciente', 'likes', 'vistas')
+)
+BEGIN
+    DECLARE v_exito BOOLEAN DEFAULT FALSE;
+    DECLARE v_mensaje VARCHAR(255) DEFAULT "No se encontraron publicaciones.";
+    DECLARE v_datos JSON DEFAULT NULL;
+    DECLARE v_error_info TEXT;
+    
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
+        SELECT FALSE AS exito, CONCAT('Error SQL: ', v_error_info) as mensaje, NULL AS datos;
+    END;
+
+    -- tabla temporal para construir la consulta pq es más limpio que un if gigante
+    DROP TEMPORARY TABLE IF EXISTS tmp_resultados;
+    CREATE TEMPORARY TABLE tmp_resultados (
+        idx INT,
+        json_data JSON
+    );
+
+    -- Lógica de ordenamiento
+    SET @v_order_by = 'ORDER BY v.fecha_aprobacion DESC'; -- Default
+    IF p_ordenar_por = 'likes' THEN
+        SET @v_order_by = 'ORDER BY v.total_likes DESC';
+    ELSEIF p_ordenar_por = 'vistas' THEN
+        SET @v_order_by = 'ORDER BY v.vistas DESC';
+    END IF;
+
+
+    CASE p_vista
+    
+        WHEN 'pendientes' THEN
+            INSERT INTO tmp_resultados
+            SELECT 
+                ROW_NUMBER() OVER (ORDER BY v.fecha_elaboracion ASC) - 1 AS idx,
+                JSON_OBJECT(
+                    'publicacion_id', v.publicacion_id,
+                    'titulo', v.titulo,
+                    'mundial_titulo', v.mundial_titulo,
+                    'categorias', v.categorias,
+                    'seleccion_nombre', v.seleccion_nombre,
+                    'fecha_elaboracion', v.fecha_elaboracion,
+                    'usuario_avatar', v.usuario_avatar,
+                    'usuario_nombre', v.usuario_nombre,
+                    'descripcion_corta', v.descripcion_corta,
+                    'thumbnail_base64', v.thumbnail_base64,
+                    'thumbnail_mime', v.thumbnail_mime
+                ) AS json_data
+            FROM v_publicaciones_pendientes AS v;
+
+       WHEN 'aprobadas_por_mundial' THEN
+            INSERT INTO tmp_resultados
+            SELECT 
+                ROW_NUMBER() OVER (
+                    ORDER BY
+                        CASE WHEN p_ordenar_por = 'likes' THEN v.total_likes END DESC,
+                        CASE WHEN p_ordenar_por = 'vistas' THEN v.vistas END DESC,
+                        v.fecha_aprobacion DESC
+                ) - 1 AS idx,
+                
+                JSON_OBJECT(
+                    'publicacion_id', v.publicacion_id,
+                    'titulo', v.titulo,
+                    'usuario_avatar', v.usuario_avatar,
+                    'usuario_nombre', v.usuario_nombre,
+                    'total_comentarios', v.total_comentarios,
+                    'total_likes', v.total_likes,
+                    'vistas', v.vistas,
+                    'fecha_aprobacion', v.fecha_aprobacion,
+                    'thumbnail_base64', v.thumbnail_base64,
+                    'thumbnail_mime', v.thumbnail_mime
+                ) AS json_data
+            FROM v_publicaciones_aprobadas AS v
+            WHERE v.mundial_id = p_mundial_id;
+
+        WHEN 'aprobadas_por_usuario' THEN
+            INSERT INTO tmp_resultados
+            SELECT 
+                ROW_NUMBER() OVER (ORDER BY v.fecha_aprobacion DESC) - 1 AS idx,
+                JSON_OBJECT(
+                    'publicacion_id', v.publicacion_id,
+                    'fecha_aprobacion', v.fecha_aprobacion,
+                    'titulo', v.titulo,
+                    'mundial_titulo', v.mundial_titulo,
+                    'categorias', v.categorias,
+                    'seleccion_nombre', v.seleccion_nombre,
+                    'descripcion_corta', v.descripcion_corta,
+                    'total_likes', v.total_likes,
+                    'total_comentarios', v.total_comentarios,
+                    'vistas', v.vistas
+                ) AS json_data
+            FROM v_publicaciones_aprobadas AS v
+            WHERE v.usuario_id = p_usuario_id;
+            
+        WHEN 'rechazadas_por_usuario' THEN
+            INSERT INTO tmp_resultados
+            SELECT 
+                ROW_NUMBER() OVER (ORDER BY v.fecha_elaboracion DESC) - 1 AS idx,
+                JSON_OBJECT(
+                    'publicacion_id', v.publicacion_id,
+                    'fecha_elaboracion', v.fecha_elaboracion,
+                    'titulo', v.titulo,
+                    'mundial_titulo', v.mundial_titulo,
+                    'categorias', v.categorias,
+                    'seleccion_nombre', v.seleccion_nombre,
+                    'descripcion_corta', v.descripcion_corta
+                ) AS json_data
+            FROM v_publicaciones_rechazadas AS v
+            WHERE v.usuario_id = p_usuario_id;
+            
+        WHEN 'pendientes_por_usuario' THEN
+            INSERT INTO tmp_resultados
+            SELECT 
+                ROW_NUMBER() OVER (ORDER BY v.fecha_elaboracion DESC) - 1 AS idx,
+                JSON_OBJECT(
+                    'publicacion_id', v.publicacion_id,
+                    'fecha_elaboracion', v.fecha_elaboracion,
+                    'titulo', v.titulo,
+                    'mundial_titulo', v.mundial_titulo,
+                    'categorias', v.categorias,
+                    'seleccion_nombre', v.seleccion_nombre,
+                    'descripcion_corta', v.descripcion_corta
+                ) AS json_data
+            FROM v_publicaciones_pendientes AS v
+            WHERE v.usuario_id = p_usuario_id;
+
+    END CASE;
+
+    -- se mete el JSON final
+    SELECT JSON_OBJECTAGG(idx, json_data)
+    INTO v_datos
+    FROM tmp_resultados;
+    
+    DROP TEMPORARY TABLE IF EXISTS tmp_resultados;
+    
+    IF v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0 THEN
+        SET v_exito = TRUE;
+        SET v_mensaje = 'Publicaciones obtenidas con éxito.';
+    ELSE
+        SET v_exito = TRUE;
+        SET v_datos = JSON_OBJECT();
+        SET v_mensaje = 'No se encontraron publicaciones.';
+    END IF;
+
+    SELECT v_exito as exito, v_mensaje as mensaje, v_datos as datos;
+    
+END$$
+DELIMITER ;

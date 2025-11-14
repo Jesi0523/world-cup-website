@@ -3,6 +3,7 @@ DETERMINISTIC cuando se jura que nunca va a cambiar si se le pasan los mismos pa
 NO DETERMINISTIC default segun yo, que puede cambiar el resultado con los mismos parametros. como en un select
 */
 
+-- MUNDIALES
 -- CONTAR LIKES
 DELIMITER $$
 DROP FUNCTION IF EXISTS f_contar_likes_mundial$$
@@ -42,6 +43,43 @@ BEGIN
     JOIN comentario AS c ON p.publicacion_id = c.publicacion_id
     WHERE p.mundial_id = p_mundial_id AND c.estado = 1; 
     
+    RETURN IFNULL(v_comentarios_totales, 0);
+END$$
+DELIMITER ;
+
+-- PUBLICACIONES
+-- CONTAR LIKES POR PUBLICACIÓN
+DELIMITER $$
+DROP FUNCTION IF EXISTS f_contar_likes_publicacion$$
+CREATE FUNCTION f_contar_likes_publicacion(
+	in_publicacion_id INT
+)
+RETURNS INT 
+READS SQL DATA
+BEGIN
+	DECLARE v_likes_totales INT;
+	SELECT COUNT(pr.publicacion_id) 
+    INTO v_likes_totales
+    FROM publicacion_reaccion AS pr
+    WHERE pr.publicacion_id = in_publicacion_id;
+    RETURN IFNULL(v_likes_totales, 0);
+END$$
+DELIMITER ;
+
+-- CONTAR COMENTARIOS POR PUBLICACIÓN
+DELIMITER $$
+DROP FUNCTION IF EXISTS f_contar_comentarios_publicacion$$
+CREATE FUNCTION f_contar_comentarios_publicacion(
+    in_publicacion_id INT
+)
+RETURNS INT
+READS SQL DATA
+BEGIN
+    DECLARE v_comentarios_totales INT;
+    SELECT COUNT(c.comentario_id) 
+    INTO v_comentarios_totales
+    FROM comentario AS c
+    WHERE c.publicacion_id = in_publicacion_id AND c.estado = 1; 
     RETURN IFNULL(v_comentarios_totales, 0);
 END$$
 DELIMITER ;

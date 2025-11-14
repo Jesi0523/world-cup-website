@@ -275,9 +275,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const resultado = await respuesta.json(); */
             const params = new URLSearchParams();
             params.append("vista", "todos_simple");
-            /* params.append("mundial_id", null); */
-            params.append("ordenar_por", "cronologia");
-            /* params.append("p_filtro_pais", null); */
+            
+            if ($ordenarPor) {
+                params.append("ordenar_por", $ordenarPor);
+            }
+
+            if ($filtrarPor) {
+                params.append("p_filtro_pais", $filtrarPor);
+            }
 
             const respuesta = await fetch(
                 `${BASE_URL}/api/mundial/obtener?${params.toString()}`
