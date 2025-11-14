@@ -14,8 +14,9 @@ use ReflectionMethod;
  * Class Dispatcher
  * su trabajo es recibir una ruta, encontrar el controlador y la accion correspondientes y ejecuta el metodo correcto, pasandole los parametros de la URL
  */
-class Dispatcher {
-    
+class Dispatcher
+{
+
     /**
      * @var Router la instancia del router que contiene todas las rutas
      * @var array el array de configuracion de la aplicacion
@@ -23,9 +24,9 @@ class Dispatcher {
     private $router;
     private $config;
 
-   /**
+    /**
      * recibe y guarda el router y la configuracion para usarlos despues
-    */
+     */
     public function __construct(Router $router, array $config)
     {
         $this->router = $router;
@@ -38,9 +39,20 @@ class Dispatcher {
      */
     public function handle(string $path)
     {
+        // configura la cookie de sesión persistente 
+        $lifetime = 60 * 60 * 24 * 30; // 30 días en segundos
+        session_set_cookie_params([
+            'lifetime' => $lifetime,
+            'path' => '/',
+            'secure' => true,
+            'httponly' => true,
+            'samesite' => 'Strict'
+        ]);
+
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
+
         // le pide al router que encuentre una coincidencia para la ruta
         $params = $this->router->match($path);
 
@@ -53,7 +65,7 @@ class Dispatcher {
         }
 
         if (isset($params['middleware'])) {
-            
+
             switch ($params['middleware']) {
                 case 'auth':
                     (new AuthMiddleware($this->config))->handle();
@@ -95,7 +107,7 @@ class Dispatcher {
     private function getActionArguments(string $controller, string $action, array $params): array
     {
         $args = [];
-        
+
         // permite inspeccionar un metodo para ver que parametros espera
         $method = new ReflectionMethod($controller, $action);
 

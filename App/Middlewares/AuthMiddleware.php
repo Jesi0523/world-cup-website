@@ -18,6 +18,7 @@ class AuthMiddleware
      */
     public function handle()
     {
+        // TODO: ARCHIVOS EXTRA - VER COOKIES
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
@@ -35,7 +36,7 @@ class AuthMiddleware
                 $baseUrl = $this->config['app']['base_url'];
                 header('Location: ' . $baseUrl . '/login');
             }
-            exit(); 
+            exit();
         }
     }
 }

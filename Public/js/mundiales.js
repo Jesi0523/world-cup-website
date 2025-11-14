@@ -266,9 +266,9 @@ document.addEventListener("DOMContentLoaded", () => {
         campo_estadios.style.pointerEvents = "none";
         campo_estadios.style.opacity = "0.6";
 
-        // traer las ciudades desde el api de football por pais
+        // traer las ciudades desde el api de football por pais   --- FIXME: POST A GET
         try {
-            const response = await fetch(
+            /* const response = await fetch(
                 `${BASE_URL}/api/mundial/obtener-ciudades`,
                 {
                     method: "POST",
@@ -277,6 +277,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     },
                     body: JSON.stringify({ paises: nombresPaises }),
                 }
+            ); */
+
+            const params = new URLSearchParams();
+
+            nombresPaises.forEach((pais) => {
+                params.append("paises[]", pais);
+            });
+            const response = await fetch(
+                `${BASE_URL}/api/mundial/obtener-ciudades?${params.toString()}`
             );
 
             const data = await response.json();
@@ -447,14 +456,23 @@ document.addEventListener("DOMContentLoaded", () => {
         campo_estadios.style.opacity = "0.6";
 
         try {
+            const params = new URLSearchParams();
+
+            valoresSedes.forEach((sede) => {
+                params.append("ciudades[]", sede);
+            });
             const response = await fetch(
+                `${BASE_URL}/api/mundial/obtener-estadios?${params.toString()}`
+            );
+
+            /* const response = await fetch(
                 `${BASE_URL}/api/mundial/obtener-estadios`,
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ ciudades: valoresSedes }),
                 }
-            );
+            ); */
 
             const data = await response.json();
             if (!response.ok || !data.exito)
@@ -1678,7 +1696,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function cargarMundiales() {
         try {
-            const respuesta = await fetch(`${BASE_URL}/api/mundial/obtener`, {
+            /* const respuesta = await fetch(`${BASE_URL}/api/mundial/obtener`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -1687,8 +1705,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     ordenar_por: "cronologia",
                     p_filtro_pais: null,
                 }),
-            });
+            }); */
 
+            const params = new URLSearchParams();
+            params.append("vista", "todos_completo");
+            /* params.append("mundial_id", null); */
+            params.append("ordenar_por", "cronologia");
+            /* params.append("p_filtro_pais", null); */
+
+            const respuesta = await fetch(
+                `${BASE_URL}/api/mundial/obtener?${params.toString()}`
+            );
             const resultado = await respuesta.json();
 
             if (!respuesta.ok || !resultado.exito) {
@@ -1908,15 +1935,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     </svg>
                     No hay mundiales registrados
                 </p>`;
-            
+
             if (textoPaginacion && textoPaginacion.parentElement) {
-                textoPaginacion.parentElement.style.display = 'none';
+                textoPaginacion.parentElement.style.display = "none";
             }
             return;
         }
 
         paginacion.classList.remove("ocultar");
-
 
         const inicio = (pagina - 1) * maxPorPagina;
         const fin = inicio + maxPorPagina;
@@ -1927,7 +1953,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let totalPaginas = Math.ceil(mundialesArray.length / maxPorPagina);
         textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
-        textoPaginacion.parentElement.style.display = 'flex';
+        textoPaginacion.parentElement.style.display = "flex";
         acomodoMundiales();
     }
 

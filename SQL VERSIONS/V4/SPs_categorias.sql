@@ -66,7 +66,7 @@ DELIMITER ;
 
 -- TRAER CATEGORIAS
 DELIMITER $$
-DROP PROCEDURE IF EXISTS sp_obtener_categorias;
+DROP PROCEDURE IF EXISTS sp_obtener_categorias$$
 CREATE PROCEDURE sp_obtener_categorias()
 BEGIN
 	DECLARE v_exito BOOLEAN DEFAULT FALSE;

@@ -171,9 +171,9 @@ CREATE TABLE IF NOT EXISTS publicacion_multimedia(
     CONSTRAINT fk_pm_publicacion FOREIGN KEY (publicacion_id) REFERENCES publicacion(publicacion_id),
     CONSTRAINT fk_pm_multimedia FOREIGN KEY (multimedia_id) REFERENCES multimedia(multimedia_id)
 );
-
+/*
 -- INDICES PROPUESTOS
 CREATE FULLTEXT INDEX ft_usuario_nombre_completo ON usuario(nombre, apellido_paterno, apellido_materno); -- PARA EL FILTRO DE USUARIO
 CREATE FULLTEXT INDEX ft_publicacion_contenido ON publicacion(titulo, descripcion); -- PARA BUSQUEDA DE PUBLICACIONES
 CREATE INDEX idx_publicacion_usuario_estado ON publicacion(usuario_id, estado); -- PARA PUBLICACIONES DE X USUARIO Y CON "Y" ESTADO
-CREATE INDEX idx_comentario_publicacion_fecha ON comentario(publicacion_id, fecha_creacion ASC); -- PARA ORDENAR LOS COMENTARIOS EN ORDEN ASC
+CREATE INDEX idx_comentario_publicacion_fecha ON comentario(publicacion_id, fecha_creacion ASC); -- PARA ORDENAR LOS COMENTARIOS EN ORDEN ASC*/

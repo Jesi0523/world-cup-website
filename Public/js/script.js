@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
         $filtrarPor = null
     ) {
         try {
-            const respuesta = await fetch(`${BASE_URL}/api/mundial/obtener`, {
+            /* const respuesta = await fetch(`${BASE_URL}/api/mundial/obtener`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -272,6 +272,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 }),
             });
 
+            const resultado = await respuesta.json(); */
+            const params = new URLSearchParams();
+            params.append("vista", "todos_simple");
+            /* params.append("mundial_id", null); */
+            params.append("ordenar_por", "cronologia");
+            /* params.append("p_filtro_pais", null); */
+
+            const respuesta = await fetch(
+                `${BASE_URL}/api/mundial/obtener?${params.toString()}`
+            );
             const resultado = await respuesta.json();
 
             if (!respuesta.ok || !resultado.exito)

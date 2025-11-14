@@ -6,7 +6,8 @@ use App\Controllers\Validators\UsuarioValidator;
 /**
  * controlador q gestiona las acciones de la api de usuario
  */
-Class UsuarioController extends Controller{
+class UsuarioController extends Controller
+{
 
     // propiedad para guardar la instancia del modelo de usuario.
     private $usuarioModel;
@@ -14,7 +15,8 @@ Class UsuarioController extends Controller{
     // propiedad para guardar la instancia del validador de usuario.
     private $validator;
     private $apiService;
-    public function __construct(array $config){
+    public function __construct(array $config)
+    {
         parent::__construct($config);
         $this->usuarioModel = $this->modelo('Usuario');
         $this->paisModel = $this->modelo('Pais');
@@ -25,17 +27,18 @@ Class UsuarioController extends Controller{
      * procesa el registro de un nuevo usuario
      * primero valida los datos y el avatar antes de intentar crear el registro en la base de datos
      */
-    public function registrarNuevo(){
+    public function registrarNuevo()
+    {
 
         // se llama al metodo de validacion y se le pasan los datos del formulario ($_post) y el archivo ($_files)
         // el '?? null' es para evitar un error si no se envio ninguna foto
         $errors = $this->validator->validarRegistro($_POST, $_FILES['foto'] ?? null);
-        
+
         // si el array de errores no esta vacio, significa q algo fallo en la validacion -- ERROR --
         if (!empty($errors)) {
             $this->responderJson(400, ['exito' => false, 'errors' => $errors]);
         }
-        
+
         // se lee el contenido binario de la imagen subida
         $avatarData = file_get_contents($_FILES['foto']['tmp_name']);
 
@@ -48,23 +51,23 @@ Class UsuarioController extends Controller{
 
         if ($id_pais_nacimiento === null || $id_nacionalidad === null) {
             $this->responderJson(400, [
-                'exito' => false, 
+                'exito' => false,
                 'mensaje' => 'El formato del país o la nacionalidad es incorrecto.'
             ]);
-            return; 
+            return;
         }
 
         // se preparan los datos para el stored procedure. los datos tienen q coincidir con el nombre q viene en el forms y con los nombres del SP
         $datosParaSp = [
-            'pais_nacimiento_id' => $id_pais_nacimiento, 
-            'nacionalidad_id'    => $id_nacionalidad, 
-            'nombre'             => trim($_POST['nombre']), 
-            'apellido_paterno'   => trim($_POST['apellido-paterno']),
-            'apellido_materno'   => trim($_POST['apellido-materno']),
-            'email'              => trim($_POST['correo']),
-            'contrasena'         => $contrasenaHash,
-            'genero'             => $_POST['genero'],
-            'fecha_nacimiento'   => $_POST['nacimiento']
+            'pais_nacimiento_id' => $id_pais_nacimiento,
+            'nacionalidad_id' => $id_nacionalidad,
+            'nombre' => trim($_POST['nombre']),
+            'apellido_paterno' => trim($_POST['apellido-paterno']),
+            'apellido_materno' => trim($_POST['apellido-materno']),
+            'email' => trim($_POST['correo']),
+            'contrasena' => $contrasenaHash,
+            'genero' => $_POST['genero'],
+            'fecha_nacimiento' => $_POST['nacimiento']
         ];
 
         // se manda a llamar el metodo para registrar el usuario
@@ -78,32 +81,32 @@ Class UsuarioController extends Controller{
             /*
              * strpos -> buscar la primera aparicion de una palabra o texto dentro de otra frase mas larga y dice en q posicion la encontro
              * !== false pq devuelve un numero, puede devolver 0 si es la posicion en la q lo encontro, devuelve false solo si no lo encontro 
-            */
+             */
 
             if (strpos($resultado->mensaje, 'El correo electronico ya esta registrado') !== false) {
                 $this->responderJson(409, ['exito' => false, 'errors' => ['correo' => $resultado->mensaje]]);
             }
-            $this->responderJson(500, ['exito' => false, 'mensaje' =>  $resultado->mensaje]);
+            $this->responderJson(500, ['exito' => false, 'mensaje' => $resultado->mensaje]);
         }
     }
 
     /**
-    * Procesa el login de un usuario
-    * Valida los datos antes de consultar el modelo
-    */
+     * Procesa el login de un usuario
+     * Valida los datos antes de consultar el modelo
+     */
     public function login()
     {
         // se leen los datos del cuerpo de la peticion
         // los datos vienen como json, true para q sea un array asociativo
-        $datos = $_POST;        
+        $datos = $_POST;
         //se validan los datos
         $errors = $this->validator->validarLogin($datos);
-        
+
         // si hay errores, se devuelve 400
         if (!empty($errors)) {
             $this->responderJson(400, ['exito' => false, 'errors' => $errors]);
         }
-        
+
         // se manda a llamar el metodo para obtener los datos del usuario pasandp su correo
         $resultado_sp = $this->usuarioModel->obtenerDatosLogin($datos['correo']);
 
@@ -119,7 +122,7 @@ Class UsuarioController extends Controller{
         $datos_usuario = json_decode($resultado_sp->datos);
 
         // se compara la contrasena enviada por el usuario con el hash guardado en la base de datos
-        if (password_verify($datos['contrasena'], $datos_usuario->contrasena)) {  
+        if (password_verify($datos['contrasena'], $datos_usuario->contrasena)) {
             $_SESSION['usuario_id'] = $datos_usuario->usuario_id;
             $_SESSION['usuario_nombre'] = $datos_usuario->nombre;
             $_SESSION['usuario_rol'] = $datos_usuario->rol;
@@ -142,12 +145,15 @@ Class UsuarioController extends Controller{
      * Cierra la sesion activa del usuario
      * Destruye toda la informacion de la sesion en el servidor.
      */
-    public function logout(){
+    public function logout()
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        session_destroy();
 
-        session_unset(); // elimina las variables de la sesion
-        session_destroy(); // destruye la sesion completa
+        setcookie('ultima_visita', '', time() - 3600, '/');
 
-        // -- EXITO --
         $this->responderJson(200, ['exito' => true, 'mensaje' => 'Cierre de sesion exitosa']);
     }
 
@@ -181,10 +187,10 @@ Class UsuarioController extends Controller{
 
         if ($id_pais_nacimiento === null || $id_nacionalidad === null) {
             $this->responderJson(400, [
-                'exito' => false, 
+                'exito' => false,
                 'mensaje' => 'El formato del país o la nacionalidad es incorrecto.'
             ]);
-            return; 
+            return;
         }
 
         $datos['nacionalidad_id'] = $id_nacionalidad;
@@ -214,7 +220,7 @@ Class UsuarioController extends Controller{
         $resultado = $this->usuarioModel->desactivarUsuario($idUsuario);
 
         if ($resultado && $resultado->exito) { // -- EXITO --
-            
+
             // destruye la sesion antes de enviar la respuesta final
             session_unset();
             session_destroy();
@@ -230,26 +236,27 @@ Class UsuarioController extends Controller{
     public function obtenerAvatar()
     {
         // se limpia cualquier buffer de salida para evitar q se corrompa la imagen.
-        if (ob_get_level() > 0) ob_end_clean();
+        if (ob_get_level() > 0)
+            ob_end_clean();
 
         // se pide al modelo el avatar del usuario actual
         $resultado = $this->usuarioModel->obtenerAvatarPorId($_SESSION['usuario_id']);
 
         if ($resultado && $resultado->exito) {
             $datos_usuario = json_decode(json: $resultado->datos);
-            
+
             // string Base64 que viene de la bd
             $stringBase64Completo = $datos_usuario->avatar;
 
             // si tiene un prefijo
             $separador = strpos($stringBase64Completo, ',') !== false ? ',' : ':';
-            
+
             $partes = explode($separador, $stringBase64Completo);
 
             // solo aggaramos lo ultimo que es el Base64 puro
             $base64Puro = end($partes);
-            $avatarBinario = base64_decode($base64Puro);          
-            
+            $avatarBinario = base64_decode($base64Puro);
+
             // se usa finfo para determinar el tipo de imagen (jpeg, png) a partir de sus datos binarios
             $finfo = finfo_open(FILEINFO_MIME_TYPE);
             $mimeType = finfo_buffer($finfo, $avatarBinario);
@@ -258,7 +265,7 @@ Class UsuarioController extends Controller{
             // se envian las cabeceras http correctas para q el navegador sepa q es una imagen
             header("Content-Type: " . $mimeType);
             header('Content-Length: ' . strlen($avatarBinario));
-            
+
             // se imprime el contenido binario de la imagen
             echo $avatarBinario;
         } else { // si no tiene avatar por x razon
@@ -267,7 +274,7 @@ Class UsuarioController extends Controller{
             header('Content-Length: ' . filesize($rutaImagenDefault));
             readfile($rutaImagenDefault);
         }
-        
+
         exit();
     }
 
@@ -283,19 +290,24 @@ Class UsuarioController extends Controller{
         // se intenta borrar la cookie de sesion del navegador
         if (ini_get("session.use_cookies")) {
             $params = session_get_cookie_params();
-            setcookie(session_name(), '', time() - 42000,
-                $params["path"], $params["domain"],
-                $params["secure"], $params["httponly"]
+            setcookie(
+                session_name(),
+                '',
+                time() - 42000,
+                $params["path"],
+                $params["domain"],
+                $params["secure"],
+                $params["httponly"]
             );
         }
 
         echo "<h1>Sesion del servidor destruida.</h1>";
-        
+
         $baseUrl = $this->config['app']['base_url'];
         header('Refresh: 2; URL=' . $baseUrl . '/login');
-        exit(); 
+        exit();
     }
 
 }
 
-?>  
+?>
