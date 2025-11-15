@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Delegacion de eventos
-    document.addEventListener("click", (e) => {
+    document.addEventListener("click", async (e) => {
         // Boton aprobar solicitud
         if (e.target.closest(".btn-aprobar-publicacion")) {
             tarjetaSeleccionada = e.target.closest(".publicacion");
@@ -67,14 +67,48 @@ document.addEventListener("DOMContentLoaded", () => {
                     tarjetaSeleccionada.querySelector(
                         ".id-publicacion"
                     ).textContent;
-                const index = publicacionesArray.findIndex((p) =>
-                    p.includes(`<span class="id-publicacion">${id}</span>`)
-                );
-                if (index !== -1) publicacionesArray.splice(index, 1);
-                renderPagina(paginaActual);
-                tarjetaSeleccionada = null;
+
+                cerrarMensajes();
+
+                try {
+                    const url = `${BASE_URL}/api/publicacion/aprobar-publicacion`; 
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded",
+                        },
+                        body: JSON.stringify({
+                            publicacion_id: id,
+                        }),
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.exito) {
+                        const index = publicacionesArray.findIndex((p) =>
+                            p.includes(
+                                `<span class="id-publicacion">${id}</span>`
+                            )
+                        );
+
+                        if (index !== -1) {
+                            publicacionesArray.splice(index, 1);
+                        }
+
+                        renderPagina(paginaActual);
+
+                    } else {
+                        console.error(
+                            "Error al aprobar publicación:",
+                            data.mensaje || "Error de red."
+                        );
+                    }
+                } catch (error) {
+                    console.error("Error crítico en la conexión:", error);
+                } finally {
+                    tarjetaSeleccionada = null;
+                }
             }
-            cerrarMensajes();
         }
 
         // Boton rechazar mensaje
@@ -88,14 +122,47 @@ document.addEventListener("DOMContentLoaded", () => {
                     tarjetaSeleccionada.querySelector(
                         ".id-publicacion"
                     ).textContent;
-                const index = publicacionesArray.findIndex((p) =>
-                    p.includes(`<span class="id-publicacion">${id}</span>`)
-                );
-                if (index !== -1) publicacionesArray.splice(index, 1);
-                renderPagina(paginaActual);
-                tarjetaSeleccionada = null;
+
+                cerrarMensajes();
+                try {
+                    const url = `${BASE_URL}/api/publicacion/rechazar-publicacion`;
+
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded",
+                        },
+                        body: JSON.stringify({
+                            publicacion_id: id,
+                        }),
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.exito) {
+                        const index = publicacionesArray.findIndex((p) =>
+                            p.includes(
+                                `<span class="id-publicacion">${id}</span>`
+                            )
+                        );
+
+                        if (index !== -1) {
+                            publicacionesArray.splice(index, 1);
+                        }
+
+                        renderPagina(paginaActual);
+                    } else {
+                        console.error(
+                            "Error al rechazar publicación:",
+                            data.mensaje || "Error de red."
+                        );
+                    }
+                } catch (error) {
+                    console.error("Error crítico en la conexión:", error);
+                } finally {
+                    tarjetaSeleccionada = null;
+                }
             }
-            cerrarMensajes();
         }
 
         // Cerrar al hacer clic en overlay
@@ -137,8 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <p>${descripcion}</p>
             <div class="categorias-publicacion">
                 ${categorias.map(
-                    (categoria) =>
-                        `<div class="categoria">${categoria}</div>`
+                    (categoria) => `<div class="categoria">${categoria}</div>`
                 )}
             </div>
             <p><strong>Selección: </strong>${seleccion}</p>

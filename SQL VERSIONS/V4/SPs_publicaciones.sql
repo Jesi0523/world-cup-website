@@ -57,7 +57,7 @@ BEGIN
 	SET v_multimedia_cantidad = JSON_LENGTH(p_multimedia_json);
 	
 	WHILE v_i_multi < v_multimedia_cantidad DO
-	-- se agarra el objeto actual: {"tipo_contenido", "imagen", "video", "mime"}
+	-- se agarra el tipo de objeto {"tipo_contenido", "imagen", "video", "mime"}
 	SET v_i_multitem = JSON_EXTRACT(p_multimedia_json, CONCAT('$[', v_i_multi, ']'));
 	
 	INSERT INTO multimedia (
@@ -288,5 +288,84 @@ BEGIN
 		
 		SELECT TRUE AS exito, IF(v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0, 'Búsqueda exitosa.', 'No se encontraron resultados.') AS mensaje, IFNULL(v_datos, JSON_OBJECT()) AS datos;
 
+END$$
+DELIMITER ;
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_rechazar_publicacion$$
+CREATE PROCEDURE sp_rechazar_publicacion(
+	IN p_publicacion_id INT
+)
+BEGIN
+	DECLARE v_exito BOOLEAN DEFAULT FALSE;
+    DECLARE v_mensaje VARCHAR(255) DEFAULT 'Operación no completada.';
+    DECLARE v_error_info TEXT;
+    DECLARE v_filas_afectadas INT DEFAULT 0;
+
+	-- Generico
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
+        ROLLBACK;
+        SELECT FALSE AS exito, CONCAT('Error en la base de datos: ', v_error_info) as mensaje, p_publicacion_id as id;
+    END;
+
+    START TRANSACTION;
+		UPDATE publicacion SET estado = 'Rechazado' WHERE publicacion_id = p_publicacion_id;
+		SET v_filas_afectadas = ROW_COUNT();
+
+		IF v_filas_afectadas = 0 THEN 
+			SET v_exito = TRUE;
+			SET v_mensaje = 'No se detectaron cambios en los datos.';
+		ELSE
+			SET v_exito = TRUE;
+			SET v_mensaje = 'Publicacion actualizado con éxito.';
+		END IF;
+		
+	COMMIT;
+	
+	SELECT v_exito as exito, v_mensaje as mensaje;
+    
+    
+END$$
+DELIMITER ;
+
+describe publicacion;
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_aprobar_publicacion$$
+CREATE PROCEDURE sp_aprobar_publicacion(
+	IN p_publicacion_id INT
+)
+BEGIN
+	DECLARE v_exito BOOLEAN DEFAULT FALSE;
+    DECLARE v_mensaje VARCHAR(255) DEFAULT 'Operación no completada.';
+    DECLARE v_error_info TEXT;
+    DECLARE v_filas_afectadas INT DEFAULT 0;
+
+	-- Generico
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
+        ROLLBACK;
+        SELECT FALSE AS exito, CONCAT('Error en la base de datos: ', v_error_info) as mensaje, p_publicacion_id as id;
+    END;
+
+    START TRANSACTION;
+		UPDATE publicacion SET estado = 'Aprobado' WHERE publicacion_id = p_publicacion_id;
+		SET v_filas_afectadas = ROW_COUNT();
+
+		IF v_filas_afectadas = 0 THEN 
+			SET v_exito = TRUE;
+			SET v_mensaje = 'No se detectaron cambios en los datos.';
+		ELSE
+			SET v_exito = TRUE;
+			SET v_mensaje = 'Publicacion actualizada con éxito.';
+		END IF;
+		
+	COMMIT;
+	
+	SELECT v_exito as exito, v_mensaje as mensaje;
+    
 END$$
 DELIMITER ;

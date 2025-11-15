@@ -353,7 +353,7 @@
 }
 
 .btn-comentarios-publicacion:hover {
-    cursor: pointer;
+    cursor: default;
 }
 
 .btn-comentarios-publicacion > svg {
@@ -401,7 +401,7 @@
 }
 
 .btn-vistas-publicacion:hover {
-    cursor: pointer;
+    cursor: default;
 }
 
 .btn-vistas-publicacion > svg {

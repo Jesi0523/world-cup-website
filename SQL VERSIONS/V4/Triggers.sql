@@ -24,3 +24,16 @@ BEGIN
     END IF;
 END$$
 DELIMITER ;
+
+DELIMITER $$
+DROP TRIGGER IF EXISTS trg_publicacion_after_aprobacion$$
+CREATE TRIGGER trg_publicacion_after_aprobacion
+BEFORE UPDATE ON publicacion
+FOR EACH ROW
+BEGIN
+    IF NEW.estado = 'Aprobado' AND OLD.estado != 'Aprobado' THEN
+        SET NEW.fecha_aprobacion = NOW();
+    END IF;
+END$$
+
+DELIMITER ;

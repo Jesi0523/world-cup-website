@@ -80,5 +80,37 @@ class Publicacion extends Model
         return $resultado;
     }
 
+    public function rechazarPublicacion($publicacion_id)
+    {
+        $this->db->query('CALL sp_rechazar_publicacion(:p_publicacion_id)');
+
+        $this->db->bind(':p_publicacion_id', $publicacion_id);
+
+        $resultado = $this->db->registro();
+        $this->db->closeCursor();
+
+        if (!$resultado || !$resultado->exito) {
+            return (object) ['exito' => false, 'mensaje' => 'La ejecución del SP de rechazo de publicacion falló: ' . $this->db->getError()];
+        }
+
+        return $resultado;
+    }
+
+    public function aprobarPublicacion($publicacion_id)
+    {
+        $this->db->query('CALL sp_aprobar_publicacion(:p_publicacion_id)');
+
+        $this->db->bind(':p_publicacion_id', $publicacion_id);
+
+        $resultado = $this->db->registro();
+        $this->db->closeCursor();
+
+        if (!$resultado || !$resultado->exito) {
+            return (object) ['exito' => false, 'mensaje' => 'La ejecución del SP de aprobación de publicacion falló: ' . $this->db->getError()];
+        }
+
+        return $resultado;
+    }
+
 }
 ?>

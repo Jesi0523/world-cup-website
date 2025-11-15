@@ -69,12 +69,17 @@ CALL sp_obtener_publicaciones(
     'cronologia', 
     null 
 );
+describe mundial;
+describe publicacion;
 SELECT * FROM categoria;
 SELECT * FROM PUBLICACION;
+SELECT * FROM PUBLICACION;
+SELECT * FROM mundial;
 SELECT * FROM v_publicaciones_aprobadas;
 SELECT * FROM publicacion_categoria;
 SELECT * FROM publicacion_reaccion;
 
+INSERT INTO publicacion_reaccion VALUES(1,1);
 INSERT INTO publicacion_reaccion VALUES(5,1);
 
 SET SQL_SAFE_UPDATES = 0;

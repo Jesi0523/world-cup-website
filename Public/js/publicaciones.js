@@ -184,6 +184,23 @@ document.addEventListener("DOMContentLoaded", () => {
                     <path d="M15 8l4 4" />
                   </svg>
                 </a>
+                <div class="btn-vistas-publicacion">
+                  <svg xmlns="http://www.w3.org/2000/svg"
+                      width="32" height="32"
+                      viewBox="0 0 24 24"
+                      stroke="#fff"
+                      stroke-width="1"
+                      stroke-linecap="round"
+                      stroke-linejoin="round">
+                    <path
+                      d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"
+                      fill="currentColor"
+                    />
+                    <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" fill="currentColor" />
+
+                  </svg>
+                  <span class="numero-vistas-publicacion">${vistas}</span>
+                </div>
                 <div class="btn-comentarios-publicacion">
                   <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -240,23 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   </svg>
                   <span class="numero-likes-publicacion">${likes}</span>
                 </div>
-                <div class="btn-vistas-publicacion">
-                  <svg xmlns="http://www.w3.org/2000/svg"
-                      width="32" height="32"
-                      viewBox="0 0 24 24"
-                      stroke="#fff"
-                      stroke-width="1"
-                      stroke-linecap="round"
-                      stroke-linejoin="round">
-                    <path
-                      d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"
-                      fill="currentColor"
-                    />
-                    <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" fill="currentColor" />
-
-                  </svg>
-                  <span class="numero-vistas-publicacion">${vistas}</span>
-                </div>
+                
               </div>
             </div>
   `;

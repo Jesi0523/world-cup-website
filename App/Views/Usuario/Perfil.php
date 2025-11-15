@@ -1,129 +1,106 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>World Cup | Perfil</title>
-    <!-- Logo -->
-    <link rel="icon" href="<?php echo $config['app']['public_url']; ?>/img/png/trofeo.png" />
 
-    <!-- Preload -->
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Cup | Perfil</title>
+  <!-- Logo -->
+  <link rel="icon" href="<?php echo $config['app']['public_url']; ?>/img/png/trofeo.png" />
 
-    <!-- Fuente de letra -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap"
-      rel="stylesheet"
-    />
+  <!-- Preload -->
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" />
 
-    <!-- Estilos -->
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/header.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/header.css" />
+  <!-- Fuente de letra -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap" rel="stylesheet" />
 
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" />
+  <!-- Estilos -->
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/header.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/header.css" />
 
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/perfil.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/perfil.css" />
-  </head>
-  <body>
-    <div class="contenedor">
-      <div class="overlay-sidebar" id="overlay-sidebar" role="presentation" aria-hidden="true"></div>
-            
-      <header class="header" id="header">
-       </header>
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" />
 
-       <aside class="sidebar">
-       </aside>
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/perfil.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/perfil.css" />
+</head>
 
-      <main class="contenido">
-        <section class="contenido-principal">
-          <ul class="breadcrumb">
-            <li>
-              <a href="<?php echo $config['app']['base_url']; ?>/">Inicio</a>
-            </li>
-            <li>
-              <!-- Es el simboolo de > -->
-              <p>></p>
-            </li>
-            <li>
-              <a id="actual-breadcrumb" href="<?php echo $config['app']['base_url']; ?>/perfil">Perfil</a>
-            </li>
-          </ul>
-          <h1>Tu Perfil</h1>
+<body>
+  <div class="contenedor">
+    <div class="overlay-sidebar" id="overlay-sidebar" role="presentation" aria-hidden="true"></div>
 
-          <div class="contenido-secundario">
-            <div class="cuenta">
-              <div class="datos">
-                <div class="foto-usuario-perfil">
-                  <!-- <img alt="foto-usuario" id="img-usuario"> -->
-                   <img src="<?= $this->config['app']['base_url'] . '/api/usuario/avatar' ?>" alt="Avatar">
-                </div>
-                <div class="datos-usuario">
-                  <span class="usuario"><?= htmlspecialchars($usuario->nombre_completo) ?></span>
-                  <div class="contenedor-pais">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="white"
-                      stroke-width="1"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
-                      <path
-                        d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"
-                      />
-                    </svg>
-                    <span class="pais">&nbsp;<?= htmlspecialchars(string: $usuario->pais_nacimiento) ?></span>
-                  </div>
+    <header class="header" id="header">
+    </header>
+
+    <aside class="sidebar">
+    </aside>
+
+    <main class="contenido">
+      <section class="contenido-principal">
+        <ul class="breadcrumb">
+          <li>
+            <a href="<?php echo $config['app']['base_url']; ?>/">Inicio</a>
+          </li>
+          <li>
+            <!-- Es el simboolo de > -->
+            <p>></p>
+          </li>
+          <li>
+            <a id="actual-breadcrumb" href="<?php echo $config['app']['base_url']; ?>/perfil">Perfil</a>
+          </li>
+        </ul>
+        <h1>Tu Perfil</h1>
+
+        <div class="contenido-secundario">
+          <div class="cuenta">
+            <div class="datos">
+              <div class="foto-usuario-perfil">
+                <!-- <img alt="foto-usuario" id="img-usuario"> -->
+                <img src="<?= $this->config['app']['base_url'] . '/api/usuario/avatar' ?>" alt="Avatar">
+              </div>
+              <div class="datos-usuario">
+                <span class="usuario"><?= htmlspecialchars($usuario->nombre_completo) ?></span>
+                <div class="contenedor-pais">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                    <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z" />
+                  </svg>
+                  <span class="pais">&nbsp;<?= htmlspecialchars(string: $usuario->pais_nacimiento) ?></span>
                 </div>
               </div>
-              
+            </div>
+
+            <div class="contenedor-botones">
               <button class="btn-logout">Cerrar Sesión</button>
 
               <a class="btn-editar-perfil" href="<?php echo $config['app']['base_url']; ?>/cuenta">
                 <p>Editar Perfil</p>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="white"
-                  stroke-width="1"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1"
-                  />
-                  <path
-                    d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z"
-                  />
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                  stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+                  <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
                   <path d="M16 5l3 3" />
                 </svg>
               </a>
             </div>
+          </div>
 
-            <hr class="separacion-contenido" />
+          <hr class="separacion-contenido" />
 
-            <div class="estatus">
-              <button class="btn-publicaciones-aprobadas seccion-actual">Publicaciones aprobadas</button>
-              <button class="btn-publicaciones-rechazadas">Publicaciones rechazadas</button>
-              <button class="btn-publicaciones-pendientes">Publicaciones pendientes</button>
-            </div>
+          <div class="estatus">
+            <button class="btn-publicaciones-aprobadas seccion-actual">Publicaciones aprobadas</button>
+            <button class="btn-publicaciones-rechazadas">Publicaciones rechazadas</button>
+            <button class="btn-publicaciones-pendientes">Publicaciones pendientes</button>
+          </div>
 
-            <div class="publicaciones">
+          <div class="publicaciones">
 
-              <!-- Aprobado con chat -->
-              <!-- <div class="contenedor-publicacion">
+            <!-- Aprobado con chat -->
+            <!-- <div class="contenedor-publicacion">
                 <div class="publicacion">
                   <p class="id-publicacion"></p>
                   <div class="multimedia-publicacion">
@@ -409,8 +386,8 @@
               </div> -->
 
 
-              <!-- Aprobado sin chat -->
-               <!-- <div class="contenedor-publicacion">
+            <!-- Aprobado sin chat -->
+            <!-- <div class="contenedor-publicacion">
                 <div class="publicacion">
                   <p class="id-publicacion"></p>
                   <div class="multimedia-publicacion">
@@ -610,8 +587,8 @@
               </div> -->
 
 
-              <!-- rechazado -->
-               <!-- <div class="contenedor-publicacion">
+            <!-- rechazado -->
+            <!-- <div class="contenedor-publicacion">
                 <p class="id-publicacion"></p>
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
@@ -672,8 +649,8 @@
               </div> -->
 
 
-              <!-- pendiente -->
-              <!-- <div class="contenedor-publicacion">
+            <!-- pendiente -->
+            <!-- <div class="contenedor-publicacion">
                 <p class="id-publicacion"></p>
                 <div class="publicacion">
                   <div class="multimedia-publicacion">
@@ -710,21 +687,22 @@
                 <hr class="separacion" />
               </div> -->
 
-            </div>
           </div>
-        </section>
-      </main>
-    </div>
-    <footer>
-      <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
-    </footer>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
+  </footer>
 
-    <script>
-        const BASE_URL = "<?php echo $config['app']['base_url']; ?>";
-        const BASE_PUBLIC_URL = "<?php echo $config['app']['public_url']; ?>";
-    </script>
-    <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
-    <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
-    <script src="<?php echo $config['app']['public_url']; ?>/js/perfil.js"></script>
-  </body>
+  <script>
+    const BASE_URL = "<?php echo $config['app']['base_url']; ?>";
+    const BASE_PUBLIC_URL = "<?php echo $config['app']['public_url']; ?>";
+  </script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/perfil.js"></script>
+</body>
+
 </html>

@@ -313,7 +313,7 @@
 }
 
 .btn-comentarios-mundial:hover {
-    cursor: pointer;
+    cursor: default;
 }
 
 .btn-comentarios-mundial > svg {
@@ -337,7 +337,7 @@
 }
 
 .btn-likes-mundial:hover {
-    cursor: pointer;
+    cursor: default;
 }
 
 .btn-likes-mundial > svg {

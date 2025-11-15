@@ -223,10 +223,8 @@ SELECT
     titulo,
     descripcion_corta,
     descripcion_completa,
-    vistas,
     estado,
     fecha_elaboracion,
-    fecha_aprobacion,
     mundial_titulo,
     mundial_anio,
     seleccion_nombre,
@@ -278,10 +276,8 @@ SELECT
     titulo,
     descripcion_corta,
     descripcion_completa,
-    vistas,
     estado,
     fecha_elaboracion,
-    fecha_aprobacion,
     mundial_titulo,
     mundial_anio,
     seleccion_nombre,
@@ -290,9 +286,7 @@ SELECT
     categorias,
     portada_tipo,
     portada_base64,
-    portada_mime,
-    total_likes,
-    total_comentarios
+    portada_mime
 FROM v_publicacion_master
 WHERE estado = 'Rechazado';
 

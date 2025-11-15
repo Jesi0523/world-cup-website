@@ -41,6 +41,8 @@ $router->addRoute('/api/categoria/desactivar-categoria', ['controller' => 'Api\C
 
 $router->addRoute('/api/publicacion/crear-publicacion', ['controller' => 'Api\PublicacionController', 'action' => 'crearPublicacion', 'method' => 'POST']);
 $router->addRoute('/api/publicacion/obtener-publicacion', ['controller' => 'Api\PublicacionController', 'action' => 'obtenerPublicaciones', 'method' => 'GET']);
+$router->addRoute('/api/publicacion/rechazar-publicacion', ['controller' => 'Api\PublicacionController', 'action' => 'rechazarPublicaciones', 'method' => 'POST']);
+$router->addRoute('/api/publicacion/aprobar-publicacion', ['controller' => 'Api\PublicacionController', 'action' => 'aprobarPublicaciones', 'method' => 'POST']);
 
 /* PARA DEPURAR, NO USAR*/
 $router->addRoute('/forzar-logout', [

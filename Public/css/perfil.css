@@ -108,18 +108,31 @@
     font-size: 1rem;
 }
 
-.btn-editar-perfil {
-    flex: 1;
+.contenedor-botones{
     display: flex;
-    align-items: center;
+    margin-left: auto;
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.btn-editar-perfil,
+.btn-logout {
+    flex: 1; 
+    display: flex;
+    align-items: center; 
     justify-content: center;
+    padding: 0.8rem 1rem; 
+    font-size: 1.5rem;
+    border-radius: 10px;
+    border: none;
+    white-space: nowrap;
+    width: fit-content;
+}
+
+.btn-editar-perfil {
     background-color: var(--boton-fondo);
     text-decoration: none;
-    font-size: 1.2rem;
-    padding: 5px 10px;
-    border-radius: 10px;
     color: var(--texto);
-    margin-left: 1rem;
 }
 
 .btn-editar-perfil > p {
@@ -132,18 +145,8 @@
 }
 
 .btn-logout {
-    flex: 1;
-    height: 3.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #f95b5e;
-    border: 2px solid #f95b5e;
-    text-decoration: none;
-    font-size: 1.5rem;
-    padding: 5px 10px;
-    border-radius: 10px;
-    color: var(--color-fondo-oscuro);
+    background-color: var(--boton-rojo);
+    color: var(--texto);
 }
 
 .separacion-contenido {
@@ -289,6 +292,7 @@
 }
 
 .btn-editar-publicacion {
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -471,6 +475,19 @@ textarea,
     max-height: 100%;
     object-fit: cover;
 }
+
+.btn-editar-perfil,
+.btn-logout {
+    flex: 1; 
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    padding: 0.8rem 1rem; 
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: none;
+}
+
 
 .usuario-comentario {
     color: var(--texto);

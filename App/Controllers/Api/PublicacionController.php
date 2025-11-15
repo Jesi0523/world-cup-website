@@ -175,5 +175,75 @@ class PublicacionController extends Controller
         }
     }
 
+    public function rechazarPublicaciones()
+    {
+        $json = file_get_contents('php://input');
+        $data = json_decode($json, true);
+        try {
+            $publicacion_id = (int) ($data['publicacion_id'] ?? 0);
 
+            if ($publicacion_id <= 0) {
+                return $this->responderJson(400, [
+                    'exito' => false,
+                    'mensaje' => 'ID de publicación inválido.'
+                ]);
+            }
+
+            $resultado = $this->publicacionModel->rechazarPublicacion($publicacion_id);
+
+            if ($resultado && $resultado->exito) {
+                return $this->responderJson(200, [
+                    'exito' => true,
+                    'mensaje' => $resultado->mensaje
+                ]);
+            } else {
+                return $this->responderJson(500, [
+                    'exito' => false,
+                    'mensaje' => $resultado->mensaje ?? 'Error desconocido al rechazar la publicación.'
+                ]);
+            }
+
+        } catch (PDOException $e) {
+            return $this->responderJson(500, [
+                'exito' => false,
+                'mensaje' => 'Error crítico en el controlador: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+    public function aprobarPublicaciones()
+    {
+        $json = file_get_contents('php://input');
+        $data = json_decode($json, true);
+        try {
+            $publicacion_id = (int) ($data['publicacion_id'] ?? 0);
+
+            if ($publicacion_id <= 0) {
+                return $this->responderJson(400, [
+                    'exito' => false,
+                    'mensaje' => 'ID de publicación inválido.'
+                ]);
+            }
+
+            $resultado = $this->publicacionModel->aprobarPublicacion($publicacion_id);
+
+            if ($resultado && $resultado->exito) {
+                return $this->responderJson(200, [
+                    'exito' => true,
+                    'mensaje' => $resultado->mensaje
+                ]);
+            } else {
+                return $this->responderJson(500, [
+                    'exito' => false,
+                    'mensaje' => $resultado->mensaje ?? 'Error desconocido al rechazar la publicación.'
+                ]);
+            }
+
+        } catch (PDOException $e) {
+            return $this->responderJson(500, [
+                'exito' => false,
+                'mensaje' => 'Error crítico en el controlador: ' . $e->getMessage()
+            ]);
+        }
+    }
 }
