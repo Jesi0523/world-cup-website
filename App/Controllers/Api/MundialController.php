@@ -202,7 +202,7 @@ class MundialController extends Controller
             return;
         }
 
-        if ($tipoVista !== 'id' && $tipoVista !== 'todos_completo' && $tipoVista !== 'todos_simple') {
+        if ($tipoVista !== 'id' && $tipoVista !== 'todos_completo' && $tipoVista !== 'todos_simple' && $tipoVista !== 'todos_minimo' && $tipoVista !== 'id_minimo') {
             $this->responderJson(400, ['exito' => false, 'mensaje' => 'Tipo de vista no válido.']);
             return;
         }

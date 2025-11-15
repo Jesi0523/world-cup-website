@@ -6,8 +6,9 @@ namespace App\Controllers;
 /**
  * clase padre de todos los controladores para tener acceso a funciones comunes como cargar vistas, modelos y asi
  */
-class Controller {
-    
+class Controller
+{
+
     /**
      * guarda la configuracion de la aplicacion, las rutas base etc
      * protected para que las clases hijas puedan acceder a ella
@@ -21,7 +22,8 @@ class Controller {
      * @param array $config array de configuracion cargado desde index.php.
      */
 
-    public function __construct(array $config) {
+    public function __construct(array $config)
+    {
         $this->config = $config;
         $this->api = $config['api'];
     }
@@ -32,14 +34,15 @@ class Controller {
      * @param string $vista La ruta a la vista dentro de la carpeta 'app/views/' (ej. 'Usuario/Login')
      * @param array $datos Los datos que se pasaran a la vista. parametro opcional. como para de q, lista de usuario, etc
      */
-    public function vista($vista, $datos = []) {
-         // Pasa la configuracion a todas las vistas automaticamente para que puedan usar las URLs base
+    public function vista($vista, $datos = [])
+    {
+        // Pasa la configuracion a todas las vistas automaticamente para que puedan usar las URLs base
         $datos['config'] = $this->config;
 
         // extract() convierte las claves de un array en variables
         // ej: si $datos es ['usuarios' => ...], dentro de la vista existira una variable $usuarios. es para poder acceder a los datos desde la vista con nombres definidos. en vez de una variable sin nombre descriptivo
         extract($datos);
-        
+
         // construye la ruta absoluta y segura al archivo de la vista.
         $rutaVista = ROOT_PATH . '/app/views/' . $vista . '.php';   // ROOT_PATH es la constante que definimos en index.php, el index de public, no de mundiales
 
@@ -50,7 +53,7 @@ class Controller {
             die('Error: La vista no existe en la ruta: ' . $rutaVista);
         }
     }
-    
+
     /**
      * carga y crea una instancia de un modelo.
      * 
@@ -58,9 +61,10 @@ class Controller {
      * 
      * @return object una nueva instancia de la clase del modelo solicitado
      */
-    public function modelo($modelo) {
+    public function modelo($modelo)
+    {
         // Construye la ruta absoluta al archivo del modelo.
-        $rutaModelo = ROOT_PATH . '/app/models/' . $modelo . '.php'; 
+        $rutaModelo = ROOT_PATH . '/app/models/' . $modelo . '.php';
 
         if (file_exists($rutaModelo)) {
             require_once $rutaModelo;
@@ -75,7 +79,8 @@ class Controller {
         }
     }
 
-    protected function obtenerPaisId($valorCompuesto, $paisModel){
+    protected function obtenerPaisId($valorCompuesto, $paisModel)
+    {
         $partes = explode("|", $valorCompuesto);
         $id_pais = $partes[0];
         $nombre_pais = $partes[1];
@@ -89,7 +94,8 @@ class Controller {
         return null;
     }
 
-    protected function obtenerCiudadId($id_pais, $nombre_ciudad, $paisModel){
+    protected function obtenerCiudadId($id_pais, $nombre_ciudad, $paisModel)
+    {
         $resultado = $paisModel->obtenerCrearCiudad($id_pais, $nombre_ciudad);
         if ($resultado && $resultado->exito) {
             return json_decode($resultado->datos)->ciudad_id;
@@ -97,8 +103,9 @@ class Controller {
 
         return null;
     }
-    
-    protected function obtenerEstadioId($id_api_externa, $ciudad_id, $nombre_estadio, $paisModel){
+
+    protected function obtenerEstadioId($id_api_externa, $ciudad_id, $nombre_estadio, $paisModel)
+    {
         $resultado = $paisModel->obtenerCrearEstadio($id_api_externa, $ciudad_id, $nombre_estadio);
         if ($resultado && $resultado->exito) {
             return json_decode($resultado->datos)->estadio_id;
@@ -106,7 +113,25 @@ class Controller {
 
         return null;
     }
-    
 
+    function determinarMimeDesdeBase64($base64_string)
+    {
+        $data = base64_decode($base64_string);
+
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mime_type = finfo_buffer($finfo, $data);
+        finfo_close($finfo);
+
+        if ($mime_type === 'application/octet-stream' || $mime_type === false) {
+
+            if (strpos($data, "\xFF\xD8\xFF") === 0)
+                return 'image/jpeg';
+            if (strpos($data, "\x89\x50\x4E\x47\x0D\x0A\x1A\x0A") === 0)
+                return 'image/png';
+            return 'image/jpeg';
+        }
+
+        return $mime_type;
+    }
 }
 ?>

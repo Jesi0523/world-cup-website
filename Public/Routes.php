@@ -2,12 +2,12 @@
 $router = new \App\Core\Router;
 
 $router->addRoute('/', ['controller' => 'Views\MundialController', 'action' => 'index']);
-$router->addRoute('/detalle', ['controller' => 'Views\MundialController', 'action' => 'detalle']);
+$router->addRoute('/detalle/{id}', ['controller' => 'Views\MundialController', 'action' => 'detalle']);
 $router->addRoute('/login', ['controller' => 'Views\UsuarioController', 'action' => 'login', 'middleware' => 'guest']);
 $router->addRoute('/signup', ['controller' => 'Views\UsuarioController', 'action' => 'signup', 'middleware' => 'guest']);
 $router->addRoute('/busqueda', ['controller' => 'Views\PublicacionController', 'action' => 'busqueda']);
-$router->addRoute('/publicaciones', ['controller' => 'Views\PublicacionController', 'action' => 'publicaciones']); // lista de publacuines dependiendo del nundial
-$router->addRoute('/publicacion', ['controller' => 'Views\PublicacionController', 'action' => 'publicacion']); //es el detalle de una publi
+$router->addRoute('/publicaciones/{id}', ['controller' => 'Views\PublicacionController', 'action' => 'publicaciones']); // lista de publacuines dependiendo del nundial
+$router->addRoute('/publicacion/{id}', ['controller' => 'Views\PublicacionController', 'action' => 'publicacion']); //es el detalle de una publi
 $router->addRoute('/categorias', ['controller' => 'Views\AdminController', 'action' => 'categorias', 'middleware' => 'admin']);
 $router->addRoute('/crear', ['controller' => 'Views\PublicacionController', 'action' => 'crear', 'middleware' => 'auth']);
 $router->addRoute('/perfil', ['controller' => 'Views\UsuarioController', 'action' => 'perfil', 'middleware' => 'auth']);
@@ -40,7 +40,7 @@ $router->addRoute('/api/categoria/renombrar-categoria', ['controller' => 'Api\Ca
 $router->addRoute('/api/categoria/desactivar-categoria', ['controller' => 'Api\CategoriaController', 'action' => 'desactivarCategoria', 'method' => 'POST']);
 
 $router->addRoute('/api/publicacion/crear-publicacion', ['controller' => 'Api\PublicacionController', 'action' => 'crearPublicacion', 'method' => 'POST']);
-
+$router->addRoute('/api/publicacion/obtener-publicacion', ['controller' => 'Api\PublicacionController', 'action' => 'obtenerPublicaciones', 'method' => 'GET']);
 
 /* PARA DEPURAR, NO USAR*/
 $router->addRoute('/forzar-logout', [

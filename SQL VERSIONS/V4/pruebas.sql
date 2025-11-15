@@ -59,3 +59,26 @@ LEFT JOIN
 -- Usamos INNER JOIN para mundial, ya que es NOT NULL
 INNER JOIN 
     mundial AS m ON m.mundial_id = p.mundial_id;
+    
+    
+CALL sp_obtener_publicaciones(
+    'aprobadas_por_mundial', 
+    1,
+    0,
+    0,
+    'cronologia', 
+    null 
+);
+SELECT * FROM categoria;
+SELECT * FROM PUBLICACION;
+SELECT * FROM v_publicaciones_aprobadas;
+SELECT * FROM publicacion_categoria;
+SELECT * FROM publicacion_reaccion;
+
+INSERT INTO publicacion_reaccion VALUES(5,1);
+
+SET SQL_SAFE_UPDATES = 0;
+SET SQL_SAFE_UPDATES = 1;
+UPDATE publicacion SET estado = 'Aprobado' WHERE publicacion_id = 5;
+UPDATE publicacion SET titulo =  'Nuevo titulo para la publi 3 mas texto para ver que pasa. Nuevo titulo para la publi 3 mas texto para ver que pasa.Nuevo titulo para la publi 3 maSSSS' WHERE publicacion_id = 5;
+UPDATE publicacion SET titulo =  'Nuevo titulo para la publi 3 mas texto para ver que pasa' WHERE publicacion_id = 3;

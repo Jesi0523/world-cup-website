@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
           </div>
           <div class="mundial-botones">
-            <a class="btn-ver-mundial" href="${BASE_URL}/publicaciones">
+            <a class="btn-ver-mundial" href="${BASE_URL}/publicaciones/id=${mundial.mundial_id}">
               <p>Visitar</p>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -72,14 +72,14 @@ document.addEventListener("DOMContentLoaded", () => {
                   <path d="M15 8l4 4" />
                 </svg>
               </a>
-              <a class="btn-detalles" href="${BASE_URL}/detalle">
-                <p>Detalles Mundial</p>
+              <a class="btn-detalles" href="${BASE_URL}/detalle/id=${mundial.mundial_id}">
+                <p>Detalles</p>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="32"
                   height="32"
                   viewBox="0 0 24 24"
-                  fill="none"
+                  fill="currenColor"
                   stroke="currentColor"
                   stroke-width="1"
                   stroke-linecap="round"
@@ -96,6 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   width="32"
                   height="32"
                   viewBox="0 0 24 24"
+                  fill="currentColor"
                   stroke="currentColor"
                   stroke-width="1"
                   stroke-linecap="round"
@@ -103,27 +104,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 >
                   <path
                     d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"
-                    fill="gray"
+                    fill="currentColor"
                   />
                   <circle
                     cx="8"
                     cy="11"
                     r="1"
-                    fill="#fff"
+                    fill="#2d9951"
                     stroke="none"
                   />
                   <circle
                     cx="12"
                     cy="11"
                     r="1"
-                    fill="#fff"
+                    fill="#2d9951"
                     stroke="none"
                   />
                   <circle
                     cx="16"
                     cy="11"
                     r="1"
-                    fill="#fff"
+                    fill="#2d9951"
                     stroke="none"
                   />
                 </svg>

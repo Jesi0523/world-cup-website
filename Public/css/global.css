@@ -1,6 +1,7 @@
 :root {
     /* Colores */
     --fondo: linear-gradient(to bottom, #171717 0%, #102016 100%);
+    --fondo-card: linear-gradient(to bottom, #0f0f0f 0%, #09110c 100%);
     --boton-fondo: #2d9951;
     --fondo-input: #202a23;
     --contorno-input: #2d9951;
@@ -12,7 +13,7 @@
     --texto-focus: #65ff98;
     --color-fondo-oscuro: #171717;
     --fondo-titulo: #24713e;
-    --boton-rojo: #f95b5e;
+    --boton-rojo: #d62f31;
     /* Imagenes */
     --imagen-fondo-horizontal: url(../img/png/fondo-horizontal-copa.png);
     --imagen-fondo-vertical: url(../img/png/fondo-vertical-copa.png);

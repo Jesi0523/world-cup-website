@@ -275,7 +275,7 @@
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
     display: none;
     z-index: 1001;
-    width: 70%;
+    width: 7%;
     min-height: 20rem;
     flex-direction: column;
     align-items: center;
@@ -284,15 +284,15 @@
 
 .mensaje-editar > h2,
 .mensaje-eliminar > h2 {
-    font-size: 1.6rem;
+    font-size: 1.8rem;
+    font-weight: normal;
     color: var(--texto);
     margin-bottom: 1rem;
 }
 
 .mensaje-editar span,
 .mensaje-eliminar span {
-    font-size: 1.6rem;
-    color: var(--boton-fondo);
+    color: var(--texto-focus);
 }
 
 .mensaje-editar > p,
@@ -316,11 +316,15 @@
     width: 100%;
     font-size: 1.5rem;
     border-radius: 10px;
-    border: 1px solid black;
     background-color: var(--texto);
+    border: none;
     color: black;
     height: 3rem;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 0;
 }
 
 .botones-mensaje-editar button:nth-child(2) {
@@ -329,8 +333,8 @@
 }
 
 .botones-mensaje-eliminar button:nth-child(2) {
-    background-color: #f95b5e;
-    color: black;
+    background-color: var(--boton-rojo);
+    color: white;
 }
 
 /* Botón cerrar */
@@ -406,6 +410,11 @@
 
 .ocultar {
     display: none !important;
+}
+
+.deshabilitado {
+    opacity: 0.5;
+    pointer-events: none;
 }
 
 @media (min-width: 768px) {

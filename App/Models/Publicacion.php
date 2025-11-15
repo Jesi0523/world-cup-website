@@ -46,5 +46,39 @@ class Publicacion extends Model
         return $resultado;
     }
 
+    /**
+     * Llama al SP para obtener las diferentes vistas de publicaciones.
+     */
+    public function obtenerPublicaciones($vista, $mundial_id, $publicacion_id, $usuario_id, $ordenar_por, $categorias_json)
+    {
+        $this->db->query('CALL sp_obtener_publicaciones(
+            :p_vista, 
+            :p_mundial_id, 
+            :p_publicacion_id, 
+            :p_usuario_id, 
+            :p_ordenar_por,
+            :p_categorias_json
+        )');
+
+        $this->db->bind(':p_vista', $vista);
+        $this->db->bind(':p_mundial_id', $mundial_id);
+        $this->db->bind(':p_publicacion_id', $publicacion_id);
+        $this->db->bind(':p_usuario_id', $usuario_id);
+        $this->db->bind(':p_ordenar_por', $ordenar_por);
+        $this->db->bind(':p_categorias_json', $categorias_json);
+
+        $resultado = $this->db->registro();
+        $this->db->closeCursor();
+
+        if ($resultado === false) {
+            return (object) [
+                'exito' => false,
+                'mensaje' => 'Error en la base de datos: ' . $this->db->getError()
+            ];
+        }
+
+        return $resultado;
+    }
+
 }
 ?>

@@ -1,88 +1,72 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>World Cup | Publicaciones</title>
-    <!-- Logo -->
-    <link rel="icon" href="<?php echo $config['app']['public_url']; ?>/img/png/trofeo.png" />
 
-    <!-- Preload -->
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Cup | Publicaciones</title>
+  <!-- Logo -->
+  <link rel="icon" href="<?php echo $config['app']['public_url']; ?>/img/png/trofeo.png" />
 
-    <!-- Fuente de letra -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap"
-      rel="stylesheet"
-    />
+  <!-- Preload -->
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" />
 
-    <!-- Estilos -->
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/header.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/header.css" />
+  <!-- Fuente de letra -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap" rel="stylesheet" />
 
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" />
+  <!-- Estilos -->
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/header.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/header.css" />
 
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/publicaciones.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/publicaciones.css" />
-  </head>
-  <body>
-    <div class="contenedor">
-      <div class="overlay-sidebar" id="overlay-sidebar" role="presentation" aria-hidden="true"></div>
-            
-      <header class="header" id="header">
-       </header>
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" />
 
-       <aside class="sidebar">
-       </aside>
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/publicaciones.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/publicaciones.css" />
+</head>
 
-      <main class="contenido">
-        <section class="encabezado">
-          <h1>Mundial 2026</h1>
-          <ul class="secciones">
-            <li>
-              <button class="actualCategoria">Todos</button>
-            </li>
-            <li>
-              <button>Jugadas</button>
-            </li>
-            <li>
-              <button>Polémicas</button>
-            </li>
-            <li>
-              <button>Incidentes</button>
-            </li>
-            <li>
-              <button>Sedes</button>
-            </li>
-            <li>
-              <button>Cultura</button>
-            </li>
-            <li>
-              <button>Partidos</button>
-            </li>
-            <li>
-              <button>Entrevistas</button>
-            </li>
-            <li>
-              <button>Asistentes</button>
-            </li>
-          </ul>
-          <div class="filtros">
-              <!-- Orden -->
-              <label for="orden">Ordenar por:</label>
-              <select name="orden" id="orden">
-                <option value="cronologia">Cronología</option>
-                <option value="likes">Likes</option>
-                <option value="comentarios">Comentarios</option>
-                <option value="comentarios">Vistas</option>
-              </select>
+<body>
+  <div class="contenedor">
+    <div class="overlay-sidebar" id="overlay-sidebar" role="presentation" aria-hidden="true"></div>
 
-              <!-- Botones orden -->
-              <!-- <button class="btn-orden btn-orden-anterior">
+    <header class="header" id="header">
+    </header>
+
+    <aside class="sidebar">
+    </aside>
+
+    <main class="contenido">
+      <section class="encabezado">
+        <h1> <?= $mundial_titulo ? htmlspecialchars($mundial_titulo) : 'Mundial x' ?>
+        </h1>
+        <ul class="secciones">
+          <li>
+            <button class="actualCategoria" value="todos">Todos</button>
+          </li>
+          <?php if (!empty($categorias)): ?>
+            <?php foreach ($categorias as $categoria): ?>
+              <li>
+                <button
+                  value="<?= htmlspecialchars($categoria->nombre) ?>"><?= htmlspecialchars($categoria->nombre) ?></button>
+              </li>
+            <?php endforeach; ?>
+          <?php endif; ?>
+        </ul>
+        <div class="filtros">
+          <!-- Orden -->
+          <label for="orden">Ordenar por:</label>
+          <select name="orden" id="orden">
+            <option value="cronologia">Cronología</option>
+            <option value="likes">Likes</option>
+            <option value="comentarios">Comentarios</option>
+            <option value="vistas">Vistas</option>
+          </select>
+
+          <!-- Botones orden -->
+          <!-- <button class="btn-orden btn-orden-anterior">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="32"
@@ -112,28 +96,30 @@
                   <path d="M6 9l6 6l6 -6" />
                 </svg>
               </button> -->
-            </div>
-        </section>
-        <section class="contenido-principal">
-          <ul class="breadcrumb">
-            <li>
-              <a href="<?php echo $config['app']['base_url']; ?>/">Inicio</a>
-            </li>
-            <li>
-              <!-- Es el simboolo de > -->
-              <p>></p>
-            </li>
-            <li>
-              <a id="actual-breadcrumb" href="<?php echo $config['app']['base_url']; ?>/publicaciones"
-                >Mundial 2026</a
-              >
-            </li>
-          </ul>
+        </div>
+      </section>
+      <section class="contenido-principal">
+        <ul class="breadcrumb">
+          <li>
+            <a href="<?php echo $config['app']['base_url']; ?>" id="breadCrumb">Inicio</a>
+          </li>
+          <li>
+            <!-- Es el simboolo de > -->
+            <p>></p>
+          </li>
+          <li>
+            <a id="actual-breadcrumb"
+              href="<?php echo $config['app']['base_url']; ?>/publicaciones/id=<?= $mundial_id; ?>">
+              <?= $mundial_titulo ? htmlspecialchars($mundial_titulo) : 'Mundial x' ?>
 
-          <div class="contenedor-publicaciones" id="contenedorPublicaciones">
-            
-            <div class="publicaciones" id="publicaciones">
-              <!-- <div class="publicacion">
+            </a>
+          </li>
+        </ul>
+
+        <div class=" contenedor-publicaciones" id="contenedorPublicaciones">
+
+          <div class="publicaciones" id="publicaciones">
+            <!-- <div class="publicacion">
                 <p class="id-publicacion"></p>
                 <img src="/img/png/fondo-horizontal-copa.png" alt="imagen-publicacion-2026">
                 <div class="texto-publicacion">
@@ -242,61 +228,45 @@
                 </div>
               </div> -->
 
-            </div>
+          </div>
 
-            <div class="paginacion">
-              <button class="btn-publicaciones btn-publicaciones-anterior">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+          <div class="paginacion">
+            <button class="btn-publicaciones btn-publicaciones-anterior">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M15 6l-6 6l6 6" />
               </svg>
             </button>
 
-              <span>1</span>
+            <span>1</span>
 
-              <button class="btn-publicaciones btn-publicaciones-siguiente">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M9 6l6 6l-6 6" />
-                </svg>
-              </button>
-            </div>
-
-            <!-- <button class="btn-cargar-publicaciones">Cargar más publicaciones</button> -->
+            <button class="btn-publicaciones btn-publicaciones-siguiente">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 6l6 6l-6 6" />
+              </svg>
+            </button>
           </div>
 
+          <!-- <button class="btn-cargar-publicaciones">Cargar más publicaciones</button> -->
+        </div>
 
-        </section>
-      </main>
-    </div>
-    <footer>
-      <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
-    </footer>
 
-    <script>
-        const BASE_URL = "<?php echo $config['app']['base_url']; ?>";
-        const BASE_PUBLIC_URL = "<?php echo $config['app']['public_url']; ?>";
-    </script>
-    <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
-    <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
-    <script src="<?php echo $config['app']['public_url']; ?>/js/publicaciones.js"></script>
-  </body>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
+  </footer>
+
+  <script>
+    const BASE_URL = "<?php echo $config['app']['base_url']; ?>";
+    const BASE_PUBLIC_URL = "<?php echo $config['app']['public_url']; ?>";
+    const mundial_id = "<?php echo $mundial_id; ?>"; 
+  </script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/publicaciones.js"></script>
+</body>
+
 </html>

@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const postsPublicaciones = 3;
     const maxPorPagina = 3; // Máximo de publicaciones por página
     let paginaActual = 1;
-
+    let publicacionesArray = [];
     // Funcion para cerrar todo de los mensajes
     function cerrarMensajes() {
         overlay.style.display = "none";
@@ -109,53 +109,124 @@ document.addEventListener("DOMContentLoaded", () => {
     function crearPublicacion(
         i,
         titulo,
+        usuario,
+        fecha,
         mundial,
         categorias,
         seleccion,
-        fecha,
-        usuario,
-        descripcion
+        descripcion,
+        portada_base64,
+        portada_mime,
+        usuario_avatar,
+        avatar_mime
     ) {
+        const [soloFecha, soloHora] = fecha.split(" ");
+        const hora = soloHora.substring(0, 5);
+        const fechaFormateada = soloFecha;
         return `
-      <div class="publicacion">
-                <span class="id-publicacion">${i}</span>
-                <img
-                  src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png"
-                  alt="imagen-mundial-2026"
-                />
-                <div class="datos-publicacion">
-                  <h1>${titulo}</h1>
-                  <p><strong>Mundial: </strong>${mundial}</p>
-                  <p><strong>Categorías: </strong>${categorias
-                      .map(
-                          (categoria) =>
-                              `<span class="categoria">${categoria}</span>`
-                      )
-                      .join(", ")}</p>
-                  <p><strong>Selección: </strong>${seleccion}</p>
-                  <p><strong>Fecha de la publicación: </strong>${fecha}</p>
-                  <div class="datos-usuario">
-                    <div class="foto-usuario">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario">${usuario}</span>
-                  </div>
-                  <p>${descripcion}</p>
+        <div class="publicacion">
+            <span class="id-publicacion">${i}</span>
+            <img
+            src="data:${portada_mime};base64,${portada_base64}" 
+                alt="imagen-publicacion-${i}" 
+                class="portada-frente"
+            />
+            <div class="datos-publicacion">
+            <h1>${titulo}</h1>
+            <p><strong>Mundial: </strong>${mundial}</p>
+            <p>${descripcion}</p>
+            <div class="categorias-publicacion">
+                ${categorias.map(
+                    (categoria) =>
+                        `<div class="categoria">${categoria}</div>`
+                )}
+            </div>
+            <p><strong>Selección: </strong>${seleccion}</p>
+            <p><strong>Fecha de la publicación: </strong>${fechaFormateada}</p>
+            <p><strong>Hora de la publicación: </strong>${hora}</p>
+            <div class="datos-usuario">
+                <div class="foto-usuario">
+                <img src="data:${avatar_mime};base64,${usuario_avatar}" alt="foto-usuario" />
                 </div>
-                <div class="botones-publicaciones">
-                  <button class="btn-rechazar-publicacion">
-                    <p>Rechazar</p>
-                  </button>
-                  <button class="btn-aprobar-publicacion">
-                    <p>Aprobar</p>
-                  </button>
-                </div>
-              </div>
+                <span class="usuario">${usuario}</span>
+            </div>
+            </div>
+            <div class="botones-publicaciones">
+            <button class="btn-rechazar-publicacion">
+                <p>Rechazar</p>
+            </button>
+            <button class="btn-aprobar-publicacion">
+                <p>Aprobar</p>
+            </button>
+            </div>
+        </div>
     `;
     }
 
+    async function cargarPublicaciones() {
+        const params = new URLSearchParams();
+
+        // parametros para pbtener las publis
+        params.append("vista", "pendientes");
+
+        try {
+            const respuesta = await fetch(
+                `${BASE_URL}/api/publicacion/obtener-publicacion?${params.toString()}`
+            );
+            const data = await respuesta.json();
+
+            if (!respuesta.ok || !data.exito) {
+                throw new Error(data.mensaje || "Error en API");
+            }
+
+            const publicacionesArrayObjeto = data.datos
+                ? Object.values(data.datos)
+                : [];
+
+            if (
+                publicacionesArrayObjeto &&
+                publicacionesArrayObjeto.length > 0
+            ) {
+                publicacionesArray = publicacionesArrayObjeto.map((pub) =>
+                    crearPublicacion(
+                        pub.publicacion_id,
+                        pub.titulo,
+                        pub.usuario_nombre,
+                        pub.fecha_elaboracion,
+                        pub.mundial_titulo,
+                        pub.categorias,
+                        pub.seleccion,
+                        pub.descripcion,
+                        pub.portada,
+                        pub.portada_mime,
+                        pub.usuario_avatar,
+                        pub.avatar_mime
+                    )
+                );
+            } else {
+                // No hay publicaciones
+                publicacionesArray = [];
+                contenedorPublicaciones.innerHTML = `
+              <p class="datos-vacios">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                      <path d="M12 9v4" />
+                      <path d="M12 16v.01" />
+                  </svg>
+                  No se encontraron publicaciones.
+              </p>`;
+            }
+
+            paginaActual = 1;
+            renderPagina(paginaActual);
+        } catch (error) {
+            console.error("Error al cargar publicaciones:", error);
+            contenedorPublicaciones.innerHTML = `<p class="datos-vacios">Error al cargar: ${error.message}</p>`;
+        }
+    }
+
     // Genera todas las publicaciones y los guarda en un array
-    const publicacionesArray = [];
+    /* const publicacionesArray = [];
     for (let i = 0; i < postsPublicaciones; i++) {
         publicacionesArray.push(
             crearPublicacion(
@@ -169,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error voluptas, fugiat fuga nesciunt aspernatur, necessitatibus quasi ratione recusandae, tempora unde ex pariatur eum fugit accusantium deleniti suscipit dolorem aliquam quisquam."
             )
         );
-    }
+    } */
 
     function acomodoPublicaciones() {
         // Logica para el acomodo de las tarjetas de las publicaciones
@@ -250,6 +321,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    cargarPublicaciones();
+
     // Render inicial
-    renderPagina(paginaActual);
+    //renderPagina(paginaActual);
 });

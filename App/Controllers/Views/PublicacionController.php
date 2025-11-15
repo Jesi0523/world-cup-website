@@ -37,9 +37,26 @@ class PublicacionController extends Controller
      * accion para la pagina de publicaciones
      */
 
-    public function publicaciones()
+    public function publicaciones($id)
     {
-        $this->vista('Publicaciones/Publicaciones');
+        $mundial_id = (int) substr($id, 3);
+
+        $resultado_categorias = $this->categoriaModel->obtenerCategorias();
+        $resultado_mundial = $this->mundialModel->obtenerMundial('id_minimo', $mundial_id, null, null);
+
+        if (!$resultado_categorias->exito) {
+            die('Error al obtener las categorias: ' . $resultado_categorias->mensaje);
+        }
+
+        $datos_mundial = json_decode($resultado_mundial->datos);
+
+        $datos_para_vista = [
+            'categorias' => json_decode($resultado_categorias->datos),
+            'mundial_id' => $mundial_id,
+            'mundial_titulo' => $datos_mundial->titulo,
+        ];
+
+        $this->vista('Publicaciones/Publicaciones', $datos_para_vista);
     }
 
     /**

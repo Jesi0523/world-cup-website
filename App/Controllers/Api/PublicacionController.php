@@ -21,8 +21,6 @@ class PublicacionController extends Controller
         $this->paisModel = $this->modelo('Pais');
     }
 
-    // En: App/Controllers/Api/PublicacionController.php
-
     public function crearPublicacion()
     {
         try {
@@ -117,5 +115,65 @@ class PublicacionController extends Controller
             ]);
         }
     }
+
+    public function obtenerPublicaciones()
+    {
+        try {
+            $vista = $_GET['vista'] ?? 'todos';
+            $mundial_id = (int) ($_GET['mundial_id'] ?? 0);
+            $usuario_id = $_GET['usuario_id'] ?? 0;
+            $ordenar_por = $_GET['ordenar_por'] ?? 'cronologia';
+            $publicacion_id = (int) ($_GET['publicacion_id'] ?? 0);
+
+            // // Capturar categorías
+            $categorias = $_GET['categorias'] ?? [];
+            $categorias_json = null; // Default es null (sin filtro)
+
+            // Si 'todos' NO está en el array y el array NO está vacío, filtramos
+            if (!in_array('todos', $categorias) && !empty($categorias)) {
+                $categorias_json = json_encode($categorias);
+            }
+
+            $resultado = $this->publicacionModel->obtenerPublicaciones(
+                $vista,
+                $mundial_id,
+                $publicacion_id,
+                $usuario_id,
+                $ordenar_por,
+                $categorias_json
+            );
+
+            if ($resultado && $resultado->exito) {
+                $datos = json_decode($resultado->datos, true);
+
+                $publicaciones = is_array($datos) ? $datos : (is_object($datos) ? (array) $datos : []);
+
+                foreach ($publicaciones as $key => $publicacion) {
+
+                    if (isset($publicacion['usuario_avatar'])) {
+
+                        $mime = $this->determinarMimeDesdeBase64($publicacion['usuario_avatar']);
+
+                        $publicaciones[$key]['avatar_mime'] = $mime;
+                    }
+                }
+
+                // Volvemos a codificar el array modificado para devolverlo al JS
+                return $this->responderJson(200, ['exito' => true, 'datos' => $publicaciones]);
+            }
+
+            return $this->responderJson(500, [
+                'exito' => false,
+                'mensaje' => $resultado->mensaje
+            ]);
+
+        } catch (PDOException $e) {
+            return $this->responderJson(500, [
+                'exito' => false,
+                'mensaje' => 'Error crítico en el controlador: ' . $e->getMessage()
+            ]);
+        }
+    }
+
 
 }

@@ -109,7 +109,7 @@
   gap: 2rem; /* espacio entre imágenes */
   width: 100%;
   overflow: hidden; /* evita que se salgan del contenedor */
-  margin-bottom: 3rem;
+  margin: 3rem 0;
 }
 
 .contenedor-imagenes img {
@@ -182,6 +182,55 @@
   border-radius: 13px;
 }
 
+/* Overlay oscuro */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1001;
+    background: rgba(0, 0, 0, 0.6);
+    /*display: none;*/
+}
+
+/* MENSAJE DE VACIO*/
+.datos-vacios {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    border-radius: 1rem;
+
+    background-color: var(--fondo-input); 
+    border: 2px dashed var(--placeholder); 
+
+    font-size: 2.2rem; 
+    color: var(--texto);
+    font-weight: normal;
+    
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.datos-vacios svg {
+    display: block;
+    margin: 0 auto 1.5rem auto; 
+    width: 60px;
+    height: 60px;
+    stroke: var(--input-focus);
+    opacity: 0.8;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ocultar {
+    display: none !important;
+}
+
+
 @media (min-width: 768px) {
   /* <----- Encabezado -----> */
   .encabezado {
@@ -229,7 +278,13 @@
   }
 
   .contenedor-imagenes img {
-    height: 30rem;
+    width: 100%;
+    height: 30rem; 
+    border-radius: 10px;
+    overflow: hidden; 
+    position: relative;
+    background-color: #202a23;
+    object-fit: contain;
   }
 
   .mundial > .texto-mundial > h1 {

@@ -79,7 +79,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 await cargarCategoria();
                 paginaActual = Math.ceil(categoriasArray.length / maxPorPagina);
                 renderPagina(paginaActual);
-
             } catch (error) {
                 console.log(error);
                 modalExito.style.display = "block";
@@ -87,7 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.getElementById("overlay").style.display = "block";
                 document.documentElement.classList.add("no-scroll-sidebar");
                 modalExito.style.display = "flex";
-
             } /* finally {
                 inputCategoria.value = "";
                 paginaActual = Math.ceil(categoriasArray.length / maxPorPagina);
@@ -253,7 +251,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Funcion para renderizar una pagina
     function renderPagina(pagina) {
-
         const paginacion = document.querySelector(".paginacion");
 
         if (categoriasArray.length === 0) {
@@ -267,9 +264,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         <path d="M12 16v.01" />
                     </svg>
                     No hay categorias registradas
-                </p>`;            
+                </p>`;
             if (textoPaginacion && textoPaginacion.parentElement) {
-                textoPaginacion.parentElement.style.display = 'none';
+                textoPaginacion.parentElement.style.display = "none";
             }
             return;
         }
@@ -285,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let totalPaginas = Math.ceil(categoriasArray.length / maxPorPagina);
         textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
-        textoPaginacion.parentElement.style.display = 'flex';
+        textoPaginacion.parentElement.style.display = "flex";
 
         acomodoCategorias();
     }
@@ -317,7 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Cerrar todos los mensajes
     function cerrarMensajes() {
-        if(flagCatExt){
+        if (flagCatExt) {
             //overlay.style.display = "none";
             mensajeEditar.style.display = "none";
             mensajeEliminar.style.display = "none";
@@ -331,32 +328,47 @@ document.addEventListener("DOMContentLoaded", () => {
         modalExito.style.display = "none";
         document.documentElement.classList.remove("no-scroll-sidebar");
         btnCrearCategoria.disabled = false;
-
     }
 
     function regresarEstiloInput(categoria) {
         const input = categoria.querySelector("input");
         input.disabled = true;
 
-        // Ocultar cancelar y confirmar
-        categoria.querySelector(".btn-cancelar-cambio").style.display = "none";
-        categoria.querySelector(".btn-confirmar-cambio").style.display = "none";
+        const todasLasTarjetas = document.querySelectorAll(".categoria");
+        todasLasTarjetas.forEach((tarjeta) => {
+            const btnEditar = tarjeta.querySelector(".btn-editar-categoria");
+            const btnEliminar = tarjeta.querySelector(
+                ".btn-eliminar-categoria"
+            );
 
-        // Mostrar editar y eliminar
-        categoria.querySelector(".btn-editar-categoria").style.display =
-            "block";
-        categoria.querySelector(".btn-eliminar-categoria").style.display =
-            "block";
+            const btnCancelar = tarjeta.querySelector(".btn-cancelar-cambio");
+            const btnConfirmar = tarjeta.querySelector(".btn-confirmar-cambio");
 
-        // Estilos
+            if (btnEditar) {
+                btnEditar.disabled = false; 
+                btnEditar.classList.remove("deshabilitado"); 
+                btnEditar.style.display = "block"; 
+            }
+            if (btnEliminar) {
+                btnEliminar.disabled = false; 
+                btnEliminar.classList.remove("deshabilitado");
+                btnEliminar.style.display = "block"; 
+            }
+
+            if (btnCancelar) {
+                btnCancelar.style.display = "none";
+                btnCancelar.classList.remove("editar");
+            }
+            if (btnConfirmar) {
+                btnConfirmar.style.display = "none";
+                btnConfirmar.classList.remove("editar");
+            }
+        });
+        // ====================================================================
+
+        // 2. Quitar estilos de la tarjeta activa
         categoria.classList.remove("editar");
         input.classList.remove("editar");
-        categoria
-            .querySelector(".btn-cancelar-cambio")
-            .classList.remove("editar");
-        categoria
-            .querySelector(".btn-confirmar-cambio")
-            .classList.remove("editar");
     }
 
     // Delegación de eventos (escucha clicks en todo el documento)
@@ -365,6 +377,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.target.closest(".btn-editar-categoria")) {
             const categoria = e.target.closest(".categoria");
             const input = categoria.querySelector("input");
+            const todasLasTarjetas = document.querySelectorAll(".categoria");
+            0;
 
             // Se guarda el texto original en la tarjeta
             categoria.dataset.textoOriginal = input.value;
@@ -377,6 +391,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 "none";
             categoria.querySelector(".btn-eliminar-categoria").style.display =
                 "none";
+
+            todasLasTarjetas.forEach((tarjeta) => {
+                if (tarjeta !== categoria) {
+                    const btnEditar = tarjeta.querySelector(
+                        ".btn-editar-categoria"
+                    );
+                    const btnEliminar = tarjeta.querySelector(
+                        ".btn-eliminar-categoria"
+                    );
+
+                    if (btnEditar) {
+                        btnEditar.disabled = true;
+                        btnEditar.classList.add("deshabilitado"); 
+                    }
+                    if (btnEliminar) {
+                        btnEliminar.disabled = true;
+                        btnEliminar.classList.add("deshabilitado"); 
+                    }
+                }
+            });
 
             // Mostrar cancelar y confirmar
             categoria.querySelector(".btn-cancelar-cambio").style.display =
@@ -497,12 +531,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     await cargarCategoria();
                     regresarEstiloInput(categoria);
                     categoriaEditandoMensaje = null;
-                    paginaActual = Math.ceil(categoriasArray.length / maxPorPagina);
+                    paginaActual = Math.ceil(
+                        categoriasArray.length / maxPorPagina
+                    );
                     renderPagina(paginaActual);
                 } catch (error) {
                     console.error("Error al renombrar:", error);
 
-                    
                     modalExito.style.display = "flex";
                     overlay.style.display = "block";
 
@@ -541,35 +576,41 @@ document.addEventListener("DOMContentLoaded", () => {
                     10
                 );
 
-                try{
-                    const respuesta = await fetch(`${BASE_URL}/api/categoria/desactivar-categoria`, {
-                        method: 'POST',
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            categoria_id: id
-                        })
-                    });
+                try {
+                    const respuesta = await fetch(
+                        `${BASE_URL}/api/categoria/desactivar-categoria`,
+                        {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                categoria_id: id,
+                            }),
+                        }
+                    );
 
                     const resultado = await respuesta.json();
 
-                    if(!respuesta.ok || !resultado.exito) throw new Error(resultado.mensaje || 'No se pudo desactivar la categoría');
-
-                }catch(error){
+                    if (!respuesta.ok || !resultado.exito)
+                        throw new Error(
+                            resultado.mensaje ||
+                                "No se pudo desactivar la categoría"
+                        );
+                } catch (error) {
                     flagCatExt = true;
-                    
+
                     modalExito.style.display = "block";
-                    mensajeExito.textContent = error.message || 'No se pudo desactivar la categoría.'; 
+                    mensajeExito.textContent =
+                        error.message || "No se pudo desactivar la categoría.";
                     document.getElementById("overlay").style.display = "block";
                     document.documentElement.classList.add("no-scroll-sidebar");
                     modalExito.style.display = "flex";
                     btnCrearCategoria.disabled = true;
-                }finally{
+                } finally {
                     cargarCategoria();
                     renderPagina(paginaActual);
-    
+
                     categoriaSeleccionada = null;
                 }
-
             }
 
             cerrarMensajes();

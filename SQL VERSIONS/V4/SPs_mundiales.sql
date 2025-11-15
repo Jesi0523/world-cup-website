@@ -127,11 +127,11 @@ DELIMITER ;
 
 
 -- OBTENER LOS MUNDIALES
-CALL sp_obtener_mundiales('todos_simple', 0, 'cronologia', 'dasdsa');
+CALL sp_obtener_mundiales('id', 1, null, null);
 DELIMITER $$
 DROP PROCEDURE IF EXISTS sp_obtener_mundiales$$
 CREATE PROCEDURE sp_obtener_mundiales(
-    IN p_vista ENUM('id', 'todos_completo', 'todos_simple', 'todos_minimo'),
+    IN p_vista ENUM('id', 'todos_completo', 'todos_simple', 'todos_minimo', 'id_minimo'),
     IN p_mundial_id INT,
     IN p_ordenar_por ENUM('cronologia', 'likes', 'comentarios'),
     IN p_filtro_pais VARCHAR(100)
@@ -189,7 +189,7 @@ BEGIN
     				) - 1 AS idx, 
     				JSON_OBJECT(
     					'mundial_id', v.mundial_id, 'titulo', v.titulo, 'anio', v.anio,
-    					'descripcion', v.descripcion, 'portada', TO_BASE64(v.portada), 
+    					'descripcion', v.descripcion_corta, 'portada', TO_BASE64(v.portada), 
     					'portada_mime', v.portada_mime_type, 'paises', v.paises,
     					'ciudades', v.ciudades, 'total_likes', v.total_likes,
     					'total_comentarios', v.total_comentarios
@@ -212,6 +212,17 @@ BEGIN
     				) AS jsonObject
     			FROM v_mundiales_tarjeta_simple AS v
 		    ) AS sub;
+            
+		WHEN 'id_minimo' THEN
+			SELECT JSON_OBJECT(
+				'mundial_id', v.mundial_id, 
+				'titulo', v.titulo, 
+				'anio', v.anio
+			)
+			INTO v_datos
+			FROM v_mundiales_tarjeta_simple AS v
+			WHERE v.mundial_id = p_mundial_id
+			LIMIT 1;
             
 		END CASE;
 

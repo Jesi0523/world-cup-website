@@ -191,6 +191,15 @@
 
 .mundial {
     margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    background-color: rgba(21, 27, 24, 0.363);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    padding: 2rem; 
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
 }
 
 .id-mundial {
@@ -199,8 +208,20 @@
 
 .mundial > img {
     width: 100%;
-    height: 20rem;
+    height: 20rem; 
     border-radius: 10px;
+    overflow: hidden; 
+    position: relative;
+    background-color: #202a23;
+    object-fit: contain;
+}
+
+.texto-mundial {
+    flex-grow: 1;
+    display: flex;
+    
+    flex-direction: column;
+    padding-bottom: 2rem;
 }
 
 .mundial > .texto-mundial > h1 {
@@ -296,12 +317,14 @@
 }
 
 .btn-comentarios-mundial > svg {
-    stroke: #fff;
+    color: var(--fondo-input-focus);
+    stroke: var(--contorno-input);
+    margin-right: 1rem;
 }
 
 .btn-comentarios-mundial > span {
     font-size: 14px;
-    color: #ffffff;
+    color: var(--placeholder);
 }
 
 .btn-likes-mundial {
@@ -318,12 +341,14 @@
 }
 
 .btn-likes-mundial > svg {
-    color: gray;
+    color: var(--fondo-input-focus);
+    stroke: var(--contorno-input);
+    margin-right: 0.7rem;
 }
 
 .btn-likes-mundial > span {
     font-size: 14px;
-    color: #ffffff;
+    color: var(--placeholder);
 }
 
 .btn-cargar-publicaciones {

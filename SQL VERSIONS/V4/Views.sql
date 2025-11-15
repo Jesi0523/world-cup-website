@@ -57,7 +57,8 @@ SELECT
     
     JSON_OBJECT(
         'mundial_id', m.mundial_id, 'titulo', m.titulo, 'anio', m.anio,
-        'descripcion', m.descripcion, 
+        'descripcion', m.descripcion,
+        'descripcion_corta', f_truncar_palabra(m.descripcion, 150), 
         'mascota', m.mascota, 
         'cantante', m.cantante,
         'lider_goleo', m.lider_goleo, 
@@ -174,7 +175,7 @@ SELECT
     
     -- Datos del Mundial
     m.titulo AS mundial_titulo,
-    
+    m.anio AS mundial_anio,
     -- Datos de la Selección
     ps.nombre AS seleccion_nombre,
     
@@ -189,10 +190,11 @@ SELECT
      WHERE pc.publicacion_id = p.publicacion_id
     ) AS categorias,
     
-    -- Datos del Thumbnail
-    mm.tipo_contenido AS thumbnail_tipo,
-    TO_BASE64(IFNULL(mm.imagen, mm.video)) AS thumbnail_base64,
-    mm.mime_type AS thumbnail_mime,
+    -- Datos de la protada
+    mm.tipo_contenido AS portada_tipo,
+    TO_BASE64(IFNULL(mm.imagen, mm.video)) AS portada_base64,
+    mm.mime_type AS portada_mime,
+    
     
     -- Contadores
     f_contar_likes_publicacion(p.publicacion_id) AS total_likes,
@@ -211,7 +213,6 @@ LEFT JOIN
     multimedia AS mm ON vt.primera_multimedia_id = mm.multimedia_id;
 
 -- VISTAS ESPECIFICAS DE PUBLICACIONES
-
 -- Vista para todas las publicaciones PENDIENTES 
 CREATE OR REPLACE VIEW v_publicaciones_pendientes AS
 SELECT
@@ -227,17 +228,17 @@ SELECT
     fecha_elaboracion,
     fecha_aprobacion,
     mundial_titulo,
+    mundial_anio,
     seleccion_nombre,
     usuario_nombre,
     usuario_avatar,
     categorias,
-    thumbnail_tipo,
-    thumbnail_base64,
-    thumbnail_mime,
-    total_likes,
-    total_comentarios
+    portada_tipo,
+    portada_base64,
+    portada_mime
 FROM v_publicacion_master
 WHERE estado = 'Pendiente';
+
 
 -- Vista para todas las publicaciones APROBADAS 
 CREATE OR REPLACE VIEW v_publicaciones_aprobadas AS
@@ -254,13 +255,14 @@ SELECT
     fecha_elaboracion,
     fecha_aprobacion,
     mundial_titulo,
+    mundial_anio,
     seleccion_nombre,
     usuario_nombre,
     usuario_avatar,
     categorias,
-    thumbnail_tipo,
-    thumbnail_base64,
-    thumbnail_mime,
+    portada_tipo,
+    portada_base64,
+    portada_mime,
     total_likes,
     total_comentarios
 FROM v_publicacion_master
@@ -281,13 +283,14 @@ SELECT
     fecha_elaboracion,
     fecha_aprobacion,
     mundial_titulo,
+    mundial_anio,
     seleccion_nombre,
     usuario_nombre,
     usuario_avatar,
     categorias,
-    thumbnail_tipo,
-    thumbnail_base64,
-    thumbnail_mime,
+    portada_tipo,
+    portada_base64,
+    portada_mime,
     total_likes,
     total_comentarios
 FROM v_publicacion_master
