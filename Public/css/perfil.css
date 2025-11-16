@@ -60,7 +60,7 @@
 .datos {
     display: flex;
     align-items: center;
-    flex: 0 0 70%;
+    flex-grow: 1;
 }
 
 .foto-usuario-perfil {
@@ -74,8 +74,9 @@
 }
 
 .foto-usuario-perfil > img {
-    width: 100%;
-    height: 100%;
+    border-radius: 50%;
+    max-width: 100%;
+    aspect-ratio: 1/1;
     object-fit: cover;
 }
 
@@ -105,13 +106,15 @@
 
 .contenedor-pais > span {
     color: var(--texto);
-    font-size: 1rem;
+    font-size: 1.8rem;
 }
 
 .contenedor-botones{
     display: flex;
     margin-left: auto;
     align-items: stretch;
+    flex-direction: column;
+    max-width: 100%;
     gap: 1rem;
 }
 
@@ -122,9 +125,10 @@
     align-items: center; 
     justify-content: center;
     padding: 0.8rem 1rem; 
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     border-radius: 10px;
     border: none;
+    width: 100%;
     white-space: nowrap;
     width: fit-content;
 }
@@ -133,15 +137,17 @@
     background-color: var(--boton-fondo);
     text-decoration: none;
     color: var(--texto);
+    width: 100%;
 }
 
-.btn-editar-perfil > p {
+/* .btn-editar-perfil > p {
     margin-right: 0.5rem;
 }
-
+ */
 .btn-editar-perfil > svg {
     height: 20px;
     width: 20px;
+    display: none;
 }
 
 .btn-logout {
@@ -170,7 +176,7 @@
     background-color: #00000000;
     color: var(--texto);
     cursor: pointer;
-    font-size: 2rem;
+    font-size: 1.8rem;
 }
 
 .estatus > button.seccion-actual {
@@ -254,6 +260,12 @@
     background-color: rgba(21, 27, 24, 0.363);
     object-fit: contain
 } */
+.contenido-secundario{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 1.5rem;
+}
 
 .contenido-publicacion {
     width: 100%;
@@ -273,7 +285,7 @@
 }
 
 .contenido-publicacion > p {
-    font-size: 1.4rem;
+    font-size: 1.8rem;
     color: white;
     margin-top: 1rem;
 }
@@ -501,17 +513,7 @@ textarea,
     object-fit: cover;
 }
 
-.btn-editar-perfil,
-.btn-logout {
-    flex: 1; 
-    display: flex;
-    align-items: center; 
-    justify-content: center;
-    padding: 0.8rem 1rem; 
-    font-size: 1.2rem;
-    border-radius: 10px;
-    border: none;
-}
+
 
 
 .usuario-comentario {
@@ -643,6 +645,46 @@ textarea,
 }
 
 
+/* MENSAJE DE VACIO*/
+.datos-vacios {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    border-radius: 1rem;
+    max-width: 50rem;
+    margin: 2rem auto;
+    background-color: var(--fondo-input); 
+    border: 2px dashed var(--placeholder); 
+
+    font-size: 2.2rem; 
+    color: var(--texto);
+    font-weight: normal;
+    
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.datos-vacios svg {
+    display: block;
+    margin: 0 auto 1.5rem auto; 
+    width: 60px;
+    height: 60px;
+    stroke: var(--input-focus);
+    opacity: 0.8;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+.ocultar {
+    display: none !important;
+}
+
+
+
 @media (min-width: 768px) {
     /* <----- Contenido -----> */
     .contenido-principal {
@@ -653,6 +695,10 @@ textarea,
         font-size: 4.8rem;
         color: var(--texto);
         margin: 0 0 1rem;
+    }
+
+    .categoria, .seleccion {
+        font-size: 2rem;
     }
 
     /* Breadcrumb */
@@ -680,7 +726,7 @@ textarea,
     }
 
     .contenedor-pais > span {
-        font-size: 15px;
+        font-size: 2rem;
     }
 
     .btn-editar-perfil {
@@ -694,7 +740,6 @@ textarea,
         margin: 2rem 0;
         justify-content: flex-start;
         flex-direction: row;
-        min-height: 20rem;
     }
 
     .multimedia-publicacion {
@@ -708,7 +753,7 @@ textarea,
     }
 
     .contenido-publicacion > p {
-        font-size: 2rem;
+        font-size: 2.2rem;
         margin-top: 1rem;
     }
 
@@ -751,4 +796,27 @@ textarea,
     .comentario {
         font-size: 1.8rem;
     }
+
+    .contenedor-botones{
+        flex-direction: row;
+        gap: 1.5rem;
+    }
+
+    .btn-logout {
+        font-size: 2.2rem;
+    }
+
+    .btn-editar-perfil {
+        font-size: 2.2rem;
+    }
+
+    .estatus > button{
+        font-size: 2.5rem;
+    }
+
+    .fecha-publicacion {
+        color: var(--placeholder);
+        font-size: 2rem;
+    }
+
 }

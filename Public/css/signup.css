@@ -339,6 +339,48 @@ form {
     .contenido {
         align-items: stretch; /* hijos igual de altos */
     }
+    .contenedor-principal > p {
+        font-size: 2.5rem;
+        color: var(--texto);
+    }
+    .campo > label {
+        font-size: 2.5rem;
+    }
+
+    .campo > input {
+        height: 5rem;
+        font-size: 2rem;
+    }
+
+    #contrasena {
+        height: 5rem;
+        font-size: 2rem;
+    }
+
+    .error {
+        display: none;
+        margin-top: 10px;
+        color: var(--texto-error);
+        font-size: 2rem;
+    }
+
+    .campo > select {
+        height: 5rem;
+        font-size: 2rem;
+    }
+
+    .campo > select > option {
+        font-size: 2rem;
+    }
+
+    .campo-foto > button {
+        font-size: 2.2rem;
+        height: 4.5rem;
+    }
+
+    .campo-login > p, .campo-login > p > a{
+        font-size: 2.3rem;
+    }
 
     /* <------ Imagen ------> */
     .imagen {

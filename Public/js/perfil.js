@@ -1,6 +1,8 @@
 // <------- Variables ------->
 const btnLogout = document.querySelector(".btn-logout");
-
+const contenedorPublicaciones = document.querySelector(".publicaciones");
+let paginaActual = 1;
+let publicacionesArray = [];
 function crearMultimediaHTML(mimeType, base64Data, id, esPrimera) {
     let contenido;
     const claseActiva = esPrimera ? " multimedia-activa" : "";
@@ -514,15 +516,6 @@ async function publicacionesPendientes() {
         } else {
             // No hay publicaciones
             publicacionesArray = [];
-            contenedorPublicaciones.innerHTML = `
-              <p class="datos-vacios">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                      <path d="M12 9v4" />
-                      <path d="M12 16v.01" />
-                  </svg>
-                  No se encontraron publicaciones.
-              </p>`;
         }
 
         paginaActual = 1;
@@ -536,6 +529,7 @@ async function publicacionesPendientes() {
 // Cargan las publicaciones en el div
 async function cargarPublicaciones(tipo) {
     const contenedor = document.querySelector(".publicaciones");
+    contenedorPublicaciones.innerHTML = "";
     if (tipo === "aprobadas") {
         contenedor.innerHTML = await publicacionesAprobadas();
         botonesPublicaciones();
@@ -548,6 +542,18 @@ async function cargarPublicaciones(tipo) {
         contenedor.innerHTML = await publicacionesPendientes();
     }
 
+    if(publicacionesArray.length === 0){
+        contenedorPublicaciones.innerHTML = `
+        <p class="datos-vacios">
+            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                <path d="M12 9v4" />
+                <path d="M12 16v.01" />
+            </svg>
+            No se encontraron publicaciones.
+        </p>`;
+    }
+    
 }
 
 async function publicacionesAprobadas() {

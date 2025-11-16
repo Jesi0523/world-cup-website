@@ -189,10 +189,46 @@ form {
 }
 
 @media (min-width: 768px) {
+    .contenedor-principal > p {
+        font-size: 2.5rem;
+        color: var(--texto);
+    }
     .contenido {
         align-items: stretch; /* hijos igual de altos */
     }
 
+    .campo > label {
+        font-size: 2.5rem;
+    }
+
+    .campo > input {
+        height: 5rem;
+        font-size: 2rem;
+    }
+
+    #contrasena {
+        height: 5rem;
+        font-size: 2rem;
+    }
+
+    .error {
+        display: none;
+        margin-top: 10px;
+        color: var(--texto-error);
+        font-size: 2rem;
+    }
+
+    .btn-login {
+        height: 5rem;
+        width: 100%;
+        margin-top: 2.5rem;
+        padding: 0.8rem;
+        font-size: 2.5rem
+    }
+
+    .campo-registrar > p, .campo-registrar > p > a{
+        font-size: 2.3rem;
+    }
     /* <------ Imagen ------> */
     .imagen {
         display: flex;

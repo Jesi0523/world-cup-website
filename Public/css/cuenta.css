@@ -290,14 +290,14 @@ form {
 }
 #mostrar-campos-password {
     height: 3.5rem;
-    width: 45%;
+    width: fit-content;
     margin-top: 2.5rem;
     margin-bottom: 1rem;
     padding: 0.6rem;
     border-radius: 13px;
     background-color: var(--boton-fondo);
     border: 2px solid var(--boton-fondo);
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     color: var(--texto);
     cursor: pointer;
     display: none;
@@ -447,6 +447,31 @@ form {
         padding: 3rem 5rem;
     }
 
+    .campo > label {
+        font-size: 2.5rem;
+    }
+
+    .campo > input {
+        height: 5rem;
+        font-size: 2rem;
+    }
+
+    .error {
+        display: none;
+        margin-top: 10px;
+        color: var(--texto-error);
+        font-size: 2rem;
+    }
+
+    .campo > select {
+        height: 5rem;
+        font-size: 2rem;
+    }
+
+    .campo > select > option {
+        font-size: 2rem;
+    }
+
     .contenido-principal > h1 {
         font-size: 4.8rem;
         color: var(--texto);
@@ -472,6 +497,13 @@ form {
         flex-direction: row;
     }
 
+    #mostrar-campos-password{
+        font-size: 2rem;
+        height: 4.5rem;
+        padding: 1rem 1.2rem;
+        text-align: center;
+    }
+
     .contenedor-foto {
         flex: 0 0 40%; /* no crece, no se encoge, ocupa 40% */
     }
@@ -494,5 +526,10 @@ form {
 
     .botones-mensaje-aprobar {
         padding: 0 10%;
+    }
+
+    #contrasena-nueva, #contrasena-actual, #confirmar-nueva{
+        height: 5rem;
+        font-size: 2rem;
     }
 }

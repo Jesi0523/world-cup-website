@@ -1814,7 +1814,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="texto-mundial">
             <h1>${mundial.titulo}</h1>
-            <p><strong>Año:</strong> ${mundial.anio}</p>
+            <p><strong>Año:</strong> <span>${mundial.anio}</span></p>
 
             <p><strong>Países:</strong></p>
             <div class="paises-mundial">
