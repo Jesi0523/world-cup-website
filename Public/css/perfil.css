@@ -204,6 +204,25 @@
     box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
 }
 
+.categorias-publicacion{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.categoria, .seleccion {
+    margin-top: 1rem;
+    color: var(--texto);
+    background-color: var(--fondo-input);
+    border: 1px solid var(--contorno-input);
+    font-size: 1.6rem;
+    padding: 0.5rem 1rem;
+    border-radius: 13px;
+    width: fit-content;
+}
+
+
 /* .multimedia-publicacion {
     position: relative;
     width: 100%;
@@ -242,7 +261,7 @@
 }
 
 .fecha-publicacion {
-    color: var(--texto);
+    color: var(--placeholder);
     font-size: 1.6rem;
 }
 
@@ -555,14 +574,17 @@ textarea,
 
 /* <----- ESTILOS DEL CARRUSEL MULTIMEDIA -----> */
 
+
 .carrusel-contenedor {
     position: relative; 
     width: 100%;
-    height: 100%;
+    flex-grow: 1;
+    min-height: 20rem;
     overflow: hidden; 
     border-radius: 10px;
     margin-bottom: 1rem;
     background-color: var(--fondo-imagenes);
+
 }
 
 .carrusel-pista {
@@ -574,7 +596,8 @@ textarea,
 
 .carrusel-item {
     min-width: 100%; 
-
+    height: 100%;
+    flex-shrink: 1; 
     display: flex;
     justify-content: center;
     align-items: center;
@@ -618,7 +641,6 @@ textarea,
 .portada-frente {
     display: none; 
 }
-
 
 
 @media (min-width: 768px) {

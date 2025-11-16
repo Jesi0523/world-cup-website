@@ -140,13 +140,9 @@ document.addEventListener("DOMContentLoaded", () => {
         usuario_avatar,
         avatar_mime
     ) {
-        // Convertir la fecha a un formato mas legible
-        const fechaObj = new Date(fecha);
-        const fechaFormateada = fechaObj.toLocaleDateString("es-ES", {
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-        });
+        // Convertir la fecha
+        const date = new Date(fecha);
+        let soloFecha = date.toLocaleDateString();
 
         // checar que categorias es un array para hacer .map
         const categoriasArray = Array.isArray(categorias)
@@ -202,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="texto-publicacion">
                       
               <div class="info">
-              <p id="fecha-publicacion">${fechaFormateada}</p>
+              <p id="fecha-publicacion">${soloFecha}</p>
               <div class="datos-usuario">
               <div class="foto-usuario">
               <img src="data:${avatar_mime};base64,${usuario_avatar}" alt="foto-usuario" />                      

@@ -34,6 +34,229 @@ function crearAprobadas(
     seleccion,
     descripcion
 ) {
+    const date = new Date(fecha);
+    let soloFecha = date.toLocaleDateString();
+    
+    // checar que categorias es un array para hacer .map
+    const categoriasArray = Array.isArray(categorias)
+        ? categorias
+        : categorias
+        ? categorias.split(",")
+        : ["N/A"];
+
+    // Para el carrusel de multimedias
+    let itemsCarruselHTML = "";
+
+    const multimediasArray =
+        typeof multimedias === "string"
+            ? JSON.parse(multimedias)
+            : multimedias || [];
+
+    multimediasArray.forEach((media, index) => {
+        itemsCarruselHTML += crearMultimediaHTML(
+            media.mime,
+            media.data_base64,
+            i,
+            index === 0
+        );
+    });
+
+    const hayMultiples = multimedias.length > 1;
+    return `
+    <div class="contenedor-publicacion">
+        <p class="id-publicacion">${i}</p>
+        <div class="publicacion">
+            <div class="carrusel-contenedor">
+                <div class="carrusel-pista">
+                    ${itemsCarruselHTML}
+                </div>
+
+                ${
+                hayMultiples
+                ? `<button class="btn-carrusel-anterior">
+                    <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z" />
+                    </svg>
+                </button>
+                <button class="btn-carrusel-siguiente multimedia-activa">
+                    <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M9.343 18.657a1 1 0 0 1-.707-1.707l4.95-4.95-4.95-4.95a1 1 0 0 1 1.414-1.414l5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-.707.293z" />
+                    </svg>
+                </button>`
+                : ""
+                }
+            </div>
+            <div class="contenido-publicacion">
+                <span class="fecha-publicacion">${soloFecha}</span>
+                <h1 class="titulo-publicacion">
+                    ${titulo}
+                </h1>
+                <p><strong>${mundial}</strong></p>
+                <p>Selección: </p>
+                <div class="seleccion">${seleccion}</div>
+                <p> Categorías: </p>
+                <div class="categorias-publicacion">
+                    ${categoriasArray
+                    .map(
+                    (categoria) =>
+                    `<div class="categoria">${categoria}</div>`
+                    )
+                    .join("")}
+                </div>
+                <p class="descripcion-publicacion">
+                    ${descripcion}
+                </p>
+            </div>
+        </div>
+
+        <div class="botones-publicacion">
+            <button class="btn-like-publicacion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="#171717"
+                    stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3" />
+                </svg>
+                <span class="numero-likes-publicacion">${likes}</span>
+            </button>
+            <button class="btn-comentarios-publicacion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"
+                        fill="#171717" />
+
+                    <circle cx="8" cy="11" r="1" fill="currentColor" stroke="none" />
+                    <circle cx="12" cy="11" r="1" fill="currentColor" stroke="none" />
+                    <circle cx="16" cy="11" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                <span class="numero-comentarios-publicacion">${comentarios}</span>
+            </button>
+            <button class="btn-vistas-publicacion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" stroke="#171717"
+                    stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"
+                        fill="none" />
+                    <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" fill="none" />
+
+                </svg>
+
+                <span class="numero-vistas-publicacion">${vistas}</span>
+            </button>
+        </div>
+
+        <div class="personas-publicacion">
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+            <div class="persona">
+                <div class="foto-usuario-persona">
+                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                </div>
+                <span class="usuario-persona">prueba1</span>
+            </div>
+        </div>
+
+        <hr class="separacion" />
+    </div>
+    </div>
+    </div>`;
+}
+
+function crearRechazadas(
+    i,
+    fecha,
+    titulo,
+    mundial,
+    categorias,
+    seleccion,
+    descripcion,
+    multimedias,
+) {
+    // Convertir la fecha
+    const date = new Date(fecha);
+    let soloFecha = date.toLocaleDateString();
+
+    // checar que categorias es un array para hacer .map
+    const categoriasArray = Array.isArray(categorias)
+        ? categorias
+        : categorias
+        ? categorias.split(",")
+        : ["N/A"];
+
     // Para el carrusel de multimedias
     let itemsCarruselHTML = "";
 
@@ -77,223 +300,22 @@ function crearAprobadas(
                   }
                   </div>
                   <div class="contenido-publicacion">
-                    <span class="fecha-publicacion">${fecha}</span>
+                    <span class="fecha-publicacion">${soloFecha}</span>
                     <h1 class="titulo-publicacion">
                       ${titulo}
                     </h1>
-                    <p>${mundial}</p>
-                    <p><strong>Categorías: </strong>${categorias
-                        .map(
-                            (categoria) =>
-                                `<span class="categoria">${categoria}</span>`
-                        )
-                        .join(", ")}</p>
-                    <p><strong>Selección: </strong> ${seleccion}</p>
-                    <p class="descripcion-publicacion">
-                      ${descripcion}
-                    </p>
-                  </div>
-                </div>
-
-                <div class="botones-publicacion">
-                  <button class="btn-like-publicacion">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="#171717"
-                      stroke="currentColor"
-                      stroke-width="1"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"
-                      />
-                    </svg>
-                    <span class="numero-likes-publicacion">${likes}</span>
-                  </button>
-                  <button class="btn-comentarios-publicacion">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      
-                      <path
-                        d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"
-                        fill="#171717"
-                      />
-                      
-                      <circle
-                        cx="8"
-                        cy="11"
-                        r="1"
-                        fill="currentColor"
-                        stroke="none"
-                      />
-                      <circle
-                        cx="12"
-                        cy="11"
-                        r="1"
-                        fill="currentColor"
-                        stroke="none"
-                      />
-                      <circle
-                        cx="16"
-                        cy="11"
-                        r="1"
-                        fill="currentColor"
-                        stroke="none"
-                      />
-                    </svg>
-                    <span class="numero-comentarios-publicacion">${comentarios}</span>
-                  </button>
-                  <button class="btn-vistas-publicacion">
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                        width="32" height="32"
-                        viewBox="0 0 24 24"
-                        stroke="#171717"
-                        stroke-width="1"
-                        stroke-linecap="round"
-                        stroke-linejoin="round">
-                      <path
-                        d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"
-                        fill="none"
-                      />
-                      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" fill="none" />
-
-                    </svg>
-
-                    <span class="numero-vistas-publicacion">${vistas}</span>
-                  </button>
-                </div>
-
-                <div class="personas-publicacion">
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                    <p><strong>${mundial}</strong></p>
+                     <p>Selección: </p>
+                      <div class="seleccion">${seleccion}</div>
+                    <p> Categorías: </p>
+                    <div class="categorias-publicacion">
+                      ${categoriasArray
+                          .map(
+                              (categoria) =>
+                                  `<div class="categoria">${categoria}</div>`
+                          )
+                          .join("")}
                     </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                  <div class="persona">
-                    <div class="foto-usuario-persona">
-                      <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                    </div>
-                    <span class="usuario-persona">prueba1</span>
-                  </div>
-                </div>
-              
-                <hr class="separacion" />
-              </div>
-    `;
-}
-
-function crearRechazadas(
-    i,
-    fecha,
-    titulo,
-    mundial,
-    categorias,
-    seleccion,
-    descripcion
-) {
-    return `
-      <div class="contenedor-publicacion">
-                <p class="id-publicacion">${i}</p>
-                <div class="publicacion">
-                  <div class="multimedia-publicacion">
-                    <img
-                      src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png"
-                      alt="multimedia-publicacion"
-                    />
-                  </div>
-                  <div class="contenido-publicacion">
-                    <span class="fecha-publicacion">${fecha}</span>
-                    <h1 class="titulo-publicacion">
-                      ${titulo}
-                    </h1>
-                    <p>${mundial}</p>
-                    <p><strong>Categorías: </strong>${categorias
-                        .map(
-                            (categoria) =>
-                                `<span class="categoria">${categoria}</span>`
-                        )
-                        .join(", ")}</p>
-                    <p><strong>Selección: </strong> ${seleccion}</p>
                     <p class="descripcion-publicacion">
                       ${descripcion}
                     </p>
@@ -335,31 +357,80 @@ function crearPendientes(
     mundial,
     categorias,
     seleccion,
-    descripcion
+    descripcion,
+    multimedias,
 ) {
+  // Convertir la fecha
+    const date = new Date(fecha);
+    let soloFecha = date.toLocaleDateString();
+
+    // checar que categorias es un array para hacer .map
+    const categoriasArray = Array.isArray(categorias)
+        ? categorias
+        : categorias
+        ? categorias.split(",")
+        : ["N/A"];
+
+    // Para el carrusel de multimedias
+    let itemsCarruselHTML = "";
+
+    const multimediasArray =
+        typeof multimedias === "string"
+            ? JSON.parse(multimedias)
+            : multimedias || [];
+
+    multimediasArray.forEach((media, index) => {
+        itemsCarruselHTML += crearMultimediaHTML(
+            media.mime,
+            media.data_base64,
+            i,
+            index === 0
+        );
+    });
+
+    const hayMultiples = multimedias.length > 1;
+
     return `
       <div class="contenedor-publicacion">
                 <p class="id-publicacion">${i}</p>
                 <div class="publicacion">
-                  <div class="multimedia-publicacion">
-                    <img
-                      src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png"
-                      alt="multimedia-publicacion"
-                    />
+                  <div class="carrusel-contenedor">
+                  <div class="carrusel-pista">
+                      ${itemsCarruselHTML}
+                  </div>
+
+                  ${
+                      hayMultiples
+                          ? `<button class="btn-carrusel-anterior">
+                          <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z"/>
+                          </svg>
+                      </button>
+                      <button class="btn-carrusel-siguiente multimedia-activa">
+                          <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9.343 18.657a1 1 0 0 1-.707-1.707l4.95-4.95-4.95-4.95a1 1 0 0 1 1.414-1.414l5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-.707.293z"/>
+                          </svg>
+                      </button>`
+                          : ""
+                  }
                   </div>
                   <div class="contenido-publicacion">
-                    <span class="fecha-publicacion">${fecha}</span>
+                    <span class="fecha-publicacion">${soloFecha}</span>
                     <h1 class="titulo-publicacion">
                       ${titulo}
                     </h1>
-                    <p>${mundial}</p>
-                    <p><strong>Categorías: </strong>${categorias
-                        .map(
-                            (categoria) =>
-                                `<span class="categoria">${categoria}</span>`
-                        )
-                        .join(", ")}</p>
-                    <p><strong>Selección: </strong> ${seleccion}</p>
+                    <p><strong>${mundial}</strong></p>
+                     <p>Selección: </p>
+                      <div class="seleccion">${seleccion}</div>
+                    <p> Categorías: </p>
+                    <div class="categorias-publicacion">
+                      ${categoriasArray
+                          .map(
+                              (categoria) =>
+                                  `<div class="categoria">${categoria}</div>`
+                          )
+                          .join("")}
+                    </div>
                     <p class="descripcion-publicacion">
                       ${descripcion}
                     </p>
@@ -386,7 +457,7 @@ function crearPendientes(
     }
     return html;
 } */
-function publicacionesPendientes() {
+/* function publicacionesPendientes() {
     let html = "";
     for (let i = 1; i <= 2; i++) {
         html += crearPendientes(
@@ -400,6 +471,66 @@ function publicacionesPendientes() {
         );
     }
     return html;
+} */
+
+    
+async function publicacionesPendientes() {
+    const params = new URLSearchParams();
+
+    // parametros para pbtener las publis
+    const usuario_id = localStorage.getItem("usuario_id");
+    params.append("vista", "pendientes_por_usuario");
+    params.append("usuario_id", usuario_id);
+
+    try {
+        const respuesta = await fetch(
+            `${BASE_URL}/api/publicacion/obtener-publicacion?${params.toString()}`
+        );
+        const data = await respuesta.json();
+
+        if (!respuesta.ok || !data.exito) {
+            throw new Error(data.mensaje || "Error en API");
+        }
+
+        const publicacionesArrayObjeto = data.datos
+            ? Object.values(data.datos)
+            : [];
+
+        if (publicacionesArrayObjeto && publicacionesArrayObjeto.length > 0) {
+            publicacionesArray = publicacionesArrayObjeto.map((pub) =>
+                crearPendientes(
+                    pub.publicacion_id,
+                    pub.fecha_elaboracion,
+                    pub.titulo,
+                    pub.mundial_titulo,
+                    pub.categorias,
+                    pub.seleccion_nombre,
+                    pub.descripcion,
+                    pub.multimedias,
+                    pub.usuario_avatar,
+                    pub.avatar_mime
+                )
+            );
+        } else {
+            // No hay publicaciones
+            publicacionesArray = [];
+            contenedorPublicaciones.innerHTML = `
+              <p class="datos-vacios">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                      <path d="M12 9v4" />
+                      <path d="M12 16v.01" />
+                  </svg>
+                  No se encontraron publicaciones.
+              </p>`;
+        }
+
+        paginaActual = 1;
+        return publicacionesArray.join("");
+    } catch (error) {
+        console.error("Error al cargar publicaciones:", error);
+        contenedorPublicaciones.innerHTML = `<p class="datos-vacios">Error al cargar: ${error.message}</p>`;
+    }
 }
 
 // Cargan las publicaciones en el div
@@ -416,6 +547,7 @@ async function cargarPublicaciones(tipo) {
     if (tipo === "pendientes") {
         contenedor.innerHTML = await publicacionesPendientes();
     }
+
 }
 
 async function publicacionesAprobadas() {
@@ -502,19 +634,17 @@ async function publicacionesRechazadas() {
 
         if (publicacionesArrayObjeto && publicacionesArrayObjeto.length > 0) {
             publicacionesArray = publicacionesArrayObjeto.map((pub) =>
-                crearAprobadas(
+                crearRechazadas(
                     pub.publicacion_id,
+                    pub.fecha_elaboracion,
                     pub.titulo,
-                    pub.usuario_nombre,
-                    pub.fecha_aprobacion,
-                    pub.categorias,
-                    pub.portada,
-                    pub.portada_mime,
-                    pub.usuario_avatar,
-                    pub.avatar_mime,
                     pub.mundial_titulo,
+                    pub.categorias,
                     pub.seleccion_nombre,
-                    pub.descripcion
+                    pub.descripcion,
+                    pub.multimedias,
+                    pub.usuario_avatar,
+                    pub.avatar_mime
                 )
             );
         } else {
@@ -574,9 +704,9 @@ function botonesPublicaciones() {
         const contenedorPersonas = publicacion.querySelector(
             ".personas-publicacion"
         );
-
-        // const botones = [btnLikes, btnComentarios, btnVistas];
-        const botones = [btnLikes, btnComentarios];
+        
+        if (!contenedorPersonas) return;
+        const botones = [btnLikes, btnComentarios].filter(boton => boton !== null);
 
         botones.forEach((boton) => {
             boton.addEventListener("click", (e) => {
@@ -701,6 +831,6 @@ document.addEventListener("click", (e) => {
     });
 
 // Al iniciar
-window.addEventListener("DOMContentLoaded", () => {
-    cargarPublicaciones("aprobadas");
+window.addEventListener("DOMContentLoaded", async () => {
+    await cargarPublicaciones("aprobadas");
 });
