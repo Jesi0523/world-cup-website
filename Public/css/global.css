@@ -2,8 +2,9 @@
     /* Colores */
     --fondo: linear-gradient(to top, #080808 0%, #0e1811 100%);
     --fondo-card: linear-gradient(to bottom right, #0f2014, #0c110e 85%);
+    --fondo-card-seleccionado: linear-gradient(to bottom right, #25864c, #0a271c 85%);
     --boton-fondo: #07914D;
-    --fondo-input: #15241a;
+    --fondo-input: #101d15;
     --contorno-input: #12993F;
     --input-focus: #1bff67;
     --texto: #e1f7e7;

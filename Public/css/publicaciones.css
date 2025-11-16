@@ -36,7 +36,7 @@
     font-size: 1.5rem;
     padding: 8px 15px;
     border-radius: 10px;
-    background-color: #202a23;
+    background: var(--fondo-card);
     border: 2px solid var(--contorno-input);
     color: var(--texto);
     text-align: center;
@@ -51,9 +51,7 @@
 }
 
 .secciones > li > button.actualCategoria {
-    background-color: var(--texto-focus);
-    border-color: var(--fondo-input);
-    color: var(--fondo-input);
+    background: var(--fondo-card-seleccionado);
 }
 
 .encabezado > h1 {
@@ -62,6 +60,7 @@
     font-size: 3rem;
     text-align: center;
     margin: 0 0 2rem;
+    filter: drop-shadow(0px 5px 10px var(--fondo-input));
 }
 
 /* <--- Filtros ---> */

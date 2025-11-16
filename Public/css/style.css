@@ -263,9 +263,25 @@
     gap: 5px;
 }
 
+.mundial-botones-izquierda{
+    display: flex;
+    flex-grow: 1;
+    justify-content: flex-start;
+    align-items: center;
+    margin-right: 4rem;
+    gap: 1rem;
+}
+
+.mundial-botones-derecha{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+}
+
 .btn-ver-mundial, .btn-detalles {
-    width: 28%;
-    padding: 0.2rem 0.5rem;
+    width: 100%;
+    padding: 0.4rem 0.5rem;
     min-height: 4.5rem;
     display: flex;
     justify-content: center;

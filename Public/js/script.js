@@ -54,6 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
           </div>
           <div class="mundial-botones">
+            <div class="mundial-botones-izquierda">
             <a class="btn-ver-mundial" href="${BASE_URL}/publicaciones/id=${mundial.mundial_id}">
               <p>Visitar</p>
               <svg
@@ -90,6 +91,8 @@ document.addEventListener("DOMContentLoaded", () => {
                   <path d="M15 8l4 4" />
                 </svg>
               </a>
+            </div>
+            <div class="mundial-botones-derecha">
               <div class="btn-comentarios-mundial">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -149,6 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <span class="numero-likes-mundial">${mundial.total_likes}</span>
               </div>
             </div>
+          </div>
           </div>
       `;
     }
