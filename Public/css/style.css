@@ -195,7 +195,7 @@
     flex-direction: column;
     width: 100%;
     justify-content: center;
-    background-color: rgba(21, 27, 24, 0.363);
+    background: var(--fondo-card);
     border-radius: 1.5rem;
     overflow: hidden;
     padding: 2rem; 
@@ -212,7 +212,7 @@
     border-radius: 10px;
     overflow: hidden; 
     position: relative;
-    background-color: #202a23;
+    background-color: var(--fondo-imagenes);
     object-fit: contain;
 }
 

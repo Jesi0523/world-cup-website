@@ -87,3 +87,5 @@ SET SQL_SAFE_UPDATES = 1;
 UPDATE publicacion SET estado = 'Aprobado' WHERE publicacion_id = 5;
 UPDATE publicacion SET titulo =  'Nuevo titulo para la publi 3 mas texto para ver que pasa. Nuevo titulo para la publi 3 mas texto para ver que pasa.Nuevo titulo para la publi 3 maSSSS' WHERE publicacion_id = 5;
 UPDATE publicacion SET titulo =  'Nuevo titulo para la publi 3 mas texto para ver que pasa' WHERE publicacion_id = 3;
+
+

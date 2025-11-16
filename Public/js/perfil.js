@@ -1,28 +1,80 @@
 // <------- Variables ------->
 const btnLogout = document.querySelector(".btn-logout");
 
+function crearMultimediaHTML(mimeType, base64Data, id, esPrimera) {
+    let contenido;
+    const claseActiva = esPrimera ? " multimedia-activa" : "";
+
+    if (mimeType && mimeType.startsWith("image/")) {
+        contenido = `<img src="data:${mimeType};base64,${base64Data}" alt="multimedia-${id}" />`;
+    } else if (mimeType && mimeType.startsWith("video/")) {
+        contenido = `
+            <video controls muted class="video-portada">
+                <source src="data:${mimeType};base64,${base64Data}" type="${mimeType}">
+                Tu navegador no soporta el video.
+            </video>`;
+    } else {
+        contenido = `<p class="datos-vacios">Archivo no disponible.</p>`;
+    }
+
+    return `<div class="carrusel-item${claseActiva}">${contenido}</div>`;
+}
+
 // Plantilla de las publicaciones
 function crearAprobadas(
     i,
-    fecha,
     titulo,
-    mundial,
+    fecha,
     categorias,
-    seleccion,
-    descripcion,
-    likes,
     comentarios,
-    vistas
+    likes,
+    vistas,
+    multimedias,
+    mundial,
+    seleccion,
+    descripcion
 ) {
+    // Para el carrusel de multimedias
+    let itemsCarruselHTML = "";
+
+    const multimediasArray =
+        typeof multimedias === "string"
+            ? JSON.parse(multimedias)
+            : multimedias || [];
+
+    multimediasArray.forEach((media, index) => {
+        itemsCarruselHTML += crearMultimediaHTML(
+            media.mime,
+            media.data_base64,
+            i,
+            index === 0
+        );
+    });
+
+    const hayMultiples = multimedias.length > 1;
     return `
       <div class="contenedor-publicacion">
                 <p class="id-publicacion">${i}</p>
                 <div class="publicacion">
-                  <div class="multimedia-publicacion">
-                    <img
-                      src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png"
-                      alt="multimedia-publicacion"
-                    />
+                  <div class="carrusel-contenedor">
+                  <div class="carrusel-pista">
+                      ${itemsCarruselHTML}
+                  </div>
+
+                  ${
+                      hayMultiples
+                          ? `<button class="btn-carrusel-anterior">
+                          <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z"/>
+                          </svg>
+                      </button>
+                      <button class="btn-carrusel-siguiente multimedia-activa">
+                          <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9.343 18.657a1 1 0 0 1-.707-1.707l4.95-4.95-4.95-4.95a1 1 0 0 1 1.414-1.414l5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-.707.293z"/>
+                          </svg>
+                      </button>`
+                          : ""
+                  }
                   </div>
                   <div class="contenido-publicacion">
                     <span class="fecha-publicacion">${fecha}</span>
@@ -319,26 +371,7 @@ function crearPendientes(
     `;
 }
 
-// Numero de publicaciones
-function publicacionesAprobadas() {
-    let html = "";
-    for (let i = 1; i <= 2; i++) {
-        html += crearAprobadas(
-            i,
-            "01/10/2025",
-            "Argentina Campeón del mundo",
-            "Mundial 2026",
-            ["Jugadas", "Incidentes"],
-            "Mexicana",
-            "Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat placerat. In iaculis arcu eros, eget tempus orci facilisis id. Praesent lorem orci, mattis non efficitur id, ultricies vel nibh. Sed volutpat lacus vitae gravida viverra.",
-            "750",
-            "850",
-            "800"
-        );
-    }
-    return html;
-}
-function publicacionesRechazadas() {
+/* function publicacionesRechazadas() {
     let html = "";
     for (let i = 1; i <= 2; i++) {
         html += crearRechazadas(
@@ -352,7 +385,7 @@ function publicacionesRechazadas() {
         );
     }
     return html;
-}
+} */
 function publicacionesPendientes() {
     let html = "";
     for (let i = 1; i <= 2; i++) {
@@ -370,18 +403,139 @@ function publicacionesPendientes() {
 }
 
 // Cargan las publicaciones en el div
-function cargarPublicaciones(tipo) {
+async function cargarPublicaciones(tipo) {
     const contenedor = document.querySelector(".publicaciones");
     if (tipo === "aprobadas") {
-        contenedor.innerHTML = publicacionesAprobadas();
+        contenedor.innerHTML = await publicacionesAprobadas();
         botonesPublicaciones();
     }
     if (tipo === "rechazadas") {
-        contenedor.innerHTML = publicacionesRechazadas();
+        contenedor.innerHTML = await publicacionesRechazadas();
         botonesPublicacionesRechazadas();
     }
     if (tipo === "pendientes") {
-        contenedor.innerHTML = publicacionesPendientes();
+        contenedor.innerHTML = await publicacionesPendientes();
+    }
+}
+
+async function publicacionesAprobadas() {
+    const params = new URLSearchParams();
+
+    // parametros para pbtener las publis
+    const usuario_id = localStorage.getItem("usuario_id");
+    params.append("vista", "aprobadas_por_usuario");
+    params.append("usuario_id", usuario_id);
+
+    try {
+        const respuesta = await fetch(
+            `${BASE_URL}/api/publicacion/obtener-publicacion?${params.toString()}`
+        );
+        const data = await respuesta.json();
+
+        if (!respuesta.ok || !data.exito) {
+            throw new Error(data.mensaje || "Error en API");
+        }
+
+        const publicacionesArrayObjeto = data.datos
+            ? Object.values(data.datos)
+            : [];
+
+        if (publicacionesArrayObjeto && publicacionesArrayObjeto.length > 0) {
+            publicacionesArray = publicacionesArrayObjeto.map((pub) =>
+                crearAprobadas(
+                    pub.publicacion_id,
+                    pub.titulo,
+                    pub.fecha_aprobacion,
+                    pub.categorias,
+                    pub.total_comentarios,
+                    pub.total_likes,
+                    pub.vistas,
+                    pub.multimedias,
+                    pub.mundial_titulo,
+                    pub.seleccion_nombre,
+                    pub.descripcion
+                )
+            );
+        } else {
+            // No hay publicaciones
+            publicacionesArray = [];
+            contenedorPublicaciones.innerHTML = `
+              <p class="datos-vacios">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                      <path d="M12 9v4" />
+                      <path d="M12 16v.01" />
+                  </svg>
+                  No se encontraron publicaciones.
+              </p>`;
+        }
+
+        paginaActual = 1;
+        return publicacionesArray.join("");
+    } catch (error) {
+        console.error("Error al cargar publicaciones:", error);
+        contenedorPublicaciones.innerHTML = `<p class="datos-vacios">Error al cargar: ${error.message}</p>`;
+    }
+}
+
+async function publicacionesRechazadas() {
+    const params = new URLSearchParams();
+
+    // parametros para pbtener las publis
+    const usuario_id = localStorage.getItem("usuario_id");
+    params.append("vista", "rechazadas_por_usuario");
+    params.append("usuario_id", usuario_id);
+
+    try {
+        const respuesta = await fetch(
+            `${BASE_URL}/api/publicacion/obtener-publicacion?${params.toString()}`
+        );
+        const data = await respuesta.json();
+
+        if (!respuesta.ok || !data.exito) {
+            throw new Error(data.mensaje || "Error en API");
+        }
+
+        const publicacionesArrayObjeto = data.datos
+            ? Object.values(data.datos)
+            : [];
+
+        if (publicacionesArrayObjeto && publicacionesArrayObjeto.length > 0) {
+            publicacionesArray = publicacionesArrayObjeto.map((pub) =>
+                crearAprobadas(
+                    pub.publicacion_id,
+                    pub.titulo,
+                    pub.usuario_nombre,
+                    pub.fecha_aprobacion,
+                    pub.categorias,
+                    pub.portada,
+                    pub.portada_mime,
+                    pub.usuario_avatar,
+                    pub.avatar_mime,
+                    pub.mundial_titulo,
+                    pub.seleccion_nombre,
+                    pub.descripcion
+                )
+            );
+        } else {
+            // No hay publicaciones
+            publicacionesArray = [];
+            contenedorPublicaciones.innerHTML = `
+              <p class="datos-vacios">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                      <path d="M12 9v4" />
+                      <path d="M12 16v.01" />
+                  </svg>
+                  No se encontraron publicaciones.
+              </p>`;
+        }
+
+        paginaActual = 1;
+        return publicacionesArray.join("");
+    } catch (error) {
+        console.error("Error al cargar publicaciones:", error);
+        contenedorPublicaciones.innerHTML = `<p class="datos-vacios">Error al cargar: ${error.message}</p>`;
     }
 }
 
@@ -480,6 +634,71 @@ btnLogout.addEventListener("click", async (e) => {
         );
     }
 });
+
+document.addEventListener("click", (e) => {
+        const btnAnterior = e.target.closest(".btn-carrusel-anterior");
+        const btnSiguiente = e.target.closest(".btn-carrusel-siguiente");
+
+        let direccion = 0;
+        let boton = null;
+
+        if (btnSiguiente) {
+            direccion = 1;
+            boton = btnSiguiente;
+        } else if (btnAnterior) {
+            direccion = -1;
+            boton = btnAnterior;
+        }
+
+        if (boton) {
+            const carruselContenedor = boton.closest(".carrusel-contenedor");
+            if (!carruselContenedor) return;
+
+            const pista = carruselContenedor.querySelector(".carrusel-pista");
+            const items = carruselContenedor.querySelectorAll(".carrusel-item");
+            if (items.length === 0) return;
+
+            const activo = carruselContenedor.querySelector(
+                ".carrusel-item.multimedia-activa"
+            );
+            let indexActual = Array.from(items).indexOf(activo);
+            let nuevoIndex = indexActual + direccion;
+
+            // Bucle
+            if (nuevoIndex >= items.length) {
+                nuevoIndex = 0;
+            } else if (nuevoIndex < 0) {
+                nuevoIndex = items.length - 1;
+            }
+
+            // eliminar clase de activo
+            activo.classList.remove("multimedia-activa");
+
+            // añadir clase al nuevo item y actualizar transform
+            const nuevoActivo = items[nuevoIndex];
+            nuevoActivo.classList.add("multimedia-activa");
+
+            let traslacionAcumulada = 0;
+
+            for (let i = 0; i < nuevoIndex; i++) {
+                traslacionAcumulada += items[i].offsetWidth;
+            }
+
+            pista.style.transform = `translateX(-${traslacionAcumulada}px)`;
+
+            // detener/pausar videos inactivos y reproducir el nuevo si es video
+            items.forEach((item) => {
+                const video = item.querySelector("video");
+                if (video) {
+                    video.pause();
+                }
+            });
+            const nuevoVideo = nuevoActivo.querySelector("video");
+            if (nuevoVideo) {
+                nuevoVideo.play();
+            }
+        }
+    });
 
 // Al iniciar
 window.addEventListener("DOMContentLoaded", () => {

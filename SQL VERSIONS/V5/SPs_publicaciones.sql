@@ -1,0 +1,454 @@
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_crear_publicacion$$
+CREATE PROCEDURE sp_crear_publicacion(
+	IN p_usuario_id INT,
+	IN p_mundial_id INT,
+	IN p_seleccion_id INT,
+	IN p_titulo VARCHAR(150),
+	IN p_descripcion TEXT,
+	IN p_categorias_json JSON, -- [1, 5, 8]
+	IN p_multimedia_json JSON -- [{si}]
+)
+BEGIN
+	DECLARE v_error_info TEXT;
+	DECLARE v_exito BOOLEAN DEFAULT FALSE;
+	DECLARE v_mensaje VARCHAR(255) DEFAULT 'No se pudo registrar la publicacion';
+	DECLARE v_publicacion_id INT DEFAULT NULL;
+	
+	-- para bucle de multimedia
+	DECLARE v_i_multi INT DEFAULT 0;
+	DECLARE v_multimedia_cantidad INT;
+	DECLARE v_multimedia_id INT;
+	DECLARE v_i_multitem JSON;
+	
+	-- para bucle de categorias
+    DECLARE v_i_multi_cat INT DEFAULT 0;
+    DECLARE v_categoria_cantidad INT;
+    DECLARE v_categoria_id_item INT;
+    
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
+		ROLLBACK;
+		SELECT FALSE AS exito, v_error_info AS mensaje, NULL AS id;
+	END;
+	
+	START TRANSACTION;
+	
+	-- INSERT EN LA TABLA DE PUBLICACION
+	INSERT INTO publicacion(usuario_id, mundial_id, seleccion_id, titulo, descripcion)
+	VALUES(p_usuario_id, p_mundial_id, p_seleccion_id, p_titulo, p_descripcion);
+	
+	SET v_publicacion_id = LAST_INSERT_ID();
+
+	-- INSERT EN LA TABLA DE PUBLICACION_CATEGORIA
+	SET v_categoria_cantidad = JSON_LENGTH(p_categorias_json);
+    
+    WHILE v_i_multi_cat < v_categoria_cantidad DO
+        SET v_categoria_id_item = JSON_EXTRACT(p_categorias_json, CONCAT('$[', v_i_multi_cat, ']'));
+        
+        INSERT INTO publicacion_categoria (publicacion_id, categoria_id)
+        VALUES (v_publicacion_id, v_categoria_id_item);
+        
+        SET v_i_multi_cat = v_i_multi_cat + 1;
+    END WHILE;
+		
+	-- INSERT EN LA TABLA DE MULTIMEDIA
+	SET v_multimedia_cantidad = JSON_LENGTH(p_multimedia_json);
+	
+	WHILE v_i_multi < v_multimedia_cantidad DO
+	-- se agarra el tipo de objeto {"tipo_contenido", "imagen", "video", "mime"}
+	SET v_i_multitem = JSON_EXTRACT(p_multimedia_json, CONCAT('$[', v_i_multi, ']'));
+	
+	INSERT INTO multimedia (
+		tipo_contenido,
+		imagen,
+		video,
+		mime_type
+	)
+	VALUES (
+		JSON_UNQUOTE(JSON_EXTRACT(v_i_multitem, '$.tipo_contenido')),
+		IF(
+			JSON_UNQUOTE(JSON_EXTRACT(v_i_multitem, '$.tipo_contenido')) = 'Imagen',
+			FROM_BASE64(JSON_UNQUOTE(JSON_EXTRACT(v_i_multitem, '$.blob'))),
+			NULL
+		),
+		IF(
+			JSON_UNQUOTE(JSON_EXTRACT(v_i_multitem, '$.tipo_contenido')) = 'Video',
+			FROM_BASE64(JSON_UNQUOTE(JSON_EXTRACT(v_i_multitem, '$.blob'))),
+			NULL
+		),
+		JSON_UNQUOTE(JSON_EXTRACT(v_i_multitem, '$.mime'))
+	);
+	
+	-- el id del ultimo insert
+	SET v_multimedia_id = LAST_INSERT_ID();
+	
+	-- INSERT EN LA TABLA DE PUBLICACION-MULTIMEDIA
+	INSERT INTO publicacion_multimedia (publicacion_id, multimedia_id)
+	VALUES (v_publicacion_id, v_multimedia_id);
+	
+	SET v_i_multi = v_i_multi + 1;
+END WHILE;
+	
+	-- FINAL --
+	SET v_exito = TRUE;
+	SET v_mensaje = 'Publicacion registrada con exito.';
+	
+	COMMIT;
+	
+	SELECT v_exito as exito, v_mensaje as mensaje, v_publicacion_id as id;
+END$$
+DELIMITER ;
+
+
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_buscar_publicaciones$$
+CREATE PROCEDURE sp_buscar_publicaciones(
+	IN p_texto_busqueda VARCHAR(255),
+    IN p_buscar_usuario VARCHAR(5), -- 'Si' 'No'
+    IN p_categoria_nombre VARCHAR(100),
+    IN p_mundial_anio INT, 
+    IN p_pais_sede_nombre VARCHAR(100)
+)
+BEGIN
+	DECLARE v_datos JSON DEFAULT NULL;
+	SELECT JSON_OBJECTAGG(idx, jsonObject)
+		INTO v_datos
+		FROM (
+			SELECT
+				ROW_NUMBER() OVER (
+					ORDER BY
+						CASE WHEN p_ordenar_por = 'likes' THEN v.total_likes END DESC,
+						v.fecha_aprobacion DESC
+				) - 1 AS idx,
+				
+				JSON_OBJECT(
+					'publicacion_id', v.publicacion_id, 
+					'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+				) AS jsonObject
+				
+			FROM v_publicaciones_aprobadas AS v 
+			
+			WHERE 1=1
+			
+			AND (
+				p_categoria_nombre IS NULL 
+				OR FIND_IN_SET(p_categoria_nombre, REPLACE(v.categorias, ' | ', ',')) > 0
+			)
+			
+			AND (p_mundial_anio IS NULL OR v.anio = p_mundial_anio)
+			
+			AND (
+				p_pais_sede_nombre IS NULL 
+				OR v.paises LIKE CONCAT('%', p_pais_sede_nombre, '%')
+			)
+			
+			AND (
+				p_texto_busqueda IS NULL OR p_texto_busqueda = ''
+				OR (
+					(p_buscar_usuario = 'Si' AND v.usuario_nombre LIKE CONCAT('%', p_texto_busqueda, '%'))
+					
+					OR (p_buscar_usuario = 'No' AND (
+						v.titulo LIKE CONCAT('%', p_texto_busqueda, '%') OR
+						v.descripcion_corta LIKE CONCAT('%', p_texto_busqueda, '%')
+					))
+				)
+			)
+			
+		) AS sub;
+		
+		SELECT TRUE AS exito, IF(v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0, 'Búsqueda exitosa.', 'No se encontraron resultados.') AS mensaje, IFNULL(v_datos, JSON_OBJECT()) AS datos;
+
+END$$
+DELIMITER ;
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_rechazar_publicacion$$
+CREATE PROCEDURE sp_rechazar_publicacion(
+	IN p_publicacion_id INT
+)
+BEGIN
+	DECLARE v_exito BOOLEAN DEFAULT FALSE;
+    DECLARE v_mensaje VARCHAR(255) DEFAULT 'Operación no completada.';
+    DECLARE v_error_info TEXT;
+    DECLARE v_filas_afectadas INT DEFAULT 0;
+
+	-- Generico
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
+        ROLLBACK;
+        SELECT FALSE AS exito, CONCAT('Error en la base de datos: ', v_error_info) as mensaje, p_publicacion_id as id;
+    END;
+
+    START TRANSACTION;
+		UPDATE publicacion SET estado = 'Rechazado' WHERE publicacion_id = p_publicacion_id;
+		SET v_filas_afectadas = ROW_COUNT();
+
+		IF v_filas_afectadas = 0 THEN 
+			SET v_exito = TRUE;
+			SET v_mensaje = 'No se detectaron cambios en los datos.';
+		ELSE
+			SET v_exito = TRUE;
+			SET v_mensaje = 'Publicacion actualizado con éxito.';
+		END IF;
+		
+	COMMIT;
+	
+	SELECT v_exito as exito, v_mensaje as mensaje;
+    
+    
+END$$
+DELIMITER ;
+
+describe publicacion;
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_aprobar_publicacion$$
+CREATE PROCEDURE sp_aprobar_publicacion(
+	IN p_publicacion_id INT
+)
+BEGIN
+	DECLARE v_exito BOOLEAN DEFAULT FALSE;
+    DECLARE v_mensaje VARCHAR(255) DEFAULT 'Operación no completada.';
+    DECLARE v_error_info TEXT;
+    DECLARE v_filas_afectadas INT DEFAULT 0;
+
+	-- Generico
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
+        ROLLBACK;
+        SELECT FALSE AS exito, CONCAT('Error en la base de datos: ', v_error_info) as mensaje, p_publicacion_id as id;
+    END;
+
+    START TRANSACTION;
+		UPDATE publicacion SET estado = 'Aprobado' WHERE publicacion_id = p_publicacion_id;
+		SET v_filas_afectadas = ROW_COUNT();
+
+		IF v_filas_afectadas = 0 THEN 
+			SET v_exito = TRUE;
+			SET v_mensaje = 'No se detectaron cambios en los datos.';
+		ELSE
+			SET v_exito = TRUE;
+			SET v_mensaje = 'Publicacion actualizada con éxito.';
+		END IF;
+		
+	COMMIT;
+	
+	SELECT v_exito as exito, v_mensaje as mensaje;
+    
+END$$
+DELIMITER ;
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_obtener_publicaciones$$
+CREATE PROCEDURE sp_obtener_publicaciones(
+	IN p_vista ENUM(
+        'pendientes', 
+        'aprobadas_por_mundial', 
+        'aprobadas_por_usuario', 
+        'rechazadas_por_usuario',
+        'pendientes_por_usuario',
+        'todos',
+        'id'
+    ),
+    IN p_mundial_id INT,
+    IN p_publicacion_id INT,
+    IN p_usuario_id INT,
+    IN p_ordenar_por ENUM('cronologia', 'likes', 'vistas', 'comentarios'),
+    IN p_categorias_json JSON
+)
+BEGIN
+	DECLARE v_exito BOOLEAN DEFAULT FALSE;
+    DECLARE v_mensaje VARCHAR(255) DEFAULT "No se encontraron publicaciones.";
+    DECLARE v_datos JSON DEFAULT NULL;
+    DECLARE v_error_info TEXT;
+    
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
+        SELECT FALSE AS exito, CONCAT('Error SQL: ', v_error_info) as mensaje, NULL AS datos;
+    END;
+    
+    CASE p_vista
+		WHEN 'aprobadas_por_mundial' THEN
+			SELECT JSON_OBJECTAGG(idx, jsonObject)
+            INTO v_datos
+            FROM(
+				SELECT
+    				ROW_NUMBER() OVER (
+    					ORDER BY
+    						CASE WHEN p_ordenar_por = 'likes' THEN v.total_likes END DESC,
+    						CASE WHEN p_ordenar_por = 'comentarios' THEN v.total_comentarios END DESC,
+    						CASE WHEN p_ordenar_por = 'cronologia' THEN v.fecha_aprobacion END DESC
+    				) - 1 AS idx, 
+              
+                    JSON_OBJECT(
+						'publicacion_id', v.publicacion_id,
+						'titulo', v.titulo,
+						'usuario_avatar', v.usuario_avatar,
+						'usuario_nombre', v.usuario_nombre,
+						'total_comentarios', v.total_comentarios,
+						'total_likes', v.total_likes,
+						'vistas', v.vistas,
+						'fecha_aprobacion', v.fecha_aprobacion,
+						'multimedias', v.multimedias, 
+						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+                    ) AS jsonObject
+				FROM v_publicaciones_aprobadas AS v
+				WHERE v.mundial_id = p_mundial_id 
+				AND (
+					p_categorias_json IS NULL
+					OR
+					EXISTS (
+						SELECT 1 FROM JSON_TABLE(
+							p_categorias_json,
+							'$[*]' COLUMNS (categoria_filtro VARCHAR(100) PATH '$')
+						) AS filtro
+						WHERE FIND_IN_SET(
+							filtro.categoria_filtro, 
+							REPLACE(v.categorias COLLATE utf8mb4_unicode_ci, ' | ', ',')
+						) > 0
+					)
+				)
+            ) AS sub;
+				
+        WHEN 'pendientes' THEN
+			SELECT JSON_OBJECTAGG(idx, jsonObject)
+            INTO v_datos
+            FROM(
+				SELECT
+    				ROW_NUMBER() OVER (
+    					ORDER BY v.fecha_elaboracion ASC
+    				) - 1 AS idx, 
+                    JSON_OBJECT(
+						'publicacion_id', v.publicacion_id,
+						'titulo', v.titulo,
+                        'descripcion', v.descripcion_completa,
+						'anio', v.mundial_anio,
+                        'mundial_titulo', v.mundial_titulo,
+						'usuario_avatar', v.usuario_avatar,
+						'usuario_nombre', v.usuario_nombre,
+                        'seleccion', seleccion_nombre,
+						'fecha_elaboracion', v.fecha_elaboracion,
+						'multimedias', v.multimedias, 
+						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+                    ) AS jsonObject
+				FROM v_publicaciones_pendientes AS v
+            ) AS sub;
+				
+        WHEN 'id' THEN
+			SELECT JSON_OBJECT(
+				'publicacion_id', v.publicacion_id,
+				'titulo', v.titulo,
+				'usuario_avatar', v.usuario_avatar,
+				'usuario_nombre', v.usuario_nombre,
+				'total_comentarios', v.total_comentarios,
+				'total_likes', v.total_likes,
+				'vistas', v.vistas,
+				'fecha_aprobacion', v.fecha_aprobacion,
+				'multimedias', v.multimedias, 
+				'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+			)
+			INTO v_datos
+			FROM v_publicaciones_aprobadas AS v
+			WHERE v.publicacion_id = p_publicacion_id
+			LIMIT 1;
+			
+        WHEN 'aprobadas_por_usuario' THEN
+			SELECT JSON_OBJECTAGG(idx, jsonObject)
+            INTO v_datos
+            FROM(
+				SELECT
+    				ROW_NUMBER() OVER (
+    					ORDER BY v.fecha_aprobacion DESC
+    				) - 1 AS idx, 
+                    JSON_OBJECT(
+						'publicacion_id', v.publicacion_id,
+						'usuario_id', v.usuario_id,
+						'titulo', v.titulo,
+						'mundial_titulo', v.mundial_titulo,
+						'seleccion_nombre', v.seleccion_nombre,
+						'usuario_avatar', v.usuario_avatar,
+						'usuario_nombre', v.usuario_nombre,
+                        'descripcion', v.descripcion_completa,
+						'total_comentarios', v.total_comentarios,
+						'total_likes', v.total_likes,
+						'vistas', v.vistas,
+						'fecha_aprobacion', v.fecha_aprobacion,
+						'multimedias', v.multimedias, 
+						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+                    ) AS jsonObject
+				FROM v_publicaciones_aprobadas AS v
+				WHERE v.usuario_id = p_usuario_id
+				AND (
+					p_categorias_json IS NULL
+					OR
+					EXISTS (
+						SELECT 1 FROM JSON_TABLE(
+							p_categorias_json,
+							'$[*]' COLUMNS (categoria_filtro VARCHAR(100) PATH '$')
+						) AS filtro
+						WHERE FIND_IN_SET(
+							filtro.categoria_filtro, 
+							REPLACE(v.categorias COLLATE utf8mb4_unicode_ci, ' | ', ',')
+						) > 0
+					)
+				)
+            ) AS sub;
+            
+        WHEN 'rechazadas_por_usuario' THEN
+			SELECT JSON_OBJECTAGG(idx, jsonObject)
+            INTO v_datos
+            FROM(
+				SELECT
+    				ROW_NUMBER() OVER (
+    					ORDER BY v.fecha_aprobacion DESC
+    				) - 1 AS idx, 
+                    JSON_OBJECT(
+						'publicacion_id', v.publicacion_id,
+						'usuario_id', v.usuario_id,
+						'titulo', v.titulo,
+						'mundial_titulo', v.mundial_titulo,
+						'seleccion_nombre', v.seleccion_nombre,
+						'usuario_avatar', v.usuario_avatar,
+						'usuario_nombre', v.usuario_nombre,
+                        'descripcion', v.descripcion_completa,
+						'total_comentarios', v.total_comentarios,
+						'total_likes', v.total_likes,
+						'vistas', v.vistas,
+						'fecha_aprobacion', v.fecha_aprobacion,
+						'multimedias', v.multimedias, 
+						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+                    ) AS jsonObject
+				FROM v_publicaciones_rechazadas AS v
+				WHERE v.usuario_id = p_usuario_id
+				AND (
+					p_categorias_json IS NULL
+					OR
+					EXISTS (
+						SELECT 1 FROM JSON_TABLE(
+							p_categorias_json,
+							'$[*]' COLUMNS (categoria_filtro VARCHAR(100) PATH '$')
+						) AS filtro
+						WHERE FIND_IN_SET(
+							filtro.categoria_filtro, 
+							REPLACE(v.categorias COLLATE utf8mb4_unicode_ci, ' | ', ',')
+						) > 0
+					)
+				)
+            ) AS sub;
+
+	END CASE;
+    
+    SELECT TRUE AS exito, 
+           IF(v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0, 
+              'Publicaciones obtenidas con éxito.', 
+              'No se encontraron publicaciones.') AS mensaje, 
+           IFNULL(v_datos, JSON_OBJECT()) AS datos;
+           
+END$$
+DELIMITER ;

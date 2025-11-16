@@ -29,13 +29,15 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 6rem;
+    height: 7rem;
     padding: 0 2rem;
-    background: var(--fondo);
+    background: #0e1811;
     display: flex;
     align-items: center;
     justify-content: space-between;
     z-index: 1000;
+    filter: drop-shadow(1px 2px 5px #080808);
+
 }
 
 .header > button {
@@ -144,7 +146,7 @@
 
 .navegacion__lista--opcion > a {
     text-decoration: none;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     padding: 5px 10px;
     border-radius: 10px;
     color: var(--texto);

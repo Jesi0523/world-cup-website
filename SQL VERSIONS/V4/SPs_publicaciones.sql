@@ -181,8 +181,7 @@ BEGIN
             FROM(
 				SELECT
     				ROW_NUMBER() OVER (
-    					ORDER BY
-    						CASE WHEN p_ordenar_por = 'cronologia' THEN v.fecha_elaboracion END ASC
+    					ORDER BY v.fecha_elaboracion ASC
     				) - 1 AS idx, 
                     JSON_OBJECT(
 						'publicacion_id', v.publicacion_id,
@@ -193,7 +192,7 @@ BEGIN
 						'usuario_avatar', v.usuario_avatar,
 						'usuario_nombre', v.usuario_nombre,
                         'seleccion', seleccion_nombre,
-						'fecha_elaboracion', DATE(v.fecha_elaboracion),
+						'fecha_elaboracion', v.fecha_elaboracion,
 						'portada', v.portada_base64,
 						'portada_mime', v.portada_mime,
 						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
@@ -219,6 +218,92 @@ BEGIN
 			FROM v_publicaciones_aprobadas AS v
 			WHERE v.publicacion_id = p_publicacion_id
 			LIMIT 1;
+            
+		WHEN 'aprobadas_por_usuario' THEN
+			SELECT JSON_OBJECTAGG(idx, jsonObject)
+            INTO v_datos
+            FROM(
+				SELECT
+    				ROW_NUMBER() OVER (
+    					ORDER BY v.fecha_aprobacion DESC
+    				) - 1 AS idx, 
+                    JSON_OBJECT(
+						'publicacion_id', v.publicacion_id,
+						'usuario_id', v.usuario_id,
+						'titulo', v.titulo,
+						'mundial_titulo', v.mundial_titulo,
+						'seleccion_nombre', v.seleccion_nombre,
+						'usuario_avatar', v.usuario_avatar,
+						'usuario_nombre', v.usuario_nombre,
+                        'descripcion', v.descripcion_completa,
+						'total_comentarios', v.total_comentarios,
+						'total_likes', v.total_likes,
+						'vistas', v.vistas,
+						'fecha_aprobacion', v.fecha_aprobacion,
+						'portada', v.portada_base64,
+						'portada_mime', v.portada_mime,
+						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+                    ) AS jsonObject
+				FROM v_publicaciones_aprobadas AS v
+				WHERE v.usuario_id = p_usuario_id
+				AND (
+					p_categorias_json IS NULL
+					OR
+					EXISTS (
+						SELECT 1 FROM JSON_TABLE(
+							p_categorias_json,
+							'$[*]' COLUMNS (categoria_filtro VARCHAR(100) PATH '$')
+						) AS filtro
+						WHERE FIND_IN_SET(
+							filtro.categoria_filtro, 
+							REPLACE(v.categorias COLLATE utf8mb4_unicode_ci, ' | ', ',')
+						) > 0
+					)
+				)
+            ) AS sub;
+            
+            WHEN 'rechazadas_por_usuario' THEN
+			SELECT JSON_OBJECTAGG(idx, jsonObject)
+            INTO v_datos
+            FROM(
+				SELECT
+    				ROW_NUMBER() OVER (
+    					ORDER BY v.fecha_aprobacion DESC
+    				) - 1 AS idx, 
+                    JSON_OBJECT(
+						'publicacion_id', v.publicacion_id,
+						'usuario_id', v.usuario_id,
+						'titulo', v.titulo,
+						'mundial_titulo', v.mundial_titulo,
+						'seleccion_nombre', v.seleccion_nombre,
+						'usuario_avatar', v.usuario_avatar,
+						'usuario_nombre', v.usuario_nombre,
+                        'descripcion', v.descripcion_completa,
+						'total_comentarios', v.total_comentarios,
+						'total_likes', v.total_likes,
+						'vistas', v.vistas,
+						'fecha_aprobacion', v.fecha_aprobacion,
+						'portada', v.portada_base64,
+						'portada_mime', v.portada_mime,
+						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+                    ) AS jsonObject
+				FROM v_publicaciones_rechazadas AS v
+				WHERE v.usuario_id = p_usuario_id
+				AND (
+					p_categorias_json IS NULL
+					OR
+					EXISTS (
+						SELECT 1 FROM JSON_TABLE(
+							p_categorias_json,
+							'$[*]' COLUMNS (categoria_filtro VARCHAR(100) PATH '$')
+						) AS filtro
+						WHERE FIND_IN_SET(
+							filtro.categoria_filtro, 
+							REPLACE(v.categorias COLLATE utf8mb4_unicode_ci, ' | ', ',')
+						) > 0
+					)
+				)
+            ) AS sub;
 
 	END CASE;
     
@@ -230,6 +315,8 @@ BEGIN
 
 END$$
 DELIMITER ;
+
+
 DELIMITER $$
 DROP PROCEDURE IF EXISTS sp_buscar_publicaciones$$
 CREATE PROCEDURE sp_buscar_publicaciones(

@@ -323,9 +323,9 @@ textarea:focus {
     flex: 1;
     max-width: 50%;
     background-color: aliceblue;
-    aspect-ratio: 1 / 1; /* Hace que el ancho y alto sean iguales */
+    aspect-ratio: 1 / 1;
     border-radius: 10px;
-    overflow: hidden; /* Para que la imagen no se salga del circulo */
+    overflow: hidden; 
     display: flex;
     justify-content: center;
     align-items: center;
@@ -495,7 +495,7 @@ textarea:focus {
     display: flex;
     flex-direction: column;
     width: 100%;
-    background-color: rgba(21, 27, 24, 0.363);
+    background: var(--fondo-card);
     border-radius: 1.5rem;
     overflow: hidden;
     padding: 2rem; 
@@ -523,7 +523,7 @@ textarea:focus {
 
 .portada-contenedor,
 .logo-contenedor {
-    background-color: #202a23;
+    background-color: var(--fondo-imagenes);
     border-radius: 10px;
     color: white;
     text-align: center;
@@ -542,7 +542,6 @@ textarea:focus {
     border-radius: 10px;
     overflow: hidden; 
     position: relative;
-    background-color: #202a23;
     object-fit: contain;
 }
 
@@ -550,7 +549,6 @@ textarea:focus {
     width: 10rem;
     height: auto;
     border-radius: 10px;
-    background-color: #202a23;
     object-fit: contain;
 }
 

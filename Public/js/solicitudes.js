@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let tarjetaSeleccionada = null; // Guarda la tarjeta seleccionada
 
     const contenedorPublicaciones = document.querySelector("#publicaciones");
+    const contenedor = document.querySelector(".contenedor-publicaciones");
     const btnAnterior = document.querySelector(".btn-publicaciones-anterior");
     const btnSiguiente = document.querySelector(".btn-publicaciones-siguiente");
     const textoPaginacion = document.querySelector(".paginacion > span");
@@ -71,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 cerrarMensajes();
 
                 try {
-                    const url = `${BASE_URL}/api/publicacion/aprobar-publicacion`; 
+                    const url = `${BASE_URL}/api/publicacion/aprobar-publicacion`;
                     const response = await fetch(url, {
                         method: "POST",
                         headers: {
@@ -96,7 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         }
 
                         renderPagina(paginaActual);
-
                     } else {
                         console.error(
                             "Error al aprobar publicación:",
@@ -182,22 +182,56 @@ document.addEventListener("DOMContentLoaded", () => {
         categorias,
         seleccion,
         descripcion,
-        portada_base64,
-        portada_mime,
+        multimedias,
         usuario_avatar,
         avatar_mime
     ) {
+        // Para el carrusel de multimedias
+        let itemsCarruselHTML = "";
+
+        const multimediasArray =
+            typeof multimedias === "string"
+                ? JSON.parse(multimedias)
+                : multimedias || [];
+
+        multimediasArray.forEach((media, index) => {
+            itemsCarruselHTML += crearMultimediaHTML(
+                media.mime,
+                media.data_base64,
+                i,
+                index === 0
+            );
+        });
+
+        const hayMultiples = multimediasArray.length > 1;
+
         const [soloFecha, soloHora] = fecha.split(" ");
         const hora = soloHora.substring(0, 5);
         const fechaFormateada = soloFecha;
         return `
         <div class="publicacion">
             <span class="id-publicacion">${i}</span>
-            <img
-            src="data:${portada_mime};base64,${portada_base64}" 
-                alt="imagen-publicacion-${i}" 
-                class="portada-frente"
-            />
+            <div class="carrusel-contenedor">
+                <div class="carrusel-pista">
+                    ${itemsCarruselHTML}
+                </div>
+
+                    ${
+                        hayMultiples 
+                        ? 
+                        `<button class="btn-carrusel-anterior">
+                            <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z"/>
+                            </svg>
+                        </button>
+                        <button class="btn-carrusel-siguiente multimedia-activa">
+                            <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.343 18.657a1 1 0 0 1-.707-1.707l4.95-4.95-4.95-4.95a1 1 0 0 1 1.414-1.414l5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-.707.293z"/>
+                            </svg>
+                        </button>`
+                        : ""
+                    }
+                </div>
             <div class="datos-publicacion">
             <h1>${titulo}</h1>
             <p><strong>Mundial: </strong>${mundial}</p>
@@ -227,6 +261,25 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         </div>
     `;
+    }
+
+    function crearMultimediaHTML(mimeType, base64Data, id, esPrimera) {
+        let contenido;
+        const claseActiva = esPrimera ? " multimedia-activa" : "";
+
+        if (mimeType && mimeType.startsWith("image/")) {
+            contenido = `<img src="data:${mimeType};base64,${base64Data}" alt="multimedia-${id}" />`;
+        } else if (mimeType && mimeType.startsWith("video/")) {
+            contenido = `
+            <video controls muted class="video-portada">
+                <source src="data:${mimeType};base64,${base64Data}" type="${mimeType}">
+                Tu navegador no soporta el video.
+            </video>`;
+        } else {
+            contenido = `<p class="datos-vacios">Archivo no disponible.</p>`;
+        }
+
+        return `<div class="carrusel-item${claseActiva}">${contenido}</div>`;
     }
 
     async function cargarPublicaciones() {
@@ -263,8 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         pub.categorias,
                         pub.seleccion,
                         pub.descripcion,
-                        pub.portada,
-                        pub.portada_mime,
+                        pub.multimedias,
                         pub.usuario_avatar,
                         pub.avatar_mime
                     )
@@ -272,15 +324,6 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 // No hay publicaciones
                 publicacionesArray = [];
-                contenedorPublicaciones.innerHTML = `
-              <p class="datos-vacios">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                      <path d="M12 9v4" />
-                      <path d="M12 16v.01" />
-                  </svg>
-                  No se encontraron publicaciones.
-              </p>`;
             }
 
             paginaActual = 1;
@@ -352,6 +395,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Funcion para renderizar una pagina
     function renderPagina(pagina) {
+        if (publicacionesArray.length === 0) {
+            contenedorPublicaciones.innerHTML = `
+            <p class="datos-vacios">
+                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                    <path d="M12 9v4" />
+                    <path d="M12 16v.01" />
+                </svg>
+                No se encontraron publicaciones pendientes.
+            </p>`;
+
+            btnAnterior.style.visibility = "hidden";
+            btnSiguiente.style.visibility = "hidden";
+            textoPaginacion.style.visibility = "hidden";
+            return;
+        }
+
         const inicio = (pagina - 1) * maxPorPagina;
         const fin = inicio + maxPorPagina;
         const mostrar = publicacionesArray.slice(inicio, fin);
@@ -361,7 +421,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let totalPaginas = Math.ceil(publicacionesArray.length / maxPorPagina);
         textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
-
+        btnAnterior.style.visibility = "visible";
+        btnSiguiente.style.visibility = "visible";
+        textoPaginacion.style.visibility = "visible";
         acomodoPublicaciones();
     }
 
@@ -386,6 +448,71 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
+    document.addEventListener("click", (e) => {
+        const btnAnterior = e.target.closest(".btn-carrusel-anterior");
+        const btnSiguiente = e.target.closest(".btn-carrusel-siguiente");
+
+        let direccion = 0;
+        let boton = null;
+
+        if (btnSiguiente) {
+            direccion = 1;
+            boton = btnSiguiente;
+        } else if (btnAnterior) {
+            direccion = -1;
+            boton = btnAnterior;
+        }
+
+        if (boton) {
+            const carruselContenedor = boton.closest(".carrusel-contenedor");
+            if (!carruselContenedor) return;
+
+            const pista = carruselContenedor.querySelector(".carrusel-pista");
+            const items = carruselContenedor.querySelectorAll(".carrusel-item");
+            if (items.length === 0) return;
+
+            const activo = carruselContenedor.querySelector(
+                ".carrusel-item.multimedia-activa"
+            );
+            let indexActual = Array.from(items).indexOf(activo);
+            let nuevoIndex = indexActual + direccion;
+
+            // Bucle
+            if (nuevoIndex >= items.length) {
+                nuevoIndex = 0;
+            } else if (nuevoIndex < 0) {
+                nuevoIndex = items.length - 1;
+            }
+
+            // eliminar clase de activo
+            activo.classList.remove("multimedia-activa");
+
+            // añadir clase al nuevo item y actualizar transform
+            const nuevoActivo = items[nuevoIndex];
+            nuevoActivo.classList.add("multimedia-activa");
+
+            let traslacionAcumulada = 0;
+
+            for (let i = 0; i < nuevoIndex; i++) {
+                traslacionAcumulada += items[i].offsetWidth;
+            }
+
+            pista.style.transform = `translateX(-${traslacionAcumulada}px)`;
+
+            // detener/pausar videos inactivos y reproducir el nuevo si es video
+            items.forEach((item) => {
+                const video = item.querySelector("video");
+                if (video) {
+                    video.pause();
+                }
+            });
+            const nuevoVideo = nuevoActivo.querySelector("video");
+            if (nuevoVideo) {
+                nuevoVideo.play();
+            }
+        }
+    });
 
     cargarPublicaciones();
 

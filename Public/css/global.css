@@ -1,19 +1,20 @@
 :root {
     /* Colores */
-    --fondo: linear-gradient(to bottom, #171717 0%, #102016 100%);
-    --fondo-card: linear-gradient(to bottom, #0f0f0f 0%, #09110c 100%);
-    --boton-fondo: #2d9951;
-    --fondo-input: #202a23;
-    --contorno-input: #2d9951;
+    --fondo: linear-gradient(to top, #080808 0%, #0e1811 100%);
+    --fondo-card: linear-gradient(to bottom right, #0f2014, #0c110e 85%);
+    --boton-fondo: #07914D;
+    --fondo-input: #15241a;
+    --contorno-input: #12993F;
     --input-focus: #1bff67;
     --texto: #e1f7e7;
-    --texto-error: #ffb1b2;
+    --texto-error: #fa6a6c;
     --placeholder: #5b8367;
     --fondo-input-focus: #223c29;
     --texto-focus: #65ff98;
     --color-fondo-oscuro: #171717;
-    --fondo-titulo: #24713e;
+    --fondo-titulo: #07914D;
     --boton-rojo: #d62f31;
+    --fondo-imagenes:  rgba(3, 3, 3, 0.281);
     /* Imagenes */
     --imagen-fondo-horizontal: url(../img/png/fondo-horizontal-copa.png);
     --imagen-fondo-vertical: url(../img/png/fondo-vertical-copa.png);
@@ -40,7 +41,7 @@ body {
     position: relative;
     width: 100%;
     /* margin-top: 6rem;*/
-    padding-top: 6rem;
+    padding-top: 7rem;
     min-height: calc(100vh - 6rem);
 }
 
