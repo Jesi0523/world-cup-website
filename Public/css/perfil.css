@@ -60,7 +60,7 @@
 .datos {
     display: flex;
     align-items: center;
-    flex: 0 0 70%;
+    flex-grow: 1;
 }
 
 .foto-usuario-perfil {
@@ -105,29 +105,18 @@
 
 .contenedor-pais > span {
     color: var(--texto);
-    font-size: 1rem;
+    font-size: 1.5rem;
 }
 
 .contenedor-botones{
     display: flex;
+    flex-direction: column;
     margin-left: auto;
     align-items: stretch;
     gap: 1rem;
 }
 
-.btn-editar-perfil,
-.btn-logout {
-    flex: 1; 
-    display: flex;
-    align-items: center; 
-    justify-content: center;
-    padding: 0.8rem 1rem; 
-    font-size: 1.5rem;
-    border-radius: 10px;
-    border: none;
-    white-space: nowrap;
-    width: fit-content;
-}
+
 
 .btn-editar-perfil {
     background-color: var(--boton-fondo);
@@ -142,6 +131,7 @@
 .btn-editar-perfil > svg {
     height: 20px;
     width: 20px;
+    display: none;
 }
 
 .btn-logout {
@@ -170,7 +160,7 @@
     background-color: #00000000;
     color: var(--texto);
     cursor: pointer;
-    font-size: 2rem;
+    font-size: 1.7rem;
 }
 
 .estatus > button.seccion-actual {
@@ -273,7 +263,7 @@
 }
 
 .contenido-publicacion > p {
-    font-size: 1.4rem;
+    font-size: 1.7rem;
     color: white;
     margin-top: 1rem;
 }
@@ -508,15 +498,17 @@ textarea,
     align-items: center; 
     justify-content: center;
     padding: 0.8rem 1rem; 
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     border-radius: 10px;
     border: none;
+    white-space: nowrap;
+    width: fit-content;
+    width: 100%;
 }
-
 
 .usuario-comentario {
     color: var(--texto);
-    font-size: 2rem;
+    font-size: 1.8rem;
     margin-left: 1.5rem;
 }
 
@@ -660,6 +652,16 @@ textarea,
     .breadcrumb > li > p {
         font-size: 2rem;
     }
+
+    .contenedor-botones {
+        flex-direction: row;
+    }
+    
+
+    .btn-logout{
+        font-size: 1.5rem;
+    }
+
 
     /* <----- Cuenta -----> */
     .cuenta {
