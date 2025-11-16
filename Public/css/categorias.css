@@ -20,7 +20,7 @@
 }
 
 .contenido-principal > p {
-    font-size: 1.8rem;
+    font-size: 1.4rem;
     color: var(--texto);
     text-align: center;
     padding: 2rem 5%;
@@ -424,14 +424,9 @@
     }
 
     .contenido-principal > p {
-        font-size: 2.2rem;
+        font-size: 2rem;
         padding: 5rem 20%;
         line-height: 2.8rem;
-    }
-
-    .categoria > input {
-        height: 4.5rem;    
-        font-size: 2.2rem;
     }
 
     .contenido-principal > h2 {
@@ -461,9 +456,8 @@
     }
 
     .crear-categoria > input {
-        height: 4.5rem;
+        height: 3.8rem;
         width: 30%;
-        font-size: 2.2rem;
     }
 
     /* <--- Lista de Categorias ---> */

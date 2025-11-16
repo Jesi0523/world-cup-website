@@ -243,7 +243,6 @@ SELECT
     mundial_id,
     seleccion_id,
     titulo,
-    f_truncar_palabra(titulo, 10) AS titulo_corto,
     descripcion_corta,
     descripcion_completa,
     vistas,

@@ -343,8 +343,6 @@ BEGIN
         WHEN 'id' THEN
 			SELECT JSON_OBJECT(
 				'publicacion_id', v.publicacion_id,
-                'mundial_id', v.mundial_id,
-				'titulo_corto', v.titulo_corto,
 				'titulo', v.titulo,
 				'usuario_avatar', v.usuario_avatar,
 				'usuario_nombre', v.usuario_nombre,
@@ -445,7 +443,7 @@ BEGIN
 				)
             ) AS sub;
             
-			 WHEN 'pendientes_por_usuario' THEN
+			 WHEN 'rechazadas_por_usuario' THEN
 			SELECT JSON_OBJECTAGG(idx, jsonObject)
             INTO v_datos
             FROM(
@@ -470,7 +468,7 @@ BEGIN
 						'multimedias', v.multimedias, 
 						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
                     ) AS jsonObject
-				FROM v_publicaciones_pendientes AS v
+				FROM v_publicaciones_rechazadas AS v
 				WHERE v.usuario_id = p_usuario_id
 				AND (
 					p_categorias_json IS NULL

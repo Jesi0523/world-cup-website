@@ -487,29 +487,9 @@
     }
 
     .contenido-principal > p {
-        font-size: 2.5rem;
+        font-size: 2rem;
         padding: 5rem 20%;
         line-height: 2.8rem;
-    }
-
-    .publicacion > .datos-publicacion > p {
-        font-size: 2.2rem;
-    }
-
-    .categoria {
-        font-size: 2rem;
-    }
-
-    .usuario {
-        font-size: 2.2rem;
-    }
-
-    .botones-publicaciones > button > p{
-        font-size: 2rem;
-    }
-
-    .carrusel-contenedor {
-        height: 25rem;
     }
 
     .contenido-principal > h2 {

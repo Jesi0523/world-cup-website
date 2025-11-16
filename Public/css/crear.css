@@ -443,37 +443,6 @@ textarea:focus {
         padding: 0 20%;
     }
 
-    .campo > input {
-        font-size: 2.2rem;
-        height: 5rem;
-    }
-
-    .campo > label {
-        font-size: 2.5rem;
-    }
-    
-    .campo > select {
-        height: 5rem;
-        font-size: 2.2rem;
-    }
-
-    .campo-multimedia > label {
-        font-size: 2.2rem;
-    }
-
-    .campo-multimedia > button {
-        font-size: 2.2rem;
-        height: 4.5rem;
-        padding: 0.8rem 1.5rem;
-    }
-    .opciones-categorias label {
-        font-size: 2.2rem;
-    }
-
-    textarea{
-        font-size: 2.2rem;
-    }
-
     form {
         margin: 2.5rem 0;
     }

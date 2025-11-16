@@ -62,19 +62,9 @@ class PublicacionController extends Controller
     /**
      * accion para la pagina de detalle de la publi
      */
-    public function publicacion($id)
+    public function publicacion()
     {
-        $publicacion_id = (int) substr($id, 3);
-        $resultado = $this->publicacionModel->obtenerPublicaciones('id', null, $publicacion_id, null, null, null);
-
-        if (!$resultado->exito) {
-            die('Error al obtener la publicacion: ' . $resultado->mensaje);
-        }
-
-        $datos_publicacion = json_decode($resultado->datos);
-
-
-        $this->vista('Publicaciones/Publicacion', ['publicacion' => $datos_publicacion]);
+        $this->vista('Publicaciones/Publicacion');
     }
 
     /**

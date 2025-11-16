@@ -44,19 +44,10 @@
 /* <----- Publicaciones -----> */
 .publicaciones {
   width: 100%;
-  max-width: 160rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
 
 .contenedor-publicacion {
   margin-top: 2.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
 }
 
 .id-publicacion {
@@ -79,15 +70,15 @@
 }
 
 .foto-usuario > img {
-    border-radius: 50%;
-    max-width: 100%;
-    aspect-ratio: 1/1;
-    object-fit: cover;
+  border-radius: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
 }
 
 .usuario {
   color: var(--texto);
-  font-size: 2rem;
+  font-size: 2.4rem;
   margin-left: 1.5rem;
 }
 
@@ -115,7 +106,7 @@
 }
 
 .publicacion > p {
-  font-size: 1.7rem;
+  font-size: 1.4rem;
   color: white;
   margin-top: 1rem;
 }
@@ -222,14 +213,9 @@
 .comentarios-publicacion {
   margin: 2rem 0;
   display: none;
-  height: auto; 
-  max-height: 40rem; 
-  max-width: 100%;
-  overflow-y: auto; 
-}
-
-.comentarios-publicacion span {
-  font-size: 2rem;
+  height: auto; /* altura automática según el contenido */
+  max-height: 40rem; /* altura máxima permitida */
+  overflow-y: auto; /* agrega scroll vertical si el contenido excede max-height */
 }
 
 .id-comentario {
@@ -322,12 +308,6 @@ textarea,
   max-height: 75px;
 }
 
-.comentarios-publicacion {
-  font-size: 2rem;
-  color: var(--texto);
-  margin-bottom: 1rem;
-}
-
 /* <----- Comentarios -----> */
 .info-comentario {
   display: flex;
@@ -371,7 +351,6 @@ textarea,
 }
 
 .comentario {
-  max-width: 100%;
   font-size: 1.4rem;
   color: white;
   margin: 1rem 0;
@@ -407,11 +386,11 @@ textarea,
 .botones-comentario > .btn-eliminar-comentario {
   margin-left: 0.5rem;
   background-color: #00000000;
-  font-size: 1.8rem;
+  font-size: 1.2rem;
 }
 
 .botones-comentario > button > span {
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   color: var(--color-fondo-oscuro);
 }
 
@@ -541,85 +520,6 @@ textarea,
   cursor: pointer;
 }
 
-
-/* <----- ESTILOS DEL CARRUSEL MULTIMEDIA -----> */
-
-#contenedor-multimedia {
-  display: flex;
-  align-items: center;
-  margin: 2rem 0;
-  width: 100%;
-}
-
-.carrusel-contenedor {
-  position: relative;
-  height: 40rem;
-  margin-top: 1.5rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: 2px solid var(--boton-fondo);
-  border-radius: 20px;
-  overflow: hidden;
-  background-color: var(--fondo-imagenes);
-  width: 100%;
-}
-
-.carrusel-pista {
-    display: flex; 
-    width: 100%;
-    height: 100%;
-    transition: transform 0.3s ease-in-out; 
-}
-
-.carrusel-item {
-    min-width: 100%; 
-    height: 100%;
-    flex-shrink: 0; 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.carrusel-item img,
-.carrusel-item video {
-  position: relative;
-  height: 100%;
-  object-fit: contain; 
-  z-index: 1;
-}
-
-.btn-carrusel-anterior,
-.btn-carrusel-siguiente {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 30px;
-    height: 30px;
-    background-color: rgba(6, 80, 34, 0.5);
-    border: none;
-    border-radius: 50%;
-    color: white;
-    cursor: pointer;
-    z-index: 20; 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.btn-carrusel-anterior svg,
-.btn-carrusel-siguiente svg {
-    color: white;
-}
-
-
-.btn-carrusel-anterior { left: 10px; }
-.btn-carrusel-siguiente { right: 10px; }
-
-.portada-frente {
-    display: none; 
-}
-
 @media (min-width: 768px) {
   /* <----- Contenido -----> */
   .contenido-principal {
@@ -635,7 +535,7 @@ textarea,
   /* <----- Publicaciones -----> */
   .publicaciones {
     padding: 0 5%;
-/*     width: auto; */
+    width: auto;
   }
 
   .foto-usuario {
@@ -644,16 +544,11 @@ textarea,
   }
 
   .publicacion > h1 {
-    font-size: 3.7rem;
-  }
-
-  .botones-publicacion > button > span {
-      font-size: 2rem;
-      padding: 0.7rem 1rem;
+    font-size: 3.2rem;
   }
 
   .publicacion > p {
-    font-size: 2.5rem;
+    font-size: 2rem;
   }
 
   .multimedia-publicacion {
@@ -682,7 +577,6 @@ textarea,
 
   /* <----- Responder -----> */
   .contenedor-responder {
-    width: 100%;
     margin: 4rem 0 2rem;
   }
 
@@ -710,37 +604,5 @@ textarea,
 
   .botones-mensaje-eliminar {
     padding: 0 10%;
-  }
-
-  .usuario{
-    font-size: 2.5rem;
-  }
-
-  .fecha-publicacion {
-      font-size: 2.3rem;
-  }
-
-  .comentarios-publicacion span {
-    max-width: 100%;
-    overflow-wrap: break-word;
-    font-size: 2.2rem;
-  }
-
-  .fecha-comentario{
-    font-size: 1.6rem;
-  }
-
-  .botones-comentario > .btn-responder-comentario, .botones-comentario > .btn-eliminar-comentario {
-    font-size: 2.2rem;
-  }
-
-  .botones-comentario > button > span {
-    font-size: 1.8rem;
-  }
-
-  textarea {
-    width: 100%;
-    height: 5rem;
-    font-size: 2.2rem;
   }
 }

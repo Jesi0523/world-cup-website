@@ -96,7 +96,15 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 // No hay publicaciones
                 publicacionesArray = [];
-
+                contenedorPublicaciones.innerHTML = `
+              <p class="datos-vacios">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                      <path d="M12 9v4" />
+                      <path d="M12 16v.01" />
+                  </svg>
+                  No se encontraron publicaciones.
+              </p>`;
             }
 
             paginaActual = 1;
@@ -287,22 +295,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderPagina(pagina) {
-        const paginacion = document.querySelector(".paginacion");
         if (publicacionesArray.length === 0) {
-            contenedorPublicaciones.innerHTML = `
-              <p class="datos-vacios">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                      <path d="M12 9v4" />
-                      <path d="M12 16v.01" />
-                  </svg>
-                  No se encontraron publicaciones.
-              </p>`;
-              paginacion.style.display = "none";
             textoPaginacion.textContent = "Página 0 de 0";
             return;
         }
-        paginacion.style.display = "flex";
 
         const inicio = (pagina - 1) * maxPorPagina;
         const fin = inicio + maxPorPagina;

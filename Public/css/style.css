@@ -28,7 +28,7 @@
 
 .encabezado > p {
     color: var(--texto);
-    font-size: 1.8rem;
+    font-size: 1.4rem;
     text-align: center;
     padding: 0 2rem;
     line-height: 1.4;
@@ -69,11 +69,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
     margin-top: 1.4rem;
-}
-
-.contenedor-orden {
-    margin-top: 2rem;
 }
 
 .contenedor-btn-orden {
@@ -101,11 +98,6 @@
     border: 2px solid var(--boton-fondo);
     border-radius: 13px;
 }
-
-.filtros select option{
-    font-size: 1.5rem;
-}
-
 
 .filtros > select:hover {
     cursor: pointer;
@@ -146,7 +138,7 @@
 /* <--- Mundiales ---> */
 .contenedor-mundiales {
     width: 100%;
-    padding: 2rem 2rem 0;
+    padding: 5rem 2rem 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -195,16 +187,14 @@
 .mundiales {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
 }
 
 .mundial {
     margin: 2rem 0;
     display: flex;
     flex-direction: column;
+    width: 100%;
     justify-content: center;
-    max-width: 90%;
     background: var(--fondo-card);
     border-radius: 1.5rem;
     overflow: hidden;
@@ -266,39 +256,33 @@
 }
 
 .mundial-botones {
-    max-width: 100%;
-    margin-top: 2rem;
+    margin-top: 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 5px;
-    flex-direction: column;
 }
 
 .mundial-botones-izquierda{
     display: flex;
-    width: 100%;
-    flex-direction: column;
+    flex-grow: 1;
     justify-content: flex-start;
     align-items: center;
-    margin-right: 1em;
+    margin-right: 4rem;
     gap: 1rem;
 }
 
 .mundial-botones-derecha{
-    margin-top: 1rem;
-    width: 100%;
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: center;
     gap: 1rem;
 }
 
 .btn-ver-mundial, .btn-detalles {
+    width: 100%;
     padding: 0.4rem 0.5rem;
     min-height: 4.5rem;
-    width: 100%;
-    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -314,7 +298,7 @@
 
 .btn-ver-mundial > p {
     text-decoration: none;
-    font-size: 1.7rem;
+    font-size: 18px;
     color: white;
     display: inline-block; /* clave: solo ocupa el ancho del texto */
     margin: 0;             /* elimina márgenes de <p> que expanden el width */
@@ -323,7 +307,7 @@
 
 .btn-detalles > p {
     text-decoration: none;
-    font-size: 1.7rem;
+    font-size: 16px;
     color: white;
     display: inline-block; /* clave: solo ocupa el ancho del texto */
     margin: 0;             /* elimina márgenes de <p> que expanden el width */
@@ -333,7 +317,6 @@
 .btn-ver-mundial > svg, .btn-detalles > svg {
     color: white;
     margin-left: 0.5rem;
-    display: none;
 }
 
 .btn-comentarios-mundial {
@@ -449,7 +432,7 @@
 
     .encabezado > p {
         color: var(--texto);
-        font-size: 2.5rem;
+        font-size: 2rem;
         text-align: center;
         padding: 0 2rem;
         line-height: 1.4;
@@ -519,42 +502,5 @@
     /* Paginacion */
     .paginacion {
         margin: 5rem 0 2rem;
-    }
-
-    .mundial > .texto-mundial > p {
-        color: white;
-        font-size: 2.2rem;
-        margin-bottom: 0.8rem;
-    }
-
-    .pais-mundial,
-    .sede-mundial {
-        font-size: 2rem;
-    }
-
-        
-    .mundial-botones {
-        flex-direction: row;
-    }
-
-    .mundial-botones-izquierda{
-        flex-direction: row;
-    }
-
-    .mundial-botones-derecha{
-        gap: 2rem;
-    }
-
-        
-    .btn-ver-mundial > p {
-        font-size: 2rem;
-    }
-
-    .btn-detalles > p {
-        font-size: 2rem;
-    }
-
-    .btn-ver-mundial > svg, .btn-detalles > svg {
-        display: block;
     }
 }
