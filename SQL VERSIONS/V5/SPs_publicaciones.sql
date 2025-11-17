@@ -406,7 +406,7 @@ BEGIN
             FROM(
 				SELECT
     				ROW_NUMBER() OVER (
-    					ORDER BY v.fecha_aprobacion DESC
+    					ORDER BY v.fecha_elaboracion DESC
     				) - 1 AS idx, 
                     JSON_OBJECT(
 						'publicacion_id', v.publicacion_id,
@@ -441,15 +441,16 @@ BEGIN
 						) > 0
 					)
 				)
-            ) AS sub;
+            ) 
+            AS sub;
             
-			 WHEN 'rechazadas_por_usuario' THEN
+			 WHEN 'pendientes_por_usuario' THEN
 			SELECT JSON_OBJECTAGG(idx, jsonObject)
             INTO v_datos
             FROM(
 				SELECT
     				ROW_NUMBER() OVER (
-    					ORDER BY v.fecha_aprobacion DESC
+    					ORDER BY v.fecha_elaboracion DESC
     				) - 1 AS idx, 
                     JSON_OBJECT(
 						'publicacion_id', v.publicacion_id,
@@ -468,7 +469,7 @@ BEGIN
 						'multimedias', v.multimedias, 
 						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
                     ) AS jsonObject
-				FROM v_publicaciones_rechazadas AS v
+				FROM v_publicaciones_pendientes AS v
 				WHERE v.usuario_id = p_usuario_id
 				AND (
 					p_categorias_json IS NULL

@@ -1,5 +1,7 @@
 // <------- Variables ------->
 const btnLogout = document.querySelector(".btn-logout");
+const contenedorPublicaciones = document.querySelector(".publicaciones");
+
 
 function crearMultimediaHTML(mimeType, base64Data, id, esPrimera) {
     let contenido;
@@ -514,15 +516,6 @@ async function publicacionesPendientes() {
         } else {
             // No hay publicaciones
             publicacionesArray = [];
-            contenedorPublicaciones.innerHTML = `
-              <p class="datos-vacios">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                      <path d="M12 9v4" />
-                      <path d="M12 16v.01" />
-                  </svg>
-                  No se encontraron publicaciones.
-              </p>`;
         }
 
         paginaActual = 1;
@@ -536,6 +529,7 @@ async function publicacionesPendientes() {
 // Cargan las publicaciones en el div
 async function cargarPublicaciones(tipo) {
     const contenedor = document.querySelector(".publicaciones");
+    contenedor.innerHTML = "";
     if (tipo === "aprobadas") {
         contenedor.innerHTML = await publicacionesAprobadas();
         botonesPublicaciones();
@@ -546,6 +540,19 @@ async function cargarPublicaciones(tipo) {
     }
     if (tipo === "pendientes") {
         contenedor.innerHTML = await publicacionesPendientes();
+    }
+
+    
+    if(publicacionesArray.length === 0){
+        contenedor.innerHTML = `
+        <p class="datos-vacios">
+            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                <path d="M12 9v4" />
+                <path d="M12 16v.01" />
+            </svg>
+            No se encontraron publicaciones.
+        </p>`;
     }
 
 }
@@ -591,15 +598,6 @@ async function publicacionesAprobadas() {
         } else {
             // No hay publicaciones
             publicacionesArray = [];
-            contenedorPublicaciones.innerHTML = `
-              <p class="datos-vacios">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                      <path d="M12 9v4" />
-                      <path d="M12 16v.01" />
-                  </svg>
-                  No se encontraron publicaciones.
-              </p>`;
         }
 
         paginaActual = 1;
@@ -650,15 +648,6 @@ async function publicacionesRechazadas() {
         } else {
             // No hay publicaciones
             publicacionesArray = [];
-            contenedorPublicaciones.innerHTML = `
-              <p class="datos-vacios">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                      <path d="M12 9v4" />
-                      <path d="M12 16v.01" />
-                  </svg>
-                  No se encontraron publicaciones.
-              </p>`;
         }
 
         paginaActual = 1;
@@ -677,7 +666,6 @@ botones.forEach((boton) => {
         botones.forEach((b) => b.classList.remove("seccion-actual"));
         // Pone la clase actual al boton que se le dio click
         boton.classList.add("seccion-actual");
-
         // Detecta que boton fue
         if (boton.classList.contains("btn-publicaciones-aprobadas")) {
             cargarPublicaciones("aprobadas");

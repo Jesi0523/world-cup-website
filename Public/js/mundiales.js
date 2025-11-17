@@ -733,8 +733,8 @@ document.addEventListener("DOMContentLoaded", () => {
             errorNombre.textContent = "Debe llenar este campo.";
             errorNombre.style.display = "block";
             errores = true;
-        } else if (inputNombre.value.trim().length > 250) {
-            errorNombre.textContent = "No debe sobrepasar los 250 caracteres.";
+        } else if (inputNombre.value.trim().length > 150) {
+            errorNombre.textContent = "No debe sobrepasar los 150 caracteres.";
             errorNombre.style.display = "block";
             errores = true;
         } else {
@@ -832,9 +832,9 @@ document.addEventListener("DOMContentLoaded", () => {
             errorDescripcion.textContent = "Debe llenar este campo.";
             errorDescripcion.style.display = "block";
             errores = true;
-        } else if (inputDescripcion.value.trim().length > 250) {
+        } else if (inputDescripcion.value.trim().length > 1500) {
             errorDescripcion.textContent =
-                "No debe sobrepasar los 250 caracteres.";
+                "No debe sobrepasar los 1,500 caracteres.";
             errorDescripcion.style.display = "block";
             errores = true;
         } else {
@@ -850,8 +850,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // MASCOTA
-        if (inputMascota.value.trim().length > 250) {
-            errorMascota.textContent = "No debe sobrepasar los 250 caracteres.";
+        if (inputMascota.value.trim().length > 50) {
+            errorMascota.textContent = "No debe sobrepasar los 50 caracteres.";
             errorMascota.style.display = "block";
             errores = true;
             if (errorScroll === false) {
@@ -866,8 +866,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // CANTANTE
-        if (inputCantante.value.trim().length > 250) {
-            errorCantante.textContent = "Máximo 250 caracteres.";
+        if (inputCantante.value.trim().length > 100) {
+            errorCantante.textContent = "Máximo 100 caracteres.";
             errorCantante.style.display = "block";
             errores = true;
             if (errorScroll === false) {
@@ -988,9 +988,9 @@ document.addEventListener("DOMContentLoaded", () => {
             errorLiderGoleo.textContent = "Debe llenar este campo.";
             errorLiderGoleo.style.display = "block";
             errores = true;
-        } else if (inputLiderGoleo.value.trim().length > 250) {
+        } else if (inputLiderGoleo.value.trim().length > 100) {
             errorLiderGoleo.textContent =
-                "No debe sobrepasar los 250 caracteres.";
+                "No debe sobrepasar los 100 caracteres.";
             errorLiderGoleo.style.display = "block";
             errores = true;
         } else {
@@ -1060,8 +1060,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // TIEMPO EXTRA
-        if (inputTiempoExtra.value.trim().length > 250) {
-            errorTiempoExtra.textContent = "Máximo 250 caracteres.";
+        if (inputTiempoExtra.value.trim().length > 1500) {
+            errorTiempoExtra.textContent = "Máximo 1,500 caracteres.";
             errorTiempoExtra.style.display = "block";
             errores = true;
 
@@ -1139,8 +1139,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // MUERTE SUBITA
-        if (inputMuerteSubita.value.trim().length > 250) {
-            errorMuerteSubita.textContent = "Máximo 250 caracteres.";
+        if (inputMuerteSubita.value.trim().length > 1500) {
+            errorMuerteSubita.textContent = "Máximo 1,500 caracteres.";
             errorMuerteSubita.style.display = "block";
             errores = true;
             if (errorScroll === false) {

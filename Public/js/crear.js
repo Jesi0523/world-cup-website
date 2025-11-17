@@ -205,8 +205,8 @@ botonRegistrar.addEventListener("click", async (e) => {
         errorDescripcion.textContent = "Debe llenar este campo.";
         errorDescripcion.style.display = "block";
         errores = true;
-    } else if (inputDescripcion.value.trim().length > 500) {
-        errorDescripcion.textContent = "No debe sobrepasar los 500 caracteres.";
+    } else if (inputDescripcion.value.trim().length > 1500) {
+        errorDescripcion.textContent = "No debe sobrepasar los 1,500 caracteres.";
         errorDescripcion.style.display = "block";
         errores = true;
     } else {
