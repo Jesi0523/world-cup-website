@@ -11,30 +11,215 @@ document.addEventListener("DOMContentLoaded", () => {
     const postsPublicaciones = 15;
     const maxPorPagina = 6; // Máximo de publicaciones por página
     let paginaActual = 1;
+    let publicacionesArray = [];
+
+    const inputTexto = document.getElementById("busquedaInvitado");
+    const selectCategoria = document.getElementById("categoria");
+    const selectAnio = document.getElementById("anio");
+    const selectPais = document.getElementById("pais");
+    const selectUsuario = document.getElementById("usuario");
+
+    const elementosFiltro = [
+        inputTexto,
+        selectCategoria,
+        selectAnio,
+        selectPais,
+        selectUsuario,
+    ];
+
+    function manejarCambioFiltro() {
+        cargarPublicaciones();
+    }
+
+    elementosFiltro.forEach((elemento) => {
+        if (elemento) {
+            if (elemento === inputTexto) {
+                let timeout = null;
+                elemento.addEventListener("input", () => {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(manejarCambioFiltro, 300);
+                });
+            }
+
+            else {
+                elemento.addEventListener("change", manejarCambioFiltro);
+            }
+        }
+    });
+
+    // Genera todas las publicaciones y los guarda en un array
+    async function cargarPublicaciones() {
+        const params = new URLSearchParams();
+
+        params.append("texto", inputTexto.value.trim());
+
+        if (selectAnio.value !== "Todos") {
+            params.append("anio", selectAnio.value);
+        }
+
+        if (selectUsuario.value !== "no") {
+            params.append("usuario", selectUsuario.value);
+        }
+
+        if (selectCategoria.value !== "Todos") {
+            params.append("categoria", selectCategoria.value);
+        }
+        if (selectPais.value !== "Todos") {
+            params.append("sede", selectPais.value);
+        }
+
+        try {
+            const respuesta = await fetch(
+                `${BASE_URL}/api/publicacion/buscar-publicacion?${params.toString()}`
+            );
+            const data = await respuesta.json();
+
+            if (!respuesta.ok || !data.exito) {
+                throw new Error(data.mensaje || "Error en API");
+            }
+
+            const publicacionesArrayObjeto = data.datos
+                ? Object.values(data.datos)
+                : [];
+
+            if (
+                publicacionesArrayObjeto &&
+                publicacionesArrayObjeto.length > 0
+            ) {
+                console.log(
+                    "Publicaciones cargadas:",
+                    publicacionesArrayObjeto
+                );
+                publicacionesArray = publicacionesArrayObjeto.map((pub) =>
+                    crearPublicacion(
+                        pub.publicacion_id,
+                        pub.titulo,
+                        pub.usuario_nombre,
+                        pub.fecha_aprobacion,
+                        pub.total_comentarios,
+                        pub.total_likes,
+                        pub.vistas,
+                        pub.multimedias,
+                        pub.usuario_avatar,
+                        pub.avatar_mime,
+                        pub.mundial_titulo,
+                        pub.descripcion_corta,
+                        pub.categorias
+                    )
+                );
+            } else {
+                console.log("No se encontraron publicaciones");
+                publicacionesArray = [];
+                contenedorPublicaciones.innerHTML = `
+              <p class="datos-vacios">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                      <path d="M12 9v4" />
+                      <path d="M12 16v.01" />
+                  </svg>
+                  No se encontraron publicaciones.
+              </p>`;
+            }
+            paginaActual = 1;
+            renderPagina(paginaActual);
+        } catch (error) {
+            console.error("Error al cargar las publicaciones:", error);
+        }
+    }
 
     // Funcion para crear cada publicacion
-    function crearPublicacion(i) {
+    function crearPublicacion(
+        i,
+        titulo,
+        usuario,
+        fecha,
+        comentarios,
+        likes,
+        vistas,
+        multimedias,
+        usuario_avatar,
+        avatar_mime,
+        mundial_titulo,
+        descripcion_corta,
+        categorias
+    ) {
+        const date = new Date(fecha);
+        let soloFecha = date.toLocaleDateString();
+
+        const categoriasArray = Array.isArray(categorias)
+            ? categorias
+            : categorias
+            ? categorias.split(",")
+            : ["N/A"];
+
+        let itemsCarruselHTML = "";
+
+        const multimediasArray =
+            typeof multimedias === "string"
+                ? JSON.parse(multimedias)
+                : multimedias || [];
+
+        const hayMultiples = multimedias.length > 1;
+
+        multimediasArray.forEach((media, index) => {
+            itemsCarruselHTML += crearMultimediaHTML(
+                media.mime,
+                media.data_base64,
+                i,
+                index === 0
+            );
+        });
+
         return `
         <div class="publicacion">
-                <span class="id-publicacion">id</span>
-                <img
-                  src="${BASE_PUBLIC_URL}/img/png/fondo-horizontal-copa.png"
-                  alt="imagen-publicacion-2026"
-                />
+                <span class="id-publicacion">${i}</span>
+                <div class="carrusel-contenedor">
+                <div class="carrusel-pista">
+                    ${itemsCarruselHTML}
+                </div>
+
+                ${
+                    hayMultiples
+                        ? `<button class="btn-carrusel-anterior">
+                        <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z"/>
+                        </svg>
+                    </button>
+                    <button class="btn-carrusel-siguiente multimedia-activa">
+                        <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.343 18.657a1 1 0 0 1-.707-1.707l4.95-4.95-4.95-4.95a1 1 0 0 1 1.414-1.414l5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-.707.293z"/>
+                        </svg>
+                    </button>`
+                        : ""
+                }
+                </div>
                 <div class="texto-publicacion">
-                  <h1>Mundial 2026</h1>
+                <span class="fecha-publicacion">${soloFecha}</span>
+                
+                  <p><strong>${mundial_titulo}</strong></p>
+                  <h1>${titulo}</h1>
+                  <p>${descripcion_corta}</p>
+                  <p><strong>Categorias:</strong></p>
+                  <div class="categorias-publicacion">
+                    ${categoriasArray
+                        .map(
+                            (categoria) =>
+                                `<div class="categoria">${categoria}</div>`
+                        )
+                        .join("")}
+                  </div>
+                  
                   <div class="info">
                     <div class="datos-usuario">
                       <div class="foto-usuario">
-                        <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
+                        <img src="data:${avatar_mime};base64,${usuario_avatar}" alt="foto-usuario" />                      
                       </div>
-                      <span class="usuario">user1</span>
+                      <span class="usuario">${usuario}</span>
                     </div>
-                    <p>14/08/2025</p>
                   </div>
                 </div>
                 <div class="publicacion-botones">
-                  <a class="btn-ver-publicacion" href="${BASE_URL}/publicacion">
+                  <a class="btn-ver-publicacion" href="${BASE_URL}/publicacion/id=${i}">
                     <p>Ver</p>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -52,6 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
                       <path d="M15 8l4 4" />
                     </svg>
                   </a>
+                  <div class="estadisticas-publicacion">
                   <div class="btn-comentarios-publicacion">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -65,13 +251,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     >
                       <path
                         d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"
-                        fill="gray"
+                        fill="currentColor"
                       />
-                      <circle cx="8" cy="11" r="1" fill="#fff" stroke="none" />
-                      <circle cx="12" cy="11" r="1" fill="#fff" stroke="none" />
-                      <circle cx="16" cy="11" r="1" fill="#fff" stroke="none" />
+                      <circle cx="8" cy="11" r="1" fill="#2d9951" stroke="none" />
+                      <circle cx="12" cy="11" r="1" fill="#2d9951" stroke="none" />
+                      <circle cx="16" cy="11" r="1" fill="#2d9951" stroke="none" />
                     </svg>
-                    <span class="numero-comentarios-publicacion">28</span>
+                    <span class="numero-comentarios-publicacion">${comentarios}</span>
                   </div>
                   <div class="btn-likes-publicacion">
                     <svg
@@ -80,7 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
                       height="32"
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      stroke="#fff"
+                      stroke="currentColor"
                       stroke-width="1"
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -89,7 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"
                       />
                     </svg>
-                    <span class="numero-likes-publicacion">850</span>
+                    <span class="numero-likes-publicacion">${likes}</span>
                   </div>
                   <div class="btn-vistas-publicacion">
                     <svg
@@ -97,31 +283,45 @@ document.addEventListener("DOMContentLoaded", () => {
                       width="32"
                       height="32"
                       viewBox="0 0 24 24"
-                      stroke="#fff"
+                      stroke="currentColor"
                       stroke-width="1"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     >
                       <path
                         d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"
-                        fill="gray"
+                        fill="currentColor"
                       />
                       <path
                         d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"
-                        fill="gray"
+                        fill="currentColor"
                       />
                     </svg>
-                    <span class="numero-vistas-publicacion">800</span>
+                    <span class="numero-vistas-publicacion">${vistas}</span>
+                  </div>
                   </div>
                 </div>
               </div>
     `;
     }
 
-    // Genera todas las publicaciones y los guarda en un array
-    const publicacionesArray = [];
-    for (let i = 0; i < postsPublicaciones; i++) {
-        publicacionesArray.push(crearPublicacion(i));
+    function crearMultimediaHTML(mimeType, base64Data, id, esPrimera) {
+        let contenido;
+        const claseActiva = esPrimera ? " multimedia-activa" : "";
+
+        if (mimeType && mimeType.startsWith("image/")) {
+            contenido = `<img src="data:${mimeType};base64,${base64Data}" alt="multimedia-${id}" />`;
+        } else if (mimeType && mimeType.startsWith("video/")) {
+            contenido = `
+            <video controls muted class="video-portada">
+                <source src="data:${mimeType};base64,${base64Data}" type="${mimeType}">
+                Tu navegador no soporta el video.
+            </video>`;
+        } else {
+            contenido = `<p class="datos-vacios">Archivo no disponible.</p>`;
+        }
+
+        return `<div class="carrusel-item${claseActiva}">${contenido}</div>`;
     }
 
     function acomodoPublicaciones() {
@@ -211,6 +411,72 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    document.addEventListener("click", (e) => {
+        const btnAnterior = e.target.closest(".btn-carrusel-anterior");
+        const btnSiguiente = e.target.closest(".btn-carrusel-siguiente");
+
+        let direccion = 0;
+        let boton = null;
+
+        if (btnSiguiente) {
+            direccion = 1;
+            boton = btnSiguiente;
+        } else if (btnAnterior) {
+            direccion = -1;
+            boton = btnAnterior;
+        }
+
+        if (boton) {
+            const carruselContenedor = boton.closest(".carrusel-contenedor");
+            if (!carruselContenedor) return;
+
+            const pista = carruselContenedor.querySelector(".carrusel-pista");
+            const items = carruselContenedor.querySelectorAll(".carrusel-item");
+            if (items.length === 0) return;
+
+            const activo = carruselContenedor.querySelector(
+                ".carrusel-item.multimedia-activa"
+            );
+            let indexActual = Array.from(items).indexOf(activo);
+            let nuevoIndex = indexActual + direccion;
+
+            // Bucle
+            if (nuevoIndex >= items.length) {
+                nuevoIndex = 0;
+            } else if (nuevoIndex < 0) {
+                nuevoIndex = items.length - 1;
+            }
+
+            // eliminar clase de activo
+            activo.classList.remove("multimedia-activa");
+
+            // añadir clase al nuevo item y actualizar transform
+            const nuevoActivo = items[nuevoIndex];
+            nuevoActivo.classList.add("multimedia-activa");
+
+            let traslacionAcumulada = 0;
+
+            for (let i = 0; i < nuevoIndex; i++) {
+                traslacionAcumulada += items[i].offsetWidth;
+            }
+
+            pista.style.transform = `translateX(-${traslacionAcumulada}px)`;
+
+            // detener/pausar videos inactivos y reproducir el nuevo si es video
+            items.forEach((item) => {
+                const video = item.querySelector("video");
+                if (video) {
+                    video.pause();
+                }
+            });
+            const nuevoVideo = nuevoActivo.querySelector("video");
+            if (nuevoVideo) {
+                nuevoVideo.play();
+            }
+        }
+    });
+
     // Render inicial
-    renderPagina(paginaActual);
+    /* renderPagina(paginaActual); */
+    cargarPublicaciones();
 });

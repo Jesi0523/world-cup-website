@@ -70,7 +70,8 @@
 }
 
 .foto-usuario > img {
-  border-radius: 100%;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
   max-width: 100%;
   max-height: 100%;
   object-fit: cover;
@@ -78,7 +79,7 @@
 
 .usuario {
   color: var(--texto);
-  font-size: 2.4rem;
+  font-size: 1.8rem;
   margin-left: 1.5rem;
 }
 
@@ -686,5 +687,28 @@ textarea,
 
   .botones-mensaje-eliminar {
     padding: 0 10%;
+  }
+
+  .contenedor-publicacion{
+    max-width: 90rem;
+  }
+
+  .usuario {
+    font-size: 2rem;
+  }
+
+  .info {
+    max-height: 5rem;
+  }
+
+  .foto-usuario {
+      height: 100%;
+  }
+
+  .foto-usuario > img {
+      border-radius: 50%;
+      aspect-ratio: 1 / 1;
+      height: 5rem;
+      object-fit: cover;
   }
 }

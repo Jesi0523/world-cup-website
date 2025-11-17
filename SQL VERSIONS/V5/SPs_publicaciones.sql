@@ -501,3 +501,135 @@ BEGIN
            
 END$$
 DELIMITER ;
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_buscar_publicaciones_general$$
+CREATE PROCEDURE sp_buscar_publicaciones_general(
+    IN p_texto_busqueda VARCHAR(255),
+    IN p_categoria VARCHAR(100),
+    IN p_anio_mundial YEAR,
+    IN p_pais_sede VARCHAR(100),
+    IN p_buscar_usuario BOOLEAN,
+    IN p_ordenar_por ENUM('cronologia','likes','vistas','comentarios')
+)
+BEGIN
+    DECLARE v_exito BOOLEAN DEFAULT FALSE;
+    DECLARE v_mensaje VARCHAR(255) DEFAULT 'No se encontraron publicaciones.';
+    DECLARE v_datos JSON DEFAULT NULL;
+    DECLARE v_error_info TEXT;
+
+    -- Flags para activar filtros
+    DECLARE v_usar_text BOOLEAN DEFAULT FALSE;
+    DECLARE v_usar_categoria BOOLEAN DEFAULT FALSE;
+    DECLARE v_usar_anio BOOLEAN DEFAULT FALSE;
+    DECLARE v_usar_pais BOOLEAN DEFAULT FALSE;
+
+    -- Orden por defecto cronologia si p_ordenar_por es NULL o no es valido
+    DECLARE v_order_by VARCHAR(20) DEFAULT 'cronologia';
+
+    -- Handler para errores SQL
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
+        SELECT FALSE AS exito, CONCAT('Error SQL: ', v_error_info) AS mensaje, NULL AS datos;
+    END;
+
+    -- Normalizar parametros y activar banderas
+    SET v_usar_text = (p_texto_busqueda IS NOT NULL AND TRIM(p_texto_busqueda) <> '');
+    SET v_usar_categoria = (p_categoria IS NOT NULL AND TRIM(p_categoria) <> '' AND p_categoria <> 'Todos');
+    SET v_usar_anio = (p_anio_mundial IS NOT NULL AND p_anio_mundial <> 0);
+    SET v_usar_pais = (p_pais_sede IS NOT NULL AND TRIM(p_pais_sede) <> '' AND p_pais_sede <> 'Todos');
+
+    IF p_ordenar_por IS NOT NULL THEN
+        SET v_order_by = p_ordenar_por;
+    ELSE
+        SET v_order_by = 'cronologia';
+    END IF;
+
+    -- Consulta principal
+    SELECT JSON_OBJECTAGG(idx, jsonObject)
+    INTO v_datos
+    FROM (
+        SELECT
+            ROW_NUMBER() OVER (
+                ORDER BY
+                    CASE WHEN v_order_by = 'likes' THEN v.total_likes END DESC,
+                    CASE WHEN v_order_by = 'comentarios' THEN v.total_comentarios END DESC,
+                    CASE WHEN v_order_by = 'vistas' THEN v.vistas END DESC,
+                    CASE WHEN v_order_by = 'cronologia' THEN v.fecha_aprobacion END DESC
+            ) - 1 AS idx,
+
+            JSON_OBJECT(
+                'publicacion_id', v.publicacion_id,
+                'titulo', v.titulo,
+                'usuario_avatar', v.usuario_avatar,
+                'usuario_nombre', v.usuario_nombre,
+                'total_comentarios', v.total_comentarios,
+                'total_likes', v.total_likes,
+                'vistas', v.vistas,
+                'fecha_aprobacion', v.fecha_aprobacion,
+                'mundial_anio', v.mundial_anio,
+                'mundial_titulo', v.mundial_titulo,
+                'multimedias', v.multimedias,
+                'descripcion_corta', v.descripcion_corta,
+                'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+            ) AS jsonObject
+
+        FROM v_publicaciones_aprobadas AS v
+
+        WHERE
+            -- texto / usuario - solo aplica si v_usar_text = TRUE
+            ( NOT v_usar_text
+              OR
+              (
+                p_buscar_usuario = TRUE
+                AND v.usuario_nombre LIKE CONCAT('%', p_texto_busqueda, '%')
+              )
+              OR
+              (
+                p_buscar_usuario = FALSE
+                AND (
+                    v.titulo LIKE CONCAT('%', p_texto_busqueda, '%')
+                    OR v.descripcion_corta LIKE CONCAT('%', p_texto_busqueda, '%')
+                )
+              )
+            )
+
+        AND
+            -- categoria - solo aplica si v_usar_categoria = TRUE
+            ( NOT v_usar_categoria
+              OR FIND_IN_SET(p_categoria, REPLACE(v.categorias COLLATE utf8mb4_unicode_ci, ' | ', ',')) > 0
+            )
+
+        AND
+            -- anio del mundial - solo aplica si v_usar_anio = TRUE
+            ( NOT v_usar_anio
+              OR v.mundial_anio = p_anio_mundial
+            )
+
+        AND
+            -- sede - solo aplica si v_usar_pais = TRUE
+            ( NOT v_usar_pais
+              OR EXISTS (
+                  SELECT 1
+                  FROM MUNDIAL_estadio AS me
+                  JOIN v_estadios_info_completa AS vei
+                    ON me.estadio_id = vei.estadio_id
+                  WHERE me.mundial_id = v.mundial_id
+                    AND vei.pais_nombre = p_pais_sede
+              )
+            )
+
+    ) AS sub;
+
+    SELECT
+        TRUE AS exito,
+        IF(v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0,
+           'Publicaciones obtenidas con éxito.',
+           'No se encontraron publicaciones.'
+        ) AS mensaje,
+        IFNULL(v_datos, JSON_OBJECT()) AS datos;
+
+END$$
+DELIMITER ;
+

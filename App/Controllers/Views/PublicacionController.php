@@ -30,7 +30,38 @@ class PublicacionController extends Controller
 
     public function busqueda()
     {
-        $this->vista('Publicaciones/Busqueda');
+
+        // CATEGORIAS
+        $resultado_categorias = $this->categoriaModel->obtenerCategorias();
+
+        if (!$resultado_categorias->exito) {
+            die('Error al obtener las categorias: ' . $resultado_categorias->mensaje);
+        }
+
+        // RESULTADO DE PAISES
+        $paises_para_view = [];
+        $paises_para_view = $this->apiService->obtenerPaisesParaDropdown();
+
+        if ($paises_para_view === null) {
+            die('Error al obtener los paises: ' . $resultado_categorias->mensaje);
+        }
+
+
+        // MUNDIAL
+        $resultado_mundial = $this->mundialModel->obtenerMundial('todos_simple', null, null, null);
+
+        if (!$resultado_categorias->exito) {
+            die('Error al obtener las categorias: ' . $resultado_categorias->mensaje);
+        }
+
+
+        $datos_para_vista = [
+            'categorias' => json_decode($resultado_categorias->datos),
+            'paises' => $paises_para_view,
+            'mundial' => json_decode($resultado_mundial->datos),
+        ];
+
+        $this->vista('Publicaciones/Busqueda', $datos_para_vista);
     }
 
     /**

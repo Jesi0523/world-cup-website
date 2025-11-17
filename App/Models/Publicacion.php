@@ -112,5 +112,28 @@ class Publicacion extends Model
         return $resultado;
     }
 
+
+    public function buscarPublicacion($texto, $categoria, $anio, $sede, $usuario, $ordenar_por)
+    {
+        $this->db->query('CALL sp_buscar_publicaciones_general(:texto, :categoria, :anio, :sede, :usuario, :ordenar_por)');
+        $this->db->bind(':texto', $texto);
+        $this->db->bind(':categoria', $categoria);
+        $this->db->bind(':anio', $anio);
+        $this->db->bind(':sede', $sede);
+        $this->db->bind(':usuario', $usuario, PDO::PARAM_BOOL);
+        $this->db->bind(':ordenar_por', $ordenar_por);
+
+        $resultado = $this->db->registro();
+        $this->db->closeCursor();
+
+        if (!$resultado || !$resultado->exito) {
+            return (object) ['exito' => false, 'mensaje' => 'La ejecución del SP de busqueda de publicacion falló: ' . $this->db->getError()];
+        }
+
+        return $resultado;
+    }
+
+
+
 }
 ?>

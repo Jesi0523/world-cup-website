@@ -142,7 +142,8 @@ SELECT
 FROM categoria
 WHERE estado = 1;
 
-
+DESCRIBE MUNDIAL;
+DESCRIBE MUNDIAL_estadio;
 -- -------- ** VIEWS PARA PUBLICACIONES ** -- -------- 
 CREATE OR REPLACE VIEW v_publicacion_master AS
 SELECT
@@ -194,6 +195,18 @@ SELECT
         ORDER BY pm.multimedia_id ASC 
     ) AS multimedias,
     
+    -- paises
+    (SELECT 
+        GROUP_CONCAT(DISTINCT vei.pais_nombre SEPARATOR '|')
+     FROM 
+        MUNDIAL_estadio AS me
+     JOIN 
+        v_estadios_info_completa AS vei 
+        ON me.estadio_id = vei.estadio_id
+     WHERE 
+        me.mundial_id = p.mundial_id
+    ) AS paises_sede,
+		
     -- Contadores
     f_contar_likes_publicacion(p.publicacion_id) AS total_likes,
     f_contar_comentarios_publicacion(p.publicacion_id) AS total_comentarios

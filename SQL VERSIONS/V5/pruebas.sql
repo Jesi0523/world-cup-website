@@ -20,47 +20,6 @@ DESCRIBE multimedia;
 SELECT * FROM pais;
 SELECT * FROM usuario;
 
-SELECT 
-    p.publicacion_id, 
-    m.titulo AS mundial_titulo, 
-    ps.nombre AS seleccion_nombre,
-    
-    -- 1. Agrega todas las categorías en un solo string
-    (SELECT 
-        GROUP_CONCAT(c.nombre SEPARATOR ' | ')
-     FROM publicacion_categoria pc
-     JOIN categoria c ON pc.categoria_id = c.categoria_id
-     WHERE pc.publicacion_id = p.publicacion_id
-    ) AS categorias,
-     
-    -- 2. Agrega toda la multimedia en un objeto JSON
-    (SELECT 
-        JSON_OBJECTAGG(idx, jsonObject)
-     FROM (
-        SELECT 
-          ROW_NUMBER() OVER (ORDER BY mul.multimedia_id) - 1 AS idx,
-          JSON_OBJECT(
-			  'id_multi', mul.multimedia_id,
-              'tipo', mul.tipo_contenido,
-              'mime_type', mul.mime_type
-              -- Combina imagen/video y codifica a Base64
-          ) AS jsonObject
-        FROM publicacion_multimedia pm
-        JOIN multimedia mul ON pm.multimedia_id = mul.multimedia_id
-        WHERE pm.publicacion_id = p.publicacion_id
-     ) AS sub_multimedia
-    ) AS multimedia
-     
-FROM 
-    publicacion AS p
--- Usamos LEFT JOIN para la selección, ya que puede ser NULL en tu tabla
-LEFT JOIN 
-    pais AS ps ON ps.pais_id = p.seleccion_id
--- Usamos INNER JOIN para mundial, ya que es NOT NULL
-INNER JOIN 
-    mundial AS m ON m.mundial_id = p.mundial_id;
-    
-    
 CALL sp_obtener_publicaciones(
     'aprobadas_por_mundial', 
     1,
@@ -69,6 +28,17 @@ CALL sp_obtener_publicaciones(
     'cronologia', 
     null 
 );
+
+CALL sp_buscar_publicaciones_general(
+    'usuaria',   -- texto
+    NULL,      -- categoria
+    NULL,           -- anio
+    NULL,       -- pais sede
+    true,          -- buscar por usuario
+    'likes'         -- ordenar por
+);
+
+
 describe mundial;
 describe publicacion;
 SELECT * FROM categoria;

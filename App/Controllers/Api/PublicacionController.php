@@ -246,4 +246,49 @@ class PublicacionController extends Controller
             ]);
         }
     }
+
+    public function buscarPublicaciones()
+    {
+        try {
+            $texto = $_GET['texto'] ?? NULL;
+            $categoria = $_GET['categoria'] ?? NULL;
+            $anio = $_GET['anio'] ?? NULL;
+            $sede = $_GET['sede'] ?? NULL;
+            $usuario = $_GET['usuario'] ?? FALSE;
+            $ordenar_por = $_GET['ordenar_por'] ?? 'cronologia';
+
+            $resultado = $this->publicacionModel->buscarPublicacion($texto, $categoria, $anio, $sede, $usuario, $ordenar_por);
+
+            if (!$resultado->exito) {
+                return $this->responderJson(400, [
+                    'exito' => false,
+                    'mensaje' => 'Los parámetros no son validos' . $resultado->mensaje
+                ]);
+            }
+
+            $datos = json_decode($resultado->datos, true);
+
+            $publicaciones = is_array($datos) ? $datos : (is_object($datos) ? (array) $datos : []);
+
+            foreach ($publicaciones as $key => $publicacion) {
+
+                if (isset($publicacion['usuario_avatar'])) {
+
+                    $mime = $this->determinarMimeDesdeBase64($publicacion['usuario_avatar']);
+
+                    $publicaciones[$key]['avatar_mime'] = $mime;
+                }
+            }
+
+            // Volvemos a codificar el array modificado para devolverlo al JS
+            return $this->responderJson(200, ['exito' => true, 'datos' => $publicaciones]);
+
+
+        } catch (PDOException $e) {
+            return $this->responderJson(500, [
+                'exito' => false,
+                'mensaje' => 'Error crítico en el controlador: ' . $e->getMessage()
+            ]);
+        }
+    }
 }
