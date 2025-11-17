@@ -217,89 +217,9 @@ JOIN
 LEFT JOIN 
     pais AS ps ON p.seleccion_id = ps.pais_id;
     
-    
--- VISTAS ESPECIFICAS DE PUBLICACIONES
--- Vista para todas las publicaciones PENDIENTES 
-CREATE OR REPLACE VIEW v_publicaciones_pendientes AS
-SELECT
-    publicacion_id,
-    usuario_id,
-    mundial_id,
-    seleccion_id,
-    titulo,
-    descripcion_corta,
-    descripcion_completa,
-    vistas,            
-    estado,
-    fecha_elaboracion,
-    fecha_aprobacion,   
-    mundial_titulo,
-    mundial_anio,
-    seleccion_nombre,
-    usuario_nombre,
-    usuario_avatar,
-    categorias,
-    multimedias,        
-    total_likes,        
-    total_comentarios
-FROM v_publicacion_master
-WHERE estado = 'Pendiente';
 
-
--- Vista para todas las publicaciones APROBADAS 
-CREATE OR REPLACE VIEW v_publicaciones_aprobadas AS
-SELECT
-    publicacion_id,
-    usuario_id,
-    mundial_id,
-    seleccion_id,
-    titulo,
-    f_truncar_palabra(titulo, 10) AS titulo_corto,
-    descripcion_corta,
-    descripcion_completa,
-    vistas,
-    estado,
-    fecha_elaboracion,
-    fecha_aprobacion,
-    mundial_titulo,
-    mundial_anio,
-    seleccion_nombre,
-    usuario_nombre,
-    usuario_avatar,
-    categorias,
-    multimedias,
-    total_likes,
-    total_comentarios
-FROM v_publicacion_master
-WHERE estado = 'Aprobado';
-
--- Vista para todas las publicaciones RECHAZADAS 
-CREATE OR REPLACE VIEW v_publicaciones_rechazadas AS
-SELECT
-    publicacion_id,
-    usuario_id,
-    mundial_id,
-    seleccion_id,
-    titulo,
-    descripcion_corta,
-    descripcion_completa,
-    vistas,             
-    estado,
-    fecha_elaboracion,
-    fecha_aprobacion,
-    mundial_titulo,
-    mundial_anio,
-    seleccion_nombre,
-    usuario_nombre,
-    usuario_avatar,
-    categorias,
-    multimedias,
-    total_likes,
-    total_comentarios
-FROM v_publicacion_master
-WHERE estado = 'Rechazado';
-
--- v_publicacion_reacciones_usuarios
+-- -------- ** VIEWS PARA INTERACCIONES ** -- -------- 
+-- -------- LIKES -------- --
 CREATE OR REPLACE VIEW v_publicacion_reacciones_usuarios AS
 SELECT
     pr.publicacion_id,
@@ -312,3 +232,23 @@ JOIN
     v_usuario_info_simple AS u ON pr.usuario_id = u.usuario_id
 ORDER BY
     pr.publicacion_id DESC;
+    
+-- -------- COMENTARIOS -------- --
+CREATE OR REPLACE VIEW v_comentarios_publicacion AS
+SELECT
+	c.comentario_id,
+    c.publicacion_id,
+    c.usuario_id,
+    c.padre_id,
+    c.descripcion,
+    c.fecha_creacion,
+    u.nombre_completo AS usuario_nombre,
+    u.avatar_base64 AS usuario_avatar_base64
+FROM
+    comentario AS c
+JOIN
+    v_usuario_info_simple AS u ON c.usuario_id = u.usuario_id
+WHERE c.estado = 1
+ORDER BY
+    c.fecha_creacion DESC;
+    

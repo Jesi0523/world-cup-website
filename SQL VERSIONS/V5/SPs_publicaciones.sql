@@ -411,8 +411,6 @@ BEGIN
 						'titulo', v.titulo,
 						'mundial_titulo', v.mundial_titulo,
 						'seleccion_nombre', v.seleccion_nombre,
-						'usuario_avatar', v.usuario_avatar,
-						'usuario_nombre', v.usuario_nombre,
                         'descripcion', v.descripcion_completa,
 						'total_comentarios', v.total_comentarios,
 						'total_likes', v.total_likes,
@@ -421,8 +419,9 @@ BEGIN
 						'multimedias', v.multimedias, 
 						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
                     ) AS jsonObject
-				FROM v_publicaciones_aprobadas AS v
+				FROM v_publicacion_master AS v
 				WHERE v.usuario_id = p_usuario_id
+                AND v.estado = 'Aprobado'
 				AND (
 					p_categorias_json IS NULL
 					OR
@@ -453,19 +452,14 @@ BEGIN
 						'titulo', v.titulo,
 						'mundial_titulo', v.mundial_titulo,
 						'seleccion_nombre', v.seleccion_nombre,
-						'usuario_avatar', v.usuario_avatar,
-						'usuario_nombre', v.usuario_nombre,
                         'descripcion', v.descripcion_completa,
-						'total_comentarios', v.total_comentarios,
-						'total_likes', v.total_likes,
-						'vistas', v.vistas,
                         'fecha_elaboracion', v.fecha_elaboracion,
-						'fecha_aprobacion', v.fecha_aprobacion,
 						'multimedias', v.multimedias, 
 						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
                     ) AS jsonObject
-				FROM v_publicaciones_rechazadas AS v
+				FROM v_publicacion_master AS v
 				WHERE v.usuario_id = p_usuario_id
+                AND v.estado = 'Rechazado'
 				AND (
 					p_categorias_json IS NULL
 					OR
@@ -480,8 +474,7 @@ BEGIN
 						) > 0
 					)
 				)
-            ) 
-            AS sub;
+            ) AS sub;
             
 			 WHEN 'pendientes_por_usuario' THEN
 			SELECT JSON_OBJECTAGG(idx, jsonObject)
@@ -497,19 +490,14 @@ BEGIN
 						'titulo', v.titulo,
 						'mundial_titulo', v.mundial_titulo,
 						'seleccion_nombre', v.seleccion_nombre,
-						'usuario_avatar', v.usuario_avatar,
-						'usuario_nombre', v.usuario_nombre,
                         'descripcion', v.descripcion_completa,
-						'total_comentarios', v.total_comentarios,
-						'total_likes', v.total_likes,
-						'vistas', v.vistas,
                         'fecha_elaboracion', v.fecha_elaboracion,
-						'fecha_aprobacion', v.fecha_aprobacion,
 						'multimedias', v.multimedias, 
 						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
                     ) AS jsonObject
-				FROM v_publicaciones_pendientes AS v
+				FROM v_publicacion_master AS v
 				WHERE v.usuario_id = p_usuario_id
+                AND v.estado = 'Pendiente'
 				AND (
 					p_categorias_json IS NULL
 					OR
@@ -686,90 +674,4 @@ BEGIN
 END$$
 DELIMITER ;
 
--- toggle del like
-DELIMITER $$
-DROP PROCEDURE IF EXISTS sp_toggle_publicacion_reaccion$$
-CREATE PROCEDURE sp_toggle_publicacion_reaccion(
-    IN p_publicacion_id INT,
-    IN p_usuario_id INT
-)
-BEGIN
-    DECLARE v_exito BOOLEAN DEFAULT FALSE;
-    DECLARE v_mensaje VARCHAR(255);
-    
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-    BEGIN
-		ROLLBACK;
-		GET DIAGNOSTICS CONDITION 1 v_mensaje = MESSAGE_TEXT;
-        SELECT FALSE AS exito, v_mensaje AS mensaje;
-    END;
-		
-    START TRANSACTION;
-    
-    -- se intante eliminar el like
-    DELETE FROM publicacion_reaccion
-    WHERE publicacion_id = p_publicacion_id AND usuario_id = p_usuario_id;
-    
-    -- si el count es mayor a 0, el like existía y se eliminó
-    IF ROW_COUNT() > 0 THEN
-        SET v_exito = TRUE;
-        SET v_mensaje = 'Reacción eliminada Dislike';
-    ELSE
-        -- si el count fue 0, se inserta el like
-        INSERT INTO publicacion_reaccion (publicacion_id, usuario_id)
-        VALUES (p_publicacion_id, p_usuario_id);
-        
-        IF ROW_COUNT() > 0 THEN
-            SET v_exito = TRUE;
-            SET v_mensaje = 'Reacción registrada - Like';
-        ELSE
-            SET v_exito = FALSE;
-            SET v_mensaje = 'Fallo al registrar la reacción.';
-        END IF;
-    END IF;
-    
-    IF v_exito THEN
-        COMMIT;
-    ELSE
-        ROLLBACK;
-    END IF;
-    
-    SELECT v_exito AS exito, v_mensaje AS mensaje;
-
-END$$
-DELIMITER ;
-
-DELIMITER $$
-DROP PROCEDURE IF EXISTS sp_obtener_usuarios_con_likes$$
-CREATE PROCEDURE sp_obtener_usuarios_con_likes(
-    IN p_publicacion_id INT
-)
-BEGIN
-    DECLARE v_exito BOOLEAN DEFAULT FALSE;
-    DECLARE v_mensaje VARCHAR(255) DEFAULT "No hay usuarios que hayan reaccionado a esta publicación.";
-    DECLARE v_datos JSON DEFAULT NULL;
-    
-    SELECT 
-        JSON_OBJECTAGG(idx, jsonObject)
-    INTO v_datos
-    FROM (
-        SELECT 
-            ROW_NUMBER() OVER (ORDER BY v.publicacion_id) - 1 AS idx,
-            JSON_OBJECT(
-                'usuario_id', v.usuario_id,
-                'nombre', v.usuario_nombre,
-                'avatar_base64', v.usuario_avatar_base64
-            ) AS jsonObject
-        FROM v_publicacion_reacciones_usuarios AS v
-        WHERE v.publicacion_id = p_publicacion_id
-    ) AS sub;
-
-    SELECT TRUE AS exito, 
-   IF(v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0, 
-	  'Reacciones obtenidas con éxito.', 
-	  v_mensaje) AS mensaje, 
-   IFNULL(v_datos, JSON_OBJECT()) AS datos;
-           
-END$$
-DELIMITER ;
 

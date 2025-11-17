@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let likeActivoClass = (usuario_dio_like == 1) ? ' activo' : '';
     
-        if (usuarioId == usuario_id) {
+        if (usuarioId == usuario_id || !usuarioId) {
             likeActivoClass = ' disabled';
         }
         
@@ -487,7 +487,7 @@ document.addEventListener("DOMContentLoaded", () => {
             spanContador.textContent = likesActuales;
             
             try {
-                const url = `${BASE_URL}/api/publicacion/toggle-reaccion`; 
+                const url = `${BASE_URL}/api/interaccion/toggle-reaccion`; 
                 const response = await fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },

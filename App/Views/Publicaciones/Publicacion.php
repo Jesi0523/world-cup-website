@@ -1,3 +1,6 @@
+<?php
+$usuario_logueado_id = $_SESSION['usuario_id'] ?? 0;
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -112,8 +115,8 @@
               </div>
             </div> -->
             <div class="botones-publicacion">
-              <button class="btn-like-publicacion <?= $publicacion->usuario_dio_like ? 'activo' : '' ?>"
-                <?= $_SESSION['usuario_id'] == $publicacion->usuario_id ? 'disabled' : '' ?>>
+              <button class="btn-like-publicacion <?= $publicacion->usuario_dio_like ? 'activo' : '' ?> 
+              <?= $usuario_logueado_id == $publicacion->usuario_id || !$usuario_logueado_id ? ' disabled' : '' ?>">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="#171717"
                   stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
                   <path

@@ -651,7 +651,7 @@ async function cargarListaLikes(publicacionId, contenedorTarget) {
 
     try {
         const respuesta = await fetch(
-            `${BASE_URL}/api/publicacion/obtener-usuarios-likes?publicacion_id=${publicacionId}`
+            `${BASE_URL}/api/interaccion/obtener-usuarios-likes?publicacion_id=${publicacionId}`
         );
         const data = await respuesta.json();
 

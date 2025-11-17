@@ -1,3 +1,6 @@
+<?php
+$usuario_logueado_id = $_SESSION['usuario_id'] ?? 0;
+?>
 <!DOCTYPE html>
 <html lang="es">
 

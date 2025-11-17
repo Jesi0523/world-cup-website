@@ -1,7 +1,7 @@
 <?php
 namespace App\Models;
 use PDO;
-
+use PDOException;
 
 /**
  * Class Publicacion
@@ -136,31 +136,7 @@ class Publicacion extends Model
         return $resultado;
     }
 
-    public function togglePublicacionReaccion($publicacion_id, $usuario_id)
-    {
-        $this->db->query('CALL sp_toggle_publicacion_reaccion(:p_publicacion_id, :p_usuario_id)');
 
-        $this->db->bind(':p_publicacion_id', $publicacion_id);
-        $this->db->bind(':p_usuario_id', $usuario_id);
-
-        $resultado = $this->db->registro();
-        $this->db->closeCursor();
-
-        if (!$resultado || !$resultado->exito) {
-            return (object) ['exito' => false, 'mensaje' => 'Fallo en el SP de toggle: ' . $this->db->getError()];
-        }
-
-        return $resultado;
-    }
-
-    public function obtenerUsuariosConLikes($publicacion_id)
-    {
-        $this->db->query('CALL sp_obtener_usuarios_con_likes(:p_publicacion_id)');
-        $this->db->bind(':p_publicacion_id', $publicacion_id);
-        $resultado = $this->db->registro();
-        $this->db->closeCursor();
-        return $resultado;
-    }
 
 
 }
