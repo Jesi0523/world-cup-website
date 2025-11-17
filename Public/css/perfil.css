@@ -373,7 +373,8 @@
 }
 
 .foto-usuario-persona > img {
-    border-radius: 100%;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
     max-width: 100%;
     max-height: 100%;
     object-fit: cover;
@@ -682,6 +683,9 @@ textarea,
 }
 
 @media (min-width: 768px) {
+    .usuario-persona {
+        font-size: 1.5rem;
+    }
     /* <----- Contenido -----> */
     .contenido-principal {
         padding: 3rem 5rem;

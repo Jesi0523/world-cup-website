@@ -45,6 +45,7 @@ $router->addRoute('/api/publicacion/rechazar-publicacion', ['controller' => 'Api
 $router->addRoute('/api/publicacion/aprobar-publicacion', ['controller' => 'Api\PublicacionController', 'action' => 'aprobarPublicaciones', 'method' => 'POST']);
 $router->addRoute('/api/publicacion/buscar-publicacion', ['controller' => 'Api\PublicacionController', 'action' => 'buscarPublicaciones', 'method' => 'GET']);
 $router->addRoute('/api/publicacion/toggle-reaccion', ['controller' => 'Api\PublicacionController', 'action' => 'togglePublicacionReaccion', 'method' => 'POST']);
+$router->addRoute('/api/publicacion/obtener-usuarios-likes', ['controller' => 'Api\PublicacionController', 'action' => 'obtenerUsuariosConLikes', 'method' => 'GET']);
 
 /* PARA DEPURAR, NO USAR*/
 $router->addRoute('/forzar-logout', [

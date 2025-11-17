@@ -298,3 +298,17 @@ SELECT
     total_comentarios
 FROM v_publicacion_master
 WHERE estado = 'Rechazado';
+
+-- v_publicacion_reacciones_usuarios
+CREATE OR REPLACE VIEW v_publicacion_reacciones_usuarios AS
+SELECT
+    pr.publicacion_id,
+    pr.usuario_id,
+    u.nombre_completo AS usuario_nombre,
+    u.avatar_base64 AS usuario_avatar_base64
+FROM
+    publicacion_reaccion AS pr
+JOIN
+    v_usuario_info_simple AS u ON pr.usuario_id = u.usuario_id
+ORDER BY
+    pr.publicacion_id DESC;

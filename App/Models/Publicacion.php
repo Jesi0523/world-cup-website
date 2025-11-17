@@ -153,6 +153,14 @@ class Publicacion extends Model
         return $resultado;
     }
 
+    public function obtenerUsuariosConLikes($publicacion_id)
+    {
+        $this->db->query('CALL sp_obtener_usuarios_con_likes(:p_publicacion_id)');
+        $this->db->bind(':p_publicacion_id', $publicacion_id);
+        $resultado = $this->db->registro();
+        $this->db->closeCursor();
+        return $resultado;
+    }
 
 
 }

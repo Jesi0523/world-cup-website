@@ -334,5 +334,44 @@ class PublicacionController extends Controller
         }
     }
 
+    public function obtenerUsuariosConLikes()
+    {
+        try {
+            $publicacion_id = $_GET['publicacion_id'] ?? NULL;
+
+
+            $resultado = $this->publicacionModel->obtenerUsuariosConLikes($publicacion_id);
+
+            if (!$resultado->exito) {
+                return $this->responderJson(400, [
+                    'exito' => false,
+                    'mensaje' => 'Los parámetros no son validos' . $resultado->mensaje
+                ]);
+            }
+
+            $datos = json_decode($resultado->datos, true);
+
+            $publicaciones = is_array($datos) ? $datos : (is_object($datos) ? (array) $datos : []);
+
+            foreach ($publicaciones as $key => $publicacion) {
+
+                if (isset($publicacion['avatar_base64'])) {
+
+                    $mime = $this->determinarMimeDesdeBase64($publicacion['avatar_base64']);
+
+                    $publicaciones[$key]['avatar_mime'] = $mime;
+                }
+            }
+
+            return $this->responderJson(200, ['exito' => true, 'datos' => $publicaciones]);
+
+
+        } catch (PDOException $e) {
+            return $this->responderJson(500, [
+                'exito' => false,
+                'mensaje' => 'Error crítico en el controlador: ' . $e->getMessage()
+            ]);
+        }
+    }
 
 }

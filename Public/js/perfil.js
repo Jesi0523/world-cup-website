@@ -150,86 +150,12 @@ function crearAprobadas(
             </button>
         </div>
 
-        <div class="personas-publicacion">
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
-            <div class="persona">
-                <div class="foto-usuario-persona">
-                    <img src="${BASE_PUBLIC_URL}/img/png/invitado.png" alt="foto-usuario" />
-                </div>
-                <span class="usuario-persona">prueba1</span>
-            </div>
+        <div 
+            class="personas-publicacion" 
+            style="display: none;" 
+            data-publicacion-id="${i}"
+        >
+            <p>Cargando lista...</p>
         </div>
 
         <hr class="separacion" />
@@ -679,7 +605,6 @@ botones.forEach((boton) => {
     });
 });
 
-// Botones de likes, comentarios y vistas
 function botonesPublicaciones() {
     const publicaciones = document.querySelectorAll(".contenedor-publicacion");
 
@@ -688,32 +613,72 @@ function botonesPublicaciones() {
         const btnComentarios = publicacion.querySelector(
             ".btn-comentarios-publicacion"
         );
-        const btnVistas = publicacion.querySelector(".btn-vistas-publicacion");
         const contenedorPersonas = publicacion.querySelector(
             ".personas-publicacion"
         );
         
         if (!contenedorPersonas) return;
-        const botones = [btnLikes, btnComentarios].filter(boton => boton !== null);
+        
+        const botonesToggle = [btnLikes, btnComentarios].filter(boton => boton !== null);
 
-        botones.forEach((boton) => {
-            boton.addEventListener("click", (e) => {
+        botonesToggle.forEach((boton) => {
+            boton.addEventListener("click", async (e) => { // ✅ HACER ASÍNCRONO
                 e.preventDefault();
 
-                // Toggle del boton
-                if (boton.classList.contains("activo")) {
-                    boton.classList.remove("activo");
-                    contenedorPersonas.style.display = "none";
-                } else {
-                    // Quita activo de los demas botones dentro de la misma publicacion
-                    botones.forEach((b) => b.classList.remove("activo"));
+                const esBotonActual = e.currentTarget; 
+                const estabaActivo = esBotonActual.classList.contains("activo");
+                
+                botonesToggle.forEach((b) => b.classList.remove("activo"));
+                contenedorPersonas.style.display = "none"; 
 
-                    boton.classList.add("activo");
+                if (!estabaActivo && esBotonActual === btnLikes) { 
+                    
+                    esBotonActual.classList.add("activo");
+                    
                     contenedorPersonas.style.display = "flex";
-                }
+                    
+                    const publicacionId = contenedorPersonas.dataset.publicacionId;
+                    
+                    await cargarListaLikes(publicacionId, contenedorPersonas);
+                } 
             });
         });
     });
+}
+
+async function cargarListaLikes(publicacionId, contenedorTarget) {
+    contenedorTarget.innerHTML = '<p>Cargando...</p>';
+
+    try {
+        const respuesta = await fetch(
+            `${BASE_URL}/api/publicacion/obtener-usuarios-likes?publicacion_id=${publicacionId}`
+        );
+        const data = await respuesta.json();
+
+        if (!respuesta.ok || !data.exito || data.datos.length === 0) {
+            contenedorTarget.innerHTML = '<p class="datos-vacios">Nadie ha reaccionado todavía.</p>';
+            return;
+        }
+
+        const usuariosHTML = Object.values(data.datos).map(usuario => {
+            const avatarSrc = `data:${usuario.avatar_mime};base64,${usuario.avatar_base64}`;
+            
+            return `
+                <div class="persona">
+                    <div class="foto-usuario-persona">
+                        <img src="${avatarSrc}" alt="foto-usuario" />
+                    </div>
+                    <span class="usuario-persona">${usuario.nombre}</span>
+                </div>
+            `;
+        }).join('');
+
+        contenedorTarget.innerHTML = usuariosHTML;
+
+    } catch (error) {
+        console.error("Error al cargar la lista de likers:", error);
+        contenedorTarget.innerHTML = '<p class="datos-vacios">Error al cargar la lista.</p>';
+    }
 }
 
 function botonesPublicacionesRechazadas() {

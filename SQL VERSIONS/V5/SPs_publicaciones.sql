@@ -739,4 +739,37 @@ BEGIN
 END$$
 DELIMITER ;
 
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_obtener_usuarios_con_likes$$
+CREATE PROCEDURE sp_obtener_usuarios_con_likes(
+    IN p_publicacion_id INT
+)
+BEGIN
+    DECLARE v_exito BOOLEAN DEFAULT FALSE;
+    DECLARE v_mensaje VARCHAR(255) DEFAULT "No hay usuarios que hayan reaccionado a esta publicación.";
+    DECLARE v_datos JSON DEFAULT NULL;
+    
+    SELECT 
+        JSON_OBJECTAGG(idx, jsonObject)
+    INTO v_datos
+    FROM (
+        SELECT 
+            ROW_NUMBER() OVER (ORDER BY v.publicacion_id) - 1 AS idx,
+            JSON_OBJECT(
+                'usuario_id', v.usuario_id,
+                'nombre', v.usuario_nombre,
+                'avatar_base64', v.usuario_avatar_base64
+            ) AS jsonObject
+        FROM v_publicacion_reacciones_usuarios AS v
+        WHERE v.publicacion_id = p_publicacion_id
+    ) AS sub;
+
+    SELECT TRUE AS exito, 
+   IF(v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0, 
+	  'Reacciones obtenidas con éxito.', 
+	  v_mensaje) AS mensaje, 
+   IFNULL(v_datos, JSON_OBJECT()) AS datos;
+           
+END$$
+DELIMITER ;
 
