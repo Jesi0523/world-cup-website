@@ -95,11 +95,13 @@ class PublicacionController extends Controller
      */
     public function publicacion($id)
     {
+        $usuario_logueado_id = $_SESSION['usuario_id'];
         $publicacion_id = (int) substr($id, 3);
-        $resultado = $this->publicacionModel->obtenerPublicaciones('id', null, $publicacion_id, null, null, null);
+
+        $resultado = $this->publicacionModel->obtenerPublicaciones('id', null, $publicacion_id, null, null, null, $usuario_logueado_id);
 
         if (!$resultado->exito) {
-            die('Error al obtener la publicacion: ' . $resultado->mensaje);
+            //die('Error al obtener la publicacion: ' . $resultado->mensaje);
         }
 
         $datos_publicacion = json_decode($resultado->datos);

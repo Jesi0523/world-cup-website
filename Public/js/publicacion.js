@@ -2,7 +2,6 @@ const contenedorComentarios = document.querySelector(
     ".comentarios-publicacion"
 );
 const comentarios = document.querySelectorAll(".contenedor-comentario");
-const btnLikes = document.querySelector(".btn-like-publicacion");
 const btnComentarios = document.querySelector(".btn-comentarios-publicacion");
 const btnLikesComentarios = document.querySelectorAll(".btn-like-comentario");
 const btnEliminarComentarios = document.querySelectorAll(
@@ -17,6 +16,7 @@ const overlay = document.getElementById("overlay");
 const mensajeEliminar = document.getElementById("mensajeEliminar");
 
 const rolActual = localStorage.getItem("rol"); // "Admin", "Usuario" o "invitado"
+const usuarioIdLogueado = localStorage.getItem("usuario_id");
 
 // Cerrar mensaje eliminar
 function cerrarMensajes() {
@@ -26,14 +26,14 @@ function cerrarMensajes() {
 }
 
 // --- EVENTOS BÁSICOS ---
-btnLikes.addEventListener("click", (e) => {
+/* btnLikes.addEventListener("click", (e) => {
     e.preventDefault();
     if (rolActual !== "Admin" && rolActual !== "Usuario") {
         window.location.href = "/login.html";
     } else {
         btnLikes.classList.toggle("activo");
     }
-});
+}); */
 
 btnComentarios.addEventListener("click", (e) => {
     e.preventDefault();
@@ -45,12 +45,11 @@ btnComentarios.addEventListener("click", (e) => {
     }
 });
 
-document.addEventListener("click", (e) => {
+document.addEventListener("click", async (e) => {
     // Si se hace click en un botón de like de comentario
     const btnLikeComentario = e.target.closest(".btn-like-comentario");
     if (btnLikeComentario) {
         e.preventDefault();
-        btnLikeComentario.classList.toggle("activo");
     }
 });
 
@@ -136,8 +135,9 @@ function crearComentario(usuario, texto, esRespuesta = false) {
     return contenedor;
 }
 
+
 // --- Delegación de eventos global ---
-document.addEventListener("click", (e) => {
+document.addEventListener("click", async(e) => {
     //  Cerrar mensajes
     if (
         e.target.closest(".cerrar-mensaje") ||
@@ -216,6 +216,69 @@ document.addEventListener("click", (e) => {
         }
 
         area.remove();
+    }
+
+    const btnLikeContenedor = e.target.closest(".btn-like-publicacion");
+    if (btnLikeContenedor) {
+        e.preventDefault();
+
+        const publicacionIdElement = document.getElementById('id-publicacion');
+        const usuarioIdElement = document.getElementById('id-publicacion-usuario');
+        
+        if (!publicacionIdElement || !usuarioIdElement) {
+            console.error("No se pudo encontrar el ID de la publicación o del usuario.");
+            return;
+        }
+
+        const publicacionId = publicacionIdElement.textContent.trim();
+        const usuarioId = usuarioIdElement.textContent.trim(); // autor de la publi
+        
+        // si esta logueado
+        if (!usuarioIdLogueado || usuarioIdLogueado === '0') {
+            return;
+        }
+        
+        // si es su misma publi
+        if (usuarioId == usuarioIdLogueado) return;
+
+        const estaActivo = btnLikeContenedor.classList.contains('activo');
+        
+        btnLikeContenedor.classList.toggle('activo');
+        
+        const spanContador = btnLikeContenedor.querySelector('.numero-likes-publicacion');
+        let likesActuales = parseInt(spanContador.textContent) || 0;
+        
+        likesActuales = estaActivo ? likesActuales - 1 : likesActuales + 1;
+        spanContador.textContent = likesActuales;
+        
+
+        try {
+            const url = `${BASE_URL}/api/publicacion/toggle-reaccion`; 
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    publicacion_id: publicacionId,
+                    usuario_id: usuarioIdLogueado
+                })
+            });
+
+            if (!response.ok) throw new Error('Error al alternar el like.');
+            
+            const data = await response.json();
+
+            if (!data.exito) {
+                throw new Error(data.mensaje || 'Fallo en la BD.');
+            }
+
+        } catch (error) {
+            console.error("Error en el toggle de like:", error);
+            
+            btnLikeContenedor.classList.toggle('activo');
+            spanContador.textContent = estaActivo ? likesActuales + 1 : likesActuales - 1;
+            
+            alert(`No se pudo registrar el like: ${error.message}`);
+        }
     }
 });
 
@@ -365,6 +428,6 @@ document.addEventListener("click", (e) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-  console.log(MULTIMEDIA_DATA);
+    console.log(MULTIMEDIA_DATA);
     inyectarCarrusel(MULTIMEDIA_DATA);
 });

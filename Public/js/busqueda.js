@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const selectAnio = document.getElementById("anio");
     const selectPais = document.getElementById("pais");
     const selectUsuario = document.getElementById("usuario");
+    const usuarioId = localStorage.getItem("usuario_id");
 
     const elementosFiltro = [
         inputTexto,
@@ -68,6 +69,8 @@ document.addEventListener("DOMContentLoaded", () => {
             params.append("sede", selectPais.value);
         }
 
+        params.append("usuario_id_like", usuarioId || 0);
+
         try {
             const respuesta = await fetch(
                 `${BASE_URL}/api/publicacion/buscar-publicacion?${params.toString()}`
@@ -104,7 +107,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         pub.avatar_mime,
                         pub.mundial_titulo,
                         pub.descripcion_corta,
-                        pub.categorias
+                        pub.categorias,
+                        pub.usuario_dio_like,
+                        pub.usuario_id,
                     )
                 );
             } else {
@@ -141,10 +146,18 @@ document.addEventListener("DOMContentLoaded", () => {
         avatar_mime,
         mundial_titulo,
         descripcion_corta,
-        categorias
+        categorias,
+        usuario_dio_like,
+        usuario_id
     ) {
         const date = new Date(fecha);
         let soloFecha = date.toLocaleDateString();
+
+        let likeActivoClass = (usuario_dio_like == 1) ? ' activo' : '';
+
+        if (usuarioId == usuario_id) {
+            likeActivoClass = ' disabled';
+        }
 
         const categoriasArray = Array.isArray(categorias)
             ? categorias
@@ -173,6 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return `
         <div class="publicacion">
                 <span class="id-publicacion">${i}</span>
+                <span class="id-publicacion-usuario">${usuario_id}</span>
                 <div class="carrusel-contenedor">
                 <div class="carrusel-pista">
                     ${itemsCarruselHTML}
@@ -219,6 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   </div>
                 </div>
                 <div class="publicacion-botones">
+                
                   <a class="btn-ver-publicacion" href="${BASE_URL}/publicacion/id=${i}">
                     <p>Ver</p>
                     <svg
@@ -238,45 +253,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     </svg>
                   </a>
                   <div class="estadisticas-publicacion">
-                  <div class="btn-comentarios-publicacion">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="1"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"
-                        fill="currentColor"
-                      />
-                      <circle cx="8" cy="11" r="1" fill="#2d9951" stroke="none" />
-                      <circle cx="12" cy="11" r="1" fill="#2d9951" stroke="none" />
-                      <circle cx="16" cy="11" r="1" fill="#2d9951" stroke="none" />
-                    </svg>
-                    <span class="numero-comentarios-publicacion">${comentarios}</span>
-                  </div>
-                  <div class="btn-likes-publicacion">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      stroke="currentColor"
-                      stroke-width="1"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"
-                      />
-                    </svg>
-                    <span class="numero-likes-publicacion">${likes}</span>
-                  </div>
                   <div class="btn-vistas-publicacion">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -299,6 +275,46 @@ document.addEventListener("DOMContentLoaded", () => {
                     </svg>
                     <span class="numero-vistas-publicacion">${vistas}</span>
                   </div>
+                  <div class="btn-comentarios-publicacion">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="32"
+                      height="32"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="1"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"
+                        fill="currentColor"
+                      />
+                      <circle cx="8" cy="11" r="1" fill="#2d9951" stroke="none" />
+                      <circle cx="12" cy="11" r="1" fill="#2d9951" stroke="none" />
+                      <circle cx="16" cy="11" r="1" fill="#2d9951" stroke="none" />
+                    </svg>
+                    <span class="numero-comentarios-publicacion">${comentarios}</span>
+                  </div>
+                  <div class="btn-likes-publicacion ${likeActivoClass}">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="32"
+                      height="32"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      stroke="currentColor"
+                      stroke-width="1"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"
+                      />
+                    </svg>
+                    <span class="numero-likes-publicacion">${likes}</span>
+                  </div>
+                  
                   </div>
                 </div>
               </div>
@@ -411,7 +427,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    document.addEventListener("click", (e) => {
+    document.addEventListener("click", async(e) => {
         const btnAnterior = e.target.closest(".btn-carrusel-anterior");
         const btnSiguiente = e.target.closest(".btn-carrusel-siguiente");
 
@@ -472,6 +488,65 @@ document.addEventListener("DOMContentLoaded", () => {
             const nuevoVideo = nuevoActivo.querySelector("video");
             if (nuevoVideo) {
                 nuevoVideo.play();
+            }
+        }
+
+        const btnLikeContenedor = e.target.closest(".btn-likes-publicacion");
+
+        if (btnLikeContenedor) {
+            e.preventDefault();
+
+            const publicacionCard = btnLikeContenedor.closest(".publicacion"); 
+            if (!publicacionCard) return;
+
+            const usuarioIdPubli = publicacionCard.querySelector('.id-publicacion-usuario');
+            if (usuarioIdPubli.textContent.trim() == usuarioId) return;
+
+            const publicacionIdElement = publicacionCard.querySelector(".id-publicacion");
+            if (!publicacionIdElement) return;
+
+            const publicacionId = publicacionIdElement.textContent.trim();
+
+            if (!usuarioId || usuarioId === '0') {
+                return;
+            }
+
+            const estaActivo = btnLikeContenedor.classList.contains('activo');
+            btnLikeContenedor.classList.toggle('activo');
+            
+            
+            const spanContador = btnLikeContenedor.querySelector('.numero-likes-publicacion');
+            let likesActuales = parseInt(spanContador.textContent) || 0;
+            
+            likesActuales = estaActivo ? likesActuales - 1 : likesActuales + 1;
+            spanContador.textContent = likesActuales;
+            
+            try {
+                const url = `${BASE_URL}/api/publicacion/toggle-reaccion`; 
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        publicacion_id: publicacionId,
+                        usuario_id: usuarioId
+                    })
+                });
+
+                if (!response.ok) throw new Error('Error al alternar el like.');
+                
+                const data = await response.json();
+
+                if (!data.exito) {
+                    throw new Error(data.mensaje || 'Fallo en la BD.');
+                }
+
+            } catch (error) {
+                console.error("Error en el toggle de like:", error);
+                
+                btnLikeContenedor.classList.toggle('activo');
+                spanContador.textContent = estaActivo ? likesActuales + 1 : likesActuales - 1;
+                
+                alert(`No se pudo registrar el like: ${error.message}`);
             }
         }
     });

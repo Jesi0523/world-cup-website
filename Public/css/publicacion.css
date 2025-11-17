@@ -50,7 +50,7 @@
   margin-top: 2.5rem;
 }
 
-.id-publicacion {
+#id-publicacion, #id-publicacion-usuario {
   display: none;
 }
 
@@ -196,10 +196,17 @@
     color: var(--texto-focus);
 } */
 
-.botones-publicacion > button.activo {
+/* .botones-publicacion > button.activo {
+  background-color: var(--texto-focus);
+  color: var(--texto-focus);
+} */
+
+.btn-like-publicacion.activo {
   background-color: var(--texto-focus);
   color: var(--texto-focus);
 }
+
+
 
 .btn-comentarios-publicacion {
   margin-left: 0;
@@ -378,9 +385,9 @@ textarea,
   cursor: pointer;
 }
 
-.btn-like-comentario.activo {
-  background-color: var(--texto-focus);
-  color: var(--texto-focus);
+
+.btn-likes-publicacion.disabled{
+    cursor: default;
 }
 
 .botones-comentario > .btn-responder-comentario,

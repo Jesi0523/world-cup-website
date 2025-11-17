@@ -259,7 +259,8 @@ CREATE PROCEDURE sp_obtener_publicaciones(
     IN p_publicacion_id INT,
     IN p_usuario_id INT,
     IN p_ordenar_por ENUM('cronologia', 'likes', 'vistas', 'comentarios'),
-    IN p_categorias_json JSON
+    IN p_categorias_json JSON,
+	IN p_usuario_id_like INT
 )
 BEGIN
 	DECLARE v_exito BOOLEAN DEFAULT FALSE;
@@ -288,6 +289,7 @@ BEGIN
               
                     JSON_OBJECT(
 						'publicacion_id', v.publicacion_id,
+						'usuario_id', v.usuario_id,
 						'titulo', v.titulo,
 						'usuario_avatar', v.usuario_avatar,
 						'usuario_nombre', v.usuario_nombre,
@@ -296,7 +298,23 @@ BEGIN
 						'vistas', v.vistas,
 						'fecha_aprobacion', v.fecha_aprobacion,
 						'multimedias', v.multimedias, 
-						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+						'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$'),
+                        -- para mostrar el colorsito en el like si ya lo había likeado
+						'usuario_dio_like', (
+							-- si el usuario es 0 o si es nulo se le pone falso al valor de like, para los visitantes
+							CASE WHEN p_usuario_id_like IS NULL OR p_usuario_id_like = 0 THEN 0
+							ELSE
+								-- si si tiene id, se busca
+								(SELECT 
+									COUNT(pr.publicacion_id) 
+								FROM 
+									publicacion_reaccion pr 
+								WHERE 
+									pr.publicacion_id = v.publicacion_id 
+									AND pr.usuario_id = p_usuario_id_like 
+								)
+							END
+						)
                     ) AS jsonObject
 				FROM v_publicaciones_aprobadas AS v
 				WHERE v.mundial_id = p_mundial_id 
@@ -344,6 +362,7 @@ BEGIN
 			SELECT JSON_OBJECT(
 				'publicacion_id', v.publicacion_id,
                 'mundial_id', v.mundial_id,
+                'usuario_id', v.usuario_id,
                 'mundial_titulo', v.mundial_titulo,
 				'titulo_corto', v.titulo_corto,
 				'titulo', v.titulo,
@@ -355,7 +374,23 @@ BEGIN
 				'vistas', v.vistas,
 				'fecha_aprobacion', v.fecha_aprobacion,
 				'multimedias', v.multimedias, 
-				'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+				'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$'),
+                -- para mostrar el colorsito en el like si ya lo había likeado
+				'usuario_dio_like', (
+					-- si el usuario es 0 o si es nulo se le pone falso al valor de like, para los visitantes
+					CASE WHEN p_usuario_id_like IS NULL OR p_usuario_id_like = 0 THEN 0
+					ELSE
+						-- si si tiene id, se busca
+						(SELECT 
+							COUNT(pr.publicacion_id) 
+						FROM 
+							publicacion_reaccion pr 
+						WHERE 
+							pr.publicacion_id = v.publicacion_id 
+							AND pr.usuario_id = p_usuario_id_like 
+						)
+					END
+				)
 			)
 			INTO v_datos
 			FROM v_publicaciones_aprobadas AS v
@@ -510,7 +545,8 @@ CREATE PROCEDURE sp_buscar_publicaciones_general(
     IN p_anio_mundial YEAR,
     IN p_pais_sede VARCHAR(100),
     IN p_buscar_usuario BOOLEAN,
-    IN p_ordenar_por ENUM('cronologia','likes','vistas','comentarios')
+    IN p_ordenar_por ENUM('cronologia','likes','vistas','comentarios'),
+    IN p_usuario_id_like INT
 )
 BEGIN
     DECLARE v_exito BOOLEAN DEFAULT FALSE;
@@ -563,6 +599,7 @@ BEGIN
                 'publicacion_id', v.publicacion_id,
                 'titulo', v.titulo,
                 'usuario_avatar', v.usuario_avatar,
+                'usuario_id', v.usuario_id,
                 'usuario_nombre', v.usuario_nombre,
                 'total_comentarios', v.total_comentarios,
                 'total_likes', v.total_likes,
@@ -572,7 +609,23 @@ BEGIN
                 'mundial_titulo', v.mundial_titulo,
                 'multimedias', v.multimedias,
                 'descripcion_corta', v.descripcion_corta,
-                'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$')
+                'categorias', JSON_EXTRACT(CONCAT('["', REPLACE(v.categorias, ' | ', '", "'), '"]'), '$'),
+				-- para mostrar el colorsito en el like si ya lo había likeado
+				'usuario_dio_like', (
+					-- si el usuario es 0 o si es nulo se le pone falso al valor de like, para los visitantes
+					CASE WHEN p_usuario_id_like IS NULL OR p_usuario_id_like = 0 THEN 0
+					ELSE
+						-- si si tiene id, se busca
+						(SELECT 
+							COUNT(pr.publicacion_id) 
+						FROM 
+							publicacion_reaccion pr 
+						WHERE 
+							pr.publicacion_id = v.publicacion_id 
+							AND pr.usuario_id = p_usuario_id_like 
+						)
+					END
+				)
             ) AS jsonObject
 
         FROM v_publicaciones_aprobadas AS v
@@ -632,4 +685,58 @@ BEGIN
 
 END$$
 DELIMITER ;
+
+-- toggle del like
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_toggle_publicacion_reaccion$$
+CREATE PROCEDURE sp_toggle_publicacion_reaccion(
+    IN p_publicacion_id INT,
+    IN p_usuario_id INT
+)
+BEGIN
+    DECLARE v_exito BOOLEAN DEFAULT FALSE;
+    DECLARE v_mensaje VARCHAR(255);
+    
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+		ROLLBACK;
+		GET DIAGNOSTICS CONDITION 1 v_mensaje = MESSAGE_TEXT;
+        SELECT FALSE AS exito, v_mensaje AS mensaje;
+    END;
+		
+    START TRANSACTION;
+    
+    -- se intante eliminar el like
+    DELETE FROM publicacion_reaccion
+    WHERE publicacion_id = p_publicacion_id AND usuario_id = p_usuario_id;
+    
+    -- si el count es mayor a 0, el like existía y se eliminó
+    IF ROW_COUNT() > 0 THEN
+        SET v_exito = TRUE;
+        SET v_mensaje = 'Reacción eliminada Dislike';
+    ELSE
+        -- si el count fue 0, se inserta el like
+        INSERT INTO publicacion_reaccion (publicacion_id, usuario_id)
+        VALUES (p_publicacion_id, p_usuario_id);
+        
+        IF ROW_COUNT() > 0 THEN
+            SET v_exito = TRUE;
+            SET v_mensaje = 'Reacción registrada - Like';
+        ELSE
+            SET v_exito = FALSE;
+            SET v_mensaje = 'Fallo al registrar la reacción.';
+        END IF;
+    END IF;
+    
+    IF v_exito THEN
+        COMMIT;
+    ELSE
+        ROLLBACK;
+    END IF;
+    
+    SELECT v_exito AS exito, v_mensaje AS mensaje;
+
+END$$
+DELIMITER ;
+
 

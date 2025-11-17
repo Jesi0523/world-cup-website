@@ -221,7 +221,7 @@
     margin: 2rem 0;
 }
 
-.id-publicacion {
+.id-publicacion, .id-publicacion-usuario {
     display: none;
 }
 
@@ -399,6 +399,20 @@
     font-size: 14px;
     color: var(--placeholder);
 }
+
+.btn-likes-publicacion.activo svg {
+    fill: var(--contorno-input); 
+    stroke: var(--texto-focus);
+} 
+
+.btn-likes-publicacion.activo > span {
+    color: var(--texto-focus);
+}
+
+.btn-likes-publicacion.disabled{
+    cursor: default;
+}
+
 
 .btn-vistas-publicacion {
     padding: 0.2rem 0;

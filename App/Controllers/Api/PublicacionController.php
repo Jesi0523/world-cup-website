@@ -124,6 +124,7 @@ class PublicacionController extends Controller
             $usuario_id = $_GET['usuario_id'] ?? 0;
             $ordenar_por = $_GET['ordenar_por'] ?? 'cronologia';
             $publicacion_id = (int) ($_GET['publicacion_id'] ?? 0);
+            $usuario_id_like = (int) ($_GET['usuario_id_like'] ?? 0);
 
             // // Capturar categorías
             $categorias = $_GET['categorias'] ?? [];
@@ -140,7 +141,8 @@ class PublicacionController extends Controller
                 $publicacion_id,
                 $usuario_id,
                 $ordenar_por,
-                $categorias_json
+                $categorias_json,
+                $usuario_id_like
             );
 
             if ($resultado && $resultado->exito) {
@@ -256,8 +258,9 @@ class PublicacionController extends Controller
             $sede = $_GET['sede'] ?? NULL;
             $usuario = $_GET['usuario'] ?? FALSE;
             $ordenar_por = $_GET['ordenar_por'] ?? 'cronologia';
+            $usuario_id_like = $_GET['usuario_id_like'] ?? 0;
 
-            $resultado = $this->publicacionModel->buscarPublicacion($texto, $categoria, $anio, $sede, $usuario, $ordenar_por);
+            $resultado = $this->publicacionModel->buscarPublicacion($texto, $categoria, $anio, $sede, $usuario, $ordenar_por, $usuario_id_like);
 
             if (!$resultado->exito) {
                 return $this->responderJson(400, [
@@ -291,4 +294,45 @@ class PublicacionController extends Controller
             ]);
         }
     }
+
+    public function togglePublicacionReaccion()
+    {
+        try {
+            $json = file_get_contents('php://input');
+            $data = json_decode($json, true);
+
+            $publicacion_id = (int) ($data['publicacion_id'] ?? 0);
+            $usuario_id = (int) ($data['usuario_id'] ?? 0);
+
+            if ($publicacion_id <= 0 || $usuario_id <= 0) {
+                return $this->responderJson(400, [
+                    'exito' => false,
+                    'mensaje' => 'ID de publicación o usuario inválido.' . $publicacion_id . '-' . $usuario_id
+                ]);
+            }
+
+            $resultado = $this->publicacionModel->togglePublicacionReaccion($publicacion_id, $usuario_id);
+
+            if ($resultado && $resultado->exito) {
+                return $this->responderJson(200, [
+                    'exito' => true,
+                    'mensaje' => $resultado->mensaje
+                ]);
+            } else {
+                return $this->responderJson(500, [
+                    'exito' => false,
+                    'mensaje' => $resultado->mensaje ?? 'Error desconocido al alternar la reacción de la publicación.'
+                ]);
+            }
+
+
+        } catch (PDOException $e) {
+            return $this->responderJson(500, [
+                'exito' => false,
+                'mensaje' => 'Error crítico en el controlador: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+
 }

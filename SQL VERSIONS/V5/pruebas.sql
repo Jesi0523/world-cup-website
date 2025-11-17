@@ -19,6 +19,8 @@ DESCRIBE multimedia;
 
 SELECT * FROM pais;
 SELECT * FROM usuario;
+SELECT * FROM publicacion;
+SELECT * FROM publicacion_reaccion;
 
 CALL sp_obtener_publicaciones(
     'aprobadas_por_mundial', 
@@ -58,4 +60,20 @@ UPDATE publicacion SET estado = 'Aprobado' WHERE publicacion_id = 5;
 UPDATE publicacion SET titulo =  'Nuevo titulo para la publi 3 mas texto para ver que pasa. Nuevo titulo para la publi 3 mas texto para ver que pasa.Nuevo titulo para la publi 3 maSSSS' WHERE publicacion_id = 5;
 UPDATE publicacion SET titulo =  'Nuevo titulo para la publi 3 mas texto para ver que pasa' WHERE publicacion_id = 3;
 
+SET FOREIGN_KEY_CHECKS = 0; 
 
+TRUNCATE TABLE publicacion_reaccion;
+TRUNCATE TABLE publicacion_multimedia;
+TRUNCATE TABLE publicacion_categoria;
+TRUNCATE TABLE comentario;
+TRUNCATE TABLE multimedia;
+TRUNCATE TABLE publicacion;
+TRUNCATE TABLE mundial_estadio;
+TRUNCATE TABLE estadio;
+TRUNCATE TABLE ciudad;
+TRUNCATE TABLE categoria;
+TRUNCATE TABLE usuario;
+TRUNCATE TABLE mundial;
+TRUNCATE TABLE pais;
+
+SET FOREIGN_KEY_CHECKS = 1;

@@ -142,8 +142,6 @@ SELECT
 FROM categoria
 WHERE estado = 1;
 
-DESCRIBE MUNDIAL;
-DESCRIBE MUNDIAL_estadio;
 -- -------- ** VIEWS PARA PUBLICACIONES ** -- -------- 
 CREATE OR REPLACE VIEW v_publicacion_master AS
 SELECT

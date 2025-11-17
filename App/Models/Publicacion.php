@@ -49,7 +49,7 @@ class Publicacion extends Model
     /**
      * Llama al SP para obtener las diferentes vistas de publicaciones.
      */
-    public function obtenerPublicaciones($vista, $mundial_id, $publicacion_id, $usuario_id, $ordenar_por, $categorias_json)
+    public function obtenerPublicaciones($vista, $mundial_id, $publicacion_id, $usuario_id, $ordenar_por, $categorias_json, $usuario_like)
     {
         $this->db->query('CALL sp_obtener_publicaciones(
             :p_vista, 
@@ -57,7 +57,8 @@ class Publicacion extends Model
             :p_publicacion_id, 
             :p_usuario_id, 
             :p_ordenar_por,
-            :p_categorias_json
+            :p_categorias_json,
+            :p_usuario_like
         )');
 
         $this->db->bind(':p_vista', $vista);
@@ -66,6 +67,7 @@ class Publicacion extends Model
         $this->db->bind(':p_usuario_id', $usuario_id);
         $this->db->bind(':p_ordenar_por', $ordenar_por);
         $this->db->bind(':p_categorias_json', $categorias_json);
+        $this->db->bind(':p_usuario_like', $usuario_like);
 
         $resultado = $this->db->registro();
         $this->db->closeCursor();
@@ -113,21 +115,39 @@ class Publicacion extends Model
     }
 
 
-    public function buscarPublicacion($texto, $categoria, $anio, $sede, $usuario, $ordenar_por)
+    public function buscarPublicacion($texto, $categoria, $anio, $sede, $usuario, $ordenar_por, $usuario_like)
     {
-        $this->db->query('CALL sp_buscar_publicaciones_general(:texto, :categoria, :anio, :sede, :usuario, :ordenar_por)');
+        $this->db->query('CALL sp_buscar_publicaciones_general(:texto, :categoria, :anio, :sede, :usuario, :ordenar_por, :usuario_like)');
         $this->db->bind(':texto', $texto);
         $this->db->bind(':categoria', $categoria);
         $this->db->bind(':anio', $anio);
         $this->db->bind(':sede', $sede);
         $this->db->bind(':usuario', $usuario, PDO::PARAM_BOOL);
         $this->db->bind(':ordenar_por', $ordenar_por);
+        $this->db->bind(':usuario_like', $usuario_like, PDO::PARAM_INT);
 
         $resultado = $this->db->registro();
         $this->db->closeCursor();
 
         if (!$resultado || !$resultado->exito) {
-            return (object) ['exito' => false, 'mensaje' => 'La ejecución del SP de busqueda de publicacion falló: ' . $this->db->getError()];
+            return (object) ['exito' => false, 'mensaje' => 'La ejecución del SP de busqueda de publicacion falló: ' . $resultado->mensaje];
+        }
+
+        return $resultado;
+    }
+
+    public function togglePublicacionReaccion($publicacion_id, $usuario_id)
+    {
+        $this->db->query('CALL sp_toggle_publicacion_reaccion(:p_publicacion_id, :p_usuario_id)');
+
+        $this->db->bind(':p_publicacion_id', $publicacion_id);
+        $this->db->bind(':p_usuario_id', $usuario_id);
+
+        $resultado = $this->db->registro();
+        $this->db->closeCursor();
+
+        if (!$resultado || !$resultado->exito) {
+            return (object) ['exito' => false, 'mensaje' => 'Fallo en el SP de toggle: ' . $this->db->getError()];
         }
 
         return $resultado;

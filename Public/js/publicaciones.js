@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ".secciones button[value='todos']"
     );
     const orden = document.querySelector("#orden");
+    const usuarioId = localStorage.getItem("usuario_id");
 
     // Estado
     const maxPorPagina = 6;
@@ -59,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
         params.append("vista", "aprobadas_por_mundial");
         params.append("mundial_id", mundial_id);
         params.append("ordenar_por", ordenar_por);
+        params.append("usuario_id_like", usuarioId || 0);
 
         try {
             const respuesta = await fetch(
@@ -73,6 +75,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const publicacionesArrayObjeto = data.datos
                 ? Object.values(data.datos)
                 : [];
+
+
 
             if (
                 publicacionesArrayObjeto &&
@@ -90,7 +94,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         pub.vistas,
                         pub.multimedias,
                         pub.usuario_avatar,
-                        pub.avatar_mime
+                        pub.avatar_mime,
+                        pub.usuario_dio_like,
+                        pub.usuario_id
                     )
                 );
             } else {
@@ -138,12 +144,20 @@ document.addEventListener("DOMContentLoaded", () => {
         vistas,
         multimedias,
         usuario_avatar,
-        avatar_mime
+        avatar_mime,
+        usuario_dio_like,
+        usuario_id
     ) {
         // Convertir la fecha
         const date = new Date(fecha);
         let soloFecha = date.toLocaleDateString();
 
+        let likeActivoClass = (usuario_dio_like == 1) ? ' activo' : '';
+    
+        if (usuarioId == usuario_id) {
+            likeActivoClass = ' disabled';
+        }
+        
         // checar que categorias es un array para hacer .map
         const categoriasArray = Array.isArray(categorias)
             ? categorias
@@ -174,6 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="publicacion">
                       
               <p class="id-publicacion">${i}</p>
+              <p class="id-publicacion-usuario">${usuario_id}</p>
               <div class="carrusel-contenedor">
                 <div class="carrusel-pista">
                     ${itemsCarruselHTML}
@@ -247,9 +262,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         </svg>
                         <span class="numero-comentarios-publicacion">${comentarios}</span>
                     </div>
-                    <div class="btn-likes-publicacion">
+                    <div class="btn-likes-publicacion ${likeActivoClass}">
                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"
-                            stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
                             <path
                                 d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3" />
                         </svg>
@@ -378,12 +393,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Lógica para el carrusel
-    document.addEventListener("click", (e) => {
+    // para el carrusel y para el toggle de likes
+    document.addEventListener("click", async(e) => {
         const btnAnterior = e.target.closest(".btn-carrusel-anterior");
         const btnSiguiente = e.target.closest(".btn-carrusel-siguiente");
-
-        let direccion = 0;
         let boton = null;
 
         if (btnSiguiente) {
@@ -440,6 +453,65 @@ document.addEventListener("DOMContentLoaded", () => {
             const nuevoVideo = nuevoActivo.querySelector("video");
             if (nuevoVideo) {
                 nuevoVideo.play();
+            }
+        }
+
+        const btnLikeContenedor = e.target.closest(".btn-likes-publicacion");
+
+        if (btnLikeContenedor) {
+            e.preventDefault();
+
+            const publicacionCard = btnLikeContenedor.closest(".publicacion"); 
+            if (!publicacionCard) return;
+
+            const usuarioIdPubli = publicacionCard.querySelector('.id-publicacion-usuario');
+            if (usuarioIdPubli.textContent.trim() == usuarioId) return;
+
+            const publicacionIdElement = publicacionCard.querySelector(".id-publicacion");
+            if (!publicacionIdElement) return;
+
+            const publicacionId = publicacionIdElement.textContent.trim();
+
+            if (!usuarioId || usuarioId === '0') {
+                return;
+            }
+
+            const estaActivo = btnLikeContenedor.classList.contains('activo');
+            btnLikeContenedor.classList.toggle('activo');
+            
+            
+            const spanContador = btnLikeContenedor.querySelector('.numero-likes-publicacion');
+            let likesActuales = parseInt(spanContador.textContent) || 0;
+            
+            likesActuales = estaActivo ? likesActuales - 1 : likesActuales + 1;
+            spanContador.textContent = likesActuales;
+            
+            try {
+                const url = `${BASE_URL}/api/publicacion/toggle-reaccion`; 
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        publicacion_id: publicacionId,
+                        usuario_id: usuarioId
+                    })
+                });
+
+                if (!response.ok) throw new Error('Error al alternar el like.');
+                
+                const data = await response.json();
+
+                if (!data.exito) {
+                    throw new Error(data.mensaje || 'Fallo en la BD.');
+                }
+
+            } catch (error) {
+                console.error("Error en el toggle de like:", error);
+                
+                btnLikeContenedor.classList.toggle('activo');
+                spanContador.textContent = estaActivo ? likesActuales + 1 : likesActuales - 1;
+                
+                alert(`No se pudo registrar el like: ${error.message}`);
             }
         }
     });

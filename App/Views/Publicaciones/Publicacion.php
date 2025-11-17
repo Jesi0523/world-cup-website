@@ -64,7 +64,8 @@
         <div class="publicaciones">
 
           <div class="contenedor-publicacion">
-            <p class="id-publicacion"></p>
+            <p id="id-publicacion"><?= htmlspecialchars($publicacion->publicacion_id) ?></p>
+            <p id="id-publicacion-usuario"><?= htmlspecialchars($publicacion->usuario_id) ?></p>
             <div class="info">
               <div class="foto-usuario">
                 <img
@@ -111,13 +112,14 @@
               </div>
             </div> -->
             <div class="botones-publicacion">
-              <button class="btn-like-publicacion">
+              <button class="btn-like-publicacion <?= $publicacion->usuario_dio_like ? 'activo' : '' ?>"
+                <?= $_SESSION['usuario_id'] == $publicacion->usuario_id ? 'disabled' : '' ?>>
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="#171717"
                   stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
                   <path
                     d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3" />
                 </svg>
-                <span class="numero-likes-publicacion">850</span>
+                <span class="numero-likes-publicacion"><?= htmlspecialchars($publicacion->total_likes) ?></span>
               </button>
               <button class="btn-comentarios-publicacion">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" stroke="currentColor"
@@ -130,7 +132,8 @@
                   <circle cx="12" cy="11" r="1" fill="currentColor" stroke="none" />
                   <circle cx="16" cy="11" r="1" fill="currentColor" stroke="none" />
                 </svg>
-                <span class="numero-comentarios-publicacion">850</span>
+                <span
+                  class="numero-comentarios-publicacion"><?= htmlspecialchars($publicacion->total_comentarios) ?></span>
               </button>
             </div>
             <div class="comentarios-publicacion">

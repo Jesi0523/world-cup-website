@@ -40,7 +40,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (inputCategoria.value.trim() === "") {
             errorCategoria.style.display = "block";
             errores = true;
-        } else {
+        } else if (inputCategoria.value.length > 30){
+            errorCategoria.textContent = "No debe sobrepasar los 30 caracteres.";
+            errorCategoria.style.display = "block";
+            errores = true;
+        }
+        else {
             errorCategoria.style.display = "none";
         }
 

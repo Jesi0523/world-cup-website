@@ -103,7 +103,7 @@ if ($mundial_valido) {
                 <div class="texto-mundial">
                   <h1><?= htmlspecialchars($titulo) ?></h1>
                   <p><strong>Año:</strong> <?= $anio ?></p>
-                  <p><strong>Descripción:</strong> <span class="descripcion-mundial"><?= safeValue($descripcion) ?></span>
+                  <p><span class="descripcion-mundial"><?= safeValue($descripcion) ?></span>
                   </p>
                   <div class="contenedor-imagenes">
                     <img class="portada" src="<?= $portadaURL ?>" alt="imagen-mundial-<?= $anio ?>" />
