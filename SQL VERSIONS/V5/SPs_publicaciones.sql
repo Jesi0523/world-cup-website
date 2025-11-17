@@ -248,7 +248,7 @@ DROP PROCEDURE IF EXISTS sp_obtener_publicaciones$$
 CREATE PROCEDURE sp_obtener_publicaciones(
 	IN p_vista ENUM(
         'pendientes', 
-        'aprobadas_por_mundial', 
+        'aprobadas_por_mundial', 	
         'aprobadas_por_usuario', 
         'rechazadas_por_usuario',
         'pendientes_por_usuario',
@@ -343,7 +343,11 @@ BEGIN
         WHEN 'id' THEN
 			SELECT JSON_OBJECT(
 				'publicacion_id', v.publicacion_id,
+                'mundial_id', v.mundial_id,
+                'mundial_titulo', v.mundial_titulo,
+				'titulo_corto', v.titulo_corto,
 				'titulo', v.titulo,
+				'descripcion', v.descripcion_completa,
 				'usuario_avatar', v.usuario_avatar,
 				'usuario_nombre', v.usuario_nombre,
 				'total_comentarios', v.total_comentarios,
