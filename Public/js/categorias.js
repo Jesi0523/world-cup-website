@@ -1,8 +1,9 @@
-import * as util from "./util.js";
 let notificacionActiva = null;
 let temporizadorCierre = null;
 let contenedorNotificaciones = document.getElementById("notificaciones-ui");
 let DURACION_MS = 4000;
+
+
 document.addEventListener("DOMContentLoaded", () => {
     // Variables
     const inputCategoria = document.querySelector("#categoria");
@@ -13,15 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnAnterior = document.querySelector(".btn-categorias-anterior");
     const btnSiguiente = document.querySelector(".btn-categorias-siguiente");
     const textoPaginacion = document.querySelector(".paginacion > span");
-    const contenedorNotificaciones =
-        document.querySelector("#notificaciones-ui");
 
     const maxPorPagina = 6; // Máximo de categorias por página
     let paginaActual = 1;
 
-
     let categoriaSeleccionada = null;
-
     let categoriaEditandoMensaje = null;
 
     const overlay = document.getElementById("overlay");
@@ -33,8 +30,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let categoriasArray = [];
 
+    // flag para saber si se cerro el mensaje por exito o error externo
     let flagCatExt = false;
-    util.configurarMensajes(contenedorNotificaciones);
 
     btnCrearCategoria.addEventListener("click", async (e) => {
         e.preventDefault();
@@ -55,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
             errorCategoria.style.display = "none";
         }
 
+        // scroll al primer error
         if (errores === true && errorScroll === false) {
             inputCategoria.scrollIntoView({
                 behavior: "smooth",
@@ -64,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (!errores) {
+            // si esta todo bien, se envian los datos
             try {
                 const response = await fetch(
                     `${BASE_URL}/api/categoria/crear`,
@@ -77,8 +76,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
                 const respuesta = await response.json();
+
+                // se verifica la respuesta y se lanza error si es necesario
                 if (!response.ok || !respuesta.exito) throw respuesta.mensaje;
 
+                // si todo sale bien 
                 modalExito.style.display = "block";
                 mensajeExito.textContent = respuesta.mensaje;
                 document.getElementById("overlay").style.display = "block";
@@ -191,6 +193,9 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
     }
 
+    /**
+     *  funcion para cargar las categorias desde la API
+     */ 
     async function cargarCategoria() {
         try {
             const response = await fetch(
@@ -213,7 +218,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             } else {
                 categoriasArray = [];
-
             }
         } catch (error) {
             mostrarMensajeUI('Las categorias no se pudieron cargar', 'error');
@@ -222,8 +226,10 @@ document.addEventListener("DOMContentLoaded", () => {
             renderPagina(paginaActual);
         }
     }
-    cargarCategoria();
 
+    /**
+     * Funcion para el acomodo de las categorias en el grid
+     */
     function acomodoCategorias() {
         // Logica para el acomodo de las tarjetas de las categorias
         const totalCategorias =
@@ -273,6 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (categoriasArray.length === 0) {
             paginacion.classList.add("ocultar");
 
+            // Mensaje de no hay categorias
             contenedorCategorias.innerHTML = `
                 <p class="datos-vacios">
                     <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -555,6 +562,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 } catch (error) {
                     console.error("Error al renombrar:", error);
 
+                    mensajeExito.textContent =
+                        (error && error.mensaje) ||
+                        "No se pudo renombrar la categoría.";
                     modalExito.style.display = "flex";
                     overlay.style.display = "block";
 
@@ -587,6 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 e.target.textContent === "Eliminar")
         ) {
             if (categoriaSeleccionada) {
+                // parseInt para asegurar que es un numero
                 const id = parseInt(
                     categoriaSeleccionada.querySelector(".id-categoria")
                         .textContent,
@@ -613,17 +624,12 @@ document.addEventListener("DOMContentLoaded", () => {
                                 "No se pudo desactivar la categoría"
                         );
 
-                    util.mostrarMensajeUI(
-                        "Categoria desactivada correctamente",
-                        "success"
-                    );
-
                 } catch (error) {
                     flagCatExt = true;
 
                     modalExito.style.display = "block";
                     mensajeExito.textContent =
-                        error.message || "No se pudo desactivar la categoría.";
+                    error.message || "No se pudo desactivar la categoría.";
                     document.getElementById("overlay").style.display = "block";
                     document.documentElement.classList.add("no-scroll-sidebar");
                     modalExito.style.display = "flex";
@@ -645,6 +651,10 @@ document.addEventListener("DOMContentLoaded", () => {
             cerrarMensajes();
         }
     });
+
+    // Carga inicial de categorias
+    cargarCategoria();
+
 });
 
 

@@ -35,7 +35,7 @@ class PublicacionValidator
 
         // MULTIMEDIA
         $archivosValidos = 0;
-        $tiposPermitidos = ['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/quicktime', 'video/webm']; // Tipos comunes
+        $tiposPermitidos = ['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/quicktime', 'video/webm'];
 
         if (!$archivos || empty($archivos['name'])) {
             $errors['multimedia'] = 'Debes adjuntar al menos un archivo multimedia.';

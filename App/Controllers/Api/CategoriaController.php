@@ -27,9 +27,15 @@ class CategoriaController extends Controller
 
         if ($resultado && $resultado->exito) {
             $data = json_decode($resultado->datos);
-            $this->responderJson(200, ['exito' => true, 'datos' => $data]);
+            $this->responderJson(200, [ // 200 = OK
+                'exito' => true,
+                'datos' => $data
+            ]);
         } else {
-            $this->responderJson(200, ['exito' => false, 'mensaje' => $resultado->mensaje]);
+            $this->responderJson(500, [ // 500 = Internal Server Error
+                'exito' => false,
+                'mensaje' => $resultado->mensaje
+            ]);
         }
     }
 
@@ -39,7 +45,7 @@ class CategoriaController extends Controller
         $data = json_decode($json, true);
 
         if ($data === null || !isset($data['nombre'])) {
-            return $this->responderJson(400, [
+            return $this->responderJson(400, [ // 400 = Bad Request
                 'exito' => false,
                 'mensaje' => 'Datos incompletos o JSON inválido.'
             ]);
@@ -61,7 +67,7 @@ class CategoriaController extends Controller
             ]);
         }
 
-        return $this->responderJson(500, [
+        return $this->responderJson(500, [ // 500 = Internal Server Error
             'exito' => false,
             'mensaje' => $resultado->mensaje
         ]);
@@ -73,7 +79,7 @@ class CategoriaController extends Controller
         $data = json_decode($json, true);
 
         if ($data === null || !isset($data['nombre']) || !isset($data['categoria_id'])) {
-            return $this->responderJson(400, [
+            return $this->responderJson(400, [ // 400 = Bad Request
                 'exito' => false,
                 'mensaje' => 'Datos incompletos o JSON invalido'
             ]);
@@ -81,7 +87,7 @@ class CategoriaController extends Controller
 
         $resultado = $this->modelCategoria->renombrarCategoria($data['categoria_id'], $data['nombre']);
         if ($resultado && $resultado->exito) {
-            return $this->responderJson(200, [
+            return $this->responderJson(200, [ // 200 = OK
                 'exito' => true,
                 'mensaje' => $resultado->mensaje
             ]);
@@ -94,7 +100,7 @@ class CategoriaController extends Controller
             ]);
         }
 
-        return $this->responderJson(500, [
+        return $this->responderJson(500, [ // 500 = Internal Server Error
             'exito' => false,
             'mensaje' => $resultado->mensaje
         ]);
@@ -106,7 +112,7 @@ class CategoriaController extends Controller
         $data = json_decode($json, true);
 
         if ($data === null || !isset($data['categoria_id'])) {
-            return $this->responderJson(400, [
+            return $this->responderJson(400, [ // 400 = Bad Request
                 'exito' => false,
                 'mensaje' => 'Datos incompletos o JSON invalido'
             ]);
@@ -115,13 +121,20 @@ class CategoriaController extends Controller
         $resultado = $this->modelCategoria->desactivarCategoria($data['categoria_id']);
 
         if ($resultado && $resultado->exito) {
-            return $this->responderJson(200, [
+            return $this->responderJson(200, [ // 200 = OK
                 'exito' => true,
                 'mensaje' => $resultado->mensaje
             ]);
         }
 
-        return $this->responderJson(409, [
+        if (strpos($resultado->mensaje, 'No se logró desactivar la categoria') !== false) {
+            return $this->responderJson(500, [ // 500 = Internal Server Error
+                'exito' => false,
+                'mensaje' => $resultado->mensaje
+            ]);
+        }
+
+        return $this->responderJson(409, [ // 409 = Conflict
             'exito' => false,
             'mensaje' => $resultado->mensaje
         ]);

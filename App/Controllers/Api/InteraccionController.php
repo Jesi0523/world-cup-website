@@ -15,6 +15,10 @@ class InteraccionController extends Controller
         $this->interaccionModel = $this->modelo('Interaccion');
     }
 
+    /**
+     * Summary of togglePublicacionReaccion
+     * es el metodo que alterna los likes de una publicacion
+     */
     public function togglePublicacionReaccion()
     {
         try {
@@ -24,6 +28,7 @@ class InteraccionController extends Controller
             $publicacion_id = (int) ($data['publicacion_id'] ?? 0);
             $usuario_id = (int) ($data['usuario_id'] ?? 0);
 
+            // Validaciones básicas
             if ($publicacion_id <= 0 || $usuario_id <= 0) {
                 return $this->responderJson(400, [
                     'exito' => false,
@@ -59,6 +64,13 @@ class InteraccionController extends Controller
         try {
             $publicacion_id = $_GET['publicacion_id'] ?? NULL;
 
+            // Validacion básica
+            if ($publicacion_id === NULL) {
+                return $this->responderJson(400, [
+                    'exito' => false,
+                    'mensaje' => 'ID de publicación inválido o faltante.'
+                ]);
+            }
 
             $resultado = $this->interaccionModel->obtenerUsuariosConLikes($publicacion_id);
 
@@ -89,7 +101,7 @@ class InteraccionController extends Controller
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
-                'mensaje' => 'Error crítico en el controlador: ' . $resultado->mensaje
+                'mensaje' => 'Error crítico en el controlador: ' . $e->getMessage()
             ]);
         }
     }
@@ -99,6 +111,13 @@ class InteraccionController extends Controller
         try {
             $publicacion_id = $_GET['publicacion_id'] ?? NULL;
 
+            // Validacion básica
+            if ($publicacion_id === NULL) {
+                return $this->responderJson(400, [
+                    'exito' => false,
+                    'mensaje' => 'ID de publicación inválido o faltante.'
+                ]);
+            }
 
             $resultado = $this->interaccionModel->obtenerUsuariosConComentarios($publicacion_id);
 
@@ -148,20 +167,26 @@ class InteraccionController extends Controller
 
         try {
             $publicacion_id = (int) ($data['publicacion_id'] ?? 0);
-            $usuario_id = (int) $_SESSION['usuario_id']; // ID del usuario logueado
+            $usuario_id = (int) ($_SESSION['usuario_id'] ?? 0); // ID del usuario logueado
             $descripcion = trim($data['descripcion'] ?? '');
 
             $padre_id = (int) ($data['padre_id'] ?? 0);
             $padre_id = ($padre_id === 0) ? NULL : $padre_id;
 
 
-            if ($publicacion_id <= 0 || $descripcion === '') {
+            if ($publicacion_id <= 0 || $descripcion === '' || $usuario_id <= 0 || $usuario_id === NULL) {
                 return $this->responderJson(400, [
                     'exito' => false,
                     'mensaje' => 'ID de publicación y descripción del comentario son requeridos.'
                 ]);
             }
 
+            if (strlen($descripcion) > 1500) {
+                return $this->responderJson(400, [
+                    'exito' => false,
+                    'mensaje' => 'La descripción del comentario no debe exceder los 1500 caracteres.'
+                ]);
+            }
 
             $resultado = $this->interaccionModel->crearComentario(
                 $publicacion_id,
@@ -196,7 +221,7 @@ class InteraccionController extends Controller
         try {
             $publicacion_id = (int) ($_GET['publicacion_id'] ?? 0);
 
-            if ($publicacion_id <= 0) {
+            if ($publicacion_id <= 0 || $publicacion_id === NULL) {
                 return $this->responderJson(400, [
                     'exito' => false,
                     'mensaje' => 'ID de publicación inválido o faltante.'
@@ -283,6 +308,13 @@ class InteraccionController extends Controller
         $data = json_decode($json, true);
 
         try {
+            if (!$data || !isset($data['publicacion_id']) || (int) $data['publicacion_id'] <= 0) {
+                return $this->responderJson(400, [
+                    'exito' => false,
+                    'mensaje' => 'Datos de entrada inválidos.'
+                ]);
+            }
+
             $resultado = $this->interaccionModel->registrarVisualizacion(
                 (int) ($data['publicacion_id'] ?? 0)
             );
