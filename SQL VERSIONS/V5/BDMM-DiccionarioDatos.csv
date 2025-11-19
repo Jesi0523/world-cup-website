@@ -1,9 +1,9 @@
 db_name,TABLE_NAME,table_type,COLUMN_NAME,COLUMN_TYPE,COLUMN_DEFAULT,COLUMN_KEY,IS_NULLABLE,EXTRA,COLUMN_COMMENT,ORDINAL_POSITION
 db_world_cup,categoria,table,categoria_id,int,NULL,PRI,NO,auto_increment,Identificador único de la categoría,1
-db_world_cup,categoria,table,nombre,varchar(30),NULL,,NO,,Nombre de la categoría,2
+db_world_cup,categoria,table,nombre,varchar(30),NULL,UNI,NO,,Nombre de la categoría,2
 db_world_cup,categoria,table,estado,tinyint,1,,NO,,Estado activo (1) o inactivo (0),3
 db_world_cup,ciudad,table,ciudad_id,int,NULL,PRI,NO,auto_increment,Identificador único de la ciudad,1
-db_world_cup,ciudad,table,pais_id,int,NULL,UNI,NO,,ID del país al que pertenece la ciudad (FK a pais),2
+db_world_cup,ciudad,table,pais_id,int,NULL,MUL,NO,,ID del país al que pertenece la ciudad (FK a pais),2
 db_world_cup,ciudad,table,nombre,varchar(150),NULL,,NO,,Nombre de la ciudad,3
 db_world_cup,comentario,table,comentario_id,int,NULL,PRI,NO,auto_increment,Identificador único del comentario,1
 db_world_cup,comentario,table,publicacion_id,int,NULL,MUL,NO,,Identificador único de la publicación (FK a publicacion),2
@@ -14,19 +14,18 @@ db_world_cup,comentario,table,estado,tinyint,1,,NO,,Estado activo (1) o eliminad
 db_world_cup,comentario,table,fecha_creacion,datetime,CURRENT_TIMESTAMP,,NO,DEFAULT_GENERATED,Fecha de creación del comentario,7
 db_world_cup,estadio,table,estadio_id,int,NULL,PRI,NO,auto_increment,Identificador único del estadio,1
 db_world_cup,estadio,table,ciudad_id,int,NULL,MUL,NO,,ID de la ciudad donde se ubica el estadio (FK a ciudad),2
-db_world_cup,estadio,table,nombre,varchar(150),NULL,,NO,,Nombre del estadio,3
-db_world_cup,estadio,table,capacidad,int,NULL,,YES,,Capacidad de espectadores,4
-db_world_cup,estadio,table,imagen_url,varchar(255),NULL,,YES,,URL de la imagen del estadio,5
+db_world_cup,estadio,table,api_externa_id,int,NULL,UNI,YES,,ID de la respuesta de la API (opcional y unico),3
+db_world_cup,estadio,table,nombre,varchar(150),NULL,,NO,,Nombre del estadio,4
 db_world_cup,multimedia,table,multimedia_id,int,NULL,PRI,NO,auto_increment,Identificador único de contenido multimedia,1
 db_world_cup,multimedia,table,tipo_contenido,"enum('Imagen','Video')",NULL,,NO,,Tipo de contenido: Imagen o Video,2
 db_world_cup,multimedia,table,imagen,mediumblob,NULL,,YES,,Archivo de imagen si aplica,3
-db_world_cup,multimedia,table,video,varchar(255),NULL,,YES,,URL o ruta del video si aplica,4
+db_world_cup,multimedia,table,video,longblob,NULL,,YES,,BLOB del video si aplica,4
 db_world_cup,multimedia,table,mime_type,varchar(50),NULL,,YES,,"Tipo MIME del contenido (image/png, video/mp4)",5
 db_world_cup,mundial,table,mundial_id,int,NULL,PRI,NO,auto_increment,Identificador único del mundial,1
 db_world_cup,mundial,table,campeon_id,int,NULL,MUL,NO,,Identificador único del país campeón (FK a pais),2
 db_world_cup,mundial,table,subcampeon_id,int,NULL,MUL,NO,,Identificador único del país subcampeón (FK a pais),3
-db_world_cup,mundial,table,tercer_lugar_id,int,NULL,MUL,NO,,Identificador único del país con tercer lugar (FK a pais),4
-db_world_cup,mundial,table,cuarto_lugar_id,int,NULL,MUL,NO,,Identificador único del país con cuarto lugar (FK a pais),5
+db_world_cup,mundial,table,tercer_lugar_id,int,NULL,MUL,YES,,,4
+db_world_cup,mundial,table,cuarto_lugar_id,int,NULL,MUL,YES,,,5
 db_world_cup,mundial,table,titulo,varchar(150),NULL,,NO,,Título oficial del mundial,6
 db_world_cup,mundial,table,anio,year,NULL,UNI,NO,,Año del mundial,7
 db_world_cup,mundial,table,descripcion,text,NULL,,NO,,Descripción general del mundial,8
@@ -40,17 +39,14 @@ db_world_cup,mundial,table,penales_campeon,tinyint unsigned,NULL,,YES,,Cantidad 
 db_world_cup,mundial,table,penales_subcampeon,tinyint unsigned,NULL,,YES,,Cantidad de goles de penales del subcampeón si aplica,16
 db_world_cup,mundial,table,muerte_subita,text,NULL,,YES,,Momentos destacados de la muerte súbita,17
 db_world_cup,mundial,table,logo,mediumblob,NULL,,NO,,Logo oficial del mundial,18
-db_world_cup,mundial,table,portada,mediumblob,NULL,,NO,,Imagen de portada del mundial,19
+db_world_cup,mundial,table,logo_mime_type,varchar(50),NULL,,YES,,,19
+db_world_cup,mundial,table,portada,mediumblob,NULL,,NO,,Imagen de portada del mundial,20
+db_world_cup,mundial,table,portada_mime_type,varchar(50),NULL,,YES,,,21
 db_world_cup,mundial_estadio,table,mundial_id,int,NULL,PRI,NO,,Identificador único del mundial (FK a mundial),1
 db_world_cup,mundial_estadio,table,estadio_id,int,NULL,PRI,NO,,Identificador único del estadio (FK a estadio),2
-db_world_cup,mundial_pais,table,mundial_id,int,NULL,PRI,NO,,Identificador único del mundial (FK a mundial),1
-db_world_cup,mundial_pais,table,pais_id,int,NULL,PRI,NO,,Identificador único del país (FK a pais),2
-db_world_cup,mundial_sede,table,mundial_id,int,NULL,PRI,NO,,Identificador único del mundial (FK a mundial),1
-db_world_cup,mundial_sede,table,sede_id,int,NULL,PRI,NO,,Identificador único de la sede (FK a ciudad),2
 db_world_cup,pais,table,pais_id,int,NULL,PRI,NO,auto_increment,Identificador único del país,1
 db_world_cup,pais,table,nombre,varchar(100),NULL,UNI,NO,,Nombre del país,2
 db_world_cup,pais,table,codigo,varchar(10),NULL,,NO,,Código interno del país,3
-db_world_cup,pais,table,bandera_url,varchar(255),NULL,,YES,,URL de la bandera del país,4
 db_world_cup,publicacion,table,publicacion_id,int,NULL,PRI,NO,auto_increment,Identificador único de la publicación,1
 db_world_cup,publicacion,table,usuario_id,int,NULL,MUL,NO,,Identificador único del usuario que publica (FK a usuario),2
 db_world_cup,publicacion,table,mundial_id,int,NULL,MUL,NO,,Identificador único del mundial asociado (FK a mundial),3
@@ -81,6 +77,135 @@ db_world_cup,usuario,table,rol,"enum('Usuario','Admin')",Usuario,,NO,,Rol del us
 db_world_cup,usuario,table,estado,tinyint,1,,NO,,Estado activo (1) o inactivo (0),12
 db_world_cup,usuario,table,fecha_nacimiento,date,NULL,,NO,,Fecha de nacimiento,13
 db_world_cup,usuario,table,fecha_creacion,timestamp,CURRENT_TIMESTAMP,,NO,DEFAULT_GENERATED,Fecha de creación del registro,14
+db_world_cup,v_categorias_activas,view,categoria_id,int,0,,NO,,Identificador único de la categoría,1
+db_world_cup,v_categorias_activas,view,nombre,varchar(30),NULL,,NO,,Nombre de la categoría,2
+db_world_cup,v_comentarios_publicacion,view,comentario_id,int,0,,NO,,Identificador único del comentario,1
+db_world_cup,v_comentarios_publicacion,view,publicacion_id,int,NULL,,NO,,Identificador único de la publicación (FK a publicacion),2
+db_world_cup,v_comentarios_publicacion,view,usuario_id,int,NULL,,NO,,Identificador único del usuario que comenta (FK a usuario),3
+db_world_cup,v_comentarios_publicacion,view,padre_id,int,NULL,,YES,,Identificador único del comentario padre si es respuesta (FK a comentario),4
+db_world_cup,v_comentarios_publicacion,view,descripcion,text,NULL,,NO,,Contenido del comentario,5
+db_world_cup,v_comentarios_publicacion,view,fecha_creacion,datetime,CURRENT_TIMESTAMP,,NO,DEFAULT_GENERATED,Fecha de creación del comentario,6
+db_world_cup,v_comentarios_publicacion,view,estado,tinyint,1,,NO,,Estado activo (1) o eliminado (0),7
+db_world_cup,v_comentarios_publicacion,view,usuario_nombre,varchar(152),NULL,,YES,,,8
+db_world_cup,v_comentarios_publicacion,view,usuario_avatar_base64,longtext,NULL,,YES,,,9
+db_world_cup,v_comentarios_publicacion,view,grupo_referencia_id,bigint,0,,NO,,,10
+db_world_cup,v_comentarios_publicacion,view,fecha_padre,datetime,NULL,,YES,,,11
+db_world_cup,v_estadios_info_completa,view,estadio_id,int,0,,NO,,Identificador único del estadio,1
+db_world_cup,v_estadios_info_completa,view,ciudad_id,int,0,,NO,,Identificador único de la ciudad,2
+db_world_cup,v_estadios_info_completa,view,pais_id,int,0,,NO,,Identificador único del país,3
+db_world_cup,v_estadios_info_completa,view,estadio_nombre,varchar(150),NULL,,NO,,Nombre del estadio,4
+db_world_cup,v_estadios_info_completa,view,api_externa_id,int,NULL,,YES,,ID de la respuesta de la API (opcional y unico),5
+db_world_cup,v_estadios_info_completa,view,ciudad_nombre,varchar(150),NULL,,NO,,Nombre de la ciudad,6
+db_world_cup,v_estadios_info_completa,view,pais_nombre,varchar(100),NULL,,NO,,Nombre del país,7
+db_world_cup,v_estadios_info_completa,view,pais_codigo,varchar(10),NULL,,NO,,Código interno del país,8
+db_world_cup,v_mundiales_json_completo,view,mundial_id,int,0,,NO,,Identificador único del mundial,1
+db_world_cup,v_mundiales_json_completo,view,anio,year,NULL,,NO,,Año del mundial,2
+db_world_cup,v_mundiales_json_completo,view,json_data,json,NULL,,YES,,,3
+db_world_cup,v_mundiales_tarjeta_simple,view,mundial_id,int,0,,YES,,Identificador único del mundial,1
+db_world_cup,v_mundiales_tarjeta_simple,view,titulo,varchar(150),NULL,,YES,,Título oficial del mundial,2
+db_world_cup,v_mundiales_tarjeta_simple,view,anio,year,NULL,,YES,,Año del mundial,3
+db_world_cup,v_mundiales_tarjeta_simple,view,descripcion_corta,text,NULL,,YES,,,4
+db_world_cup,v_mundiales_tarjeta_simple,view,portada,mediumblob,NULL,,YES,,Imagen de portada del mundial,5
+db_world_cup,v_mundiales_tarjeta_simple,view,portada_mime_type,varchar(50),NULL,,YES,,,6
+db_world_cup,v_mundiales_tarjeta_simple,view,paises,text,NULL,,YES,,,7
+db_world_cup,v_mundiales_tarjeta_simple,view,ciudades,text,NULL,,YES,,,8
+db_world_cup,v_mundiales_tarjeta_simple,view,total_likes,int,NULL,,YES,,,9
+db_world_cup,v_mundiales_tarjeta_simple,view,total_comentarios,int,NULL,,YES,,,10
+db_world_cup,v_publicacion_comentarios_usuarios,view,publicacion_id,int,NULL,,NO,,Identificador único de la publicación (FK a publicacion),1
+db_world_cup,v_publicacion_comentarios_usuarios,view,usuario_id,int,NULL,,NO,,Identificador único del usuario que comenta (FK a usuario),2
+db_world_cup,v_publicacion_comentarios_usuarios,view,usuario_nombre,varchar(152),NULL,,YES,,,3
+db_world_cup,v_publicacion_comentarios_usuarios,view,usuario_avatar_base64,longtext,NULL,,YES,,,4
+db_world_cup,v_publicacion_master,view,publicacion_id,int,0,,YES,,Identificador único de la publicación,1
+db_world_cup,v_publicacion_master,view,usuario_id,int,NULL,,YES,,Identificador único del usuario que publica (FK a usuario),2
+db_world_cup,v_publicacion_master,view,mundial_id,int,NULL,,YES,,Identificador único del mundial asociado (FK a mundial),3
+db_world_cup,v_publicacion_master,view,seleccion_id,int,NULL,,YES,,Identificador único de la selección comentada (FK a pais),4
+db_world_cup,v_publicacion_master,view,titulo,varchar(150),NULL,,YES,,Título de la publicación,5
+db_world_cup,v_publicacion_master,view,descripcion_corta,text,NULL,,YES,,,6
+db_world_cup,v_publicacion_master,view,descripcion_completa,text,NULL,,YES,,Contenido de la publicación,7
+db_world_cup,v_publicacion_master,view,vistas,int,0,,YES,,Número de vistas,8
+db_world_cup,v_publicacion_master,view,estado,"enum('Pendiente','Aprobado','Rechazado')",Pendiente,,YES,,Estado de la publicación,9
+db_world_cup,v_publicacion_master,view,fecha_elaboracion,datetime,CURRENT_TIMESTAMP,,YES,DEFAULT_GENERATED,Fecha de creación,10
+db_world_cup,v_publicacion_master,view,fecha_aprobacion,datetime,NULL,,YES,,Fecha de aprobación,11
+db_world_cup,v_publicacion_master,view,mundial_titulo,varchar(150),NULL,,NO,,Título oficial del mundial,12
+db_world_cup,v_publicacion_master,view,mundial_anio,year,NULL,,NO,,Año del mundial,13
+db_world_cup,v_publicacion_master,view,seleccion_nombre,varchar(100),NULL,,YES,,Nombre del país,14
+db_world_cup,v_publicacion_master,view,usuario_nombre,varchar(152),,,NO,,,15
+db_world_cup,v_publicacion_master,view,usuario_avatar,longtext,NULL,,NO,,,16
+db_world_cup,v_publicacion_master,view,categorias,text,NULL,,YES,,,17
+db_world_cup,v_publicacion_master,view,multimedias,json,NULL,,YES,,,18
+db_world_cup,v_publicacion_master,view,paises_sede,text,NULL,,YES,,,19
+db_world_cup,v_publicacion_master,view,total_likes,int,NULL,,YES,,,20
+db_world_cup,v_publicacion_master,view,total_comentarios,int,NULL,,YES,,,21
+db_world_cup,v_publicacion_reacciones_usuarios,view,publicacion_id,int,NULL,,NO,,Identificador único de la publicación (FK a publicacion),1
+db_world_cup,v_publicacion_reacciones_usuarios,view,usuario_id,int,NULL,,NO,,Identificador único del usuario que reaccionó (FK a usuario),2
+db_world_cup,v_publicacion_reacciones_usuarios,view,usuario_nombre,varchar(152),NULL,,YES,,,3
+db_world_cup,v_publicacion_reacciones_usuarios,view,usuario_avatar_base64,longtext,NULL,,YES,,,4
+db_world_cup,v_publicaciones_aprobadas,view,publicacion_id,int,0,,YES,,Identificador único de la publicación,1
+db_world_cup,v_publicaciones_aprobadas,view,usuario_id,int,NULL,,YES,,Identificador único del usuario que publica (FK a usuario),2
+db_world_cup,v_publicaciones_aprobadas,view,mundial_id,int,NULL,,YES,,Identificador único del mundial asociado (FK a mundial),3
+db_world_cup,v_publicaciones_aprobadas,view,seleccion_id,int,NULL,,YES,,Identificador único de la selección comentada (FK a pais),4
+db_world_cup,v_publicaciones_aprobadas,view,titulo,varchar(150),NULL,,YES,,Título de la publicación,5
+db_world_cup,v_publicaciones_aprobadas,view,titulo_corto,text,NULL,,YES,,,6
+db_world_cup,v_publicaciones_aprobadas,view,descripcion_corta,text,NULL,,YES,,,7
+db_world_cup,v_publicaciones_aprobadas,view,descripcion_completa,text,NULL,,YES,,Contenido de la publicación,8
+db_world_cup,v_publicaciones_aprobadas,view,vistas,int,0,,YES,,Número de vistas,9
+db_world_cup,v_publicaciones_aprobadas,view,estado,"enum('Pendiente','Aprobado','Rechazado')",Pendiente,,YES,,Estado de la publicación,10
+db_world_cup,v_publicaciones_aprobadas,view,fecha_elaboracion,datetime,0000-00-00 00:00:00,,YES,,Fecha de creación,11
+db_world_cup,v_publicaciones_aprobadas,view,fecha_aprobacion,datetime,NULL,,YES,,Fecha de aprobación,12
+db_world_cup,v_publicaciones_aprobadas,view,mundial_titulo,varchar(150),NULL,,NO,,Título oficial del mundial,13
+db_world_cup,v_publicaciones_aprobadas,view,mundial_anio,year,NULL,,NO,,Año del mundial,14
+db_world_cup,v_publicaciones_aprobadas,view,seleccion_nombre,varchar(100),NULL,,YES,,Nombre del país,15
+db_world_cup,v_publicaciones_aprobadas,view,usuario_nombre,varchar(152),,,NO,,,16
+db_world_cup,v_publicaciones_aprobadas,view,usuario_avatar,longtext,NULL,,NO,,,17
+db_world_cup,v_publicaciones_aprobadas,view,categorias,text,NULL,,YES,,,18
+db_world_cup,v_publicaciones_aprobadas,view,multimedias,json,NULL,,YES,,,19
+db_world_cup,v_publicaciones_aprobadas,view,total_likes,int,NULL,,YES,,,20
+db_world_cup,v_publicaciones_aprobadas,view,total_comentarios,int,NULL,,YES,,,21
+db_world_cup,v_publicaciones_id,view,publicacion_id,int,0,,YES,,Identificador único de la publicación,1
+db_world_cup,v_publicaciones_id,view,usuario_id,int,NULL,,YES,,Identificador único del usuario que publica (FK a usuario),2
+db_world_cup,v_publicaciones_id,view,mundial_id,int,NULL,,YES,,Identificador único del mundial asociado (FK a mundial),3
+db_world_cup,v_publicaciones_id,view,seleccion_id,int,NULL,,YES,,Identificador único de la selección comentada (FK a pais),4
+db_world_cup,v_publicaciones_id,view,titulo,varchar(150),NULL,,YES,,Título de la publicación,5
+db_world_cup,v_publicaciones_id,view,titulo_corto,text,NULL,,YES,,,6
+db_world_cup,v_publicaciones_id,view,descripcion_corta,text,NULL,,YES,,,7
+db_world_cup,v_publicaciones_id,view,descripcion_completa,text,NULL,,YES,,Contenido de la publicación,8
+db_world_cup,v_publicaciones_id,view,vistas,int,0,,YES,,Número de vistas,9
+db_world_cup,v_publicaciones_id,view,estado,"enum('Pendiente','Aprobado','Rechazado')",Pendiente,,YES,,Estado de la publicación,10
+db_world_cup,v_publicaciones_id,view,fecha_elaboracion,datetime,0000-00-00 00:00:00,,YES,,Fecha de creación,11
+db_world_cup,v_publicaciones_id,view,fecha_aprobacion,datetime,NULL,,YES,,Fecha de aprobación,12
+db_world_cup,v_publicaciones_id,view,mundial_titulo,varchar(150),NULL,,YES,,Título oficial del mundial,13
+db_world_cup,v_publicaciones_id,view,mundial_anio,year,NULL,,YES,,Año del mundial,14
+db_world_cup,v_publicaciones_id,view,seleccion_nombre,varchar(100),NULL,,YES,,Nombre del país,15
+db_world_cup,v_publicaciones_id,view,usuario_nombre,varchar(152),,,YES,,,16
+db_world_cup,v_publicaciones_id,view,usuario_avatar,longtext,NULL,,YES,,,17
+db_world_cup,v_publicaciones_id,view,categorias,text,NULL,,YES,,,18
+db_world_cup,v_publicaciones_id,view,multimedias,json,NULL,,YES,,,19
+db_world_cup,v_publicaciones_id,view,total_likes,int,NULL,,YES,,,20
+db_world_cup,v_publicaciones_id,view,total_comentarios,int,NULL,,YES,,,21
+db_world_cup,v_publicaciones_pendientes,view,publicacion_id,int,0,,YES,,Identificador único de la publicación,1
+db_world_cup,v_publicaciones_pendientes,view,usuario_id,int,NULL,,YES,,Identificador único del usuario que publica (FK a usuario),2
+db_world_cup,v_publicaciones_pendientes,view,titulo,varchar(150),NULL,,YES,,Título de la publicación,3
+db_world_cup,v_publicaciones_pendientes,view,descripcion_completa,text,NULL,,YES,,Contenido de la publicación,4
+db_world_cup,v_publicaciones_pendientes,view,fecha_elaboracion,datetime,0000-00-00 00:00:00,,YES,,Fecha de creación,5
+db_world_cup,v_publicaciones_pendientes,view,mundial_anio,year,NULL,,NO,,Año del mundial,6
+db_world_cup,v_publicaciones_pendientes,view,mundial_titulo,varchar(150),NULL,,NO,,Título oficial del mundial,7
+db_world_cup,v_publicaciones_pendientes,view,seleccion_nombre,varchar(100),NULL,,YES,,Nombre del país,8
+db_world_cup,v_publicaciones_pendientes,view,categorias,text,NULL,,YES,,,9
+db_world_cup,v_publicaciones_pendientes,view,multimedias,json,NULL,,YES,,,10
+db_world_cup,v_publicaciones_pendientes,view,usuario_nombre,varchar(152),,,NO,,,11
+db_world_cup,v_publicaciones_pendientes,view,usuario_avatar,longtext,NULL,,NO,,,12
+db_world_cup,v_publicaciones_rechazadas,view,publicacion_id,int,0,,YES,,Identificador único de la publicación,1
+db_world_cup,v_publicaciones_rechazadas,view,usuario_id,int,NULL,,YES,,Identificador único del usuario que publica (FK a usuario),2
+db_world_cup,v_publicaciones_rechazadas,view,titulo,varchar(150),NULL,,YES,,Título de la publicación,3
+db_world_cup,v_publicaciones_rechazadas,view,descripcion_completa,text,NULL,,YES,,Contenido de la publicación,4
+db_world_cup,v_publicaciones_rechazadas,view,fecha_elaboracion,datetime,0000-00-00 00:00:00,,YES,,Fecha de creación,5
+db_world_cup,v_publicaciones_rechazadas,view,mundial_titulo,varchar(150),NULL,,NO,,Título oficial del mundial,6
+db_world_cup,v_publicaciones_rechazadas,view,seleccion_nombre,varchar(100),NULL,,YES,,Nombre del país,7
+db_world_cup,v_publicaciones_rechazadas,view,categorias,text,NULL,,YES,,,8
+db_world_cup,v_publicaciones_rechazadas,view,multimedias,json,NULL,,YES,,,9
+db_world_cup,v_usuario_info_simple,view,usuario_id,int,0,,NO,,Identificador único del usuario,1
+db_world_cup,v_usuario_info_simple,view,nombre_completo,varchar(152),NULL,,YES,,,2
+db_world_cup,v_usuario_info_simple,view,avatar_base64,longtext,NULL,,YES,,,3
 db_world_cup,v_usuarios_activos,view,usuario_id,int,0,,NO,,Identificador único del usuario,1
 db_world_cup,v_usuarios_activos,view,pais_nacimiento_id,int,NULL,,NO,,Identificador único del país de nacimiento (FK a pais),2
 db_world_cup,v_usuarios_activos,view,nacionalidad_id,int,NULL,,NO,,Identificador único de la nacionalidad (FK a pais),3

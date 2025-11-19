@@ -18,7 +18,6 @@ class AuthMiddleware
      */
     public function handle()
     {
-        // TODO: ARCHIVOS EXTRA - VER COOKIES
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }

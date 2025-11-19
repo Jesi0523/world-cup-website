@@ -17,6 +17,10 @@ class CategoriaController extends Controller
         $this->modelCategoria = $this->modelo('Categoria');
     }
 
+    /**
+     * Summary of obtenerCategorias
+     * @return void
+     */
     public function obtenerCategorias()
     {
         $resultado = $this->modelCategoria->obtenerCategorias();

@@ -24,7 +24,10 @@ const mensajeEliminar = document.getElementById("mensajeEliminar");
 const errorSpan = document.querySelector(".error");
 const errorRespuestaSpan = document.querySelectorAll(".error-respuesta");
 
-const rolActual = localStorage.getItem("rol"); // "Admin", "Usuario" o "invitado"
+let rolActual = localStorage.getItem("rol"); // "Admin", "Usuario" o "invitado"
+if(!rolActual){
+    rolActual = "invitado";
+}
 const usuarioIdLogueado = localStorage.getItem("usuario_id");
 
 const idPublicacion = document
@@ -136,7 +139,6 @@ function crearComentario(
 
     const rolActual = localStorage.getItem("rol") || "invitado";
     const avatarSrc = `data:${avatarMime};base64,${avatarBase64}`; // Se crea el src de la img
-
     contenedor.innerHTML = `
         <span class="id-comentario">${comentarioId}</span>
         <div class="info-comentario">
@@ -155,7 +157,7 @@ function crearComentario(
         <div class="botones-comentario"> 
             ${
                 // Si NO es respuesta, se muestra el boton para poder responder
-                esRespuesta || estado === 0
+                esRespuesta || estado === 0 || rolActual === "invitado"
                     ? ""
                     : `<button class="btn-responder-comentario">Responder</button>`
             }
@@ -221,8 +223,9 @@ async function cargarComentariosDePublicacion() {
             !data.datos ||
             Object.keys(data.datos).length === 0
         ) {
+            let mensaje = rolActual !== "invitado" ? "Sé el primero en comentar." : "No hay comentarios. Inicia sesión para ser el primero en comentar.";
             contenedorTarget.innerHTML =
-                '<p class="datos-vacios">Sé el primero en comentar.</p>';
+                `<p class="datos-vacios">${mensaje}</p>`;
             return;
         }
 
@@ -478,6 +481,13 @@ document.addEventListener("click", async (e) => {
     if (btnLikeContenedor) {
         e.preventDefault();
 
+        if (rolActual !== "Admin" && rolActual !== "Usuario") {
+         mostrarMensajeUI(
+                "Debes iniciar sesión para dar like.",
+                "warning", 2000
+            );
+/*             window.location.href = `${BASE_URL}/login`;
+ */        } 
         const idPublicacionElement = document.getElementById("id-publicacion");
         const usuarioIdElement = document.getElementById(
             "id-publicacion-usuario"

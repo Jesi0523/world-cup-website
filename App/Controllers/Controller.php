@@ -1,6 +1,5 @@
 <?php
 
-// AHORA PERTENECE AL MISMO NAMESPACE QUE LOS OTROS CONTROLADORES
 namespace App\Controllers;
 
 /**
@@ -40,7 +39,7 @@ class Controller
         $datos['config'] = $this->config;
 
         // extract() convierte las claves de un array en variables
-        // ej: si $datos es ['usuarios' => ...], dentro de la vista existira una variable $usuarios. es para poder acceder a los datos desde la vista con nombres definidos. en vez de una variable sin nombre descriptivo
+        // si $datos es ['usuarios' => ...], dentro de la vista existira una variable $usuarios. es para poder acceder a los datos desde la vista con nombres definidos. en vez de una variable sin nombre descriptivo
         extract($datos);
 
         // construye la ruta absoluta y segura al archivo de la vista.
@@ -79,6 +78,13 @@ class Controller
         }
     }
 
+    /**
+     * Summary of obtenerPaisId
+     * @param mixed $valorCompuesto
+     * @param mixed $paisModel
+     * 
+     * Divide el valor compuesto para traer el pais o crearlo si no existe
+     */
     protected function obtenerPaisId($valorCompuesto, $paisModel)
     {
         $partes = explode("|", $valorCompuesto);
@@ -94,16 +100,24 @@ class Controller
         return null;
     }
 
+    /** 
+     * Summary of obtenerCiudadId
+     * Este metodo obtiene o crea una ciudad y devuelve su ID
+     */
+
     protected function obtenerCiudadId($id_pais, $nombre_ciudad, $paisModel)
     {
         $resultado = $paisModel->obtenerCrearCiudad($id_pais, $nombre_ciudad);
         if ($resultado && $resultado->exito) {
             return json_decode($resultado->datos)->ciudad_id;
         }
-
         return null;
     }
 
+    /** 
+     * Summary of obtenerEstadioId
+     * Este metodo obtiene o crea un estadio y devuelve su ID
+     */
     protected function obtenerEstadioId($id_api_externa, $ciudad_id, $nombre_estadio, $paisModel)
     {
         $resultado = $paisModel->obtenerCrearEstadio($id_api_externa, $ciudad_id, $nombre_estadio);
@@ -114,14 +128,22 @@ class Controller
         return null;
     }
 
+    /**
+     * Summary of determinarMimeDesdeBase64
+     * Este metodo intenta determinar el tipo MIME de una imagen codificada en base64  
+     * Se usa la extension fileinfo de PHP y si no funciona, usa firmas binarias para JPEG y PNG
+     */
+
     function determinarMimeDesdeBase64($base64_string)
     {
+        // base64_decode decodifica el string base64 a datos binarios
         $data = base64_decode($base64_string);
 
         $finfo = finfo_open(FILEINFO_MIME_TYPE);
         $mime_type = finfo_buffer($finfo, $data);
         finfo_close($finfo);
 
+        // application/octet-stream es el valor por defecto si no se puede determinar el tipo MIME
         if ($mime_type === 'application/octet-stream' || $mime_type === false) {
 
             if (strpos($data, "\xFF\xD8\xFF") === 0)

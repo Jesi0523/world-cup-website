@@ -99,28 +99,37 @@ class PublicacionController extends Controller
      */
     public function publicacion($id)
     {
-        $usuario_logueado_id = $_SESSION['usuario_id'];
         $publicacion_id = (int) substr($id, 3);
+        if (isset($_SESSION['usuario_id'])) {
+            $usuario_logueado_id = $_SESSION['usuario_id'];
 
-        $resultado_avatar = $this->usuarioModel->obtenerAvatarPorId($usuario_logueado_id);
-        $resultado_avatarPubli = $this->publicacionModel->obtenerPublicaciones('id-simple', null, $publicacion_id, null, null, null, null, 1, null);
+            if ($usuario_logueado_id) {
+                $resultado_avatar = $this->usuarioModel->obtenerAvatarPorId($usuario_logueado_id);
+                if (!$resultado_avatar->exito) {
+                    die('Error al obtener la publicacion: ' . $resultado_avatar->mensaje);
+                }
+            }
+            $datos_avatar = json_decode($resultado_avatar->datos, true);
+            $avatarBase64 = $datos_avatar['avatar'] ?? $datos_avatar['avatar_base64'] ?? null;
+            if ($avatarBase64) {
+                $mime = $this->determinarMimeDesdeBase64($avatarBase64);
+            }
 
-        if (!$resultado_avatar->exito || !$resultado_avatarPubli->exito) {
-            die('Error al obtener la publicacion: ' . $resultado_avatar->mensaje . ' ' . $resultado_avatarPubli->mensaje);
+        } else {
+            $resultado_avatar = null;
+            $usuario_logueado_id = null;
+            $mime = null;
+            $avatarBase64 = null;
         }
 
-        $datos_avatar = json_decode($resultado_avatar->datos, true);
-        $avatarBase64 = $datos_avatar['avatar'] ?? $datos_avatar['avatar_base64'] ?? null;
+        $resultado_avatarPubli = $this->publicacionModel->obtenerPublicaciones('id-simple', null, $publicacion_id, null, null, null, null, 1, null);
 
+        if (!$resultado_avatarPubli->exito) {
+            die('Error al obtener el avatar del usuario.' . $resultado_avatarPubli->mensaje);
+        }
         $datos_avatarPubli = json_decode($resultado_avatarPubli->datos, true);
         $avatarPubliBase64 = $datos_avatarPubli['usuario_avatar'] ?? $datos_avatarPubli['usuario_avatar_base64'] ?? null;
 
-        if (!$datos_avatarPubli || !$resultado_avatarPubli->exito) {
-            die('Error al obtener el avatar del usuario.' . $resultado_avatarPubli->mensaje);
-        }
-        if ($avatarBase64) {
-            $mime = $this->determinarMimeDesdeBase64($avatarBase64);
-        }
 
         if ($avatarPubliBase64) {
             $mimePubli = $this->determinarMimeDesdeBase64($avatarPubliBase64);
