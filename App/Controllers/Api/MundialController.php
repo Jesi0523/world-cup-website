@@ -62,8 +62,6 @@ class MundialController extends Controller
 
     public function crearMundial()
     {
-        // TODO: CREAR VALIDATOR ** jaja se quedó sin validator
-
         // preparar archivos
         $logoData = file_get_contents($_FILES['logo']['tmp_name']);
         $portadaData = file_get_contents($_FILES['portada']['tmp_name']);
@@ -123,8 +121,15 @@ class MundialController extends Controller
         // preparar campeones
         $id_campeon = $this->obtenerPaisId($_POST['campeon'], $this->paisModel);
         $id_subcampeon = $this->obtenerPaisId($_POST['subcampeon'], $this->paisModel);
-        $id_tercer_lugar = $this->obtenerPaisId($_POST['tercer_lugar'], $this->paisModel);
-        $id_cuarto_lugar = $this->obtenerPaisId($_POST['cuarto_lugar'], $this->paisModel);
+
+        if (!empty($_POST['tercer_lugar']) && !empty($_POST['cuarto_lugar'])) {
+            $id_tercer_lugar = $this->obtenerPaisId($_POST['tercer_lugar'], $this->paisModel) ?? null;
+            $id_cuarto_lugar = $this->obtenerPaisId($_POST['cuarto_lugar'], $this->paisModel) ?? null;
+        } else {
+            $id_tercer_lugar = null;
+            $id_cuarto_lugar = null;
+        }
+
 
         // crear mundial
         $datos_para_sp = [
@@ -177,7 +182,7 @@ class MundialController extends Controller
         } else {
 
             if (strpos($resultado->mensaje, 'Ya existe un mundial registrado con ese año') !== false) {
-                $this->responderJson(409, ['exito' => false, 'errors' => ['anio' => $resultado->mensaje]]);
+                $this->responderJson(409, ['exito' => false, 'mensaje' => $resultado->mensaje]);
             }
 
             $this->responderJson(500, ['exito' => false, 'mensaje' => $resultado->mensaje]);
@@ -252,11 +257,15 @@ class MundialController extends Controller
             if (isset($datos_recibidos['subcampeon'])) {
                 $data_para_sp['subcampeon_id'] = $this->obtenerPaisId($datos_recibidos['subcampeon'], $this->paisModel);
             }
-            if (isset($datos_recibidos['tercer_lugar'])) {
+            if (isset($datos_recibidos['tercer_lugar']) && $datos_recibidos['tercer_lugar'] !== 'Ninguno') {
                 $data_para_sp['tercer_lugar_id'] = $this->obtenerPaisId($datos_recibidos['tercer_lugar'], $this->paisModel);
+            } else {
+                $data_para_sp['tercer_lugar_id'] = null;
             }
-            if (isset($datos_recibidos['cuarto_lugar'])) {
+            if (isset($datos_recibidos['cuarto_lugar']) && $datos_recibidos['cuarto_lugar'] !== 'Ninguno') {
                 $data_para_sp['cuarto_lugar_id'] = $this->obtenerPaisId($datos_recibidos['cuarto_lugar'], $this->paisModel);
+            } else {
+                $data_para_sp['cuarto_lugar_id'] = null;
             }
 
             $camposSimples = [

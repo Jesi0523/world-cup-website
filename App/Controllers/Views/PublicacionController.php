@@ -32,12 +32,13 @@ class PublicacionController extends Controller
 
     public function busqueda()
     {
+        $msg_error = null;
 
         // CATEGORIAS
         $resultado_categorias = $this->categoriaModel->obtenerCategorias();
 
         if (!$resultado_categorias->exito) {
-            die('Error al obtener las categorias: ' . $resultado_categorias->mensaje);
+            $msg_error = 'Error al obtener las categorias: ' . $resultado_categorias->mensaje;
         }
 
         // RESULTADO DE PAISES
@@ -45,7 +46,7 @@ class PublicacionController extends Controller
         $paises_para_view = $this->apiService->obtenerPaisesParaDropdown();
 
         if ($paises_para_view === null) {
-            die('Error al obtener los paises: ' . $resultado_categorias->mensaje);
+            $msg_error = 'Error al cargar la lista de países. Por favor, intenta más tarde.';
         }
 
 
@@ -53,7 +54,7 @@ class PublicacionController extends Controller
         $resultado_mundial = $this->mundialModel->obtenerMundial('todos_simple', null, null, null);
 
         if (!$resultado_categorias->exito) {
-            die('Error al obtener las categorias: ' . $resultado_categorias->mensaje);
+            $msg_error = 'Error al obtener las categorias: ' . $resultado_categorias->mensaje;
         }
 
 
@@ -61,6 +62,7 @@ class PublicacionController extends Controller
             'categorias' => json_decode($resultado_categorias->datos),
             'paises' => $paises_para_view,
             'mundial' => json_decode($resultado_mundial->datos),
+            'mensaje' => $msg_error
         ];
 
         $this->vista('Publicaciones/Busqueda', $datos_para_vista);

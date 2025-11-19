@@ -1,4 +1,4 @@
-CREATE DATABASE IF NOT EXISTS db_world_cup CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS db_world_cup;
 USE db_world_cup;
 
 -- TABLAS
@@ -58,12 +58,13 @@ CREATE TABLE IF NOT EXISTS usuario (
     CONSTRAINT fk_usuario_nacionalidad FOREIGN KEY (nacionalidad_id) REFERENCES pais(pais_id)
 );
 
+
 CREATE TABLE IF NOT EXISTS mundial (
     mundial_id       INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador único del mundial',
     campeon_id       INT NOT NULL COMMENT 'Identificador único del país campeón (FK a pais)',
     subcampeon_id    INT NOT NULL COMMENT 'Identificador único del país subcampeón (FK a pais)',
-    tercer_lugar_id  INT NOT NULL COMMENT 'Identificador único del país con tercer lugar (FK a pais)',
-    cuarto_lugar_id  INT NOT NULL COMMENT 'Identificador único del país con cuarto lugar (FK a pais)',
+    tercer_lugar_id  INT NULL COMMENT 'Identificador único del país con tercer lugar (FK a pais)',
+    cuarto_lugar_id  INT NULL COMMENT 'Identificador único del país con cuarto lugar (FK a pais)',
     titulo           VARCHAR(150) NOT NULL COMMENT 'Título oficial del mundial',
     anio             YEAR NOT NULL UNIQUE COMMENT 'Año del mundial',
     descripcion      TEXT NOT NULL COMMENT 'Descripción general del mundial',

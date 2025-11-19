@@ -27,7 +27,7 @@ JOIN
 CREATE OR REPLACE VIEW v_mundiales_tarjeta_simple AS
 SELECT 
     m.mundial_id, m.titulo, m.anio, 
-    f_truncar_palabra(m.descripcion, 100) AS descripcion, -- para mostrar los ... en la descripcion
+    f_truncar_palabra(m.descripcion, 100) AS descripcion_corta, -- para mostrar los ... en la descripcion
     m.portada, m.portada_mime_type, 
     
     (   -- todos los paises, se usa group contact en vez de arrayJson pq nos permite ordenar. 
@@ -222,11 +222,8 @@ JOIN
 LEFT JOIN 
     pais AS ps ON p.seleccion_id = ps.pais_id;
     
-
-
-    
 -- PUBLIS YA FILTRADAS
--- Vista para todas las publicaciones APROBADAS 
+-- Vista para traerme TODAS las multimedias para el detalle
 CREATE OR REPLACE VIEW v_publicaciones_id AS
 SELECT
     pm.publicacion_id,
@@ -294,24 +291,6 @@ SELECT
 FROM v_publicacion_master
 WHERE estado = 'Aprobado';
 
-CREATE OR REPLACE VIEW v_publicaciones_aprobadas_count AS
-SELECT
-    COUNT(*) AS cantidad
-FROM publicacion
-WHERE estado = 'Aprobado';
-
-CREATE OR REPLACE VIEW v_publicaciones_aprobadas_mundial_count AS
-SELECT
-    COUNT(*) AS cantidad
-FROM publicacion
-WHERE estado = 'Aprobado';
-
-CREATE OR REPLACE VIEW v_publicaciones_pendientes_count AS
-SELECT
-    COUNT(*) AS cantidad
-FROM publicacion
-WHERE estado = 'Pendiente';
-
 -- Vista para todas las publicaciones PENDIENTES 
 CREATE OR REPLACE VIEW v_publicaciones_pendientes AS
 SELECT
@@ -360,10 +339,6 @@ JOIN
 ORDER BY
     pr.publicacion_id DESC;
     
-select * from v_comentarios_publicacion; 
-
-describe comentario;
-
 -- -------- COMENTARIOS / PERSONAS -------- --
 CREATE OR REPLACE VIEW v_publicacion_comentarios_usuarios AS
 SELECT 
@@ -377,7 +352,9 @@ JOIN
     v_usuario_info_simple AS u ON c.usuario_id = u.usuario_id
 WHERE c.estado = 1
 GROUP BY c.publicacion_id, c.usuario_id, u.nombre_completo, u.avatar_base64;
-        
+
+
+SELECT * FROM PUBLICACION;
 -- -------- COMENTARIOS -------- --
 CREATE OR REPLACE VIEW v_comentarios_publicacion AS
 SELECT
@@ -387,6 +364,7 @@ SELECT
     c.padre_id,
     c.descripcion,
     c.fecha_creacion,
+    c.estado,
     u.nombre_completo AS usuario_nombre,
     u.avatar_base64 AS usuario_avatar_base64,
 

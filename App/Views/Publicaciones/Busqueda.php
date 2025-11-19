@@ -55,7 +55,7 @@ $usuario_logueado_id = $_SESSION['usuario_id'] ?? 0;
         <div class="filtros">
           <!-- Categoria -->
           <label for="categoria">Categoría:</label>
-          <select name="categoria" id="categoria">
+          <select name="categoria" id="categoria" <?php if (empty($categorias)): ?> disabled <?php endif; ?>>
             <?php if (!empty($categorias)): ?>
               <option value="Todos" selected>Todos</option>
               <?php foreach ($categorias as $categoria): ?>
@@ -64,7 +64,7 @@ $usuario_logueado_id = $_SESSION['usuario_id'] ?? 0;
                 </option>
               <?php endforeach; ?>
             <?php else: ?>
-              <option value="">Error al cargar paises</option>
+              <option value="">Categorías no disponibles</option>
             <?php endif; ?>
           </select>
 

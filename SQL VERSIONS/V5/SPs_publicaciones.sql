@@ -203,8 +203,6 @@ BEGIN
 END$$
 DELIMITER ;
 
-describe publicacion;
-
 DELIMITER $$
 DROP PROCEDURE IF EXISTS sp_aprobar_publicacion$$
 CREATE PROCEDURE sp_aprobar_publicacion(
@@ -300,9 +298,9 @@ BEGIN
 	END IF;
     
     IF p_vista = 'pendientes'THEN
-		SELECT cantidad
-		INTO v_total_registros
-		FROM v_publicaciones_pendientes_count;
+		SELECT COUNT(*) 
+        INTO v_total_registros
+        FROM v_publicaciones_pendientes;
 	END IF;
     
     CASE p_vista

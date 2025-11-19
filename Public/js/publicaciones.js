@@ -274,11 +274,11 @@ document.addEventListener("DOMContentLoaded", () => {
               </div>
               <h1>${titulo}</h1>
               <div class="seleccion-publicacion">
-                <span><strong>Seleccion:</strong></span>
+              <p><strong>Seleccion:</strong></p>
                  <div class="seleccion">${seleccion}</div>
                 </div>
-              <div class="categorias-publicacion">
-                <span><strong>Categorias:</strong></span>
+                <div class="categorias-publicacion">
+                <p><strong>Categorias:</strong></p>
                 ${categoriasArray
                     .map(
                         (categoria) =>

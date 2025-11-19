@@ -124,7 +124,8 @@ function crearComentario(
     avatarBase64,
     avatarMime,
     esRespuesta = false,
-    padreId = null
+    padreId = null,
+    estado
 ) {
     const contenedor = document.createElement("div");
     contenedor.classList.add("contenedor-comentario");
@@ -154,7 +155,7 @@ function crearComentario(
         <div class="botones-comentario"> 
             ${
                 // Si NO es respuesta, se muestra el boton para poder responder
-                esRespuesta
+                esRespuesta || estado === 0
                     ? ""
                     : `<button class="btn-responder-comentario">Responder</button>`
             }
@@ -184,6 +185,7 @@ function renderizarComentario(datosComentario) {
 
     const avatarBase64 = datosComentario.usuario_avatar;
     const avatarMime = datosComentario.avatar_mime;
+    const estado = datosComentario.estado;
 
     return crearComentario(
         comentarioId,
@@ -193,7 +195,8 @@ function renderizarComentario(datosComentario) {
         avatarBase64,
         avatarMime,
         esRespuesta,
-        padreId
+        padreId,
+        estado
     ).outerHTML; // se retorna el html como outer pq se acumula todo el html y se inyecta luego
 }
 
@@ -369,7 +372,7 @@ document.addEventListener("click", async (e) => {
         }
 
         const padreId = padreIdElement.textContent.trim();
-
+        let estado = 1;
         // se crea el comentario temporal para el UI
         const nuevoComentario = crearComentario(
             "TEMP_ID",
@@ -379,7 +382,8 @@ document.addEventListener("click", async (e) => {
             avatarBase64,
             avatarMime,
             true,
-            padreIdElement
+            padreIdElement,
+            estado
         );
 
         areaResponder.querySelector("textarea").disabled = true;
@@ -660,6 +664,8 @@ btnEnviarComentario.addEventListener("click", async (e) => {
     }
 
     const antiguoHTML = contenedorComentarios.innerHTML;
+    let estado = 1;
+
     const nuevoComentario = crearComentario(
         "TEMP_ID",
         nombreUsuario,
@@ -667,7 +673,8 @@ btnEnviarComentario.addEventListener("click", async (e) => {
         new Date().toLocaleDateString(),
         avatarBase64,
         avatarMime,
-        false
+        false,
+        estado
     );
 
     textarea.disabled = true;

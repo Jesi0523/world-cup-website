@@ -60,6 +60,7 @@ BEGIN
     DECLARE v_exito BOOLEAN DEFAULT FALSE;
     DECLARE v_mensaje VARCHAR(255) DEFAULT "No hay usuarios que hayan reaccionado a esta publicación.";
     DECLARE v_datos JSON DEFAULT NULL;
+    DECLARE v_error_info TEXT;
 	
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
@@ -229,6 +230,7 @@ BEGIN
                 'padre_id', v.padre_id,
                 'descripcion', v.descripcion,
                 'nombre', v.usuario_nombre,
+                'estado', v.estado,
                 'fecha_creacion', v.fecha_creacion,
                 'usuario_avatar', v.usuario_avatar_base64
             ) AS jsonObject

@@ -29,7 +29,10 @@
 </head>
 
 <body>
+
   <div class="contenedor">
+    <div id="notificaciones-ui"></div>
+
     <div class="overlay-sidebar" id="overlay-sidebar" role="presentation" aria-hidden="true"></div>
 
     <header class="header" id="header"></header>
@@ -46,6 +49,7 @@
           información actualizada. Aquí se organiza la base principal de todo
           el contenido del sitio.
         </p>
+
         <div class="crear-pagina">
           <ul class="breadcrumb">
             <li>
@@ -198,6 +202,7 @@
               <select name="tercer-lugar" id="tercer-lugar">
                 <?php if (!empty($paises)): ?>
                   <option value="" disabled selected>Selecciona un país</option>
+                  <option value="Ninguno">Ninguno</option>
 
                   <?php foreach ($paises as $pais): ?>
                     <option value="<?= htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']) ?>">
@@ -218,6 +223,7 @@
               <select name="cuarto-lugar" id="cuarto-lugar">
                 <?php if (!empty($paises)): ?>
                   <option value="" disabled selected>Selecciona un país</option>
+                  <option value="Ninguno">Ninguno</option>
 
                   <?php foreach ($paises as $pais): ?>
                     <option value="<?= htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']) ?>">

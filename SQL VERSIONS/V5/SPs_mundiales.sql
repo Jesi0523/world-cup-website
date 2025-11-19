@@ -127,7 +127,6 @@ DELIMITER ;
 
 
 -- OBTENER LOS MUNDIALES
-CALL sp_obtener_mundiales('id', 1, null, null);
 DELIMITER $$
 DROP PROCEDURE IF EXISTS sp_obtener_mundiales$$
 CREATE PROCEDURE sp_obtener_mundiales(
@@ -319,8 +318,8 @@ BEGIN
     SET
         campeon_id = IFNULL(p_campeon_id, campeon_id),
         subcampeon_id = IFNULL(p_subcampeon_id, subcampeon_id),
-        tercer_lugar_id = IFNULL(p_tercer_lugar_id, tercer_lugar_id),
-        cuarto_lugar_id = IFNULL(p_cuarto_lugar_id, cuarto_lugar_id),
+        tercer_lugar_id = p_tercer_lugar_id,
+        cuarto_lugar_id = p_cuarto_lugar_id,
         titulo = IFNULL(p_titulo, titulo),
         anio = IFNULL(p_anio, anio),
         descripcion = IFNULL(p_descripcion, descripcion),
