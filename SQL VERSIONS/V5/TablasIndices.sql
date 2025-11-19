@@ -131,8 +131,6 @@ CREATE TABLE IF NOT EXISTS multimedia(
     )
 );
 
--- ALTER TABLE multimedia MODIFY video LONGBLOB;
-
 CREATE TABLE IF NOT EXISTS comentario(
     comentario_id INT NOT NULL AUTO_INCREMENT COMMENT 'Identificador único del comentario',
     publicacion_id INT NOT NULL COMMENT 'Identificador único de la publicación (FK a publicacion)',

@@ -272,9 +272,8 @@ BEGIN
     IF p_rol_usuario = 'Admin' THEN
         UPDATE comentario
         SET 
-            estado = 0,
-            descripcion = '[Mensaje eliminado por el administrador]'
-        WHERE 
+            estado = 0
+		WHERE 
             comentario_id = p_comentario_id;
         
         IF ROW_COUNT() > 0 THEN

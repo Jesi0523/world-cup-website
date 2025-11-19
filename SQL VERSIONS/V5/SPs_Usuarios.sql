@@ -132,11 +132,9 @@ BEGIN
         contrasena         = IFNULL(p_nueva_contrasena_hash, contrasena)
     WHERE 
         usuario_id = p_usuario_id;
-        
-	SET v_filas_afectadas = ROW_COUNT();
-        
+                
     -- si hubo un efecto
-    IF v_filas_afectadas = 0 THEN
+    IF ROW_COUNT() = 0 THEN
         SIGNAL SQLSTATE '45000' 
         SET MESSAGE_TEXT = 'No se encontró el usuario o no se realizaron cambios.';
     ELSE

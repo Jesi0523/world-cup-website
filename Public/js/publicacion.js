@@ -137,6 +137,10 @@ function crearComentario(
     contenedor.dataset.id = comentarioId;
     if (padreId) contenedor.dataset.padre = padreId;
 
+    if(estado === 0){
+        texto = "[Comentario eliminado por el administrador]";
+    }
+
     const rolActual = localStorage.getItem("rol") || "invitado";
     const avatarSrc = `data:${avatarMime};base64,${avatarBase64}`; // Se crea el src de la img
     contenedor.innerHTML = `

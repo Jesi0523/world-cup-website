@@ -35,7 +35,6 @@ BEGIN
         SET NEW.fecha_aprobacion = NOW();
     END IF;
 END$$
-
 DELIMITER ;
 
 DELIMITER $$
