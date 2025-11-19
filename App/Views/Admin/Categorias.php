@@ -39,6 +39,8 @@
     </aside>
 
     <main class="contenido">
+      <div id="notificaciones-ui">
+      </div>
       <h1>Administración de Categorías</h1>
       <section class="contenido-principal">
         <p>
@@ -199,7 +201,7 @@
   </script>
   <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
   <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
-  <script src="<?php echo $config['app']['public_url']; ?>/js/categorias.js"></script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/categorias.js" type="module"></script>
 </body>
 
 </html>

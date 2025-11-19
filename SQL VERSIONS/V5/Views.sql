@@ -175,23 +175,28 @@ SELECT
     ) AS categorias,
     
     (
-        SELECT 
-            JSON_ARRAYAGG(
-                JSON_OBJECT(
-                    'tipo', mm.tipo_contenido,
-                    'mime', mm.mime_type,
-                    'data_base64', TO_BASE64(IFNULL(mm.imagen, mm.video))
-                )
-            )
-        FROM 
-            publicacion_multimedia pm  -- TABLA DE RELACIÓN
-        JOIN
-            multimedia mm ON pm.multimedia_id = mm.multimedia_id
-        WHERE 
-            pm.publicacion_id = p.publicacion_id
-        
-        ORDER BY pm.multimedia_id ASC 
-    ) AS multimedias,
+		SELECT 
+			JSON_ARRAYAGG(
+				JSON_OBJECT(
+					'tipo', mm.tipo_contenido,
+					'mime', mm.mime_type,
+					'data_base64', TO_BASE64(IFNULL(mm.imagen, mm.video))
+				)
+			)
+		FROM (
+			SELECT 
+				pm.multimedia_id
+			FROM 
+				publicacion_multimedia pm 
+			WHERE 
+				pm.publicacion_id = p.publicacion_id
+			ORDER BY 
+				pm.multimedia_id ASC
+			LIMIT 1
+		) AS primera_multimedia
+		JOIN 
+			multimedia mm ON primera_multimedia.multimedia_id = mm.multimedia_id
+	) AS multimedias,
     
     -- paises
     (SELECT 
@@ -218,8 +223,130 @@ LEFT JOIN
     pais AS ps ON p.seleccion_id = ps.pais_id;
     
 
+
+    
+-- PUBLIS YA FILTRADAS
+-- Vista para todas las publicaciones APROBADAS 
+CREATE OR REPLACE VIEW v_publicaciones_id AS
+SELECT
+    pm.publicacion_id,
+    pm.usuario_id,
+    pm.mundial_id,
+    pm.seleccion_id,
+    pm.titulo,
+    f_truncar_palabra(pm.titulo, 10) AS titulo_corto,
+    pm.descripcion_corta,
+    pm.descripcion_completa,
+    pm.vistas,
+    pm.estado,
+    pm.fecha_elaboracion,
+    pm.fecha_aprobacion,
+    pm.mundial_titulo,
+    pm.mundial_anio,
+    pm.seleccion_nombre,
+    pm.usuario_nombre,
+    pm.usuario_avatar,
+    pm.categorias,
+    (
+        SELECT 
+            JSON_ARRAYAGG(
+                JSON_OBJECT(
+                    'tipo', mm.tipo_contenido,
+                    'mime', mm.mime_type,
+                    'data_base64', TO_BASE64(IFNULL(mm.imagen, mm.video))
+                )
+            )
+        FROM 
+            publicacion_multimedia pm_sub
+        JOIN
+            multimedia mm ON pm_sub.multimedia_id = mm.multimedia_id
+        WHERE 
+            pm_sub.publicacion_id = pm.publicacion_id
+        ORDER BY pm_sub.multimedia_id ASC 
+    ) AS multimedias,
+    pm.total_likes,
+    pm.total_comentarios
+FROM v_publicacion_master AS pm;
+
+CREATE OR REPLACE VIEW v_publicaciones_aprobadas AS
+SELECT
+    publicacion_id,
+    usuario_id,
+    mundial_id,
+    seleccion_id,
+    titulo,
+    f_truncar_palabra(titulo, 10) AS titulo_corto,
+    descripcion_corta,
+    descripcion_completa,
+    vistas,
+    estado,
+    fecha_elaboracion,
+    fecha_aprobacion,
+    mundial_titulo,
+    mundial_anio,
+    seleccion_nombre,
+    usuario_nombre,
+    usuario_avatar,
+    categorias,
+    multimedias,
+    total_likes,
+    total_comentarios
+FROM v_publicacion_master
+WHERE estado = 'Aprobado';
+
+CREATE OR REPLACE VIEW v_publicaciones_aprobadas_count AS
+SELECT
+    COUNT(*) AS cantidad
+FROM publicacion
+WHERE estado = 'Aprobado';
+
+CREATE OR REPLACE VIEW v_publicaciones_aprobadas_mundial_count AS
+SELECT
+    COUNT(*) AS cantidad
+FROM publicacion
+WHERE estado = 'Aprobado';
+
+CREATE OR REPLACE VIEW v_publicaciones_pendientes_count AS
+SELECT
+    COUNT(*) AS cantidad
+FROM publicacion
+WHERE estado = 'Pendiente';
+
+-- Vista para todas las publicaciones PENDIENTES 
+CREATE OR REPLACE VIEW v_publicaciones_pendientes AS
+SELECT
+    pm.publicacion_id,
+    pm.usuario_id,
+    pm.titulo,
+    pm.descripcion_completa,
+    pm.fecha_elaboracion,
+    pm.mundial_anio,
+    pm.mundial_titulo,
+    pm.seleccion_nombre,
+    pm.categorias,
+    pm.multimedias,
+    pm.usuario_nombre,
+    pm.usuario_avatar
+FROM v_publicacion_master AS pm
+WHERE estado = 'Pendiente';
+
+-- Vista para todas las publicaciones RECHAZADAS 
+CREATE OR REPLACE VIEW v_publicaciones_rechazadas AS
+SELECT
+    publicacion_id,
+    usuario_id,
+    titulo,
+    descripcion_completa,
+    fecha_elaboracion,
+    mundial_titulo,
+    seleccion_nombre,
+    categorias,
+    multimedias
+FROM v_publicacion_master
+WHERE estado = 'Rechazado';
+
 -- -------- ** VIEWS PARA INTERACCIONES ** -- -------- 
--- -------- LIKES -------- --
+-- -------- LIKES / PERSONAS -------- --
 CREATE OR REPLACE VIEW v_publicacion_reacciones_usuarios AS
 SELECT
     pr.publicacion_id,
@@ -233,15 +360,15 @@ JOIN
 ORDER BY
     pr.publicacion_id DESC;
     
--- -------- COMENTARIOS -------- --
-CREATE OR REPLACE VIEW v_comentarios_publicacion AS
-SELECT
-	c.comentario_id,
+select * from v_comentarios_publicacion; 
+
+describe comentario;
+
+-- -------- COMENTARIOS / PERSONAS -------- --
+CREATE OR REPLACE VIEW v_publicacion_comentarios_usuarios AS
+SELECT 
     c.publicacion_id,
     c.usuario_id,
-    c.padre_id,
-    c.descripcion,
-    c.fecha_creacion,
     u.nombre_completo AS usuario_nombre,
     u.avatar_base64 AS usuario_avatar_base64
 FROM
@@ -249,6 +376,40 @@ FROM
 JOIN
     v_usuario_info_simple AS u ON c.usuario_id = u.usuario_id
 WHERE c.estado = 1
-ORDER BY
-    c.fecha_creacion DESC;
-    
+GROUP BY c.publicacion_id, c.usuario_id, u.nombre_completo, u.avatar_base64;
+        
+-- -------- COMENTARIOS -------- --
+CREATE OR REPLACE VIEW v_comentarios_publicacion AS
+SELECT
+    c.comentario_id,
+    c.publicacion_id,
+    c.usuario_id,
+    c.padre_id,
+    c.descripcion,
+    c.fecha_creacion,
+    u.nombre_completo AS usuario_nombre,
+    u.avatar_base64 AS usuario_avatar_base64,
+
+    COALESCE(c.padre_id, c.comentario_id) AS grupo_referencia_id,
+    (SELECT c2.fecha_creacion 
+     FROM comentario c2 
+     WHERE c2.comentario_id = COALESCE(c.padre_id, c.comentario_id)) AS fecha_padre
+
+FROM comentario c
+JOIN v_usuario_info_simple u ON c.usuario_id = u.usuario_id
+
+WHERE
+    (
+        c.estado = 1
+    )
+    OR
+    (
+        c.estado = 0
+        AND c.padre_id IS NULL          -- es padre
+        AND EXISTS (
+                SELECT 1
+                FROM comentario h
+                WHERE h.padre_id = c.comentario_id
+                AND h.estado = 1       -- al menos un hijo activo
+        )
+    );

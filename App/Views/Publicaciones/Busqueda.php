@@ -120,6 +120,8 @@ $usuario_logueado_id = $_SESSION['usuario_id'] ?? 0;
             <a id="actual-breadcrumb" href="<?php echo $config['app']['base_url']; ?>/busqueda">Búsqueda</a>
           </li>
         </ul>
+        <div id="notificaciones-ui">
+        </div>
 
         <div class="contenedor-publicaciones" id="contenedorPublicaciones">
 

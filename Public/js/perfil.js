@@ -1,7 +1,11 @@
 // <------- Variables ------->
 const btnLogout = document.querySelector(".btn-logout");
 const contenedorPublicaciones = document.querySelector(".publicaciones");
-
+let timer;
+let notificacionActiva = null;
+let temporizadorCierre = null;
+let contenedorNotificaciones = document.getElementById("notificaciones-ui");
+let DURACION_MS = 4000;
 
 function crearMultimediaHTML(mimeType, base64Data, id, esPrimera) {
     let contenido;
@@ -38,7 +42,7 @@ function crearAprobadas(
 ) {
     const date = new Date(fecha);
     let soloFecha = date.toLocaleDateString();
-    
+
     // checar que categorias es un array para hacer .map
     const categoriasArray = Array.isArray(categorias)
         ? categorias
@@ -63,6 +67,10 @@ function crearAprobadas(
         );
     });
 
+    if (seleccion === null || seleccion === undefined || seleccion === "") {
+        seleccion = "No especificada";
+    }
+
     const hayMultiples = multimedias.length > 1;
     return `
     <div class="contenedor-publicacion">
@@ -74,8 +82,8 @@ function crearAprobadas(
                 </div>
 
                 ${
-                hayMultiples
-                ? `<button class="btn-carrusel-anterior">
+                    hayMultiples
+                        ? `<button class="btn-carrusel-anterior">
                     <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24"
                         xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -89,7 +97,7 @@ function crearAprobadas(
                             d="M9.343 18.657a1 1 0 0 1-.707-1.707l4.95-4.95-4.95-4.95a1 1 0 0 1 1.414-1.414l5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-.707.293z" />
                     </svg>
                 </button>`
-                : ""
+                        : ""
                 }
             </div>
             <div class="contenido-publicacion">
@@ -103,11 +111,11 @@ function crearAprobadas(
                 <p> Categorías: </p>
                 <div class="categorias-publicacion">
                     ${categoriasArray
-                    .map(
-                    (categoria) =>
-                    `<div class="categoria">${categoria}</div>`
-                    )
-                    .join("")}
+                        .map(
+                            (categoria) =>
+                                `<div class="categoria">${categoria}</div>`
+                        )
+                        .join("")}
                 </div>
                 <p class="descripcion-publicacion">
                     ${descripcion}
@@ -172,7 +180,7 @@ function crearRechazadas(
     categorias,
     seleccion,
     descripcion,
-    multimedias,
+    multimedias
 ) {
     // Convertir la fecha
     const date = new Date(fecha);
@@ -201,6 +209,10 @@ function crearRechazadas(
             index === 0
         );
     });
+
+    if (seleccion === null || seleccion === undefined || seleccion === "") {
+        seleccion = "No especificada";
+    }
 
     const hayMultiples = multimedias.length > 1;
     return `
@@ -286,9 +298,9 @@ function crearPendientes(
     categorias,
     seleccion,
     descripcion,
-    multimedias,
+    multimedias
 ) {
-  // Convertir la fecha
+    // Convertir la fecha
     const date = new Date(fecha);
     let soloFecha = date.toLocaleDateString();
 
@@ -317,6 +329,10 @@ function crearPendientes(
     });
 
     const hayMultiples = multimedias.length > 1;
+
+    if (seleccion === null || seleccion === undefined || seleccion === "") {
+        seleccion = "No especificada";
+    }
 
     return `
       <div class="contenedor-publicacion">
@@ -401,7 +417,6 @@ function crearPendientes(
     return html;
 } */
 
-    
 async function publicacionesPendientes() {
     const params = new URLSearchParams();
 
@@ -456,20 +471,28 @@ async function publicacionesPendientes() {
 async function cargarPublicaciones(tipo) {
     const contenedor = document.querySelector(".publicaciones");
     contenedor.innerHTML = "";
+    timer = setTimeout(() => {
+        mostrarMensajeUI("Cargando publicaciones...", "info", 1500);
+    }, 300);
     if (tipo === "aprobadas") {
         contenedor.innerHTML = await publicacionesAprobadas();
+        clearTimeout(timer);
+        mostrarMensajeUI("Publicaciones cargadas.", "success", 1500);
         botonesPublicaciones();
     }
     if (tipo === "rechazadas") {
         contenedor.innerHTML = await publicacionesRechazadas();
+        clearTimeout(timer);
+        mostrarMensajeUI("Publicaciones cargadas.", "success", 1500);
         botonesPublicacionesRechazadas();
     }
     if (tipo === "pendientes") {
         contenedor.innerHTML = await publicacionesPendientes();
+        clearTimeout(timer);
+        mostrarMensajeUI("Publicaciones cargadas.", "success", 1500);
     }
-
-    
-    if(publicacionesArray.length === 0){
+    clearTimeout(timer);
+    if (publicacionesArray.length === 0) {
         contenedor.innerHTML = `
         <p class="datos-vacios">
             <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -480,7 +503,6 @@ async function cargarPublicaciones(tipo) {
             No se encontraron publicaciones.
         </p>`;
     }
-
 }
 
 async function publicacionesAprobadas() {
@@ -604,7 +626,6 @@ botones.forEach((boton) => {
         }
     });
 });
-
 function botonesPublicaciones() {
     const publicaciones = document.querySelectorAll(".contenedor-publicacion");
 
@@ -616,54 +637,74 @@ function botonesPublicaciones() {
         const contenedorPersonas = publicacion.querySelector(
             ".personas-publicacion"
         );
-        
+
         if (!contenedorPersonas) return;
-        
-        const botonesToggle = [btnLikes, btnComentarios].filter(boton => boton !== null);
+
+        // Filtra los botones que existen
+        const botonesToggle = [btnLikes, btnComentarios].filter(
+            (boton) => boton !== null
+        );
 
         botonesToggle.forEach((boton) => {
-            boton.addEventListener("click", async (e) => { // ✅ HACER ASÍNCRONO
+            boton.addEventListener("click", async (e) => {
                 e.preventDefault();
 
-                const esBotonActual = e.currentTarget; 
+                const esBotonActual = e.currentTarget;
                 const estabaActivo = esBotonActual.classList.contains("activo");
-                
-                botonesToggle.forEach((b) => b.classList.remove("activo"));
-                contenedorPersonas.style.display = "none"; 
 
-                if (!estabaActivo && esBotonActual === btnLikes) { 
-                    
+                botonesToggle.forEach((b) => b.classList.remove("activo"));
+                contenedorPersonas.style.display = "none";
+
+                if (!estabaActivo) {
                     esBotonActual.classList.add("activo");
-                    
                     contenedorPersonas.style.display = "flex";
-                    
-                    const publicacionId = contenedorPersonas.dataset.publicacionId;
-                    
-                    await cargarListaLikes(publicacionId, contenedorPersonas);
-                } 
+
+                    const publicacionId =
+                        contenedorPersonas.dataset.publicacionId;
+
+                    if (esBotonActual === btnLikes) {
+                        await cargarListaPersonas(
+                            publicacionId,
+                            contenedorPersonas,
+                            "likes"
+                        );
+                    } else if (esBotonActual === btnComentarios) {
+                        await cargarListaPersonas(
+                            publicacionId,
+                            contenedorPersonas,
+                            "comentarios"
+                        );
+                    }
+                }
             });
         });
     });
 }
 
-async function cargarListaLikes(publicacionId, contenedorTarget) {
-    contenedorTarget.innerHTML = '<p>Cargando...</p>';
+async function cargarListaPersonas(publicacionId, contenedorTarget, tipo) {
+    contenedorTarget.innerHTML = "<p>Cargando...</p>";
 
     try {
-        const respuesta = await fetch(
-            `${BASE_URL}/api/interaccion/obtener-usuarios-likes?publicacion_id=${publicacionId}`
-        );
+        let url = "";
+        if (tipo === "likes") {
+            url = `${BASE_URL}/api/interaccion/obtener-usuarios-likes?publicacion_id=${publicacionId}`;
+        } else if (tipo === "comentarios") {
+            url = `${BASE_URL}/api/interaccion/obtener-usuarios-comentarios?publicacion_id=${publicacionId}`;
+        }
+        const respuesta = await fetch(url);
         const data = await respuesta.json();
 
         if (!respuesta.ok || !data.exito || data.datos.length === 0) {
-            contenedorTarget.innerHTML = '<p class="datos-vacios">Nadie ha reaccionado todavía.</p>';
+            contenedorTarget.innerHTML =
+                '<p class="datos-vacios">Nadie ha reaccionado todavía.</p>';
             return;
         }
 
-        const usuariosHTML = Object.values(data.datos).map(usuario => {
-            const avatarSrc = `data:${usuario.avatar_mime};base64,${usuario.avatar_base64}`;
-            
-            return `
+        const usuariosHTML = Object.values(data.datos)
+            .map((usuario) => {
+                const avatarSrc = `data:${usuario.avatar_mime};base64,${usuario.avatar_base64}`;
+
+                return `
                 <div class="persona">
                     <div class="foto-usuario-persona">
                         <img src="${avatarSrc}" alt="foto-usuario" />
@@ -671,13 +712,14 @@ async function cargarListaLikes(publicacionId, contenedorTarget) {
                     <span class="usuario-persona">${usuario.nombre}</span>
                 </div>
             `;
-        }).join('');
+            })
+            .join("");
 
         contenedorTarget.innerHTML = usuariosHTML;
-
     } catch (error) {
         console.error("Error al cargar la lista de likers:", error);
-        contenedorTarget.innerHTML = '<p class="datos-vacios">Error al cargar la lista.</p>';
+        contenedorTarget.innerHTML =
+            '<p class="datos-vacios">Error al cargar la lista.</p>';
     }
 }
 
@@ -688,7 +730,9 @@ function botonesPublicacionesRechazadas() {
         const btnEditar = publicacion.querySelector(".btn-editar-publicacion");
         if (btnEditar) {
             btnEditar.addEventListener("click", () => {
-                window.location.href = `${BASE_URL}/crear`;
+                window.location.href = `${BASE_URL}/editar-publicacion/id=${
+                    publicacion.querySelector(".id-publicacion").textContent
+                }`;
             });
         }
     });
@@ -719,71 +763,170 @@ btnLogout.addEventListener("click", async (e) => {
 });
 
 document.addEventListener("click", (e) => {
-        const btnAnterior = e.target.closest(".btn-carrusel-anterior");
-        const btnSiguiente = e.target.closest(".btn-carrusel-siguiente");
+    const btnAnterior = e.target.closest(".btn-carrusel-anterior");
+    const btnSiguiente = e.target.closest(".btn-carrusel-siguiente");
 
-        let direccion = 0;
-        let boton = null;
+    let direccion = 0;
+    let boton = null;
 
-        if (btnSiguiente) {
-            direccion = 1;
-            boton = btnSiguiente;
-        } else if (btnAnterior) {
-            direccion = -1;
-            boton = btnAnterior;
+    if (btnSiguiente) {
+        direccion = 1;
+        boton = btnSiguiente;
+    } else if (btnAnterior) {
+        direccion = -1;
+        boton = btnAnterior;
+    }
+
+    if (boton) {
+        const carruselContenedor = boton.closest(".carrusel-contenedor");
+        if (!carruselContenedor) return;
+
+        const pista = carruselContenedor.querySelector(".carrusel-pista");
+        const items = carruselContenedor.querySelectorAll(".carrusel-item");
+        if (items.length === 0) return;
+
+        const activo = carruselContenedor.querySelector(
+            ".carrusel-item.multimedia-activa"
+        );
+        let indexActual = Array.from(items).indexOf(activo);
+        let nuevoIndex = indexActual + direccion;
+
+        // Bucle
+        if (nuevoIndex >= items.length) {
+            nuevoIndex = 0;
+        } else if (nuevoIndex < 0) {
+            nuevoIndex = items.length - 1;
         }
 
-        if (boton) {
-            const carruselContenedor = boton.closest(".carrusel-contenedor");
-            if (!carruselContenedor) return;
+        // eliminar clase de activo
+        activo.classList.remove("multimedia-activa");
 
-            const pista = carruselContenedor.querySelector(".carrusel-pista");
-            const items = carruselContenedor.querySelectorAll(".carrusel-item");
-            if (items.length === 0) return;
+        // añadir clase al nuevo item y actualizar transform
+        const nuevoActivo = items[nuevoIndex];
+        nuevoActivo.classList.add("multimedia-activa");
 
-            const activo = carruselContenedor.querySelector(
-                ".carrusel-item.multimedia-activa"
-            );
-            let indexActual = Array.from(items).indexOf(activo);
-            let nuevoIndex = indexActual + direccion;
+        let traslacionAcumulada = 0;
 
-            // Bucle
-            if (nuevoIndex >= items.length) {
-                nuevoIndex = 0;
-            } else if (nuevoIndex < 0) {
-                nuevoIndex = items.length - 1;
-            }
-
-            // eliminar clase de activo
-            activo.classList.remove("multimedia-activa");
-
-            // añadir clase al nuevo item y actualizar transform
-            const nuevoActivo = items[nuevoIndex];
-            nuevoActivo.classList.add("multimedia-activa");
-
-            let traslacionAcumulada = 0;
-
-            for (let i = 0; i < nuevoIndex; i++) {
-                traslacionAcumulada += items[i].offsetWidth;
-            }
-
-            pista.style.transform = `translateX(-${traslacionAcumulada}px)`;
-
-            // detener/pausar videos inactivos y reproducir el nuevo si es video
-            items.forEach((item) => {
-                const video = item.querySelector("video");
-                if (video) {
-                    video.pause();
-                }
-            });
-            const nuevoVideo = nuevoActivo.querySelector("video");
-            if (nuevoVideo) {
-                nuevoVideo.play();
-            }
+        for (let i = 0; i < nuevoIndex; i++) {
+            traslacionAcumulada += items[i].offsetWidth;
         }
-    });
+
+        pista.style.transform = `translateX(-${traslacionAcumulada}px)`;
+
+        // detener/pausar videos inactivos y reproducir el nuevo si es video
+        items.forEach((item) => {
+            const video = item.querySelector("video");
+            if (video) {
+                video.pause();
+            }
+        });
+        const nuevoVideo = nuevoActivo.querySelector("video");
+        if (nuevoVideo) {
+            nuevoVideo.play();
+        }
+    }
+});
 
 // Al iniciar
 window.addEventListener("DOMContentLoaded", async () => {
     await cargarPublicaciones("aprobadas");
 });
+
+function mostrarMensajeUI(mensaje, tipo = "info", duracionMs = DURACION_MS) {
+    if (notificacionActiva) {
+        // detiene el temporizador de cierre para que no se elimine sola
+        clearTimeout(temporizadorCierre);
+        temporizadorCierre = null;
+
+        // elimina inmediatamente la notificación anterior
+        notificacionActiva.remove();
+        notificacionActiva = null;
+    }
+
+    if (!contenedorNotificaciones) {
+        console.error(
+            "Contenedor de notificaciones no encontrado en el DOM (#notificaciones-ui)."
+        );
+        return;
+    }
+
+    const notificacion = document.createElement("div");
+    notificacion.classList.add(
+        "notificacion-flotante",
+        "notificacion-inicial",
+        `tipo-${tipo}`
+    );
+
+    notificacion.innerHTML = `
+        <span class="icono">${obtenerIcono(tipo)}</span>
+        <p>${mensaje}</p>
+    `;
+
+    notificacionActiva = notificacion;
+    contenedorNotificaciones.appendChild(notificacion);
+
+    // se activa la animacion de entrada
+    setTimeout(() => {
+        // solo se quita la clase si la notificacion sigue siendo la misma
+        if (notificacionActiva === notificacion) {
+            notificacion.classList.remove("notificacion-inicial");
+        }
+    }, 0);
+
+    // se activa la eliminacion despues de X tiempo
+    const duracionAnimacion = 300; // Duración de la animación en css
+    const tiempoEliminar = duracionAnimacion + 50;
+
+    const nuevoCierre = setTimeout(() => {
+        // animacion de salida
+        notificacion.classList.add("ocultando");
+
+        setTimeout(() => {
+            // eliminar del DOM
+            notificacion.remove();
+
+            // limpiar referencia si sigue siendo la misma notificacion
+            if (notificacionActiva === notificacion) {
+                notificacionActiva = null;
+                temporizadorCierre = null;
+            }
+        }, tiempoEliminar);
+    }, duracionMs);
+    temporizadorCierre = nuevoCierre;
+}
+
+// Funcion para obtener el icono SVG según el tipo de mensaje
+function obtenerIcono(tipo) {
+    const svgNormalizado =
+        'fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"';
+
+    switch (tipo) {
+        case "success":
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+            `;
+        case "error":
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+
+            `;
+        case "warning":
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                </svg>
+            `;
+        case "info":
+        default:
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                </svg>
+
+            `;
+    }
+}

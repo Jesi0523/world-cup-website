@@ -1,3 +1,5 @@
+import * as util from "./util.js";
+
 document.addEventListener("DOMContentLoaded", () => {
     // Variables
     const inputCategoria = document.querySelector("#categoria");
@@ -8,12 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnAnterior = document.querySelector(".btn-categorias-anterior");
     const btnSiguiente = document.querySelector(".btn-categorias-siguiente");
     const textoPaginacion = document.querySelector(".paginacion > span");
+    const contenedorNotificaciones =
+        document.querySelector("#notificaciones-ui");
 
-    // Numero de categorias que quiero que se muestren
-    const postsCategorias = 6;
     const maxPorPagina = 6; // Máximo de categorias por página
     let paginaActual = 1;
-    let categoriaId = 1; // Contador global para IDs COMO PRUEBA
+
 
     let categoriaSeleccionada = null;
 
@@ -29,6 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let categoriasArray = [];
 
     let flagCatExt = false;
+    util.configurarMensajes(contenedorNotificaciones);
 
     btnCrearCategoria.addEventListener("click", async (e) => {
         e.preventDefault();
@@ -40,12 +43,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (inputCategoria.value.trim() === "") {
             errorCategoria.style.display = "block";
             errores = true;
-        } else if (inputCategoria.value.length > 30){
-            errorCategoria.textContent = "No debe sobrepasar los 30 caracteres.";
+        } else if (inputCategoria.value.length > 30) {
+            errorCategoria.textContent =
+                "No debe sobrepasar los 30 caracteres.";
             errorCategoria.style.display = "block";
             errores = true;
-        }
-        else {
+        } else {
             errorCategoria.style.display = "none";
         }
 
@@ -350,14 +353,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const btnConfirmar = tarjeta.querySelector(".btn-confirmar-cambio");
 
             if (btnEditar) {
-                btnEditar.disabled = false; 
-                btnEditar.classList.remove("deshabilitado"); 
-                btnEditar.style.display = "block"; 
+                btnEditar.disabled = false;
+                btnEditar.classList.remove("deshabilitado");
+                btnEditar.style.display = "block";
             }
             if (btnEliminar) {
-                btnEliminar.disabled = false; 
+                btnEliminar.disabled = false;
                 btnEliminar.classList.remove("deshabilitado");
-                btnEliminar.style.display = "block"; 
+                btnEliminar.style.display = "block";
             }
 
             if (btnCancelar) {
@@ -371,7 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         // ====================================================================
 
-        // 2. Quitar estilos de la tarjeta activa
+        // quitar estilos de la tarjeta activa
         categoria.classList.remove("editar");
         input.classList.remove("editar");
     }
@@ -408,11 +411,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     if (btnEditar) {
                         btnEditar.disabled = true;
-                        btnEditar.classList.add("deshabilitado"); 
+                        btnEditar.classList.add("deshabilitado");
                     }
                     if (btnEliminar) {
                         btnEliminar.disabled = true;
-                        btnEliminar.classList.add("deshabilitado"); 
+                        btnEliminar.classList.add("deshabilitado");
                     }
                 }
             });
@@ -600,6 +603,12 @@ document.addEventListener("DOMContentLoaded", () => {
                             resultado.mensaje ||
                                 "No se pudo desactivar la categoría"
                         );
+
+                    util.mostrarMensajeUI(
+                        "Categoria desactivada correctamente",
+                        "success"
+                    );
+
                 } catch (error) {
                     flagCatExt = true;
 

@@ -4,7 +4,7 @@ const sidebar = document.querySelector(".sidebar");
 
 // Obtiene el rol de localStorage
 // Funcion para renderizar la navegacion segun el rol
-function renderizarNavegacion() {
+async function renderizarNavegacion() {
     if (!header || !sidebar) return;
 
     const rol = localStorage.getItem("rol"); // "Admin", "usuario" o "invitado"
@@ -550,13 +550,33 @@ function renderizarNavegacion() {
     `;
     }
     if (rol === "Admin" || rol === "Usuario") {
-        const usuarioId = localStorage.getItem("usuario_id");
-        const imgUsuario = document.getElementById("img-usuario");
+    
+    const usuarioId = localStorage.getItem("usuario_id");
+    const imgUsuario = document.getElementById("img-usuario");
 
-        if (usuarioId && imgUsuario) {
-            imgUsuario.src = `${BASE_URL}/api/usuario/avatar`;
+    if (usuarioId && imgUsuario) {
+        
+        try {
+            const respuesta = await fetch(`${BASE_URL}/api/usuario/avatar`); 
+            const data = await respuesta.json();
+
+            if (data.exito && data.datos.avatar_base64 && data.datos.avatar_mime) {
+                
+                const base64 = data.datos.avatar_base64;
+                const mime = data.datos.avatar_mime;
+                
+                imgUsuario.src = `data:${mime};base64,${base64}`;
+
+            } else {
+                imgUsuario.src = `${BASE_PUBLIC_URL}/img/png/invitado.png`;
+            }
+
+        } catch (error) {
+            console.error("Error al cargar avatar:", error);
+            imgUsuario.src = `${BASE_PUBLIC_URL}/img/png/invitado.png`;
         }
     }
+}
 }
 
 function resaltarOpcionActual() {

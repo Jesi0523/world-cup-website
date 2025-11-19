@@ -1,3 +1,7 @@
+let notificacionActiva = null;
+let temporizadorCierre = null;
+let contenedorNotificaciones = document.getElementById("notificaciones-ui");
+let DURACION_MS = 4000;
 document.addEventListener("DOMContentLoaded", () => {
     // === VARIABLES ===
     const botonesCategorias = document.querySelectorAll(".secciones button");
@@ -11,19 +15,42 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     const orden = document.querySelector("#orden");
     const usuarioId = localStorage.getItem("usuario_id");
+    const paginacion = document.querySelector(".paginacion");
 
     // Estado
     const maxPorPagina = 6;
     let paginaActual = 1;
     let publicacionesArray = []; // Este array guardará el HTML de las publicaciones
-
+    let totalPublicacionesGlobal = 0;
     let ordenar_por = "cronologia";
-
+    let loadingTimer;
+    let loadingTimer2;
     // === FUNCIONES ===
 
     orden.addEventListener("change", async (e) => {
         ordenar_por = e.target.value;
-        await cargarPublicaciones();
+        paginaActual = 1;
+        loadingTimer = setTimeout(() => {
+            mostrarMensajeUI(
+                "Ordenando contenido...",
+                "info",
+                1500
+            );
+        }, 300);
+
+        try {
+            await cargarPublicaciones(); 
+        } catch (error) {
+            console.error("Error al cargar publicaciones:", error);
+            mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
+        } finally {
+             mostrarMensajeUI(
+                "Contenido cargado con éxito.",
+                "success",
+                1000
+            );
+            clearTimeout(loadingTimer);
+        }
     });
 
     function crearMultimediaHTML(mimeType, base64Data, id, esPrimera) {
@@ -48,6 +75,13 @@ document.addEventListener("DOMContentLoaded", () => {
     /**
      * Carga las publicaciones desde la API
      */
+     if (publicacionesArray.length === 0) {
+        const cargaHTML =
+            '<p class="datos-vacios" id="mensaje-carga-publicacion">Cargando contenido...</p>';
+        contenedorPublicaciones.insertAdjacentHTML("beforeend", cargaHTML);
+        paginacion.style.display = "none";
+    } 
+
     async function cargarPublicaciones() {
         const valoresCategorias = obtenerValoresCategorias();
         const params = new URLSearchParams();
@@ -61,6 +95,11 @@ document.addEventListener("DOMContentLoaded", () => {
         params.append("mundial_id", mundial_id);
         params.append("ordenar_por", ordenar_por);
         params.append("usuario_id_like", usuarioId || 0);
+        
+        const offset = (paginaActual - 1) * maxPorPagina;
+        params.append("limit", maxPorPagina);
+        params.append("offset", offset);
+
 
         try {
             const respuesta = await fetch(
@@ -72,12 +111,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error(data.mensaje || "Error en API");
             }
 
-            const publicacionesArrayObjeto = data.datos
-                ? Object.values(data.datos)
+            const datosPublicaciones = data.datos.publicaciones;
+            const totalRegistros = data.datos.total
+
+            const publicacionesArrayObjeto = datosPublicaciones
+                ? Object.values(datosPublicaciones)
                 : [];
 
+            totalPublicacionesGlobal = totalRegistros;
 
-
+            console.log(publicacionesArrayObjeto);
             if (
                 publicacionesArrayObjeto &&
                 publicacionesArrayObjeto.length > 0
@@ -96,28 +139,31 @@ document.addEventListener("DOMContentLoaded", () => {
                         pub.usuario_avatar,
                         pub.avatar_mime,
                         pub.usuario_dio_like,
-                        pub.usuario_id
+                        pub.usuario_id,
+                        pub.seleccion
                     )
                 );
+
             } else {
                 // No hay publicaciones
                 publicacionesArray = [];
                 contenedorPublicaciones.innerHTML = `
-              <p class="datos-vacios">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                      <path d="M12 9v4" />
-                      <path d="M12 16v.01" />
-                  </svg>
-                  No se encontraron publicaciones.
-              </p>`;
+                <p class="datos-vacios">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                        <path d="M12 9v4" />
+                        <path d="M12 16v.01" />
+                    </svg>
+                    No se encontraron publicaciones.
+                </p>`;
             }
 
-            paginaActual = 1;
             renderPagina(paginaActual);
         } catch (error) {
             console.error("Error al cargar publicaciones:", error);
-            contenedorPublicaciones.innerHTML = `<p class="datos-vacios">Error al cargar: ${error.message}</p>`;
+            /* util.configurarMensajes(document.getElementById("notificaciones-ui")); */
+            mostrarMensajeUI(`Error al cargar: ${error}`, "error");
+        } finally {
         }
     }
 
@@ -146,18 +192,19 @@ document.addEventListener("DOMContentLoaded", () => {
         usuario_avatar,
         avatar_mime,
         usuario_dio_like,
-        usuario_id
+        usuario_id, 
+        seleccion
     ) {
         // Convertir la fecha
         const date = new Date(fecha);
         let soloFecha = date.toLocaleDateString();
 
-        let likeActivoClass = (usuario_dio_like == 1) ? ' activo' : '';
-    
+        let likeActivoClass = usuario_dio_like == 1 ? " activo" : "";
+
         if (usuarioId == usuario_id || !usuarioId) {
-            likeActivoClass = ' disabled';
+            likeActivoClass = " disabled";
         }
-        
+
         // checar que categorias es un array para hacer .map
         const categoriasArray = Array.isArray(categorias)
             ? categorias
@@ -183,6 +230,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         const hayMultiples = multimedias.length > 1;
+
+        if(seleccion === null || seleccion === undefined || seleccion.trim() === ""){
+            seleccion = 'N/A';
+        }
 
         return `
             <div class="publicacion">
@@ -222,7 +273,12 @@ document.addEventListener("DOMContentLoaded", () => {
               </div>
               </div>
               <h1>${titulo}</h1>
+              <div class="seleccion-publicacion">
+                <span><strong>Seleccion:</strong></span>
+                 <div class="seleccion">${seleccion}</div>
+                </div>
               <div class="categorias-publicacion">
+                <span><strong>Categorias:</strong></span>
                 ${categoriasArray
                     .map(
                         (categoria) =>
@@ -312,17 +368,26 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderPagina(pagina) {
         if (publicacionesArray.length === 0) {
             textoPaginacion.textContent = "Página 0 de 0";
+            paginacion.style.display = "none";
             return;
         }
 
-        const inicio = (pagina - 1) * maxPorPagina;
+        paginacion.style.display = "flex";
+
+       /*  const inicio = (pagina - 1) * maxPorPagina;
         const fin = inicio + maxPorPagina;
         const mostrar = publicacionesArray.slice(inicio, fin);
 
-        contenedorPublicaciones.innerHTML = mostrar.join("");
+        contenedorPublicaciones.innerHTML = mostrar.join(""); 
+        let totalPaginas = Math.ceil(totalPublicacionesGlobal / maxPorPagina);
+        textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;*/
 
-        let totalPaginas = Math.ceil(publicacionesArray.length / maxPorPagina);
+        contenedorPublicaciones.innerHTML = publicacionesArray.join(""); // Usa el array completo que viene paginado
+
+        let totalPaginas = Math.ceil(totalPublicacionesGlobal / maxPorPagina);
         textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
+        
+
 
         acomodoPublicaciones();
     }
@@ -333,7 +398,7 @@ document.addEventListener("DOMContentLoaded", () => {
     botonesCategorias.forEach((boton) => {
         boton.addEventListener("click", async (e) => {
             e.preventDefault();
-
+            paginaActual = 1;
             const esBotonTodos = boton.value === "todos";
             const estaActivo = boton.classList.contains("actualCategoria");
 
@@ -360,15 +425,75 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
 
-            await cargarPublicaciones();
+
+            loadingTimer2 = setTimeout(() => {
+            mostrarMensajeUI(
+                    "Cargando contenido...",
+                    "info",
+                    1500
+                );
+            }, 300);
+
+            try {
+                await cargarPublicaciones(); 
+            } catch (error) {
+                console.error("Error al cargar publicaciones:", error);
+                mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
+            } finally {
+                mostrarMensajeUI(
+                    "Contenido cargado con éxito.",
+                    "success",
+                    1000
+                );
+                clearTimeout(loadingTimer2);
+            }
+
+            /* loadingTimer = setTimeout(() => {
+                mostrarMensajeUI(
+                    "Cargando contenido...",
+                    "info",
+                    (DURACION_MS = 1000)
+                );
+            }, 200);
+
+            try {
+                await cargarPublicaciones();
+            } catch (error) {
+                console.error("Error al cargar publicaciones:", error);
+
+                mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
+            } finally {
+                clearTimeout(loadingTimer);
+            } */
         });
     });
 
     if (btnAnterior) {
-        btnAnterior.addEventListener("click", () => {
-            if (paginaActual > 1) {
+        btnAnterior.addEventListener("click", async () => {
+           if (paginaActual > 1) {
                 paginaActual--;
-                renderPagina(paginaActual);
+                //cargarPublicaciones();
+                loadingTimer = setTimeout(() => {
+                mostrarMensajeUI(
+                    "Cargando contenido...",
+                    "info",
+                    1500
+                    );
+                }, 300);
+
+            try {
+                await cargarPublicaciones(); 
+            } catch (error) {
+                console.error("Error al cargar publicaciones:", error);
+                mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
+            } finally {
+                mostrarMensajeUI(
+                    "Contenido cargado con éxito.",
+                    "success",
+                    1000
+                );
+                clearTimeout(loadingTimer);
+            }
                 contenedorFiltros.scrollIntoView({
                     behavior: "smooth",
                     block: "start",
@@ -378,13 +503,35 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (btnSiguiente) {
-        btnSiguiente.addEventListener("click", () => {
+        btnSiguiente.addEventListener("click", async() => {
             const totalPaginas = Math.ceil(
-                publicacionesArray.length / maxPorPagina
+                totalPublicacionesGlobal / maxPorPagina
             );
+
             if (paginaActual < totalPaginas) {
                 paginaActual++;
-                renderPagina(paginaActual);
+                //cargarPublicaciones();
+                loadingTimer = setTimeout(() => {
+                mostrarMensajeUI(
+                    "Cargando contenido...",
+                    "info",
+                    1500
+                    );
+                }, 300);
+
+            try {
+                await cargarPublicaciones(); 
+            } catch (error) {
+                console.error("Error al cargar publicaciones:", error);
+                mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
+            } finally {
+                mostrarMensajeUI(
+                    "Contenido cargado con éxito.",
+                    "success",
+                    1000
+                );
+                clearTimeout(loadingTimer);
+            }
                 contenedorFiltros.scrollIntoView({
                     behavior: "smooth",
                     block: "start",
@@ -394,17 +541,55 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // para el carrusel y para el toggle de likes
-    document.addEventListener("click", async(e) => {
+    document.addEventListener("click", async (e) => {
         const btnAnterior = e.target.closest(".btn-carrusel-anterior");
         const btnSiguiente = e.target.closest(".btn-carrusel-siguiente");
         let boton = null;
-
+        let direccion = 0;
         if (btnSiguiente) {
             direccion = 1;
             boton = btnSiguiente;
         } else if (btnAnterior) {
             direccion = -1;
             boton = btnAnterior;
+        }
+
+        const btnVerPublicacion = e.target.closest(".btn-ver-publicacion");
+        if(btnVerPublicacion){
+            e.preventDefault();            
+            const publicacionCard = btnVerPublicacion.closest(".publicacion");
+            const publicacionId = publicacionCard.querySelector(".id-publicacion").textContent.trim();
+            try{
+                const params = new URLSearchParams();
+                params.append('publicacion_id', publicacionId)
+
+                const url = `${BASE_URL}/api/interaccion/registrar-visualizacion`; 
+                const respuesta = await fetch(url,{
+                    method: 'POST',
+                    headers:{'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        publicacion_id: publicacionId
+                    })
+                });
+
+                const resultado = await respuesta.json();
+
+                if(!respuesta.ok || !resultado.exito){
+                    throw new Error(resultado.mensaje || "Error en la API");
+                }
+
+                window.location.href = `${BASE_URL}/publicacion/id=${publicacionId}`;
+
+            }catch(error){
+                mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
+                console.error("Error al registrar vista:", error);
+                setTimeout(() => {
+                    window.location.href = `${BASE_URL}/publicacion/id=${publicacionId}`;
+                }, 2000);
+                
+            }
+
+            return;
         }
 
         if (boton) {
@@ -461,56 +646,61 @@ document.addEventListener("DOMContentLoaded", () => {
         if (btnLikeContenedor) {
             e.preventDefault();
 
-            const publicacionCard = btnLikeContenedor.closest(".publicacion"); 
+            const publicacionCard = btnLikeContenedor.closest(".publicacion");
             if (!publicacionCard) return;
 
-            const usuarioIdPubli = publicacionCard.querySelector('.id-publicacion-usuario');
+            const usuarioIdPubli = publicacionCard.querySelector(
+                ".id-publicacion-usuario"
+            );
             if (usuarioIdPubli.textContent.trim() == usuarioId) return;
 
-            const publicacionIdElement = publicacionCard.querySelector(".id-publicacion");
+            const publicacionIdElement =
+                publicacionCard.querySelector(".id-publicacion");
             if (!publicacionIdElement) return;
 
             const publicacionId = publicacionIdElement.textContent.trim();
 
-            if (!usuarioId || usuarioId === '0') {
+            if (!usuarioId || usuarioId === "0") {
                 return;
             }
 
-            const estaActivo = btnLikeContenedor.classList.contains('activo');
-            btnLikeContenedor.classList.toggle('activo');
-            
-            
-            const spanContador = btnLikeContenedor.querySelector('.numero-likes-publicacion');
+            const estaActivo = btnLikeContenedor.classList.contains("activo");
+            btnLikeContenedor.classList.toggle("activo");
+
+            const spanContador = btnLikeContenedor.querySelector(
+                ".numero-likes-publicacion"
+            );
             let likesActuales = parseInt(spanContador.textContent) || 0;
-            
+
             likesActuales = estaActivo ? likesActuales - 1 : likesActuales + 1;
             spanContador.textContent = likesActuales;
-            
+
             try {
-                const url = `${BASE_URL}/api/interaccion/toggle-reaccion`; 
+                const url = `${BASE_URL}/api/interaccion/toggle-reaccion`;
                 const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         publicacion_id: publicacionId,
-                        usuario_id: usuarioId
-                    })
+                        usuario_id: usuarioId,
+                    }),
                 });
 
-                if (!response.ok) throw new Error('Error al alternar el like.');
-                
+                if (!response.ok) throw new Error("Error al alternar el like.");
+
                 const data = await response.json();
 
                 if (!data.exito) {
-                    throw new Error(data.mensaje || 'Fallo en la BD.');
+                    throw new Error(data.mensaje || "Fallo en la BD.");
                 }
-
             } catch (error) {
                 console.error("Error en el toggle de like:", error);
-                
-                btnLikeContenedor.classList.toggle('activo');
-                spanContador.textContent = estaActivo ? likesActuales + 1 : likesActuales - 1;
-                
+
+                btnLikeContenedor.classList.toggle("activo");
+                spanContador.textContent = estaActivo
+                    ? likesActuales + 1
+                    : likesActuales - 1;
+
                 alert(`No se pudo registrar el like: ${error.message}`);
             }
         }
@@ -529,3 +719,102 @@ document.addEventListener("DOMContentLoaded", () => {
     // Carga inicial de publicaciones
     cargarPublicaciones();
 });
+
+function mostrarMensajeUI(mensaje, tipo = "info", duracionMs = DURACION_MS) {
+    if (notificacionActiva) {
+        // detiene el temporizador de cierre para que no se elimine sola
+        clearTimeout(temporizadorCierre);
+        temporizadorCierre = null;
+
+        // elimina inmediatamente la notificación anterior
+        notificacionActiva.remove();
+        notificacionActiva = null;
+    }
+
+    if (!contenedorNotificaciones) {
+        console.error(
+            "Contenedor de notificaciones no encontrado en el DOM (#notificaciones-ui)."
+        );
+        return;
+    }
+
+    const notificacion = document.createElement("div");
+    notificacion.classList.add(
+        "notificacion-flotante",
+        "notificacion-inicial",
+        `tipo-${tipo}`
+    );
+
+    notificacion.innerHTML = `
+        <span class="icono">${obtenerIcono(tipo)}</span>
+        <p>${mensaje}</p>
+    `;
+
+    notificacionActiva = notificacion;
+    contenedorNotificaciones.appendChild(notificacion);
+
+    // se activa la animacion de entrada
+    setTimeout(() => {
+        // solo se quita la clase si la notificacion sigue siendo la misma
+        if (notificacionActiva === notificacion) {
+            notificacion.classList.remove("notificacion-inicial");
+        }
+    }, 0);
+
+    // se activa la eliminacion despues de X tiempo
+    const duracionAnimacion = 300; // Duración de la animación en css
+    const tiempoEliminar = duracionAnimacion + 50;
+
+    const nuevoCierre = setTimeout(() => {
+        // animacion de salida
+        notificacion.classList.add("ocultando");
+
+        setTimeout(() => {
+            // eliminar del DOM
+            notificacion.remove();
+
+            // limpiar referencia si sigue siendo la misma notificacion
+            if (notificacionActiva === notificacion) {
+                notificacionActiva = null;
+                temporizadorCierre = null;
+            }
+        }, tiempoEliminar);
+    }, duracionMs);
+    temporizadorCierre = nuevoCierre;
+}
+
+// Funcion para obtener el icono SVG según el tipo de mensaje
+function obtenerIcono(tipo) {
+    const svgNormalizado =
+        'fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"';
+
+    switch (tipo) {
+        case "success":
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+            `;
+        case "error":
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+
+            `;
+        case "warning":
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                </svg>
+            `;
+        case "info":
+        default:
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                </svg>
+
+            `;
+    }
+}

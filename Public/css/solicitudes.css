@@ -135,6 +135,7 @@
     overflow: hidden;
     padding: 2rem; 
     min-height: 45rem;
+    max-width: 50rem;
     justify-content: center;
     box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
 }
@@ -251,24 +252,23 @@
     font-size: 18px;
 }
 
-.categorias-publicacion{
+.categorias-publicacion, .seleccion-publicacion{
     display: flex;
-    align-items: center;
+    flex-direction: column;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin: 1rem 0;
+    margin-bottom: 1rem;
 }
 
-.categoria {
+.categoria, .seleccion {
     color: var(--texto);
     background-color: var(--fondo-input);
     border: 1px solid var(--contorno-input);
     font-size: 1.6rem;
     padding: 0.5rem 1rem;
     border-radius: 13px;
+    width: fit-content;
 }
-
-
 
 
 /* Overlay oscuro */

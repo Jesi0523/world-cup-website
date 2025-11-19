@@ -39,6 +39,7 @@
     </aside>
 
     <main class="contenido">
+
       <section class="encabezado">
         <h1> <?= $mundial_titulo ? htmlspecialchars($mundial_titulo) : 'Mundial x' ?>
         </h1>
@@ -115,6 +116,9 @@
             </a>
           </li>
         </ul>
+
+        <div id="notificaciones-ui">
+        </div>
 
         <div class=" contenedor-publicaciones" id="contenedorPublicaciones">
 
@@ -266,7 +270,7 @@
   </script>
   <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
   <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
-  <script src="<?php echo $config['app']['public_url']; ?>/js/publicaciones.js"></script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/publicaciones.js" type="module"></script>
 </body>
 
 </html>

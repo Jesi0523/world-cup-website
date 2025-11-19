@@ -16,6 +16,10 @@
     --fondo-titulo: #07914D;
     --boton-rojo: #d62f31;
     --fondo-imagenes:  rgba(3, 3, 3, 0.281);
+    --mensaje-warning:  #d46305;
+    --mensaje-exito:  #1bff67;
+    --mensaje-error:  #d62f31;
+    --mensaje-info:  #06e0d5;
     /* Imagenes */
     --imagen-fondo-horizontal: url(../img/png/fondo-horizontal-copa.png);
     --imagen-fondo-vertical: url(../img/png/fondo-vertical-copa.png);
@@ -69,3 +73,70 @@ h1 {
     z-index: 1;
 }
 
+
+/* NOTIFICACIONES */
+#notificaciones-ui {
+    position: fixed;
+    bottom: 8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.notificacion-flotante {
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out, background-color 0.3s;
+    transform: translateX(0);
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    max-width: 50rem; 
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notificacion-inicial {
+    opacity: 0;
+    transform: translateY(100%);
+}
+
+.notificacion-flotante .icono svg {
+    width: 2.5rem;
+    height: 2.5rem;
+    stroke: currentColor; 
+}
+
+.notificacion-flotante.ocultando {
+    opacity: 0;
+    transform: translateY(100%); 
+}
+
+.notificacion-flotante p {
+    margin: 0;
+    font-size: 2rem;
+}
+
+/* Colores */
+.notificacion-flotante.tipo-success {
+    background-color: var(--mensaje-exito); 
+    color: var(--fondo-input);
+    font-size: 2rem;
+}
+.notificacion-flotante.tipo-error {
+    background-color: var(--mensaje-error);
+    color: white;
+}
+.notificacion-flotante.tipo-info {
+    background-color: var(--mensaje-info);
+    color: var(--color-fondo-oscuro);
+}
+.notificacion-flotante.tipo-warning {
+    background-color: var(--mensaje-warning); 
+    color: white;
+}

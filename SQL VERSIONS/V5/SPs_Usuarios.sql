@@ -253,6 +253,7 @@ BEGIN
                     'fecha_nacimiento', u.fecha_nacimiento,
                     'genero', u.genero,
                     'pais_nacimiento_id', u.pais_nacimiento_id,
+                    'avatar', TO_BASE64(u.avatar),
                     'nombre_pais_nacimiento', p_nacimiento.nombre,
                     'codigo_pais_nacimiento', p_nacimiento.codigo,
                     'nacionalidad_id', u.nacionalidad_id,
@@ -358,7 +359,7 @@ BEGIN
 
     SELECT
         JSON_OBJECT(
-            'avatar', avatar
+            'avatar', TO_BASE64(avatar)
         )
     INTO v_datos
     FROM 

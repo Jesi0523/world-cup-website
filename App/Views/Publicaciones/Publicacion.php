@@ -52,41 +52,41 @@ $usuario_logueado_id = $_SESSION['usuario_id'] ?? 0;
             <p>></p>
           </li>
           <li>
-            <a
-              href="<?php echo $config['app']['base_url']; ?>/publicaciones/id=<?= htmlspecialchars($publicacion->mundial_id) ?>"><?= htmlspecialchars($publicacion->mundial_titulo) ?></a>
+            <a class="mundial-link"
+              href="<?php echo $config['app']['base_url']; ?>/publicaciones/id=<?= htmlspecialchars($publicacion) ?>"></a>
           </li>
           <li>
             <!-- Es el simboolo de > -->
             <p>></p>
           </li>
           <li>
-            <a id="actual-breadcrumb"
-              href="<?php echo $config['app']['base_url']; ?>/publicacion/id=<?= htmlspecialchars($publicacion->id) ?>"><?= htmlspecialchars($publicacion->titulo_corto) ?></a>
+            <a id="actual-breadcrumb" class="publicacion-link"
+              href="<?php echo $config['app']['base_url']; ?>/publicacion/id=<?= htmlspecialchars($publicacion) ?>"></a>
           </li>
         </ul>
         <div class="publicaciones">
+          <div id="notificaciones-ui">
+          </div>
 
           <div class="contenedor-publicacion">
-            <p id="id-publicacion"><?= htmlspecialchars($publicacion->publicacion_id) ?></p>
-            <p id="id-publicacion-usuario"><?= htmlspecialchars($publicacion->usuario_id) ?></p>
+            <p id="id-publicacion"><?= htmlspecialchars($publicacion) ?></p>
+            <p id="id-publicacion-usuario"></p>
             <div class="info">
               <div class="foto-usuario">
-                <img
-                  src="data:<?php echo $publicacion->avatar_mime; ?>;base64,<?php echo $publicacion->usuario_avatar; ?>"
-                  alt="foto-usuario" />
+                <img id="foto-publicacion"
+                  src="data:<?php echo $avatar_publicacion_mime; ?>;base64,<?php echo $avatar_publicacion; ?>" />
               </div>
-              <span class="usuario"><?= htmlspecialchars($publicacion->usuario_nombre) ?></span>
+              <span class="usuario">?></span>
               <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="#E1F7E7"
                 stroke="#E1F7E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
               </svg>
-              <span
-                class="fecha-publicacion"><?= htmlspecialchars(date('d/m/Y', strtotime($publicacion->fecha_aprobacion))) ?></span>
+              <span class="fecha-publicacion"></span>
             </div>
             <div class="publicacion">
-              <h1 class="titulo-publicacion"><?= htmlspecialchars($publicacion->titulo) ?></h1>
+              <h1 class="titulo-publicacion"></h1>
               <p class="descripcion-publicacion">
-                <?= htmlspecialchars($publicacion->descripcion) ?>
+
               </p>
               <div id="contenedor-multimedia">
 
@@ -115,14 +115,13 @@ $usuario_logueado_id = $_SESSION['usuario_id'] ?? 0;
               </div>
             </div> -->
             <div class="botones-publicacion">
-              <button class="btn-like-publicacion <?= $publicacion->usuario_dio_like ? 'activo' : '' ?> 
-              <?= $usuario_logueado_id == $publicacion->usuario_id || !$usuario_logueado_id ? ' disabled' : '' ?>">
+              <button class="btn-like-publicacion">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="#171717"
                   stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
                   <path
                     d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3" />
                 </svg>
-                <span class="numero-likes-publicacion"><?= htmlspecialchars($publicacion->total_likes) ?></span>
+                <span class="numero-likes-publicacion"></span>
               </button>
               <button class="btn-comentarios-publicacion">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" stroke="currentColor"
@@ -135,11 +134,10 @@ $usuario_logueado_id = $_SESSION['usuario_id'] ?? 0;
                   <circle cx="12" cy="11" r="1" fill="currentColor" stroke="none" />
                   <circle cx="16" cy="11" r="1" fill="currentColor" stroke="none" />
                 </svg>
-                <span
-                  class="numero-comentarios-publicacion"><?= htmlspecialchars($publicacion->total_comentarios) ?></span>
+                <span class="numero-comentarios-publicacion"></span>
               </button>
             </div>
-            <div class="comentarios-publicacion">
+            <div class="comentarios-publicacion" id="comentarios-contenedor">
 
               <div class="contenedor-comentario">
                 <span class="id-comentario">id</span>
@@ -247,27 +245,31 @@ $usuario_logueado_id = $_SESSION['usuario_id'] ?? 0;
               </div>
 
             </div>
-            <div class="contenedor-responder">
-              <div class="foto-usuario-responder">
-                <img src="<?php echo $config['app']['public_url']; ?>/img/png/invitado.png" alt="foto-usuario" />
+            <div class="barra">
+              <div class="contenedor-responder">
+                <div class="foto-usuario-responder">
+                  <img alt="foto-usuario" src="data:<?php echo $avatar_mime; ?>;base64,<?php echo $avatar; ?>" />
+                </div>
+                <div class="contenedor-textarea">
+                  <textarea name="comentario-usuario" placeholder="Añadir un comentario..."></textarea>
+                  <button class="btn-enviar-mensaje">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-circle-arrow-right"
+                      width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#202A23" fill="currentColor"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0 -18" />
+                      <path d="M16 12l-4 -4" />
+                      <path d="M16 12h-8" />
+                      <path d="M12 16l4 -4" />
+                    </svg>
+                  </button>
+                </div>
               </div>
-              <div class="contenedor-textarea">
-                <textarea name="comentario-usuario" placeholder="Añadir un comentario..."></textarea>
-                <button class="btn-enviar-mensaje">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-circle-arrow-right"
-                    width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#202A23" fill="currentColor"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0 -18" />
-                    <path d="M16 12l-4 -4" />
-                    <path d="M16 12h-8" />
-                    <path d="M12 16l4 -4" />
-                  </svg>
-                </button>
-              </div>
+
+              <span class="error ocultar">El campo no puede estar vacio</span>
+
             </div>
           </div>
-
         </div>
       </section>
 
@@ -295,14 +297,16 @@ $usuario_logueado_id = $_SESSION['usuario_id'] ?? 0;
 
   <script>
     const PUBLICACION = <?php echo json_encode($publicacion); ?>;
-    const MULTIMEDIA_DATA = <?php echo json_encode($publicacion->multimedias); ?>;
+    const AVATAR = <?php echo json_encode($avatar); ?>;
+    const AVATAR_PUBLICACION = <?php echo json_encode($avatar_publicacion); ?>;
+    const AVATAR_MIME = <?php echo json_encode($avatar_mime); ?>;
     const BASE_URL = "<?php echo $config['app']['base_url']; ?>";
     const BASE_PUBLIC_URL = "<?php echo $config['app']['public_url']; ?>";
   </script>
 
   <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
   <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
-  <script src="<?php echo $config['app']['public_url']; ?>/js/publicacion.js"></script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/publicacion.js" type="module"></script>
 </body>
 
 </html>

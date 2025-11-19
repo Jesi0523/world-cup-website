@@ -59,7 +59,7 @@
             <div class="datos">
               <div class="foto-usuario-perfil">
                 <!-- <img alt="foto-usuario" id="img-usuario"> -->
-                <img src="<?= $this->config['app']['base_url'] . '/api/usuario/avatar' ?>" alt="Avatar">
+                <img src="data:<?php echo $avatarMime; ?>;base64,<?php echo $avatar; ?>" alt="foto-usuario" />
               </div>
               <div class="datos-usuario">
                 <span class="usuario"><?= htmlspecialchars($usuario->nombre_completo) ?></span>
@@ -97,8 +97,9 @@
             <button class="btn-publicaciones-pendientes">Publicaciones pendientes</button>
           </div>
 
+          <div id="notificaciones-ui">
+          </div>
           <div class="publicaciones">
-
             <!-- Aprobado con chat -->
             <!-- <div class="contenedor-publicacion">
                 <div class="publicacion">

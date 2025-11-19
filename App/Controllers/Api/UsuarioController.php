@@ -32,11 +32,11 @@ class UsuarioController extends Controller
 
         // se llama al metodo de validacion y se le pasan los datos del formulario ($_post) y el archivo ($_files)
         // el '?? null' es para evitar un error si no se envio ninguna foto
-        $errors = $this->validator->validarRegistro($_POST, $_FILES['foto'] ?? null);
+        $error = $this->validator->validarRegistro($_POST, $_FILES['foto'] ?? null);
 
         // si el array de errores no esta vacio, significa q algo fallo en la validacion -- ERROR --
-        if (!empty($errors)) {
-            $this->responderJson(400, ['exito' => false, 'errors' => $errors]);
+        if (!empty($error)) {
+            $this->responderJson(400, ['exito' => false, 'mensaje' => $error]);
         }
 
         // se lee el contenido binario de la imagen subida
@@ -84,7 +84,7 @@ class UsuarioController extends Controller
              */
 
             if (strpos($resultado->mensaje, 'El correo electronico ya esta registrado') !== false) {
-                $this->responderJson(409, ['exito' => false, 'errors' => ['correo' => $resultado->mensaje]]);
+                $this->responderJson(409, ['exito' => false, 'error' => ['correo' => $resultado->mensaje]]);
             }
             $this->responderJson(500, ['exito' => false, 'mensaje' => $resultado->mensaje]);
         }
@@ -100,11 +100,11 @@ class UsuarioController extends Controller
         // los datos vienen como json, true para q sea un array asociativo
         $datos = $_POST;
         //se validan los datos
-        $errors = $this->validator->validarLogin($datos);
+        $error = $this->validator->validarLogin($datos);
 
         // si hay errores, se devuelve 400
-        if (!empty($errors)) {
-            $this->responderJson(400, ['exito' => false, 'errors' => $errors]);
+        if (!empty($error)) {
+            $this->responderJson(400, ['exito' => false, 'error' => $error]);
         }
 
         // se manda a llamar el metodo para obtener los datos del usuario pasandp su correo
@@ -235,47 +235,47 @@ class UsuarioController extends Controller
      */
     public function obtenerAvatar()
     {
-        // se limpia cualquier buffer de salida para evitar q se corrompa la imagen.
         if (ob_get_level() > 0)
             ob_end_clean();
 
-        // se pide al modelo el avatar del usuario actual
-        $resultado = $this->usuarioModel->obtenerAvatarPorId($_SESSION['usuario_id']);
+        $id = (int) $_SESSION['usuario_id'];
+        $resultado = $this->usuarioModel->obtenerAvatarPorId($id);
 
         if ($resultado && $resultado->exito) {
-            $datos_usuario = json_decode(json: $resultado->datos);
+            $datos_usuario = json_decode($resultado->datos, true);
 
-            // string Base64 que viene de la bd
-            $stringBase64Completo = $datos_usuario->avatar;
+            $avatarBase64 = $datos_usuario['avatar'] ?? $datos_usuario['avatar_base64'] ?? null;
 
-            // si tiene un prefijo
-            $separador = strpos($stringBase64Completo, ',') !== false ? ',' : ':';
+            if ($avatarBase64) {
 
-            $partes = explode($separador, $stringBase64Completo);
+                $mime = $this->determinarMimeDesdeBase64($avatarBase64);
 
-            // solo aggaramos lo ultimo que es el Base64 puro
-            $base64Puro = end($partes);
-            $avatarBinario = base64_decode($base64Puro);
+                return $this->responderJson(200, [
+                    'exito' => true,
+                    'mensaje' => $resultado->mensaje,
+                    'datos' => [
+                        'avatar_base64' => $avatarBase64,
+                        'avatar_mime' => $mime
+                    ]
+                ]);
 
-            // se usa finfo para determinar el tipo de imagen (jpeg, png) a partir de sus datos binarios
-            $finfo = finfo_open(FILEINFO_MIME_TYPE);
-            $mimeType = finfo_buffer($finfo, $avatarBinario);
-            finfo_close($finfo);
+            } else {
+                return $this->responderJson(200, [
+                    'exito' => false,
+                    'mensaje' => $resultado->mensaje,
+                    'datos' => [
+                        'avatar_base64' => null,
+                        'avatar_mime' => null
+                    ]
+                ]);
+            }
 
-            // se envian las cabeceras http correctas para q el navegador sepa q es una imagen
-            header("Content-Type: " . $mimeType);
-            header('Content-Length: ' . strlen($avatarBinario));
-
-            // se imprime el contenido binario de la imagen
-            echo $avatarBinario;
-        } else { // si no tiene avatar por x razon
-            $rutaImagenDefault = ROOT_PATH . '/Public/img/png/invitado.png';
-            header('Content-Type: image/png');
-            header('Content-Length: ' . filesize($rutaImagenDefault));
-            readfile($rutaImagenDefault);
+        } else {
+            return $this->responderJson(404, [
+                'exito' => false,
+                'mensaje' => $resultado->mensaje ?? 'Error al obtener el usuario.'
+            ]);
         }
-
-        exit();
     }
 
     /**

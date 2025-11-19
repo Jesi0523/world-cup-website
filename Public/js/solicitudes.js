@@ -1,3 +1,7 @@
+let notificacionActiva = null;
+let temporizadorCierre = null;
+let contenedorNotificaciones = document.getElementById("notificaciones-ui");
+let DURACION_MS = 4000;
 document.addEventListener("DOMContentLoaded", () => {
     // Variables
     const overlay = document.getElementById("overlay");
@@ -13,12 +17,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const textoPaginacion = document.querySelector(".paginacion > span");
 
     let solicitudId = 1; // Contador global para IDs COMO PRUEBA
+    const paginacion = document.querySelector(".paginacion");
 
     // Numero de publicaciones que quiero que se muestren
     const postsPublicaciones = 3;
     const maxPorPagina = 3; // Máximo de publicaciones por página
     let paginaActual = 1;
     let publicacionesArray = [];
+    let totalPublicacionesGlobal = 0;
+
+    let timer;
     // Funcion para cerrar todo de los mensajes
     function cerrarMensajes() {
         overlay.style.display = "none";
@@ -96,6 +104,20 @@ document.addEventListener("DOMContentLoaded", () => {
                             publicacionesArray.splice(index, 1);
                         }
 
+                        if (
+                            publicacionesArray.length === 0 &&
+                            paginaActual > 1
+                        ) {
+                            paginaActual--;
+                        }
+                        await cargarPublicaciones();
+                        timer = setTimeout(() => {
+                            mostrarMensajeUI(
+                                "Procesando aprobación...",
+                                "info",
+                                1500
+                            );
+                        }, 300);
                         renderPagina(paginaActual);
                     } else {
                         console.error(
@@ -107,6 +129,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     console.error("Error crítico en la conexión:", error);
                 } finally {
                     tarjetaSeleccionada = null;
+                    timer = setTimeout(() => {
+                        mostrarMensajeUI(
+                            "Solicitud aprobada.",
+                            "success",
+                            1500
+                        );
+                    }, 300);
                 }
             }
         }
@@ -150,10 +179,24 @@ document.addEventListener("DOMContentLoaded", () => {
                             publicacionesArray.splice(index, 1);
                         }
 
+                        if (
+                            publicacionesArray.length === 0 &&
+                            paginaActual > 1
+                        ) {
+                            paginaActual--;
+                        }
+                        await cargarPublicaciones();
+                        timer = setTimeout(() => {
+                            mostrarMensajeUI(
+                                "Procesando aprobación...",
+                                "info",
+                                1500
+                            );
+                        }, 300);
                         renderPagina(paginaActual);
                     } else {
                         console.error(
-                            "Error al rechazar publicación:",
+                            "Error al aprobar publicación:",
                             data.mensaje || "Error de red."
                         );
                     }
@@ -161,6 +204,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     console.error("Error crítico en la conexión:", error);
                 } finally {
                     tarjetaSeleccionada = null;
+                    timer = setTimeout(() => {
+                        mostrarMensajeUI(
+                            "Solicitud rechazada.",
+                            "success",
+                            1500
+                        );
+                    }, 300);
                 }
             }
         }
@@ -203,6 +253,10 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         });
 
+        if (seleccion === null || seleccion === undefined || seleccion === "") {
+            seleccion = "No especificada";
+        }
+
         const hayMultiples = multimediasArray.length > 1;
 
         const [soloFecha, soloHora] = fecha.split(" ");
@@ -217,9 +271,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                     ${
-                        hayMultiples 
-                        ? 
-                        `<button class="btn-carrusel-anterior">
+                        hayMultiples
+                            ? `<button class="btn-carrusel-anterior">
                             <svg fill="currentColor" width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z"/>
                             </svg>
@@ -229,19 +282,24 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <path d="M9.343 18.657a1 1 0 0 1-.707-1.707l4.95-4.95-4.95-4.95a1 1 0 0 1 1.414-1.414l5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-.707.293z"/>
                             </svg>
                         </button>`
-                        : ""
+                            : ""
                     }
                 </div>
             <div class="datos-publicacion">
             <h1>${titulo}</h1>
             <p><strong>Mundial: </strong>${mundial}</p>
             <p>${descripcion}</p>
+            <p><strong>Selección: </strong></p>
+            <div class="seleccion-publicacion">
+                <div class="seleccion">${seleccion}</div>
+            </div>
+            <p><strong>Categorías:</strong></p>
             <div class="categorias-publicacion">
                 ${categorias.map(
                     (categoria) => `<div class="categoria">${categoria}</div>`
                 )}
             </div>
-            <p><strong>Selección: </strong>${seleccion}</p>
+            
             <p><strong>Fecha de la publicación: </strong>${fechaFormateada}</p>
             <p><strong>Hora de la publicación: </strong>${hora}</p>
             <div class="datos-usuario">
@@ -286,8 +344,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const params = new URLSearchParams();
 
         // parametros para pbtener las publis
+        const offset = (paginaActual - 1) * maxPorPagina;
         params.append("vista", "pendientes");
+        params.append("limit", maxPorPagina);
+        params.append("offset", offset);
 
+        loadingTimer = setTimeout(() => {
+            mostrarMensajeUI("Obteniendo publicaciones...", "info", 1500);
+        }, 300);
         try {
             const respuesta = await fetch(
                 `${BASE_URL}/api/publicacion/obtener-publicacion?${params.toString()}`
@@ -298,8 +362,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error(data.mensaje || "Error en API");
             }
 
-            const publicacionesArrayObjeto = data.datos
-                ? Object.values(data.datos)
+            const datosPublicaciones = data.datos.publicaciones;
+            const totalRegistros = data.datos.total;
+            totalPublicacionesGlobal = totalRegistros;
+            console.log(
+                "Total publicaciones pendientes:",
+                totalPublicacionesGlobal
+            );
+
+            const publicacionesArrayObjeto = datosPublicaciones
+                ? Object.values(datosPublicaciones)
                 : [];
 
             if (
@@ -326,11 +398,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 publicacionesArray = [];
             }
 
-            paginaActual = 1;
+            clearTimeout(loadingTimer);
+            mostrarMensajeUI("Publicaciones cargadas.", "success", 1500);
+
             renderPagina(paginaActual);
         } catch (error) {
+            clearTimeout(loadingTimer);
+            mostrarMensajeUI(`Error al cargar: ${error}`, "error");
             console.error("Error al cargar publicaciones:", error);
-            contenedorPublicaciones.innerHTML = `<p class="datos-vacios">Error al cargar: ${error.message}</p>`;
         }
     }
 
@@ -372,14 +447,12 @@ document.addEventListener("DOMContentLoaded", () => {
             );
             const totalEnFila = finFila - inicioFila;
 
-            // Reset columna
             item.style.gridColumn = "span 2";
 
-            // Solo 1 publicacion en la fila → centrada (columan 3 y 4)
             if (totalEnFila === 1) {
                 item.style.gridColumn = "3 / span 2";
             }
-            // 2 publicaciones en la fila → una en columnas 2 y 3, otra en columnas 4 y 5
+
             if (totalEnFila === 2) {
                 if (posicionEnFila === 1) {
                     item.style.gridColumn = "2 / span 2";
@@ -388,8 +461,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     item.style.gridColumn = "4 / span 2";
                 }
             }
-
-            // si son 3, se quedan normales (span 2 cada uno → 1-2, 3-4, 5-6)
         });
     }
 
@@ -412,39 +483,79 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const inicio = (pagina - 1) * maxPorPagina;
-        const fin = inicio + maxPorPagina;
-        const mostrar = publicacionesArray.slice(inicio, fin);
+        paginacion.style.display = "flex";
 
-        // Se agregan al contenedor de las publicaciones
-        contenedorPublicaciones.innerHTML = mostrar.join("");
+        contenedorPublicaciones.innerHTML = publicacionesArray.join(""); // Usa el array completo que viene paginado
 
-        let totalPaginas = Math.ceil(publicacionesArray.length / maxPorPagina);
+        let totalPaginas = Math.ceil(totalPublicacionesGlobal / maxPorPagina);
         textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
+
+        textoPaginacion.style.visibility = "visible"; // Asegúrate de mostrar estos elementos
         btnAnterior.style.visibility = "visible";
         btnSiguiente.style.visibility = "visible";
-        textoPaginacion.style.visibility = "visible";
+
         acomodoPublicaciones();
     }
 
-    // Eventos de los botones de paginacion
     if (btnAnterior) {
-        btnAnterior.addEventListener("click", () => {
+        btnAnterior.addEventListener("click", async () => {
             if (paginaActual > 1) {
                 paginaActual--;
-                renderPagina(paginaActual);
+                //cargarPublicaciones();
+                timer = setTimeout(() => {
+                    mostrarMensajeUI("Cargando contenido...", "info", 1500);
+                }, 300);
+
+                try {
+                    await cargarPublicaciones();
+                } catch (error) {
+                    console.error("Error al cargar publicaciones:", error);
+                    mostrarMensajeUI(
+                        `Error al cargar: ${error.message}`,
+                        "error"
+                    );
+                } finally {
+                    mostrarMensajeUI(
+                        "Contenido cargado con éxito.",
+                        "success",
+                        1000
+                    );
+                    clearTimeout(timer);
+                }
             }
         });
     }
 
     if (btnSiguiente) {
-        btnSiguiente.addEventListener("click", () => {
+        btnSiguiente.addEventListener("click", async () => {
             const totalPaginas = Math.ceil(
-                publicacionesArray.length / maxPorPagina
+                totalPublicacionesGlobal / maxPorPagina
             );
+
             if (paginaActual < totalPaginas) {
                 paginaActual++;
-                renderPagina(paginaActual);
+
+                timer = setTimeout(() => {
+                    mostrarMensajeUI("Cargando contenido...", "info", 1500);
+                }, 300);
+
+                try {
+                    await cargarPublicaciones();
+
+                    mostrarMensajeUI(
+                        "Contenido cargado con éxito.",
+                        "success",
+                        1000
+                    );
+                } catch (error) {
+                    console.error("Error al cargar publicaciones:", error);
+                    mostrarMensajeUI(
+                        `Error al cargar: ${error.message}`,
+                        "error"
+                    );
+                } finally {
+                    clearTimeout(timer);
+                }
             }
         });
     }
@@ -519,3 +630,102 @@ document.addEventListener("DOMContentLoaded", () => {
     // Render inicial
     //renderPagina(paginaActual);
 });
+
+function mostrarMensajeUI(mensaje, tipo = "info", duracionMs = DURACION_MS) {
+    if (notificacionActiva) {
+        // detiene el temporizador de cierre para que no se elimine sola
+        clearTimeout(temporizadorCierre);
+        temporizadorCierre = null;
+
+        // elimina inmediatamente la notificación anterior
+        notificacionActiva.remove();
+        notificacionActiva = null;
+    }
+
+    if (!contenedorNotificaciones) {
+        console.error(
+            "Contenedor de notificaciones no encontrado en el DOM (#notificaciones-ui)."
+        );
+        return;
+    }
+
+    const notificacion = document.createElement("div");
+    notificacion.classList.add(
+        "notificacion-flotante",
+        "notificacion-inicial",
+        `tipo-${tipo}`
+    );
+
+    notificacion.innerHTML = `
+        <span class="icono">${obtenerIcono(tipo)}</span>
+        <p>${mensaje}</p>
+    `;
+
+    notificacionActiva = notificacion;
+    contenedorNotificaciones.appendChild(notificacion);
+
+    // se activa la animacion de entrada
+    setTimeout(() => {
+        // solo se quita la clase si la notificacion sigue siendo la misma
+        if (notificacionActiva === notificacion) {
+            notificacion.classList.remove("notificacion-inicial");
+        }
+    }, 0);
+
+    // se activa la eliminacion despues de X tiempo
+    const duracionAnimacion = 300; // Duración de la animación en css
+    const tiempoEliminar = duracionAnimacion + 50;
+
+    const nuevoCierre = setTimeout(() => {
+        // animacion de salida
+        notificacion.classList.add("ocultando");
+
+        setTimeout(() => {
+            // eliminar del DOM
+            notificacion.remove();
+
+            // limpiar referencia si sigue siendo la misma notificacion
+            if (notificacionActiva === notificacion) {
+                notificacionActiva = null;
+                temporizadorCierre = null;
+            }
+        }, tiempoEliminar);
+    }, duracionMs);
+    temporizadorCierre = nuevoCierre;
+}
+
+// Funcion para obtener el icono SVG según el tipo de mensaje
+function obtenerIcono(tipo) {
+    const svgNormalizado =
+        'fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"';
+
+    switch (tipo) {
+        case "success":
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+            `;
+        case "error":
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+
+            `;
+        case "warning":
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                </svg>
+            `;
+        case "info":
+        default:
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" ${svgNormalizado}>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                </svg>
+
+            `;
+    }
+}

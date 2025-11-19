@@ -49,7 +49,7 @@ class Publicacion extends Model
     /**
      * Llama al SP para obtener las diferentes vistas de publicaciones.
      */
-    public function obtenerPublicaciones($vista, $mundial_id, $publicacion_id, $usuario_id, $ordenar_por, $categorias_json, $usuario_like)
+    public function obtenerPublicaciones($vista, $mundial_id, $publicacion_id, $usuario_id, $ordenar_por, $categorias_json, $usuario_like, $limit, $offset)
     {
         $this->db->query('CALL sp_obtener_publicaciones(
             :p_vista, 
@@ -58,7 +58,9 @@ class Publicacion extends Model
             :p_usuario_id, 
             :p_ordenar_por,
             :p_categorias_json,
-            :p_usuario_like
+            :p_usuario_like,
+            :p_limit,
+            :p_offset
         )');
 
         $this->db->bind(':p_vista', $vista);
@@ -68,9 +70,11 @@ class Publicacion extends Model
         $this->db->bind(':p_ordenar_por', $ordenar_por);
         $this->db->bind(':p_categorias_json', $categorias_json);
         $this->db->bind(':p_usuario_like', $usuario_like);
+        $this->db->bind(':p_limit', $limit);
+        $this->db->bind(':p_offset', $offset);
 
-        $resultado = $this->db->registro();
         $this->db->closeCursor();
+        $resultado = $this->db->registro();
 
         if ($resultado === false) {
             return (object) [
@@ -115,9 +119,9 @@ class Publicacion extends Model
     }
 
 
-    public function buscarPublicacion($texto, $categoria, $anio, $sede, $usuario, $ordenar_por, $usuario_like)
+    public function buscarPublicacion($texto, $categoria, $anio, $sede, $usuario, $ordenar_por, $usuario_like, $limit, $offset)
     {
-        $this->db->query('CALL sp_buscar_publicaciones_general(:texto, :categoria, :anio, :sede, :usuario, :ordenar_por, :usuario_like)');
+        $this->db->query('CALL sp_buscar_publicaciones_general(:texto, :categoria, :anio, :sede, :usuario, :ordenar_por, :usuario_like, :p_limit, :p_offset)');
         $this->db->bind(':texto', $texto);
         $this->db->bind(':categoria', $categoria);
         $this->db->bind(':anio', $anio);
@@ -125,6 +129,8 @@ class Publicacion extends Model
         $this->db->bind(':usuario', $usuario, PDO::PARAM_BOOL);
         $this->db->bind(':ordenar_por', $ordenar_por);
         $this->db->bind(':usuario_like', $usuario_like, PDO::PARAM_INT);
+        $this->db->bind(':p_limit', $limit);
+        $this->db->bind(':p_offset', $offset);
 
         $resultado = $this->db->registro();
         $this->db->closeCursor();
@@ -136,7 +142,45 @@ class Publicacion extends Model
         return $resultado;
     }
 
+    public function actualizarPublicacion(array $data, array $multimedia_array)
+    {
+        $multimedias_json = json_encode($multimedia_array);
+        $categorias = $data['categorias'] ?? [];
+        $categorias_json = json_encode($categorias);
 
+        try {
+            $sql = 'CALL sp_actualizar_publicacion(:id, :usuario, :mundial, :seleccion, :titulo, :descripcion, :multimedia_json, :categorias_json)';
+
+            $this->db->query($sql);
+
+            $this->db->bind(':id', $data['publicacion_id'], PDO::PARAM_INT);
+            $this->db->bind(':usuario', $data['usuario_id'], PDO::PARAM_INT);
+            $this->db->bind(':mundial', $data['mundial_id'], PDO::PARAM_INT);
+            $this->db->bind(':seleccion', $data['seleccion_id'], PDO::PARAM_INT);
+            $this->db->bind(':titulo', $data['titulo'], PDO::PARAM_STR);
+            $this->db->bind(':descripcion', $data['descripcion'], PDO::PARAM_STR);
+            $this->db->bind(':multimedia_json', $multimedias_json, PDO::PARAM_STR);
+            $this->db->bind(':categorias_json', $categorias_json, PDO::PARAM_STR);
+
+            $resultado = $this->db->registro();
+            $this->db->closeCursor();
+
+            if (!$resultado || !($resultado->exito ?? false)) {
+                return (object) [
+                    'exito' => false,
+                    'mensaje' => 'La edición de la publicación falló en el SP: ' . ($resultado->mensaje ?? 'Error desconocido')
+                ];
+            }
+
+            return $resultado;
+
+        } catch (PDOException $e) {
+            return (object) [
+                'exito' => false,
+                'mensaje' => 'Error crítico en el modelo al editar: ' . $e->getMessage()
+            ];
+        }
+    }
 
 
 }

@@ -1,31 +1,5 @@
 const contenedor = document.querySelector(".mundiales");
 
-const mundial = {
-  id: 1,
-  nombre: "Copa Mundial de la FIFA 2022",
-  anio: 2022,
-  imagenURL: "../img/png/fondo-horizontal-copa.png",
-  logoURL: "../img/png/trofeo.png",
-  paises: ["Qatar"],
-  sedes: ["Doha", "Lusail", "Al Wakrah"],
-  estadios: ["Lusail Stadium", "Al Bayt Stadium", "974 Stadium"],
-  descripcion:
-    "El Mundial de Qatar 2022 fue el primero en celebrarse en invierno y en Medio Oriente.",
-  mascota: "La'eeb",
-  cantante: "Jungkook (BTS)",
-  campeon: "Argentina",
-  subcampeon: "Francia",
-  tercer: "Croacia",
-  cuarto: "Marruecos",
-  liderGoleo: "Kylian Mbappé",
-  marcadorCampeon: 3,
-  marcadorSubcampeon: 3,
-  tiempoExtra: "Sí",
-  penalesCampeon: "4",
-  penalesSubcampeon: "2",
-  muerteSubita: "No aplica",
-};
-
 function safeValue(valor) {
   return valor !== undefined && valor !== null && valor !== ""
     ? valor

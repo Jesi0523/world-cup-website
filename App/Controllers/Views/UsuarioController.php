@@ -73,9 +73,17 @@ class UsuarioController extends Controller
             $msg_error = 'Error al cargar la lista de países. Por favor, intenta más tarde.';
         }
 
+        $datos_avatar = json_decode($resultado_sp->datos, true);
+        $avatarBase64 = $datos_avatar['avatar'] ?? $datos_avatar['avatar_base64'] ?? null;
+        if ($avatarBase64) {
+            $mime = $this->determinarMimeDesdeBase64($avatarBase64);
+        }
+
+
+
         if ($resultado_sp && $resultado_sp->exito) {
             $datos_usuario = json_decode(json: $resultado_sp->datos);
-            $this->vista('Usuario/Cuenta', ['usuario' => $datos_usuario, 'paises' => $paises_para_view, 'error_api' => $msg_error]);
+            $this->vista('Usuario/Cuenta', ['usuario' => $datos_usuario, 'paises' => $paises_para_view, 'error_api' => $msg_error, 'avatar' => $avatarBase64, 'avatarMime' => $mime ?? null]);
             return;
         } else {
             header('Location: ' . $this->config['app']['base_url'] . '/');
@@ -89,10 +97,18 @@ class UsuarioController extends Controller
     public function perfil()
     {
         $resultado_sp = $this->usuarioModel->obtenerPerfilPorId($_SESSION['usuario_id'], 'simple');
+        $resultado_sp_avatar = $this->usuarioModel->obtenerAvatarPorId($_SESSION['usuario_id']);
 
-        if ($resultado_sp && $resultado_sp->exito) {
+        if ($resultado_sp && $resultado_sp->exito && $resultado_sp_avatar && $resultado_sp_avatar->exito) {
+            $datos_avatar = json_decode($resultado_sp_avatar->datos, true);
+            $avatarBase64 = $datos_avatar['avatar'] ?? $datos_avatar['avatar_base64'] ?? null;
+
+            if ($avatarBase64) {
+                $mime = $this->determinarMimeDesdeBase64($avatarBase64);
+            }
+
             $datos_usuario = json_decode($resultado_sp->datos);
-            $this->vista('Usuario/Perfil', ['usuario' => $datos_usuario]);
+            $this->vista('Usuario/Perfil', ['usuario' => $datos_usuario, 'avatar' => $avatarBase64, 'avatarMime' => $mime ?? null]);
             return;
         } else {
             header('Location: ' . $this->config['app']['base_url'] . '/');

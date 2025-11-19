@@ -191,6 +191,8 @@
   cursor: pointer;
 }
 
+
+
 /* .botones-publicacion > button:hover {
     background-color: var(--texto-focus);
     color: var(--texto-focus);
@@ -221,9 +223,9 @@
 .comentarios-publicacion {
   margin: 2rem 0;
   display: none;
-  height: auto; /* altura automática según el contenido */
-  max-height: 40rem; /* altura máxima permitida */
-  overflow-y: auto; /* agrega scroll vertical si el contenido excede max-height */
+  height: auto;
+  max-height: 400px; 
+  overflow-y: auto;
 }
 
 .id-comentario {
@@ -238,23 +240,29 @@
   display: none;
 }
 
+.barra{
+  width: 100%;
+  font-size: 1.5rem;
+  color: var(--texto-error);
+}
+
 .foto-usuario-responder {
-  width: 50px;
-  height: 50px;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0 1rem;
+    width: 5rem;
+    height: 5rem;
+    margin-right: 1rem;
+    overflow: hidden;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .foto-usuario-responder > img {
-  border-radius: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: cover;
+    border-radius: 50%;
+    max-width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
 }
-
 /* TextArea */
 .contenedor-textarea {
   width: 100%;
@@ -295,7 +303,6 @@ textarea::-webkit-scrollbar {
   margin-left: 0.5rem;
 }
 
-/* Para que al presionar el boton se haga animacion de pequeno a grande */
 .btn-enviar-mensaje:active {
   padding: 0.4rem 0;
 }
@@ -334,7 +341,8 @@ textarea,
 }
 
 .foto-usuario-comentario > img {
-  border-radius: 100%;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
   max-width: 100%;
   max-height: 100%;
   object-fit: cover;
@@ -361,7 +369,7 @@ textarea,
 .comentario {
   font-size: 1.4rem;
   color: white;
-  margin: 1rem 0;
+  margin: 1.5rem 0;
 }
 
 .botones-comentario {
@@ -374,11 +382,12 @@ textarea,
   display: flex;
   justify-content: center;
   align-items: center;
+  font-weight: bold;
   border: none;
   border-radius: 20px;
   background-color: var(--texto);
-  color: var(--texto);
-  padding: 0.2rem 1rem;
+  color: var(--fondo-input);
+  padding: 0.6rem 1rem;
 }
 
 .botones-comentario > button:hover {
@@ -390,11 +399,12 @@ textarea,
     cursor: default;
 }
 
-.botones-comentario > .btn-responder-comentario,
 .botones-comentario > .btn-eliminar-comentario {
-  margin-left: 0.5rem;
-  background-color: #00000000;
+  margin-left: 1rem;
+  background-color: var(--boton-rojo);
+  color: var(--texto);
   font-size: 1.2rem;
+  font-weight: normal;
 }
 
 .botones-comentario > button > span {
@@ -402,12 +412,6 @@ textarea,
   color: var(--color-fondo-oscuro);
 }
 
-.botones-comentario > .btn-eliminar-comentario {
-  text-align: start;
-  margin-left: 0.5rem;
-  padding: 0;
-  display: none;
-}
 
 /* Overlay oscuro */
 .overlay {
@@ -486,12 +490,17 @@ textarea,
 /* Respuestas */
 .respuesta {
   margin-left: 40px;
-  border-left: 2px solid var(--boton-fondo);
+  border-left: 3px solid var(--fondo-input-focus);
   padding-left: 10px;
   margin-top: 10px;
 }
 
+.btn-enviar-respuesta:hover {
+  cursor: pointer;
+}
+
 .area-responder {
+  width: 90%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -605,6 +614,46 @@ textarea,
     display: none; 
 }
 
+.ocultar{
+  display: none !important;
+}
+
+
+/* MENSAJE DE VACIO*/
+.datos-vacios {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    border-radius: 1rem;
+
+    background-color: var(--fondo-input); 
+    border: 2px dashed var(--placeholder); 
+
+    font-size: 2.2rem; 
+    color: var(--texto);
+    font-weight: normal;
+    
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.datos-vacios svg {
+    display: block;
+    margin: 0 auto 1.5rem auto; 
+    width: 60px;
+    height: 60px;
+    stroke: var(--input-focus);
+    opacity: 0.8;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ocultar {
+    display: none !important;
+}
 
 @media (min-width: 768px) {
   .carrusel-contenedor {
@@ -625,7 +674,13 @@ textarea,
   /* <----- Publicaciones -----> */
   .publicaciones {
     padding: 0 5%;
-    width: auto;
+    min-width: 50rem;
+    max-width: 130rem;
+    margin: 0 auto;
+  }
+
+  .contenedor-publicacion{
+    width: 100%;
   }
 
   .foto-usuario {
@@ -646,7 +701,7 @@ textarea,
   }
 
   .contenido-publicacion {
-    flex: 0 0 60%; /* no crece, no se encoge, ocupa 60% */
+    flex: 0 0 60%;
     margin-left: 2rem;
   }
 
@@ -670,10 +725,11 @@ textarea,
     margin: 4rem 0 2rem;
   }
 
-  .foto-usuario-responder {
-    width: 60px;
-    height: 60px;
+  .botones-comentario > .btn-responder-comentario,
+  .botones-comentario > .btn-eliminar-comentario {
+    font-size: 1.5rem;
   }
+
 
   /* <----- Comentarios -----> */
   .foto-usuario-comentario {
@@ -696,9 +752,6 @@ textarea,
     padding: 0 10%;
   }
 
-  .contenedor-publicacion{
-    max-width: 90rem;
-  }
 
   .usuario {
     font-size: 2rem;

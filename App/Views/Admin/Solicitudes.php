@@ -1,77 +1,74 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>World Cup | Admin Solicitudes</title>
-    <!-- Logo -->
-    <link rel="icon" href="<?php echo $config['app']['public_url']; ?>/img/png/trofeo.png" />
 
-    <!-- Preload -->
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Cup | Admin Solicitudes</title>
+  <!-- Logo -->
+  <link rel="icon" href="<?php echo $config['app']['public_url']; ?>/img/png/trofeo.png" />
 
-    <!-- Fuente de letra -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap"
-      rel="stylesheet"
-    />
+  <!-- Preload -->
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/normalize.css" />
 
-    <!-- Estilos -->
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/header.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/header.css" />
+  <!-- Fuente de letra -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap" rel="stylesheet" />
 
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" />
+  <!-- Estilos -->
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/header.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/header.css" />
 
-    <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/solicitudes.css" as="style" />
-    <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/solicitudes.css" />
-  </head>
-  <body>
-    <div class="contenedor">
-      <div
-        class="overlay-sidebar"
-        id="overlay-sidebar"
-        role="presentation"
-        aria-hidden="true"
-      ></div>
-            
-      <header class="header" id="header">
-       </header>
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/footer.css" />
 
-       <aside class="sidebar">
-       </aside>
+  <link rel="preload" href="<?php echo $config['app']['public_url']; ?>/css/solicitudes.css" as="style" />
+  <link rel="stylesheet" href="<?php echo $config['app']['public_url']; ?>/css/solicitudes.css" />
+</head>
 
-      <main class="contenido">
-        <h1>Administración de Publicaciones</h1>
-        <section class="contenido-principal">
-          <p>
-            En este apartado encontrarás todas las publicaciones creadas por los
-            usuarios. Como administrador, tu función es revisar cada una,
-            aprobarlas o rechazarlas según corresponda. Solo las publicaciones
-            aprobadas serán visibles al público, garantizando así calidad y
-            confiabilidad en la información compartida.
-          </p>
-          <ul class="breadcrumb">
-            <li>
-              <a href="<?php echo $config['app']['base_url']; ?>/">Inicio</a>
-            </li>
-            <li>
-              <!-- Es el simboolo de > -->
-              <p>></p>
-            </li>
-            <li>
-              <a id="actual-breadcrumb" href="<?php echo $config['app']['base_url']; ?>/solicitudes">Solicitudes</a>
-            </li>
-          </ul>
-          <h2>Lista de publicaciones</h2>
-          <div class="contenedor-publicaciones" id="contenedorPublicaciones">
+<body>
+  <div class="contenedor">
+    <div class="overlay-sidebar" id="overlay-sidebar" role="presentation" aria-hidden="true"></div>
 
-            <div class="publicaciones" id="publicaciones">
-              
-              <!-- <div class="publicacion">
+    <header class="header" id="header">
+    </header>
+
+    <aside class="sidebar">
+    </aside>
+
+    <main class="contenido">
+      <h1>Administración de Publicaciones</h1>
+      <section class="contenido-principal">
+        <p>
+          En este apartado encontrarás todas las publicaciones creadas por los
+          usuarios. Como administrador, tu función es revisar cada una,
+          aprobarlas o rechazarlas según corresponda. Solo las publicaciones
+          aprobadas serán visibles al público, garantizando así calidad y
+          confiabilidad en la información compartida.
+        </p>
+        <ul class="breadcrumb">
+          <li>
+            <a href="<?php echo $config['app']['base_url']; ?>/">Inicio</a>
+          </li>
+          <li>
+            <!-- Es el simboolo de > -->
+            <p>></p>
+          </li>
+
+          <li>
+            <a id="actual-breadcrumb" href="<?php echo $config['app']['base_url']; ?>/solicitudes">Solicitudes</a>
+          </li>
+        </ul>
+        <h2>Lista de publicaciones</h2>
+        <div id="notificaciones-ui">
+        </div>
+        <div class="contenedor-publicaciones" id="contenedorPublicaciones">
+
+          <div class="publicaciones" id="publicaciones">
+
+            <!-- <div class="publicacion">
                 <span class="id-publicacion">id</span>
                 <img
                   src="/img/png/fondo-horizontal-copa.png"
@@ -107,114 +104,79 @@
                 </div>
               </div> -->
 
-            </div>
-            
-            <div class="paginacion">
-              <button class="btn-publicaciones btn-publicaciones-anterior">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+          </div>
+
+          <div class="paginacion">
+            <button class="btn-publicaciones btn-publicaciones-anterior">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M15 6l-6 6l6 6" />
               </svg>
             </button>
 
-              <span>1</span>
+            <span>1</span>
 
-              <button class="btn-publicaciones btn-publicaciones-siguiente">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M9 6l6 6l-6 6" />
-                </svg>
-              </button>
-            </div>
-
-          </div>
-
-          <div id="overlay" class="overlay"></div>
-
-          <div id="mensajeAprobar" class="mensaje-aprobar">
-            <button class="cerrar-mensaje">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                width="24"
-                height="24"
-                stroke-width="3"
-              >
-                <path d="M18 6l-12 12"></path>
-                <path d="M6 6l12 12"></path>
+            <button class="btn-publicaciones btn-publicaciones-siguiente">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 6l6 6l-6 6" />
               </svg>
             </button>
-            <h2>
-              ¿Estás seguro de que deseas aceptar la publicación?
-            </h2>
-            <p>Esta acción no se puede deshacer</p>
-            <div class="botones-mensaje-aprobar">
-              <button>Cancelar</button>
-              <button>Aceptar</button>
-            </div>
           </div>
 
-          <div id="mensajeRechazar" class="mensaje-rechazar">
-            <button class="cerrar-mensaje">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                width="24"
-                height="24"
-                stroke-width="3"
-              >
-                <path d="M18 6l-12 12"></path>
-                <path d="M6 6l12 12"></path>
-              </svg>
-            </button>
-            <h2>
-              ¿Estás seguro de que deseas rechazar la publicación?
-            </h2>
-            <p>Esta acción no se puede deshacer</p>
-            <div class="botones-mensaje-rechazar">
-              <button>Cancelar</button>
-              <button>Rechazar</button>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-    <footer>
-      <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
-    </footer>
+        </div>
 
-    <script>
-        const BASE_URL = "<?php echo $config['app']['base_url']; ?>";
-        const BASE_PUBLIC_URL = "<?php echo $config['app']['public_url']; ?>";
-    </script>
-    <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>    
-    <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
-    <script src="<?php echo $config['app']['public_url']; ?>/js/solicitudes.js"></script>
-  </body>
+        <div id="overlay" class="overlay"></div>
+
+        <div id="mensajeAprobar" class="mensaje-aprobar">
+          <button class="cerrar-mensaje">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-linecap="round" stroke-linejoin="round" width="24" height="24" stroke-width="3">
+              <path d="M18 6l-12 12"></path>
+              <path d="M6 6l12 12"></path>
+            </svg>
+          </button>
+          <h2>
+            ¿Estás seguro de que deseas aceptar la publicación?
+          </h2>
+          <p>Esta acción no se puede deshacer</p>
+          <div class="botones-mensaje-aprobar">
+            <button>Cancelar</button>
+            <button>Aceptar</button>
+          </div>
+        </div>
+
+        <div id="mensajeRechazar" class="mensaje-rechazar">
+          <button class="cerrar-mensaje">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-linecap="round" stroke-linejoin="round" width="24" height="24" stroke-width="3">
+              <path d="M18 6l-12 12"></path>
+              <path d="M6 6l12 12"></path>
+            </svg>
+          </button>
+          <h2>
+            ¿Estás seguro de que deseas rechazar la publicación?
+          </h2>
+          <p>Esta acción no se puede deshacer</p>
+          <div class="botones-mensaje-rechazar">
+            <button>Cancelar</button>
+            <button>Rechazar</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <h2>Copyright © 2025 FIFA. Todos los derechos reservados.</h2>
+  </footer>
+
+  <script>
+    const BASE_URL = "<?php echo $config['app']['base_url']; ?>";
+    const BASE_PUBLIC_URL = "<?php echo $config['app']['public_url']; ?>";
+  </script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
+  <script src="<?php echo $config['app']['public_url']; ?>/js/solicitudes.js"></script>
+</body>
+
 </html>

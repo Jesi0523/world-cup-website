@@ -91,6 +91,51 @@ BEGIN
 END$$
 DELIMITER ;
 
+-- OBTENER COMENTARIOS POR USUARIO
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_obtener_usuarios_con_comentarios$$
+CREATE PROCEDURE sp_obtener_usuarios_con_comentarios(
+    IN p_publicacion_id INT
+)
+BEGIN
+    DECLARE v_exito BOOLEAN DEFAULT FALSE;
+    DECLARE v_mensaje VARCHAR(255) DEFAULT "No hay usuarios que hayan comentado en esta publicación.";
+    DECLARE v_datos JSON DEFAULT NULL;
+    DECLARE v_error_info TEXT;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
+        SELECT FALSE AS exito, CONCAT('Error SQL: ', v_error_info) AS mensaje, NULL AS datos;
+    END;
+    
+    SELECT 
+        JSON_OBJECTAGG(idx, jsonObject)
+    INTO v_datos
+    FROM (
+        SELECT 
+            ROW_NUMBER() OVER (ORDER BY v.usuario_id) - 1 AS idx, 
+            JSON_OBJECT(
+                'usuario_id', v.usuario_id,
+                'nombre', v.usuario_nombre,
+                'avatar_base64', v.usuario_avatar_base64
+            ) AS jsonObject
+        FROM v_publicacion_comentarios_usuarios AS v
+        WHERE v.publicacion_id = p_publicacion_id
+    ) AS sub;
+
+    SELECT 
+        TRUE AS exito, 
+        IF(v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0, 
+            'Comentarios obtenidos con éxito.', 
+            v_mensaje) AS mensaje, 
+        IFNULL(v_datos, JSON_OBJECT()) AS datos;
+        
+END$$
+DELIMITER ;
+
+-- CREAR COMENTARIO
 DELIMITER $$
 DROP PROCEDURE IF EXISTS sp_crear_comentario$$
 CREATE PROCEDURE sp_crear_comentario(
@@ -156,36 +201,129 @@ CREATE PROCEDURE sp_obtener_comentarios(
     IN p_publicacion_id INT
 )
 BEGIN
-    DECLARE v_exito BOOLEAN DEFAULT FALSE;
-    DECLARE v_mensaje VARCHAR(255) DEFAULT "No hay usuarios que hayan reaccionado a esta publicación.";
     DECLARE v_datos JSON DEFAULT NULL;
-    
-	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    DECLARE v_error_info TEXT;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
-        SELECT FALSE AS exito, CONCAT('Error SQL: ', v_error_info) AS mensaje, NULL AS id;
+        SELECT FALSE AS exito, CONCAT('Error SQL: ', v_error_info) AS mensaje, NULL AS datos;
     END; 
-    
+
     SELECT 
         JSON_OBJECTAGG(idx, jsonObject)
     INTO v_datos
     FROM (
         SELECT 
-            ROW_NUMBER() OVER (ORDER BY v.publicacion_id) - 1 AS idx,
+            ROW_NUMBER() OVER (
+                ORDER BY
+                    v.fecha_padre DESC,         -- padres más recientes primero
+                    v.padre_id IS NULL DESC,     -- primero el padre, luego hijos
+                    v.fecha_creacion ASC       -- hijos más antiguos primero
+            ) - 1 AS idx,
+
             JSON_OBJECT(
+                'comentario_id', v.comentario_id,
+                'publicacion_id', v.publicacion_id,
                 'usuario_id', v.usuario_id,
+                'padre_id', v.padre_id,
+                'descripcion', v.descripcion,
                 'nombre', v.usuario_nombre,
-                'avatar_base64', v.usuario_avatar_base64
+                'fecha_creacion', v.fecha_creacion,
+                'usuario_avatar', v.usuario_avatar_base64
             ) AS jsonObject
-        FROM v_publicacion_reacciones_usuarios AS v
+
+        FROM v_comentarios_publicacion AS v
         WHERE v.publicacion_id = p_publicacion_id
     ) AS sub;
 
-    SELECT TRUE AS exito, 
-   IF(v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0, 
-	  'Reacciones obtenidas con éxito.', 
-	  v_mensaje) AS mensaje, 
-   IFNULL(v_datos, JSON_OBJECT()) AS datos;
-           
+    SELECT TRUE AS exito,
+           IF(v_datos IS NOT NULL AND JSON_LENGTH(v_datos) > 0,
+              'Comentarios obtenidos con éxito.',
+              'No hay usuarios que hayan comentado esta publicación.') AS mensaje,
+           IFNULL(v_datos, JSON_OBJECT()) AS datos;
+
+END$$
+DELIMITER ;
+
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_eliminar_comentario$$
+CREATE PROCEDURE sp_eliminar_comentario(
+    IN p_comentario_id INT,
+    IN p_rol_usuario VARCHAR(10)
+)
+BEGIN
+    DECLARE v_exito BOOLEAN DEFAULT FALSE;
+    DECLARE v_mensaje VARCHAR(255) DEFAULT 'No autorizado para eliminar este comentario.';
+    DECLARE v_info_error TEXT;
+    
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+		ROLLBACK;
+        GET DIAGNOSTICS CONDITION 1 v_info_error = MESSAGE_TEXT;
+        SELECT FALSE AS exito, v_info_error AS mensaje;
+    END;
+    
+    START TRANSACTION;
+
+    IF p_rol_usuario = 'Admin' THEN
+        UPDATE comentario
+        SET 
+            estado = 0,
+            descripcion = '[Mensaje eliminado por el administrador]'
+        WHERE 
+            comentario_id = p_comentario_id;
+        
+        IF ROW_COUNT() > 0 THEN
+            SET v_exito = TRUE;
+            SET v_mensaje = 'Comentario eliminado con éxito.';
+        ELSE
+            SET v_mensaje = 'El comentario no existe o ya ha sido eliminado.';
+        END IF;
+        
+    END IF;
+
+    IF v_exito THEN
+        COMMIT;
+    ELSE
+        ROLLBACK;
+    END IF;
+    
+    SELECT v_exito AS exito, v_mensaje AS mensaje;
+
+END$$
+DELIMITER ;
+
+
+-- REGISTRAR VISUALIZACION
+DELIMITER $$
+DROP PROCEDURE IF EXISTS sp_registrar_vista$$
+CREATE PROCEDURE sp_registrar_vista(
+	IN p_publicacion_id INT
+)
+BEGIN
+    DECLARE v_error_info TEXT;
+    DECLARE v_exito BOOLEAN DEFAULT FALSE;
+     DECLARE v_mensaje VARCHAR(255) DEFAULT 'No se logró registrar la vista';
+     
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+		ROLLBACK;
+        GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
+        SELECT FALSE AS exito, v_error_info AS mensaje;
+    END;
+    
+    START TRANSACTION;
+		UPDATE publicacion 
+        SET vistas = vistas + 1 
+        WHERE publicacion_id = p_publicacion_id;
+		
+		SET v_exito = TRUE;
+        SET v_mensaje = 'Vista registrada con exito';
+    COMMIT;
+    
+    SELECT v_exito AS exito, v_mensaje AS mensaje;
+    
 END$$
 DELIMITER ;

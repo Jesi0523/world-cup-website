@@ -51,32 +51,46 @@
           </li>
         </ul>
         <h1>Crea una publicación</h1>
+        <div id="notificaciones-ui">
+        </div>
         <div class="contenido-secundario">
+
           <form action="#" method="post" enctype="multipart/form-data">
             <div class="campo">
               <label for="titulo">Título de la publicación:</label>
-              <input name="titulo" id="titulo" type="text" placeholder="Escribe un título" />
+              <input name="titulo" id="titulo" type="text" placeholder="Escribe un título"
+                value="<?= htmlspecialchars($publicacion['titulo'] ?? '') ?>" />
               <p class="error" id="error-titulo">Debe llenar este campo</p>
             </div>
             <div class="campos-desktop">
               <div class="campo">
                 <label for="mundial">Mundial:</label>
                 <select name="mundial" id="mundial" <?php
-                if (empty($mundiales) || isset($mensaje)) // si no hay mundiales o hubo error
+                if (empty($mundiales) || isset($mensaje))
                   echo 'disabled';
                 ?>>
-                  <?php if (isset($mensaje)): // error global ?>
+                  <?php
+                  $mundial_guardado_id = $publicacion['mundial_id'] ?? null;
+                  ?>
+
+                  <?php if (isset($mensaje)): ?>
                     <option value="" disabled selected>Error al cargar mundiales</option>
 
-                  <?php elseif (!empty($mundiales)): // no hay error y hay mundiales ?>
-                    <option value="" disabled selected>Elige un Mundial</option>
-                    <?php foreach ($mundiales as $mundial): ?>
-                      <option value="<?= htmlspecialchars($mundial['mundial_id']) ?>">
+                  <?php elseif (!empty($mundiales)): ?>
+                    <option value="" disabled <?= is_null($mundial_guardado_id) ? 'selected' : ''; ?>>Elige un Mundial
+                    </option>
+
+                    <?php foreach ($mundiales as $mundial):
+                      $id_mundial = htmlspecialchars($mundial['mundial_id']);
+
+                      $selected = ($id_mundial == $mundial_guardado_id) ? 'selected' : '';
+                      ?>
+                      <option value="<?= $id_mundial ?>" <?= $selected ?>>
                         <?= htmlspecialchars($mundial['titulo']) ?>
                       </option>
                     <?php endforeach; ?>
 
-                  <?php else: // no hay error pero no hay mundiales ?>
+                  <?php else: ?>
                     <option value="" disabled selected>No hay mundiales registrados</option>
                   <?php endif; ?>
                 </select>
@@ -85,55 +99,54 @@
               <div class="campo">
                 <label for="seleccion">Selección:</label>
                 <select name="seleccion" id="seleccion">
-                  <?php if (!empty($paises)): ?>
-                    <option value="" disabled selected>Elige una Selección</option>
-                    <?php foreach ($paises as $pais): ?>
-                      <option value="<?= htmlspecialchars($pais['codigo']) . '|' . htmlspecialchars($pais['nombre']) ?>">
-                        <?= htmlspecialchars($pais['nombre']) ?>
+                  <?php if (!empty($paises)):
+                    $seleccion_guardada_nombre = $publicacion['seleccion'] ?? null;
+                    ?>
+                    <option value="" disabled <?= is_null($seleccion_guardada_nombre) ? 'selected' : ''; ?>>Elige una
+                      Selección</option>
+                    <option value="">Ninguna</option>
+                    <?php foreach ($paises as $pais):
+                      $codigo_pais = htmlspecialchars($pais['codigo']);
+                      $nombre_pais = htmlspecialchars($pais['nombre']);
+
+                      $selected = ($nombre_pais === $seleccion_guardada_nombre) ? 'selected' : '';
+                      ?>
+                      <option value="<?= $codigo_pais . '|' . $nombre_pais ?>" <?= $selected ?>>
+                        <?= $nombre_pais ?>
                       </option>
                     <?php endforeach; ?>
                   <?php else: ?>
-                    <option value="">Error al cargar paises</option>
+                    <option value="">Error al cargar países</option>
                   <?php endif; ?>
                 </select>
                 <p class="error" id="error-seleccion">
-                  Debe llenar este campo
+                  Debe seleccionar al menos 1 categoría
                 </p>
               </div>
+
               <div class="campo campo-categorias">
                 <p for="categoria" id="pCategoria">Categorías:</p>
                 <!-- <input type="checkbox" id="jugadas" name="categoria[]" value="jugadas" />
                   <label for="jugadas">Jugadas</label> -->
                 <div class="opciones-categorias">
 
-                  <?php if (isset($mensaje)): // para el error global ?>
-                    <p class="datos-vacios" style="grid-column: 1 / -1; font-size: 1.6rem; padding: 2rem;">
-                      Error al cargar categorías.
-                    </p>
+                  <?php
+                  $categorias_guardadas_nombres = $publicacion['categorias_guardadas_nombres'] ?? [];
 
-                  <?php elseif (isset($categorias) && !empty($categorias)): // hay categorias ?>
-                    <?php foreach ($categorias as $categoria): ?>
-                      <?php
+                  if (isset($categorias) && !empty($categorias)): ?>
+                    <?php foreach ($categorias as $categoria):
                       $id = htmlspecialchars($categoria['categoria_id']);
                       $nombre = htmlspecialchars($categoria['nombre']);
                       $id_html = 'categoria_' . $id;
+
+                      $checked = in_array($nombre, $categorias_guardadas_nombres) ? 'checked' : '';
                       ?>
-                      <input type="checkbox" id="<?= $id_html; ?>" name="categoria[]" value="<?= $id; ?>" />
+                      <input type="checkbox" id="<?= $id_html; ?>" name="categoria[]" value="<?= $id; ?>" <?= $checked ?> />
                       <label for="<?= $id_html; ?>"><?= $nombre; ?></label>
                     <?php endforeach; ?>
 
-                  <?php else: // hay categorias sin error ?>
-                    <p class="datos-vacios">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none"
-                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                        <path d="M12 9v4" />
-                        <path d="M12 16v.01" />
-                      </svg>
-                      No hay categorias registradas
-                    </p>`;
+                  <?php else: ?>
                   <?php endif; ?>
-
                 </div>
 
                 <p class="error" id="error-categoria">
@@ -143,7 +156,7 @@
             </div>
             <div class="campo">
               <label>Escribe una descripción:</label>
-              <textarea id="descripcion"></textarea>
+              <textarea id="descripcion"><?= htmlspecialchars($publicacion['descripcion'] ?? '') ?></textarea>
               <p class="error" id="error-descripcion">
                 Debe llenar este campo
               </p>
@@ -163,7 +176,7 @@
                     alt="multimedia-publicacion"
                   />
                 </div> -->
-              <div class="paginacion">
+              <div class="paginacion" id="paginacion-multimedia">
                 <button class="btn-multimedia btn-multimedia-anterior">
                   <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
@@ -210,6 +223,7 @@
   <script>
     const BASE_URL = "<?php echo $config['app']['base_url']; ?>";
     const BASE_PUBLIC_URL = "<?php echo $config['app']['public_url']; ?>";
+    const PUBLICACION = <?php echo json_encode($publicacion ?? (object) []); ?>;
   </script>
   <script src="<?php echo $config['app']['public_url']; ?>/js/navegacion.js" defer></script>
   <script src="<?php echo $config['app']['public_url']; ?>/js/sidebar.js"></script>
