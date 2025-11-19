@@ -500,6 +500,7 @@ textarea:focus {
     overflow: hidden;
     padding: 2rem; 
     min-height: 45rem;
+    margin-bottom: 2rem ;
     justify-content: center;
     box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
 }
