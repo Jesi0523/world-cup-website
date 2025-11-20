@@ -33,10 +33,23 @@ FOR EACH ROW
 BEGIN
     IF NEW.estado = 'Aprobado' AND OLD.estado != 'Aprobado' THEN
         SET NEW.fecha_aprobacion = NOW();
+        
+	ELSEIF (NEW.vistas = OLD.vistas) THEN
+        IF NEW.titulo <> OLD.titulo OR 
+           NEW.descripcion <> OLD.descripcion OR
+           NEW.mundial_id <> OLD.mundial_id OR
+           IFNULL(NEW.seleccion_id, -1) <> IFNULL(OLD.seleccion_id, -1) OR
+           OLD.estado <> 'Pendiente'
+        THEN
+            -- Resetear datos
+            SET NEW.estado = 'Pendiente';
+            SET NEW.fecha_aprobacion = NULL;
+        END IF;
     END IF;
 END$$
 DELIMITER ;
 
+/*
 DELIMITER $$
 DROP TRIGGER IF EXISTS trg_reset_estado_fechas_on_update$$
 CREATE TRIGGER trg_reset_estado_fechas_on_update
@@ -57,4 +70,4 @@ BEGIN
 		END IF;
     END IF;
 END$$
-DELIMITER ;
+DELIMITER ;*/

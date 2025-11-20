@@ -32,7 +32,7 @@ $router->addRoute('/api/mundial/obtener-ciudades', ['controller' => 'Api\Mundial
 $router->addRoute('/api/mundial/obtener-estadios', ['controller' => 'Api\MundialController', 'action' => 'obtenerEstadios', 'method' => 'GET', 'middleware' => 'auth']);
 
 $router->addRoute('/api/mundial/crear', ['controller' => 'Api\MundialController', 'action' => 'crearMundial', 'method' => 'POST', 'middleware' => 'admin']);
-$router->addRoute('/api/mundial/actualizar', ['controller' => 'Api\MundialController', 'action' => 'actualizarMundial', 'middleware' => 'admin', 'method' => 'POST']);
+$router->addRoute('/api/mundial/actualizar', ['controller' => 'Api\MundialController', 'action' => 'actualizarMundial', 'middleware' => 'admin']);
 $router->addRoute('/api/mundial/obtener', ['controller' => 'Api\MundialController', 'action' => 'obtenerMundial', 'method' => 'GET']);
 
 $router->addRoute('/api/categoria/obtener-categorias', ['controller' => 'Api\CategoriaController', 'action' => 'obtenerCategorias', 'method' => 'GET']);
