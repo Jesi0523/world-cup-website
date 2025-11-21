@@ -807,9 +807,9 @@ BEGIN
     
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
-		ROLLBACK;
 		GET DIAGNOSTICS CONDITION 1 v_error_info = MESSAGE_TEXT;
-		SELECT FALSE AS exito, v_error_info AS mensaje;
+        SELECT FALSE AS exito, v_error_info AS mensaje;
+        ROLLBACK;
     END;
     
 	START TRANSACTION;
@@ -824,11 +824,13 @@ BEGIN
 	WHERE publicacion_id = p_publicacion_id;
     
     -- ELIMINAR MULTIMEDIA	
-	DELETE m, pm 
-    FROM multimedia AS m
-    JOIN publicacion_multimedia AS pm
-    ON pm.multimedia_id = m.multimedia_id
-    WHERE pm.publicacion_id = p_publicacion_id;
+	DELETE FROM publicacion_multimedia
+    WHERE publicacion_id = p_publicacion_id;
+
+    DELETE m FROM multimedia m
+    WHERE m.multimedia_id NOT IN (
+        SELECT multimedia_id FROM publicacion_multimedia
+    );
 
 	-- INSERTAR EN LA MULTIMEDIA
     WHILE v_inx_multimedia < JSON_LENGTH(p_multimedias_json) DO
