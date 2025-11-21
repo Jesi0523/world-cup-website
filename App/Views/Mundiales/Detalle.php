@@ -102,13 +102,13 @@ if ($mundial_valido) {
 
                 <div class="texto-mundial">
                   <h1><?= htmlspecialchars($titulo) ?></h1>
-                  <p><strong>Año:</strong> <?= $anio ?></p>
-                  <p><span class="descripcion-mundial"><?= safeValue($descripcion) ?></span>
-                  </p>
                   <div class="contenedor-imagenes">
                     <img class="portada" src="<?= $portadaURL ?>" alt="imagen-mundial-<?= $anio ?>" />
                     <img src="<?= $logoURL ?>" alt="logo-mundial-<?= $anio ?>" />
                   </div>
+                  <p><strong>Año:</strong> <?= $anio ?></p>
+                  <p><span class="descripcion-mundial"><?= safeValue($descripcion) ?></span>
+                  </p>
 
                   <div class="grupos-mundial">
                     <div class="grupo">

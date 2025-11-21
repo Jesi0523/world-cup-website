@@ -1,9 +1,8 @@
+// PARA LAS NOTIFICACIONES FLOTANTES
 let notificacionActiva = null;
 let temporizadorCierre = null;
 let contenedorNotificaciones = document.getElementById("notificaciones-ui");
 let DURACION_MS = 4000;
-
-
 document.addEventListener("DOMContentLoaded", () => {
     // Variables
     const inputCategoria = document.querySelector("#categoria");
@@ -64,23 +63,21 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!errores) {
             // si esta todo bien, se envian los datos
             try {
-                const response = await fetch(
-                    `${BASE_URL}/api/categoria/crear`,
-                    {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            nombre: inputCategoria.value,
-                        }),
-                    }
-                );
+                const response = await fetch(`${BASE_URL}/api/categoria`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" }, // Indica que se envía JSON
+                    body: JSON.stringify({
+                        // Transforma el objeto a json
+                        nombre: inputCategoria.value,
+                    }),
+                });
 
                 const respuesta = await response.json();
 
                 // se verifica la respuesta y se lanza error si es necesario
                 if (!response.ok || !respuesta.exito) throw respuesta.mensaje;
 
-                // si todo sale bien 
+                // si todo sale bien
                 modalExito.style.display = "block";
                 mensajeExito.textContent = respuesta.mensaje;
                 document.getElementById("overlay").style.display = "block";
@@ -89,8 +86,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 btnCrearCategoria.disabled = true;
 
                 inputCategoria.value = "";
-                
-                mostrarMensajeUI(respuesta.mensaje, 'success');
+
+                mostrarMensajeUI(respuesta.mensaje, "success");
                 await cargarCategoria();
                 paginaActual = Math.ceil(categoriasArray.length / maxPorPagina);
                 renderPagina(paginaActual);
@@ -195,12 +192,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /**
      *  funcion para cargar las categorias desde la API
-     */ 
+     */
     async function cargarCategoria() {
         try {
-            const response = await fetch(
-                `${BASE_URL}/api/categoria/obtener-categorias`
-            );
+            const response = await fetch(`${BASE_URL}/api/categoria`);
 
             categoriasArray = [];
             const data = await response.json();
@@ -208,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!response.ok || !data.exito) throw data.mensaje;
             const datos = data.datos;
 
-            mostrarMensajeUI('Categorías cargadas correctamente', 'success');
+            mostrarMensajeUI("Categorías cargadas correctamente", "success");
 
             if (datos.length > 0) {
                 datos.forEach((categoria) => {
@@ -220,7 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 categoriasArray = [];
             }
         } catch (error) {
-            mostrarMensajeUI('Las categorias no se pudieron cargar', 'error');
+            mostrarMensajeUI("Las categorias no se pudieron cargar", "error");
             console.log(error);
         } finally {
             renderPagina(paginaActual);
@@ -525,14 +520,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 try {
                     const respuesta = await fetch(
-                        `${BASE_URL}/api/categoria/renombrar-categoria`,
+                        `${BASE_URL}/api/categoria/${id}`,
                         {
-                            method: "POST",
+                            method: "PATCH",
                             headers: {
+                                // Indica que se envía JSON
                                 "Content-Type": "application/json",
                             },
                             body: JSON.stringify({
-                                categoria_id: id,
                                 nombre: nuevoNombre,
                             }),
                         }
@@ -606,13 +601,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 try {
                     const respuesta = await fetch(
-                        `${BASE_URL}/api/categoria/desactivar-categoria`,
+                        `${BASE_URL}/api/categoria/${id}`,
                         {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({
-                                categoria_id: id,
-                            }),
+                            method: "DELETE",
                         }
                     );
 
@@ -624,21 +615,27 @@ document.addEventListener("DOMContentLoaded", () => {
                                 "No se pudo desactivar la categoría"
                         );
 
+                    mensajeExito.textContent =
+                        resultado.mensaje || "¡Categoría desactivada!";
+
+                    modalExito.style.display = "flex";
+                    overlay.style.display = "block";
+                    flagCatExt = true;
+
+                    await cargarCategoria();
+                    paginaActual = 1;
+                    categoriaSeleccionada = null;
+                    renderPagina(paginaActual);
                 } catch (error) {
                     flagCatExt = true;
 
                     modalExito.style.display = "block";
                     mensajeExito.textContent =
-                    error.message || "No se pudo desactivar la categoría.";
+                        error.message || "No se pudo desactivar la categoría.";
                     document.getElementById("overlay").style.display = "block";
                     document.documentElement.classList.add("no-scroll-sidebar");
                     modalExito.style.display = "flex";
                     btnCrearCategoria.disabled = true;
-                } finally {
-                    cargarCategoria();
-                    renderPagina(paginaActual);
-
-                    categoriaSeleccionada = null;
                 }
             }
 
@@ -654,9 +651,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Carga inicial de categorias
     cargarCategoria();
-
 });
-
 
 function mostrarMensajeUI(mensaje, tipo = "info", duracionMs = DURACION_MS) {
     if (notificacionActiva) {

@@ -72,6 +72,7 @@ class Router
      */
     public function match(string $path): array|bool
     {
+        $method = $_SERVER['REQUEST_METHOD'];
         // decodifica la URL por si contiene caracteres especiales
         $path = urldecode($path);
         
@@ -86,6 +87,11 @@ class Router
 
             // compara la expresion regular con la URL actual
             if (preg_match($pattern, $path, $matches)) {
+                $route_method = $route["params"]["method"] ?? "GET";
+
+                if ($method !== $route_method) {
+                    continue;
+                }
 
                 // filtra el array de coincidencias para quedarse solo con los parametros con nombre (como id)
                 $matches = array_filter($matches, "is_string", ARRAY_FILTER_USE_KEY);
@@ -115,7 +121,7 @@ class Router
         // procesa cada segmento para convertirlo en una parte de la regex
         $segments = array_map(function(string $segment): string {
 
-            // Caso 1: parametro simple (ej. {id})
+            // parametro simple (ej. {id})
             // lo convierte en una regex que captura cualquier caracter hasta la siguiente barra
             if (preg_match("#^\{([a-z][a-z0-9]*)\}$#", $segment, $matches)) {
 
@@ -123,7 +129,7 @@ class Router
 
             }
 
-            // Caso 2: Parametro con restriccion (ej. {id:[0-9]+})
+            // Parametro con restriccion (ej. {id:[0-9]+})
             // lo convierte en una regex que captura solo el patron especificado
             if (preg_match("#^\{([a-z][a-z0-9]*):(.+)\}$#", $segment, $matches)) {
 

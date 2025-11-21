@@ -47,7 +47,7 @@ class MundialController extends Controller
      */
     public function detalle($id)
     {
-        $id_sacado = (int) substr($id, 3); // quitar "id=" del inicio, int es para transformar a int lol
+        $id_sacado = (int) $id; // quitar "id=" del inicio, int es para transformar a int lol
         $resultado_sp = $this->mundialModel->obtenerMundial('id', $id_sacado, null, null);
 
         if (!$resultado_sp->exito) {

@@ -1,3 +1,4 @@
+// PARA LAS NOTIFICACIONES FLOTANTES
 let notificacionActiva = null;
 let temporizadorCierre = null;
 let contenedorNotificaciones = document.getElementById("notificaciones-ui");
@@ -80,15 +81,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 cerrarMensajes();
 
                 try {
-                    const url = `${BASE_URL}/api/publicacion/aprobar-publicacion`;
+                    const url = `${BASE_URL}/api/publicacion/${id}/aprobar`;
                     const response = await fetch(url, {
                         method: "POST",
-                        headers: {
-                            "Content-Type": "application/x-www-form-urlencoded",
-                        },
-                        body: JSON.stringify({
-                            publicacion_id: id,
-                        }),
                     });
 
                     const data = await response.json();
@@ -154,16 +149,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 cerrarMensajes();
                 try {
-                    const url = `${BASE_URL}/api/publicacion/rechazar-publicacion`;
+                    const url = `${BASE_URL}/api/publicacion/${id}/rechazar`;
 
                     const response = await fetch(url, {
                         method: "POST",
-                        headers: {
-                            "Content-Type": "application/x-www-form-urlencoded",
-                        },
-                        body: JSON.stringify({
-                            publicacion_id: id,
-                        }),
                     });
 
                     const data = await response.json();
@@ -354,7 +343,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 300);
         try {
             const respuesta = await fetch(
-                `${BASE_URL}/api/publicacion/obtener-publicacion?${params.toString()}`
+                `${BASE_URL}/api/publicacion?${params.toString()}`
             );
             const data = await respuesta.json();
 

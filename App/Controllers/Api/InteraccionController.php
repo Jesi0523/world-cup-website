@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Controllers\Api;
+
 use PDO;
 use PDOException;
 
@@ -16,27 +18,25 @@ class InteraccionController extends Controller
     }
 
     /**
-     * Summary of togglePublicacionReaccion
+     * Summary of registrarReaccion
+     * @param int $id
      * es el metodo que alterna los likes de una publicacion
      */
-    public function togglePublicacionReaccion()
+    public function registrarReaccion($id) // es el id de la publicacion
     {
         try {
-            $json = file_get_contents('php://input');
-            $data = json_decode($json, true);
+            
+            $usuario = $_SESSION['usuario_id'] ?? null;
 
-            $publicacion_id = (int) ($data['publicacion_id'] ?? 0);
-            $usuario_id = (int) ($data['usuario_id'] ?? 0);
-
-            // Validaciones básicas
-            if ($publicacion_id <= 0 || $usuario_id <= 0) {
+            // verificar los ids pasados por la ruta
+            if((int) $id <= 0 || (int) $usuario <= 0){
                 return $this->responderJson(400, [
                     'exito' => false,
-                    'mensaje' => 'ID de publicación o usuario inválido.' . $publicacion_id . '-' . $usuario_id
+                    'mensaje' => 'ID de publicación inválido en la ruta.'
                 ]);
             }
 
-            $resultado = $this->interaccionModel->togglePublicacionReaccion($publicacion_id, $usuario_id);
+            $resultado = $this->interaccionModel->togglePublicacionReaccion($id, $usuario);
 
             if ($resultado && $resultado->exito) {
                 return $this->responderJson(200, [
@@ -49,8 +49,6 @@ class InteraccionController extends Controller
                     'mensaje' => $resultado->mensaje ?? 'Error desconocido al alternar la reacción de la publicación.'
                 ]);
             }
-
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
@@ -59,20 +57,18 @@ class InteraccionController extends Controller
         }
     }
 
-    public function obtenerUsuariosConLikes()
+    public function obtenerUsuariosConLikes($id)
     {
         try {
-            $publicacion_id = $_GET['publicacion_id'] ?? NULL;
-
             // Validacion básica
-            if ($publicacion_id === NULL) {
+            if ($id === NULL) {
                 return $this->responderJson(400, [
                     'exito' => false,
                     'mensaje' => 'ID de publicación inválido o faltante.'
                 ]);
             }
 
-            $resultado = $this->interaccionModel->obtenerUsuariosConLikes($publicacion_id);
+            $resultado = $this->interaccionModel->obtenerUsuariosConLikes($id);
 
             if (!$resultado->exito) {
                 return $this->responderJson(400, [
@@ -96,8 +92,6 @@ class InteraccionController extends Controller
             }
 
             return $this->responderJson(200, ['exito' => true, 'datos' => $publicaciones]);
-
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
@@ -106,20 +100,18 @@ class InteraccionController extends Controller
         }
     }
 
-    public function obtenerUsuariosConComentarios()
+    public function obtenerUsuariosConComentarios($id)
     {
         try {
-            $publicacion_id = $_GET['publicacion_id'] ?? NULL;
-
             // Validacion básica
-            if ($publicacion_id === NULL) {
+            if ($id === NULL) {
                 return $this->responderJson(400, [
                     'exito' => false,
                     'mensaje' => 'ID de publicación inválido o faltante.'
                 ]);
             }
 
-            $resultado = $this->interaccionModel->obtenerUsuariosConComentarios($publicacion_id);
+            $resultado = $this->interaccionModel->obtenerUsuariosConComentarios($id);
 
             if (!$resultado->exito) {
                 return $this->responderJson(400, [
@@ -143,38 +135,29 @@ class InteraccionController extends Controller
             }
 
             return $this->responderJson(200, ['exito' => true, 'datos' => $publicaciones]);
-
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
-                'mensaje' => 'Error crítico en el controlador: ' . $resultado->mensaje
+                'mensaje' => 'Error crítico en el controlador: ' . $e->getMessage()
             ]);
         }
     }
 
-    public function crearComentario()
+    public function crearComentario($id)
     {
-        if (!isset($_SESSION['usuario_id']) || (int) $_SESSION['usuario_id'] <= 0) {
-            return $this->responderJson(401, [
-                'exito' => false,
-                'mensaje' => 'Debe iniciar sesión para registrar un comentario.'
-            ]);
-        }
-
         $json = file_get_contents('php://input');
         $data = json_decode($json, true);
 
         try {
-            $publicacion_id = (int) ($data['publicacion_id'] ?? 0);
-            $usuario_id = (int) ($_SESSION['usuario_id'] ?? 0); // ID del usuario logueado
+            $publicacion_id = (int) $id;
+            $usuario_id = (int) ($_SESSION['usuario_id']); // ID del usuario logueado
             $descripcion = trim($data['descripcion'] ?? '');
 
             $padre_id = (int) ($data['padre_id'] ?? 0);
             $padre_id = ($padre_id === 0) ? NULL : $padre_id;
 
 
-            if ($publicacion_id <= 0 || $descripcion === '' || $usuario_id <= 0 || $usuario_id === NULL) {
+            if ($publicacion_id <= 0 || $descripcion === '') {
                 return $this->responderJson(400, [
                     'exito' => false,
                     'mensaje' => 'ID de publicación y descripción del comentario son requeridos.'
@@ -207,7 +190,6 @@ class InteraccionController extends Controller
                     'mensaje' => $resultado->mensaje ?? 'Error desconocido al crear el comentario.'
                 ]);
             }
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
@@ -216,19 +198,17 @@ class InteraccionController extends Controller
         }
     }
 
-    public function obtenerComentarios()
+    public function obtenerComentarios($id)
     {
         try {
-            $publicacion_id = (int) ($_GET['publicacion_id'] ?? 0);
-
-            if ($publicacion_id <= 0 || $publicacion_id === NULL) {
+            if ($id <= 0 || $id === NULL) {
                 return $this->responderJson(400, [
                     'exito' => false,
                     'mensaje' => 'ID de publicación inválido o faltante.'
                 ]);
             }
 
-            $resultado = $this->interaccionModel->obtenerComentariosDePublicacion($publicacion_id);
+            $resultado = $this->interaccionModel->obtenerComentariosDePublicacion($id);
 
             if (!$resultado || !$resultado->exito) {
                 return $this->responderJson(404, [
@@ -255,32 +235,28 @@ class InteraccionController extends Controller
                 'mensaje' => $resultado->mensaje,
                 'datos' => $comentarios
             ]);
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
-                'mensaje' => 'Error crítico en el controlador: ' . $resultado->mensaje
+                'mensaje' => 'Error crítico en el controlador: ' . $e->getMessage()
             ]);
         }
     }
 
-    public function eliminarComentario()
+    public function eliminarComentario($id)
     {
-        $json = file_get_contents('php://input');
-        $data = json_decode($json, true);
-
         try {
-            $comentario_id = (int) ($data['comentario_id'] ?? 0);
-            $usuario_rol = $data['rol'] ?? NULL;
 
-            if ($comentario_id <= 0 || !$usuario_rol) {
+            if ($id <= 0) {
                 return $this->responderJson(400, [
                     'exito' => false,
                     'mensaje' => 'ID de comentario inválido o faltante.'
                 ]);
             }
 
-            $resultado = $this->interaccionModel->eliminarComentario($comentario_id, $usuario_rol);
+            $usuario_rol = $_SESSION['usuario_rol'] ?? 'Invitado';
+
+            $resultado = $this->interaccionModel->eliminarComentario($id, $usuario_rol);
 
             if (!$resultado || !$resultado->exito) {
                 return $this->responderJson(404, [
@@ -293,7 +269,6 @@ class InteraccionController extends Controller
                 'exito' => true,
                 'mensaje' => $resultado->mensaje
             ]);
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
@@ -302,21 +277,19 @@ class InteraccionController extends Controller
         }
     }
 
-    public function registrarVisualizacion()
+    public function registrarVisualizacion($id)
     {
-        $json = file_get_contents('php://input');
-        $data = json_decode($json, true);
-
         try {
-            if (!$data || !isset($data['publicacion_id']) || (int) $data['publicacion_id'] <= 0) {
+            // Validación del ID obtenido de la ruta
+            if ((int) $id <= 0) {
                 return $this->responderJson(400, [
                     'exito' => false,
-                    'mensaje' => 'Datos de entrada inválidos.'
+                    'mensaje' => 'ID de publicación inválido en la ruta.'
                 ]);
             }
 
             $resultado = $this->interaccionModel->registrarVisualizacion(
-                (int) ($data['publicacion_id'] ?? 0)
+                (int) $id
             );
 
             if (!$resultado || !$resultado->exito) {
@@ -326,11 +299,11 @@ class InteraccionController extends Controller
                 ]);
             }
 
+            // 200 OK con mensaje de éxito 
             return $this->responderJson(200, [
                 'exito' => true,
                 'mensaje' => $resultado->mensaje
             ]);
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,

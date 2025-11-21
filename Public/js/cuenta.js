@@ -119,10 +119,9 @@ btnAceptar.addEventListener("click", async () => {
     if (accion === "eliminar") {
         btnAceptar.disabled = true;
         try {
-            const respuesta = await fetch(
-                `${BASE_URL}/api/usuario/eliminarCuenta`,
-                { method: "PATCH" }
-            );
+            const respuesta = await fetch(`${BASE_URL}/api/usuario/cuenta`, {
+                method: "DELETE",
+            });
 
             const resultado = await respuesta.json();
 
@@ -811,27 +810,26 @@ btnGuardar.addEventListener("click", async (e) => {
 
         btnGuardar.disabled = true;
         let bodyParaFetch;
-        let headersParaFetch = {
-            "X-Requested-With": "XMLHttpRequest",
-        };
+        const headersParaFetch = {};
 
         if (avatarCambiado) {
             // si se cambio el avatar, se usa FormData pq permite enviar archivos, el navegador pone el content-type automatiamcamente
             bodyParaFetch = new FormData();
-            for (const key in datosModificados) {
-                bodyParaFetch.append(key, datosModificados[key]);
+            for (const dato in datosModificados) {
+                bodyParaFetch.append(dato, datosModificados[dato]);
             }
             bodyParaFetch.append("avatar", inputImagen.files[0]);
         } else {
             // sino se cambio el avatar se usa JSON
-            headersParaFetch["Content-Type"] = "application/json";
-            bodyParaFetch = JSON.stringify(datosModificados);
+            headersParaFetch["Content-Type"] = "application/json"; // Tipo de contenido json
+            bodyParaFetch = JSON.stringify(datosModificados); // Transforma el objeto a json
         }
 
         const fetchOptions = {
             method: avatarCambiado ? "POST" : "PATCH", // si hay avatar, el metodo es post para q php lo entienda. si no, es patch.
             body: bodyParaFetch,
         };
+
         if (!avatarCambiado) {
             fetchOptions.headers = headersParaFetch;
         }
@@ -839,7 +837,7 @@ btnGuardar.addEventListener("click", async (e) => {
         // api
         try {
             const respuesta = await fetch(
-                `${BASE_URL}/api/usuario/actualizarPerfil`,
+                `${BASE_URL}/api/usuario/perfil`,
                 fetchOptions
             );
 

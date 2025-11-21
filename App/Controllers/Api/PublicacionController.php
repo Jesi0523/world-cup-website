@@ -185,12 +185,10 @@ class PublicacionController extends Controller
         }
     }
 
-    public function rechazarPublicaciones()
+    public function rechazarPublicaciones($id)
     {
-        $json = file_get_contents('php://input');
-        $data = json_decode($json, true);
         try {
-            $publicacion_id = (int) ($data['publicacion_id'] ?? 0);
+            $publicacion_id = (int) $id;
 
             if ($publicacion_id <= 0) {
                 return $this->responderJson(400, [
@@ -221,13 +219,10 @@ class PublicacionController extends Controller
         }
     }
 
-    public function aprobarPublicaciones()
+    public function aprobarPublicaciones($id)
     {
-        $json = file_get_contents('php://input');
-        $data = json_decode($json, true);
         try {
-            $publicacion_id = (int) ($data['publicacion_id'] ?? 0);
-
+            $publicacion_id = (int) $id;
             if ($publicacion_id <= 0) {
                 return $this->responderJson(400, [
                     'exito' => false,
@@ -305,7 +300,7 @@ class PublicacionController extends Controller
         }
     }
 
-    public function actualizarPublicacion()
+    public function actualizarPublicacion($id)
     {
         try {
             $usuario_id_logueado = $_SESSION['usuario_id'];
@@ -318,7 +313,7 @@ class PublicacionController extends Controller
                 ]);
             }
 
-            $publicacion_id = (int) ($_POST['publicacion_id'] ?? 0);
+            $publicacion_id = (int) $id;
             $valor_seleccion = $_POST['seleccion'] ?? null;
             $seleccion_id = null;
 
