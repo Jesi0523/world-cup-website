@@ -276,7 +276,7 @@
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
     display: none;
     z-index: 1001;
-    width: 7%;
+    width: 70%;
     min-height: 20rem;
     flex-direction: column;
     align-items: center;
@@ -350,7 +350,6 @@
     cursor: pointer;
 }
 
-
 /* Mensaje de éxito */
 .mensaje-exito {
     position: fixed;
@@ -376,12 +375,10 @@
     color: var(--texto);
 }
 
-
 .deshabilitado {
     opacity: 0.5;
     pointer-events: none;
 }
-
 
 /* MENSAJE DE VACIO*/
 .datos-vacios {
@@ -390,20 +387,20 @@
     padding: 4rem 2rem;
     border-radius: 1rem;
 
-    background-color: var(--fondo-input); 
-    border: 2px dashed var(--placeholder); 
+    background-color: var(--fondo-input);
+    border: 2px dashed var(--placeholder);
 
-    font-size: 2.2rem; 
+    font-size: 2.2rem;
     color: var(--texto);
     font-weight: normal;
-    
+
     opacity: 0;
     animation: fadeIn 0.5s ease forwards;
 }
 
 .datos-vacios svg {
     display: block;
-    margin: 0 auto 1.5rem auto; 
+    margin: 0 auto 1.5rem auto;
     width: 60px;
     height: 60px;
     stroke: var(--input-focus);
@@ -411,14 +408,19 @@
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .ocultar {
     display: none !important;
 }
-
 
 @media (min-width: 768px) {
     /* <----- Contenido -----> */
@@ -511,5 +513,4 @@
     .mensaje-exito p {
         font-size: 2rem;
     }
-
 }

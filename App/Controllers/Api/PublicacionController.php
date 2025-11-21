@@ -1,7 +1,9 @@
 <?php
-namespace App\Controllers\Api;
-use App\Controllers\Validators\PublicacionValidator;
 
+namespace App\Controllers\Api;
+
+use App\Controllers\Validators\PublicacionValidator;
+use Exception;
 use PDO;
 use PDOException;
 
@@ -22,7 +24,6 @@ class PublicacionController extends Controller
         $this->publicacionModel = $this->modelo('Publicacion');
         $this->paisModel = $this->modelo('Pais');
         $this->validator = new PublicacionValidator();
-
     }
 
     public function crearPublicacion()
@@ -88,7 +89,6 @@ class PublicacionController extends Controller
                         ];
                     }
                 }
-
             } else {
                 return $this->responderJson(400, [
                     'exito' => false,
@@ -111,7 +111,6 @@ class PublicacionController extends Controller
                     'mensaje' => $resultado->mensaje ?? 'Error desconocido al crear la publicación.'
                 ]);
             }
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
@@ -176,7 +175,6 @@ class PublicacionController extends Controller
                 'exito' => false,
                 'mensaje' => $resultado->mensaje
             ]);
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
@@ -210,7 +208,6 @@ class PublicacionController extends Controller
                     'mensaje' => $resultado->mensaje ?? 'Error desconocido al rechazar la publicación.'
                 ]);
             }
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
@@ -243,7 +240,6 @@ class PublicacionController extends Controller
                     'mensaje' => $resultado->mensaje ?? 'Error desconocido al rechazar la publicación.'
                 ]);
             }
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
@@ -290,8 +286,6 @@ class PublicacionController extends Controller
 
             // Volvemos a codificar el array modificado para devolverlo al JS
             return $this->responderJson(200, ['exito' => true, 'datos' => $publicaciones]);
-
-
         } catch (PDOException $e) {
             return $this->responderJson(500, [
                 'exito' => false,
@@ -314,11 +308,13 @@ class PublicacionController extends Controller
             }
 
             $publicacion_id = (int) $id;
+
             $valor_seleccion = $_POST['seleccion'] ?? null;
             $seleccion_id = null;
-
-            if ($valor_seleccion) {
+            if ($valor_seleccion && strpos($valor_seleccion, '|') !== false) {
                 $seleccion_id = $this->obtenerPaisId($valor_seleccion, $this->paisModel);
+            } else if ($valor_seleccion) {
+                $seleccion_id = (int) $valor_seleccion;
             }
 
             $data = [
@@ -353,6 +349,7 @@ class PublicacionController extends Controller
                 }
             }
 
+
             $resultado = $this->publicacionModel->actualizarPublicacion($data, $multimedia_para_sp);
 
             if ($resultado && $resultado->exito) {
@@ -363,18 +360,15 @@ class PublicacionController extends Controller
                 ]);
             } else {
                 return $this->responderJson(500, [
-                    'exito' => false,
+                    'exito' => $resultado->exito,
                     'mensaje' => $resultado->mensaje ?? 'Error desconocido al actualizar la publicación.'
                 ]);
             }
-
-        } catch (PDOException $e) {
+        } catch (\Exception $e) {
             return $this->responderJson(500, [
                 'exito' => false,
                 'mensaje' => 'Error en el SP de actualizar publicacion: ' . $e->getMessage()
             ]);
         }
     }
-
-
 }

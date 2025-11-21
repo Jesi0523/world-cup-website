@@ -7,7 +7,6 @@ class PublicacionValidator
     public function validarEdicion(array $datos, ?array $archivos): array
     {
         $errors = [];
-
         // TITULO
         if (empty(trim($datos['titulo'] ?? ''))) {
             $errors['titulo'] = 'El título es obligatorio.';
@@ -56,9 +55,9 @@ class PublicacionValidator
                         }
                     }
 
-                    if ($archivosValidos === 0) {
-                        $errors['multimedia'] = 'Error al subir los archivos. Asegúrate de que no son demasiado grandes.';
-                    }
+                }
+                if ($archivosValidos === 0) {
+                    $errors['multimedia'] = 'Error al subir los archivos. Asegúrate de que no son demasiado grandes.';
                 }
             }
         }

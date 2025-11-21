@@ -277,7 +277,7 @@ botonRegistrar.addEventListener("click", async (e) => {
             ? `${BASE_URL}/api/publicacion/${publicacionId}`
             : `${BASE_URL}/api/publicacion`;
 
-        const method = esEdicion ? "POST" : "POST";
+        console.log("URL:", url);
         botonRegistrar.disabled = true;
 
         esEdicion
@@ -303,7 +303,7 @@ botonRegistrar.addEventListener("click", async (e) => {
             });
 
             const response = await fetch(url, {
-                method: method,
+                method: "POST",
                 body: formData,
             });
 

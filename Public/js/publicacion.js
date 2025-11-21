@@ -389,7 +389,7 @@ document.addEventListener("click", async (e) => {
             avatarBase64,
             avatarMime,
             true,
-            padreIdElement,
+            padreId,
             estado
         );
 

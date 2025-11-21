@@ -164,7 +164,6 @@ class Publicacion extends Model
 
             $resultado = $this->db->registro();
             $this->db->closeCursor();
-
             if (!$resultado || !($resultado->exito ?? false)) {
                 return (object) [
                     'exito' => false,
