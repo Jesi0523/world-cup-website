@@ -1,3 +1,4 @@
+// PARA LAS NOTIFICACIONES FLOTANTES
 let notificacionActiva = null;
 let temporizadorCierre = null;
 let contenedorNotificaciones = document.getElementById("notificaciones-ui");
@@ -12,8 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const maxPorPagina = 6; // Máximo de publicaciones por página
     let paginaActual = 1;
-    let publicacionesArray = [];
-    let totalPublicacionesGlobal = 0;
+
+    let publicacionesArray = []; // Publicaciones dentro del offset y limit de la paginacion
+    let totalPublicacionesGlobal = 0; // El SP regresa la cantidad de publicaciones, para la paginacion
 
     const inputTexto = document.getElementById("busquedaInvitado");
     const selectCategoria = document.getElementById("categoria");
@@ -25,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let timer;
 
+    // elementos que disparan la recarga de publicaciones
     const elementosFiltro = [
         inputTexto,
         selectCategoria,
@@ -36,29 +39,22 @@ document.addEventListener("DOMContentLoaded", () => {
     async function manejarCambioFiltro() {
         // evita mostrar el mensaje si la carga es rapida
         timer = setTimeout(() => {
-            mostrarMensajeUI(
-                "Cargando contenido...",
-                "info",
-                1500
-            );
+            mostrarMensajeUI("Cargando contenido...", "info", 1500);
         }, 300);
 
         try {
-            paginaActual = 1;
-            await cargarPublicaciones(); 
+            paginaActual = 1; // regresa a la primera pagina al cambiar filtro
+            await cargarPublicaciones();
         } catch (error) {
-            console.error("Error al cargar publicaciones:", error);
             mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
+            console.error("Error al cargar publicaciones:", error);
         } finally {
-             mostrarMensajeUI(
-                "Contenido cargado con éxito.",
-                "success",
-                1000
-            );
+            mostrarMensajeUI("Contenido cargado con éxito.", "success", 1000);
             clearTimeout(timer);
         }
     }
 
+    // agrega los event listeners a los filtros
     elementosFiltro.forEach((elemento) => {
         if (elemento) {
             if (elemento === inputTexto) {
@@ -67,16 +63,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     clearTimeout(timeout);
                     timeout = setTimeout(manejarCambioFiltro, 300);
                 });
-            }
-
-            else {
+            } else {
                 elemento.addEventListener("change", manejarCambioFiltro);
             }
         }
     });
 
-    if(publicacionesArray.length === 0){ 
-        const cargaHTML = '<p class="datos-vacios" id="mensaje-carga-publicacion">Cargando contenido...</p>';
+    // Mensaje inicial de carga
+    if (publicacionesArray.length === 0) {
+        const cargaHTML =
+            '<p class="datos-vacios" id="mensaje-carga-publicacion">Cargando contenido...</p>';
         contenedorPublicaciones.insertAdjacentHTML("beforeend", cargaHTML);
         paginacion.style.display = "none";
     }
@@ -85,32 +81,38 @@ document.addEventListener("DOMContentLoaded", () => {
     async function cargarPublicaciones() {
         const params = new URLSearchParams();
 
-        params.append("texto", inputTexto.value.trim());
+        // agrega los parametros de la busqueda
+        params.append("texto", inputTexto.value.trim()); // texto de busqueda
 
         if (selectAnio.value !== "Todos") {
+            // filtro por año
             params.append("anio", selectAnio.value);
         }
 
         if (selectUsuario.value !== "no") {
-            params.append("usuario", selectUsuario.value);
+            // filtro por usuario
+            params.append("usuario", selectUsuario.value); // si es no, no se filtra
         }
 
         if (selectCategoria.value !== "Todos") {
+            // filtro por categoria
             params.append("categoria", selectCategoria.value);
         }
         if (selectPais.value !== "Todos") {
+            // filtro por pais sede
             params.append("sede", selectPais.value);
         }
 
-        params.append("usuario_id_like", usuarioId || 0);
+        params.append("usuario_id_like", usuarioId || 0); // para saber si el usuario dio like a las publicaciones
 
+        // agrega los parametros para la paginacion
         const offset = (paginaActual - 1) * maxPorPagina;
         params.append("limit", maxPorPagina);
         params.append("offset", offset);
 
         try {
             const respuesta = await fetch(
-                `${BASE_URL}/api/publicacion/buscar-publicacion?${params.toString()}`
+                `${BASE_URL}/api/publicacion/busqueda?${params.toString()}`
             );
             const data = await respuesta.json();
 
@@ -119,13 +121,13 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const datosPublicaciones = data.datos.publicaciones;
-            const totalRegistros = data.datos.total
+            const totalRegistros = data.datos.total;
 
             const publicacionesArrayObjeto = datosPublicaciones
                 ? Object.values(datosPublicaciones)
                 : [];
 
-                console.log("Total registros:", totalRegistros);    
+            console.log("Total registros:", totalRegistros);
             totalPublicacionesGlobal = totalRegistros;
 
             if (
@@ -198,10 +200,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const date = new Date(fecha);
         let soloFecha = date.toLocaleDateString();
 
-        let likeActivoClass = (usuario_dio_like == 1) ? ' activo' : '';
+        let likeActivoClass = usuario_dio_like == 1 ? " activo" : "";
 
         if (usuarioId == usuario_id || !usuarioId) {
-            likeActivoClass = ' disabled';
+            likeActivoClass = " disabled";
         }
 
         const categoriasArray = Array.isArray(categorias)
@@ -228,8 +230,12 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         });
 
-        if(seleccion === null || seleccion === undefined || seleccion.trim() === ""){
-            seleccion = 'N/A';
+        if (
+            seleccion === null ||
+            seleccion === undefined ||
+            seleccion.trim() === ""
+        ) {
+            seleccion = "N/A";
         }
 
         return `
@@ -430,7 +436,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     item.style.gridColumn = "4 / span 2";
                 }
             }
-
         });
     }
 
@@ -448,7 +453,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let totalPaginas = Math.ceil(totalPublicacionesGlobal / maxPorPagina);
         textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
-        
 
         acomodoPublicaciones();
     }
@@ -456,25 +460,27 @@ document.addEventListener("DOMContentLoaded", () => {
     // Eventos de los botones de paginacion
     if (btnAnterior) {
         btnAnterior.addEventListener("click", async () => {
-           if (paginaActual > 1) {
+            if (paginaActual > 1) {
                 paginaActual--;
-                
+
                 timer = setTimeout(() => {
                     mostrarMensajeUI("Cargando contenido...", "info", 1500);
                 }, 300);
 
                 try {
-                    await cargarPublicaciones(); 
-                    
+                    await cargarPublicaciones();
+
                     mostrarMensajeUI(
                         "Contenido cargado con éxito.",
                         "success",
                         1000
                     );
-                    
                 } catch (error) {
                     console.error("Error al cargar publicaciones:", error);
-                    mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
+                    mostrarMensajeUI(
+                        `Error al cargar: ${error.message}`,
+                        "error"
+                    );
                 } finally {
                     clearTimeout(timer);
                 }
@@ -487,30 +493,32 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (btnSiguiente) {
-        btnSiguiente.addEventListener("click", async() => {
+        btnSiguiente.addEventListener("click", async () => {
             const totalPaginas = Math.ceil(
                 totalPublicacionesGlobal / maxPorPagina
             );
 
             if (paginaActual < totalPaginas) {
                 paginaActual++;
-                
+
                 timer = setTimeout(() => {
                     mostrarMensajeUI("Cargando contenido...", "info", 1500);
                 }, 300);
 
                 try {
-                    await cargarPublicaciones(); 
-                    
+                    await cargarPublicaciones();
+
                     mostrarMensajeUI(
                         "Contenido cargado con éxito.",
                         "success",
                         1000
                     );
-                    
                 } catch (error) {
                     console.error("Error al cargar publicaciones:", error);
-                    mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
+                    mostrarMensajeUI(
+                        `Error al cargar: ${error.message}`,
+                        "error"
+                    );
                 } finally {
                     clearTimeout(timer);
                 }
@@ -522,50 +530,43 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    document.addEventListener("click", async(e) => {
+    document.addEventListener("click", async (e) => {
         const btnAnterior = e.target.closest(".btn-carrusel-anterior");
         const btnSiguiente = e.target.closest(".btn-carrusel-siguiente");
 
         const btnVerPublicacion = e.target.closest(".btn-ver-publicacion");
-        if(btnVerPublicacion){
-            e.preventDefault();            
+        if (btnVerPublicacion) {
+            e.preventDefault();
             const publicacionCard = btnVerPublicacion.closest(".publicacion");
-            const publicacionId = publicacionCard.querySelector(".id-publicacion").textContent.trim();
-            try{
+            const publicacionId = publicacionCard
+                .querySelector(".id-publicacion")
+                .textContent.trim();
+            try {
                 const params = new URLSearchParams();
-                params.append('publicacion_id', publicacionId)
+                /* params.append("id", publicacionId); */
 
-                const url = `${BASE_URL}/api/interaccion/registrar-visualizacion`; 
-                const respuesta = await fetch(url,{
-                    method: 'POST',
-                    headers:{'Content-Type': 'application/json'},
-                    body: JSON.stringify({
-                        publicacion_id: publicacionId
-                    })
+                const url = `${BASE_URL}/api/publicacion/${publicacionId}/visualizacion`;
+                const respuesta = await fetch(url, {
+                    method: "POST",
                 });
 
                 const resultado = await respuesta.json();
-
-                if(!respuesta.ok || !resultado.exito){
+                console.log("Respuesta registrar vista:", resultado);
+                if (!respuesta.ok || !resultado.exito) {
                     throw new Error(resultado.mensaje || "Error en la API");
                 }
 
-                window.location.href = `${BASE_URL}/publicacion/id=${publicacionId}`;
-
-            }catch(error){
+                window.location.href = `${BASE_URL}/publicacion/${publicacionId}`;
+            } catch (error) {
                 mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
                 console.error("Error al registrar vista:", error);
                 setTimeout(() => {
-                    window.location.href = `${BASE_URL}/publicacion/id=${publicacionId}`;
+                    window.location.href = `${BASE_URL}/publicacion/${publicacionId}`;
                 }, 2000);
-                
             }
-            
 
             return;
         }
-
-
 
         let direccion = 0;
         let boton = null;
@@ -632,56 +633,56 @@ document.addEventListener("DOMContentLoaded", () => {
         if (btnLikeContenedor) {
             e.preventDefault();
 
-            const publicacionCard = btnLikeContenedor.closest(".publicacion"); 
+            const publicacionCard = btnLikeContenedor.closest(".publicacion");
             if (!publicacionCard) return;
 
-            const usuarioIdPubli = publicacionCard.querySelector('.id-publicacion-usuario');
+            const usuarioIdPubli = publicacionCard.querySelector(
+                ".id-publicacion-usuario"
+            );
             if (usuarioIdPubli.textContent.trim() == usuarioId) return;
 
-            const publicacionIdElement = publicacionCard.querySelector(".id-publicacion");
+            const publicacionIdElement =
+                publicacionCard.querySelector(".id-publicacion");
             if (!publicacionIdElement) return;
 
             const publicacionId = publicacionIdElement.textContent.trim();
 
-            if (!usuarioId || usuarioId === '0') {
+            if (!usuarioId || usuarioId === "0") {
                 return;
             }
 
-            const estaActivo = btnLikeContenedor.classList.contains('activo');
-            btnLikeContenedor.classList.toggle('activo');
-            
-            
-            const spanContador = btnLikeContenedor.querySelector('.numero-likes-publicacion');
+            const estaActivo = btnLikeContenedor.classList.contains("activo");
+            btnLikeContenedor.classList.toggle("activo");
+
+            const spanContador = btnLikeContenedor.querySelector(
+                ".numero-likes-publicacion"
+            );
             let likesActuales = parseInt(spanContador.textContent) || 0;
-            
+
             likesActuales = estaActivo ? likesActuales - 1 : likesActuales + 1;
             spanContador.textContent = likesActuales;
-            
+
             try {
-                const url = `${BASE_URL}/api/interaccion/toggle-reaccion`; 
+                const url = `${BASE_URL}/api/publicacion/${publicacionId}/reaccion`;
                 const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        publicacion_id: publicacionId,
-                        usuario_id: usuarioId
-                    })
+                    method: "POST",
                 });
 
-                if (!response.ok) throw new Error('Error al alternar el like.');
-                
+                if (!response.ok) throw new Error("Error al alternar el like.");
+
                 const data = await response.json();
 
                 if (!data.exito) {
-                    throw new Error(data.mensaje || 'Fallo en la BD.');
+                    throw new Error(data.mensaje || "Fallo en la BD.");
                 }
-
             } catch (error) {
                 console.error("Error en el toggle de like:", error);
-                
-                btnLikeContenedor.classList.toggle('activo');
-                spanContador.textContent = estaActivo ? likesActuales + 1 : likesActuales - 1;
-                
+
+                btnLikeContenedor.classList.toggle("activo");
+                spanContador.textContent = estaActivo
+                    ? likesActuales + 1
+                    : likesActuales - 1;
+
                 alert(`No se pudo registrar el like: ${error.message}`);
             }
         }
@@ -691,8 +692,6 @@ document.addEventListener("DOMContentLoaded", () => {
     /* renderPagina(paginaActual); */
     cargarPublicaciones();
 });
-
-
 
 function mostrarMensajeUI(mensaje, tipo = "info", duracionMs = DURACION_MS) {
     if (notificacionActiva) {

@@ -410,13 +410,10 @@ formularioRegistro.addEventListener("submit", async (e) => {
         botonRegistrar.disabled = true;
         const datosFormulario = new FormData(formularioRegistro);
         try {
-            const response = await fetch(
-                `${BASE_URL}/api/usuario/registrar-nuevo`,
-                {
-                    method: "POST",
-                    body: datosFormulario,
-                }
-            );
+            const response = await fetch(`${BASE_URL}/api/usuario`, {
+                method: "POST",
+                body: datosFormulario,
+            });
 
             const data = await response.json();
 

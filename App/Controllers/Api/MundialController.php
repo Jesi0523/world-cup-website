@@ -1,8 +1,10 @@
 <?php
 
 namespace App\Controllers\Api;
+
 use App\Services\ApiFootballService;
 use Exception;
+
 /**
  * Class MundialController
  * API de mundiales
@@ -178,7 +180,6 @@ class MundialController extends Controller
             } else {
                 $this->responderJson(500, ['exito' => false, 'mensaje' => $mensaje_error_vinculacion]);
             }
-
         } else {
 
             if (strpos($resultado->mensaje, 'Ya existe un mundial registrado con ese año') !== false) {
@@ -225,30 +226,28 @@ class MundialController extends Controller
     /**
      * Actualiza un mundial
      */
-    public function actualizarMundial()
+    public function actualizarMundial($id)
     {
         try {
             $metodo = $_SERVER['REQUEST_METHOD'];
-            $datos_recibidos = [];
-            $archivos = [];
-
             $data_para_sp = [];
+            $archivos = [];
+            $hay_archivos_enviados = !empty($_FILES['logo']['name']) || !empty($_FILES['foto']['name']);
 
-            if ($metodo === 'POST') {
+            if ($hay_archivos_enviados) {
                 $datos_recibidos = $_POST;
                 $archivos = $_FILES;
             } else if ($metodo === 'PATCH') {
                 $json = file_get_contents('php://input');
                 $datos_recibidos = json_decode($json, true);
             } else {
-                throw new Exception("Método no permitido.");
-            }
+            throw new Exception("Método no permitido.");
+        }
 
-            $mundial_id = $datos_recibidos['mundial_id'] ?? null;
-            if (empty($mundial_id)) {
+            if (empty($id)) {
                 throw new Exception("El ID del mundial es requerido.");
             }
-            $data_para_sp['mundial_id'] = $mundial_id;
+            $data_para_sp['mundial_id'] = $id;
 
             // sacar los ids
             if (isset($datos_recibidos['campeon'])) {
@@ -292,7 +291,7 @@ class MundialController extends Controller
             }
 
             // procesar imagenes
-            if ($metodo === 'POST') {
+            if ($hay_archivos_enviados) {
                 if (isset($archivos['logo']) && $archivos['logo']['error'] === UPLOAD_ERR_OK) {
                     $data_para_sp['logo'] = file_get_contents($archivos['logo']['tmp_name']);
                     $finfo = finfo_open(FILEINFO_MIME_TYPE);
@@ -354,11 +353,11 @@ class MundialController extends Controller
                 }
 
                 // borrar todos los vínculos antiguos
-                $this->mundialModel->desvincularTodosEstadios($mundial_id);
+                $this->mundialModel->desvincularTodosEstadios($id);
 
                 // insertar todos los vínculos nuevos
                 foreach ($id_estadios_para_vincular as $estadio_id) {
-                    $this->mundialModel->vincularMundialEstadio($mundial_id, $estadio_id);
+                    $this->mundialModel->vincularMundialEstadio($id, $estadio_id);
                 }
             }
 
@@ -369,7 +368,6 @@ class MundialController extends Controller
             }
 
             $this->responderJson(200, ['exito' => true, 'mensaje' => $mensaje_final]);
-
         } catch (Exception $e) {
             if (strpos($e->getMessage(), 'El año del mundial ya está en uso') !== false) {
                 $this->responderJson(409, ['exito' => false, 'mensaje' => ['anio' => $e->getMessage()]]);
@@ -378,6 +376,4 @@ class MundialController extends Controller
             }
         }
     }
-
-
 }

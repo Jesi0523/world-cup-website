@@ -1,9 +1,9 @@
 import * as util from "./util.js";
+// PARA LAS NOTIFICACIONES FLOTANTES
 let notificacionActiva = null;
 let temporizadorCierre = null;
 let contenedorNotificaciones = document.getElementById("notificaciones-ui");
 let DURACION_MS = 4000;
-
 const contenedorComentarios = document.querySelector(
     ".comentarios-publicacion"
 );
@@ -25,7 +25,7 @@ const errorSpan = document.querySelector(".error");
 const errorRespuestaSpan = document.querySelectorAll(".error-respuesta");
 
 let rolActual = localStorage.getItem("rol"); // "Admin", "Usuario" o "invitado"
-if(!rolActual){
+if (!rolActual) {
     rolActual = "invitado";
 }
 const usuarioIdLogueado = localStorage.getItem("usuario_id");
@@ -35,7 +35,6 @@ const idPublicacion = document
     .textContent.trim();
 
 util.configurarMensajes(contenedorNotificaciones);
-
 
 let total_comentarios = 0;
 // Cerrar mensaje eliminar
@@ -137,7 +136,7 @@ function crearComentario(
     contenedor.dataset.id = comentarioId;
     if (padreId) contenedor.dataset.padre = padreId;
 
-    if(estado === 0){
+    if (estado === 0) {
         texto = "[Comentario eliminado por el administrador]";
     }
 
@@ -214,9 +213,8 @@ async function cargarComentariosDePublicacion() {
 
     try {
         // traerse los comentarios de la publi
-        let params = new URLSearchParams({ publicacion_id: idPublicacion });
         const respuesta = await fetch(
-            `${BASE_URL}/api/interaccion/obtener-comentarios?${params.toString()}`
+            `${BASE_URL}/api/publicacion/${idPublicacion}/comentarios?`
         );
         const data = await respuesta.json();
 
@@ -227,9 +225,11 @@ async function cargarComentariosDePublicacion() {
             !data.datos ||
             Object.keys(data.datos).length === 0
         ) {
-            let mensaje = rolActual !== "invitado" ? "Sé el primero en comentar." : "No hay comentarios. Inicia sesión para ser el primero en comentar.";
-            contenedorTarget.innerHTML =
-                `<p class="datos-vacios">${mensaje}</p>`;
+            let mensaje =
+                rolActual !== "invitado"
+                    ? "Sé el primero en comentar."
+                    : "No hay comentarios. Inicia sesión para ser el primero en comentar.";
+            contenedorTarget.innerHTML = `<p class="datos-vacios">${mensaje}</p>`;
             return;
         }
 
@@ -426,15 +426,13 @@ document.addEventListener("click", async (e) => {
 
         try {
             // llamada a la API para crear la respuesta
-            const url = `${BASE_URL}/api/interaccion/crear-comentario`;
+            const url = `${BASE_URL}/api/publicacion/${idPublicacion}/comentario`;
             const response = await fetch(url, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json" }, // Indica que se envía JSON
                 body: JSON.stringify({
-                    publicacion_id: idPublicacion,
-                    usuario_id: usuarioId,
-                    padre_id: padreId,
                     descripcion: texto,
+                    padre_id: padreId,
                 }),
             });
 
@@ -486,12 +484,14 @@ document.addEventListener("click", async (e) => {
         e.preventDefault();
 
         if (rolActual !== "Admin" && rolActual !== "Usuario") {
-         mostrarMensajeUI(
+            mostrarMensajeUI(
                 "Debes iniciar sesión para dar like.",
-                "warning", 2000
+                "warning",
+                2000
             );
-/*             window.location.href = `${BASE_URL}/login`;
- */        } 
+            /*             window.location.href = `${BASE_URL}/login`;
+             */
+        }
         const idPublicacionElement = document.getElementById("id-publicacion");
         const usuarioIdElement = document.getElementById(
             "id-publicacion-usuario"
@@ -534,19 +534,15 @@ document.addEventListener("click", async (e) => {
 
         // llamada a la API para registrar el like
         try {
-            const url = `${BASE_URL}/api/interaccion/toggle-reaccion`;
+            const url = `${BASE_URL}/api/publicacion/${idPublicacion}/reaccion`;
+
             const response = await fetch(url, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    publicacion_id: idPublicacion,
-                    usuario_id: usuarioIdLogueado,
-                }),
             });
-
             if (!response.ok) throw new Error("Error al alternar el like.");
 
             const data = await response.json();
+            console.log(data.mensaje);
 
             if (!data.exito) {
                 throw new Error(data.mensaje || "Fallo en la BD.");
@@ -604,14 +600,9 @@ document.addEventListener("click", async (e) => {
         cerrarMensajes();
 
         try {
-            const url = `${BASE_URL}/api/interaccion/eliminar-comentario`;
+            const url = `${BASE_URL}/api/publicacion/${idParaEliminar}/comentario`;
             const respuesta = await fetch(url, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    comentario_id: idParaEliminar,
-                    rol: rolActual,
-                }),
+                method: "DELETE",
             });
 
             if (!respuesta.ok) throw new Error("Error de red al eliminar.");
@@ -710,13 +701,11 @@ btnEnviarComentario.addEventListener("click", async (e) => {
 
     try {
         const respuesta = await fetch(
-            `${BASE_URL}/api/interaccion/crear-comentario`,
+            `${BASE_URL}/api/publicacion/${idPublicacion}/comentario`,
             {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json" }, // Indica que se envía JSON
                 body: JSON.stringify({
-                    publicacion_id: idPublicacion,
-                    usuario_id: usuarioId,
                     padre_id: null,
                     descripcion: texto,
                 }),
@@ -800,7 +789,7 @@ async function cargarDatosPublicacion() {
         params.append("publicacion_id", idPublicacion);
         params.append("usuario_id_like", usuarioIdLogueado);
         const respuesta = await fetch(
-            `${BASE_URL}/api/publicacion/obtener-publicacion?${params.toString()}`
+            `${BASE_URL}/api/publicacion?${params.toString()}`
         );
         const data = await respuesta.json();
 
@@ -836,9 +825,9 @@ async function cargarDatosPublicacion() {
             btnLikePublicacion.classList.add("disabled");
         }
 
-        publicacionLink.href = `${BASE_URL}/publicacion/id=${publicacion.publicacion_id}`;
+        publicacionLink.href = `${BASE_URL}/publicacion/${publicacion.publicacion_id}`;
         publicacionLink.textContent = publicacion.titulo_corto || "Publicación";
-        mundialLink.href = `${BASE_URL}/publicaciones/id=${publicacion.mundial_id}`;
+        mundialLink.href = `${BASE_URL}/mundial/${publicacion.mundial_id}/publicaciones`;
         mundialLink.textContent = publicacion.mundial_titulo || "Mundial";
 
         total_comentarios = publicacion.total_comentarios || 0;

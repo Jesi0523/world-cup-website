@@ -1,8 +1,8 @@
+// PARA LAS NOTIFICACIONES FLOTANTES
 let notificacionActiva = null;
 let temporizadorCierre = null;
 let contenedorNotificaciones = document.getElementById("notificaciones-ui");
 let DURACION_MS = 4000;
-
 document.addEventListener("DOMContentLoaded", () => {
     // <------ Variables ------>
     /* const mensajeWaitCiudades = document.querySelector("#mensajeWait-ciudades");
@@ -271,26 +271,15 @@ document.addEventListener("DOMContentLoaded", () => {
         campo_estadios.style.pointerEvents = "none";
         campo_estadios.style.opacity = "0.6";
 
-        // traer las ciudades desde el api de football por pais   --- FIXME: POST A GET
+        // traer las ciudades desde el api de football por pais
         try {
-            /* const response = await fetch(
-                `${BASE_URL}/api/mundial/obtener-ciudades`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({ paises: nombresPaises }),
-                }
-            ); */
-
             const params = new URLSearchParams();
 
             nombresPaises.forEach((pais) => {
                 params.append("paises[]", pais);
             });
             const response = await fetch(
-                `${BASE_URL}/api/mundial/obtener-ciudades?${params.toString()}`
+                `${BASE_URL}/api/mundial/ciudades?${params.toString()}`
             );
 
             const data = await response.json();
@@ -467,17 +456,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 params.append("ciudades[]", sede);
             });
             const response = await fetch(
-                `${BASE_URL}/api/mundial/obtener-estadios?${params.toString()}`
+                `${BASE_URL}/api/mundial/estadios?${params.toString()}`
             );
-
-            /* const response = await fetch(
-                `${BASE_URL}/api/mundial/obtener-estadios`,
-                {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ ciudades: valoresSedes }),
-                }
-            ); */
 
             const data = await response.json();
             if (!response.ok || !data.exito)
@@ -935,7 +915,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             errorScroll = true;
         }
-/* 
+        /* 
         // TERCER LUGAR
         if (valueTercer === "") {
             errorTercer.textContent = "Debe ingresar el tercer lugar.";
@@ -1352,11 +1332,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 try {
                     //URL
-                    let url = `${BASE_URL}/api/mundial/crear`;
-                    let metodo = "POST";
+                    let url = `${BASE_URL}/api/mundial/`;
 
                     const respuesta = await fetch(url, {
-                        method: metodo,
+                        method: "POST",
                         body: formData,
                     });
 
@@ -1391,9 +1370,13 @@ document.addEventListener("DOMContentLoaded", () => {
                             block: "center",
                         });
                     } else if (error && error.mensaje) {
-                        alert(error.mensaje);
+                        mostrarMensajeUI(error.mensaje, "error", 3000);
                     } else {
-                        alert("Error de red. No se pudo conectar.");
+                        mostrarMensajeUI(
+                            "Error de red. No se pudo conectar.",
+                            "error",
+                            3000
+                        );
                     }
                 } finally {
                     btnCrearPagina.disabled = false;
@@ -1407,7 +1390,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 const logoCambiado = inputLogo.files.length > 0;
                 const portadaCambiada = inputImagen.files.length > 0;
                 if (logoCambiado || portadaCambiada) algoCambio = true;
-
                 // checar campos de texto
                 if (
                     inputNombre.value.trim() !== DATOS_INICIALES_MUNDIAL.titulo
@@ -1604,7 +1586,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 // PREPARAR PARA EL ENVIO ----
                 let bodyParaFetch;
                 let fetchOptions = {};
-                const url = `${BASE_URL}/api/mundial/actualizar`;
+                const url = `${BASE_URL}/api/mundial/${idMundialEnEdicion}`;
 
                 if (logoCambiado || portadaCambiada) {
                     fetchOptions.method = "POST";
@@ -1625,7 +1607,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (portadaCambiada)
                         bodyParaFetch.append("portada", inputImagen.files[0]);
 
-                    bodyParaFetch.append("mundial_id", idMundialEnEdicion);
                     bodyParaFetch.append("logo_actual_url", logoSeleccionado);
                     bodyParaFetch.append(
                         "portada_actual_url",
@@ -1636,11 +1617,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 } else {
                     fetchOptions.method = "PATCH";
                     fetchOptions.headers = {
-                        "Content-Type": "application/json",
-                        "X-Requested-With": "XMLHttpRequest",
+                        "Content-Type": "application/json", // Indica que se envía JSON
                     };
                     datosModificados.mundial_id = idMundialEnEdicion;
-                    fetchOptions.body = JSON.stringify(datosModificados);
+                    fetchOptions.body = JSON.stringify(datosModificados); // objeto a json
                 }
 
                 // enviar Fetch
@@ -1674,9 +1654,26 @@ document.addEventListener("DOMContentLoaded", () => {
                             block: "center",
                         });
                     } else if (error && error.mensaje) {
-                        alert(error.mensaje);
+                        if (
+                            error.mensaje.includes(
+                                "Ya existe un mundial registrado con ese año"
+                            )
+                        ) {
+                            errorAnio.textContent = error.mensaje;
+                            errorAnio.style.display = "block";
+                            inputAnio.scrollIntoView({
+                                behavior: "smooth",
+                                block: "center",
+                            });
+                            return;
+                        }
+                        mostrarMensajeUI(error.mensaje, "error", 3000);
                     } else {
-                        alert("Error de red. No se pudo conectar.");
+                        mostrarMensajeUI(
+                            "Error de red. No se pudo conectar.",
+                            "error",
+                            3000
+                        );
                     }
                 } finally {
                     btnCrearPagina.disabled = false;
@@ -1703,10 +1700,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function cargarMundiales() {
         try {
-            /* const respuesta = await fetch(`${BASE_URL}/api/mundial/obtener`, {
+            /* const respuesta = await fetch(`${BASE_URL}/api/mundial`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
+                body: JSON.stringify({ // Transforma el objeto a json
                     vista: "todos_completo",
                     mundial_id: null,
                     ordenar_por: "cronologia",
@@ -1721,7 +1718,7 @@ document.addEventListener("DOMContentLoaded", () => {
             /* params.append("p_filtro_pais", null); */
 
             const respuesta = await fetch(
-                `${BASE_URL}/api/mundial/obtener?${params.toString()}`
+                `${BASE_URL}/api/mundial?${params.toString()}`
             );
             const resultado = await respuesta.json();
 
@@ -1762,17 +1759,18 @@ document.addEventListener("DOMContentLoaded", () => {
         const logoURL = `data:${logoMime};base64,${mundial.logo}`;
         const portadaURL = `data:${portadaMime};base64,${mundial.portada}`;
 
-
         let paisesAnfitriones = ["No registrados"];
         let sedes = ["No registradas"];
-        let estadiosTextos = ["No registrados"]; 
+        let estadiosTextos = ["No registrados"];
 
-        const estadiosArray = mundial.estadios ? Object.values(mundial.estadios) : [];
+        const estadiosArray = mundial.estadios
+            ? Object.values(mundial.estadios)
+            : [];
 
         if (estadiosArray.length > 0) {
             const paisesSet = new Set();
             const sedesSet = new Set();
-            const textosSet = new Set(); 
+            const textosSet = new Set();
 
             estadiosArray.forEach((estadio) => {
                 const partes = estadio.valor.split("|"); // [id, nombre, ciudad, pais]
@@ -2000,11 +1998,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
                 /* const respuesta = await fetch(
-                    `${BASE_URL}/api/mundial/obtener`,
+                    `${BASE_URL}/api/mundial`,
                     {
                         method: "GET",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
+                        body: JSON.stringify({ // Transforma el objeto a json
                             vista: "id",
                             mundial_id: id,
                             ordenar_por: "cronologia",
@@ -2020,7 +2018,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 /* params.append("filtrar_por", null); */
 
                 const respuesta = await fetch(
-                    `${BASE_URL}/api/mundial/obtener?${params.toString()}`
+                    `${BASE_URL}/api/mundial?${params.toString()}`
                 );
 
                 const resultado = await respuesta.json();
@@ -2041,7 +2039,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 inputLiderGoleo.value = mundial.lider_goleo || "";
                 inputMarcadorCampeon.value = mundial.marcador_campeon ?? "";
                 inputMarcadorSubcampeon.value =
-                mundial.marcador_subcampeon ?? "";
+                    mundial.marcador_subcampeon ?? "";
                 inputTiempoExtra.value = mundial.tiempo_extra || "";
 
                 inputMuerteSubita.value = mundial.muerte_subita || "";
@@ -2082,10 +2080,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 const paisesSet = new Set();
                 const sedesSet = new Set();
 
-                const estadiosArray = mundial.estadios ? Object.values(mundial.estadios) : [];
+                const estadiosArray = mundial.estadios
+                    ? Object.values(mundial.estadios)
+                    : [];
 
                 estadiosSeleccionadosArray = estadiosArray; // Chips de estadios
-                
+
                 if (estadiosArray.length > 0) {
                     estadiosArray.forEach((estadio) => {
                         const partes = estadio.valor.split("|"); // [id, nombre, ciudad, pais]
@@ -2099,12 +2099,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         paisesSet.add(
                             JSON.stringify({
+                                // Transforma el objeto a json
                                 valor: valorPais,
                                 texto: textoPais,
                             })
                         );
                         sedesSet.add(
                             JSON.stringify({
+                                // Transforma el objeto a json
                                 valor: valorSede,
                                 texto: textoSede,
                             })
@@ -2171,7 +2173,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
-
 
 function mostrarMensajeUI(mensaje, tipo = "info", duracionMs = DURACION_MS) {
     if (notificacionActiva) {

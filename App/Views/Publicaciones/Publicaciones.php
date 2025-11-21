@@ -110,7 +110,7 @@
           </li>
           <li>
             <a id="actual-breadcrumb"
-              href="<?php echo $config['app']['base_url']; ?>/publicaciones/id=<?= $mundial_id; ?>">
+              href="<?php echo $config['app']['base_url']; ?>/mundial/<?= $mundial_id; ?>/publicaciones">
               <?= $mundial_titulo ? htmlspecialchars($mundial_titulo) : 'Mundial x' ?>
 
             </a>

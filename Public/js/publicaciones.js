@@ -1,3 +1,4 @@
+// PARA LAS NOTIFICACIONES FLOTANTES
 let notificacionActiva = null;
 let temporizadorCierre = null;
 let contenedorNotificaciones = document.getElementById("notificaciones-ui");
@@ -25,30 +26,23 @@ document.addEventListener("DOMContentLoaded", () => {
     let ordenar_por = "cronologia";
     let loadingTimer;
     let loadingTimer2;
+
     // === FUNCIONES ===
 
     orden.addEventListener("change", async (e) => {
         ordenar_por = e.target.value;
         paginaActual = 1;
         loadingTimer = setTimeout(() => {
-            mostrarMensajeUI(
-                "Ordenando contenido...",
-                "info",
-                1500
-            );
+            mostrarMensajeUI("Ordenando contenido...", "info", 1500);
         }, 300);
 
         try {
-            await cargarPublicaciones(); 
+            await cargarPublicaciones();
         } catch (error) {
             console.error("Error al cargar publicaciones:", error);
             mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
         } finally {
-             mostrarMensajeUI(
-                "Contenido cargado con éxito.",
-                "success",
-                1000
-            );
+            mostrarMensajeUI("Contenido cargado con éxito.", "success", 1000);
             clearTimeout(loadingTimer);
         }
     });
@@ -75,12 +69,12 @@ document.addEventListener("DOMContentLoaded", () => {
     /**
      * Carga las publicaciones desde la API
      */
-     if (publicacionesArray.length === 0) {
+    if (publicacionesArray.length === 0) {
         const cargaHTML =
             '<p class="datos-vacios" id="mensaje-carga-publicacion">Cargando contenido...</p>';
         contenedorPublicaciones.insertAdjacentHTML("beforeend", cargaHTML);
         paginacion.style.display = "none";
-    } 
+    }
 
     async function cargarPublicaciones() {
         const valoresCategorias = obtenerValoresCategorias();
@@ -95,24 +89,22 @@ document.addEventListener("DOMContentLoaded", () => {
         params.append("mundial_id", mundial_id);
         params.append("ordenar_por", ordenar_por);
         params.append("usuario_id_like", usuarioId || 0);
-        
+
         const offset = (paginaActual - 1) * maxPorPagina;
         params.append("limit", maxPorPagina);
         params.append("offset", offset);
 
-
         try {
             const respuesta = await fetch(
-                `${BASE_URL}/api/publicacion/obtener-publicacion?${params.toString()}`
+                `${BASE_URL}/api/publicacion?${params.toString()}`
             );
             const data = await respuesta.json();
-
             if (!respuesta.ok || !data.exito) {
                 throw new Error(data.mensaje || "Error en API");
             }
 
             const datosPublicaciones = data.datos.publicaciones;
-            const totalRegistros = data.datos.total
+            const totalRegistros = data.datos.total;
 
             const publicacionesArrayObjeto = datosPublicaciones
                 ? Object.values(datosPublicaciones)
@@ -120,7 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             totalPublicacionesGlobal = totalRegistros;
 
-            console.log(publicacionesArrayObjeto);
             if (
                 publicacionesArrayObjeto &&
                 publicacionesArrayObjeto.length > 0
@@ -143,7 +134,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         pub.seleccion
                     )
                 );
-
             } else {
                 // No hay publicaciones
                 publicacionesArray = [];
@@ -192,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
         usuario_avatar,
         avatar_mime,
         usuario_dio_like,
-        usuario_id, 
+        usuario_id,
         seleccion
     ) {
         // Convertir la fecha
@@ -231,8 +221,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const hayMultiples = multimedias.length > 1;
 
-        if(seleccion === null || seleccion === undefined || seleccion.trim() === ""){
-            seleccion = 'N/A';
+        if (
+            seleccion === null ||
+            seleccion === undefined ||
+            seleccion.trim() === ""
+        ) {
+            seleccion = "N/A";
         }
 
         return `
@@ -287,7 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     .join("")}
               </div>
               <div class="publicacion-botones">
-                <a class="btn-ver-publicacion" href="${BASE_URL}/publicacion/id=${i}">
+                <a class="btn-ver-publicacion" href="${BASE_URL}/publicacion/${i}">
                     <p>Ver</p>
                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"
                         stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
@@ -374,7 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         paginacion.style.display = "flex";
 
-       /*  const inicio = (pagina - 1) * maxPorPagina;
+        /*  const inicio = (pagina - 1) * maxPorPagina;
         const fin = inicio + maxPorPagina;
         const mostrar = publicacionesArray.slice(inicio, fin);
 
@@ -386,8 +380,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let totalPaginas = Math.ceil(totalPublicacionesGlobal / maxPorPagina);
         textoPaginacion.textContent = `Página ${pagina} de ${totalPaginas}`;
-        
-
 
         acomodoPublicaciones();
     }
@@ -425,17 +417,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
 
-
             loadingTimer2 = setTimeout(() => {
-            mostrarMensajeUI(
-                    "Cargando contenido...",
-                    "info",
-                    1500
-                );
+                mostrarMensajeUI("Cargando contenido...", "info", 1500);
             }, 300);
 
             try {
-                await cargarPublicaciones(); 
+                await cargarPublicaciones();
             } catch (error) {
                 console.error("Error al cargar publicaciones:", error);
                 mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
@@ -470,30 +457,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (btnAnterior) {
         btnAnterior.addEventListener("click", async () => {
-           if (paginaActual > 1) {
+            if (paginaActual > 1) {
                 paginaActual--;
                 //cargarPublicaciones();
                 loadingTimer = setTimeout(() => {
-                mostrarMensajeUI(
-                    "Cargando contenido...",
-                    "info",
-                    1500
-                    );
+                    mostrarMensajeUI("Cargando contenido...", "info", 1500);
                 }, 300);
 
-            try {
-                await cargarPublicaciones(); 
-            } catch (error) {
-                console.error("Error al cargar publicaciones:", error);
-                mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
-            } finally {
-                mostrarMensajeUI(
-                    "Contenido cargado con éxito.",
-                    "success",
-                    1000
-                );
-                clearTimeout(loadingTimer);
-            }
+                try {
+                    await cargarPublicaciones();
+                } catch (error) {
+                    console.error("Error al cargar publicaciones:", error);
+                    mostrarMensajeUI(
+                        `Error al cargar: ${error.message}`,
+                        "error"
+                    );
+                } finally {
+                    mostrarMensajeUI(
+                        "Contenido cargado con éxito.",
+                        "success",
+                        1000
+                    );
+                    clearTimeout(loadingTimer);
+                }
                 contenedorFiltros.scrollIntoView({
                     behavior: "smooth",
                     block: "start",
@@ -503,7 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (btnSiguiente) {
-        btnSiguiente.addEventListener("click", async() => {
+        btnSiguiente.addEventListener("click", async () => {
             const totalPaginas = Math.ceil(
                 totalPublicacionesGlobal / maxPorPagina
             );
@@ -512,26 +498,25 @@ document.addEventListener("DOMContentLoaded", () => {
                 paginaActual++;
                 //cargarPublicaciones();
                 loadingTimer = setTimeout(() => {
-                mostrarMensajeUI(
-                    "Cargando contenido...",
-                    "info",
-                    1500
-                    );
+                    mostrarMensajeUI("Cargando contenido...", "info", 1500);
                 }, 300);
 
-            try {
-                await cargarPublicaciones(); 
-            } catch (error) {
-                console.error("Error al cargar publicaciones:", error);
-                mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
-            } finally {
-                mostrarMensajeUI(
-                    "Contenido cargado con éxito.",
-                    "success",
-                    1000
-                );
-                clearTimeout(loadingTimer);
-            }
+                try {
+                    await cargarPublicaciones();
+                } catch (error) {
+                    console.error("Error al cargar publicaciones:", error);
+                    mostrarMensajeUI(
+                        `Error al cargar: ${error.message}`,
+                        "error"
+                    );
+                } finally {
+                    mostrarMensajeUI(
+                        "Contenido cargado con éxito.",
+                        "success",
+                        1000
+                    );
+                    clearTimeout(loadingTimer);
+                }
                 contenedorFiltros.scrollIntoView({
                     behavior: "smooth",
                     block: "start",
@@ -555,38 +540,34 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const btnVerPublicacion = e.target.closest(".btn-ver-publicacion");
-        if(btnVerPublicacion){
-            e.preventDefault();            
+        if (btnVerPublicacion) {
+            e.preventDefault();
             const publicacionCard = btnVerPublicacion.closest(".publicacion");
-            const publicacionId = publicacionCard.querySelector(".id-publicacion").textContent.trim();
-            try{
+            const publicacionId = publicacionCard
+                .querySelector(".id-publicacion")
+                .textContent.trim();
+            try {
                 const params = new URLSearchParams();
-                params.append('publicacion_id', publicacionId)
+                params.append("publicacion_id", publicacionId);
 
-                const url = `${BASE_URL}/api/interaccion/registrar-visualizacion`; 
-                const respuesta = await fetch(url,{
-                    method: 'POST',
-                    headers:{'Content-Type': 'application/json'},
-                    body: JSON.stringify({
-                        publicacion_id: publicacionId
-                    })
+                const url = `${BASE_URL}/api/publicacion/${publicacionId}/visualizacion`;
+                const respuesta = await fetch(url, {
+                    method: "POST",
                 });
 
                 const resultado = await respuesta.json();
 
-                if(!respuesta.ok || !resultado.exito){
+                if (!respuesta.ok || !resultado.exito) {
                     throw new Error(resultado.mensaje || "Error en la API");
                 }
 
-                window.location.href = `${BASE_URL}/publicacion/id=${publicacionId}`;
-
-            }catch(error){
+                window.location.href = `${BASE_URL}/publicacion/${publicacionId}`;
+            } catch (error) {
                 mostrarMensajeUI(`Error al cargar: ${error.message}`, "error");
                 console.error("Error al registrar vista:", error);
                 setTimeout(() => {
-                    window.location.href = `${BASE_URL}/publicacion/id=${publicacionId}`;
+                    window.location.href = `${BASE_URL}/publicacion/${publicacionId}`;
                 }, 2000);
-                
             }
 
             return;
@@ -659,7 +640,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!publicacionIdElement) return;
 
             const publicacionId = publicacionIdElement.textContent.trim();
-
             if (!usuarioId || usuarioId === "0") {
                 return;
             }
@@ -676,14 +656,9 @@ document.addEventListener("DOMContentLoaded", () => {
             spanContador.textContent = likesActuales;
 
             try {
-                const url = `${BASE_URL}/api/interaccion/toggle-reaccion`;
+                const url = `${BASE_URL}/api/publicacion/${publicacionId}/reaccion`;
                 const response = await fetch(url, {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        publicacion_id: publicacionId,
-                        usuario_id: usuarioId,
-                    }),
                 });
 
                 if (!response.ok) throw new Error("Error al alternar el like.");

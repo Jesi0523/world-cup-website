@@ -1,4 +1,5 @@
 // <------ Variables ------>
+// PARA LAS NOTIFICACIONES FLOTANTES
 let notificacionActiva = null;
 let temporizadorCierre = null;
 let contenedorNotificaciones = document.getElementById("notificaciones-ui");
@@ -270,9 +271,11 @@ botonRegistrar.addEventListener("click", async (e) => {
             PUBLICACION !== null &&
             PUBLICACION.publicacion_id;
 
+        const publicacionId = esEdicion ? PUBLICACION.publicacion_id : null;
+
         const url = esEdicion
-            ? `${BASE_URL}/api/publicacion/actualizar-publicacion`
-            : `${BASE_URL}/api/publicacion/crear-publicacion`;
+            ? `${BASE_URL}/api/publicacion/${publicacionId}`
+            : `${BASE_URL}/api/publicacion`;
 
         const method = esEdicion ? "POST" : "POST";
         botonRegistrar.disabled = true;
@@ -299,10 +302,6 @@ botonRegistrar.addEventListener("click", async (e) => {
                 formData.append("multimedia[]", file, file.name);
             });
 
-            if (esEdicion) {
-                formData.append("publicacion_id", PUBLICACION.publicacion_id);
-            }
-
             const response = await fetch(url, {
                 method: method,
                 body: formData,
@@ -314,14 +313,18 @@ botonRegistrar.addEventListener("click", async (e) => {
                 throw data;
             }
 
-            const mensajeFinal = esEdicion ? "Cambios guardados con éxito" : "Publicacion enviada con éxito";
+            const mensajeFinal = esEdicion
+                ? "Cambios guardados con éxito"
+                : "Publicacion enviada con éxito";
             mostrarMensajeUI(mensajeFinal, "success");
             document.getElementById("overlay").style.display = "block";
             document.documentElement.classList.add("no-scroll-sidebar");
             document.getElementById("mensajeExito").style.display = "flex";
         } catch (error) {
             console.error("Error al crear la publicación:", error);
-            mensajeError = error.mensaje || "Ocurrió un error al publicar. Inténtalo de nuevo.";
+            mensajeError =
+                error.mensaje ||
+                "Ocurrió un error al publicar. Inténtalo de nuevo.";
             mostrarMensajeUI(mensajeError, "error");
         } finally {
             botonRegistrar.disabled = false;

@@ -7,7 +7,7 @@ class Controller extends ControllerPrincipal {
     protected $config;
     public function __construct(array $config){
         parent::__construct($config);
-        header('Content-Type: application/json');
+        header('Content-Type: application/json'); // Establece el encabezado para todas las respuestas JSON
     }
 
     /**
@@ -18,7 +18,7 @@ class Controller extends ControllerPrincipal {
      */
     protected function responderJson(int $codigoHttp, array $payload)
     {
-        header('Content-Type: application/json');
+        header('Content-Type: application/json'); // Establece el encabezado para todas las respuestas JSON
         http_response_code($codigoHttp);
         echo json_encode($payload);
         exit(); 

@@ -2,11 +2,11 @@
 const btnLogout = document.querySelector(".btn-logout");
 const contenedorPublicaciones = document.querySelector(".publicaciones");
 let timer;
+// PARA LAS NOTIFICACIONES FLOTANTES
 let notificacionActiva = null;
 let temporizadorCierre = null;
 let contenedorNotificaciones = document.getElementById("notificaciones-ui");
 let DURACION_MS = 4000;
-
 function crearMultimediaHTML(mimeType, base64Data, id, esPrimera) {
     let contenido;
     const claseActiva = esPrimera ? " multimedia-activa" : "";
@@ -427,7 +427,7 @@ async function publicacionesPendientes() {
 
     try {
         const respuesta = await fetch(
-            `${BASE_URL}/api/publicacion/obtener-publicacion?${params.toString()}`
+            `${BASE_URL}/api/publicacion?${params.toString()}`
         );
         const data = await respuesta.json();
 
@@ -515,7 +515,7 @@ async function publicacionesAprobadas() {
 
     try {
         const respuesta = await fetch(
-            `${BASE_URL}/api/publicacion/obtener-publicacion?${params.toString()}`
+            `${BASE_URL}/api/publicacion?${params.toString()}`
         );
         const data = await respuesta.json();
 
@@ -566,7 +566,7 @@ async function publicacionesRechazadas() {
 
     try {
         const respuesta = await fetch(
-            `${BASE_URL}/api/publicacion/obtener-publicacion?${params.toString()}`
+            `${BASE_URL}/api/publicacion?${params.toString()}`
         );
         const data = await respuesta.json();
 
@@ -687,9 +687,9 @@ async function cargarListaPersonas(publicacionId, contenedorTarget, tipo) {
     try {
         let url = "";
         if (tipo === "likes") {
-            url = `${BASE_URL}/api/interaccion/obtener-usuarios-likes?publicacion_id=${publicacionId}`;
+            url = `${BASE_URL}/api/publicacion/${publicacionId}/likes`;
         } else if (tipo === "comentarios") {
-            url = `${BASE_URL}/api/interaccion/obtener-usuarios-comentarios?publicacion_id=${publicacionId}`;
+            url = `${BASE_URL}/api/publicacion/${publicacionId}/comentadores`;
         }
         const respuesta = await fetch(url);
         const data = await respuesta.json();
@@ -730,9 +730,9 @@ function botonesPublicacionesRechazadas() {
         const btnEditar = publicacion.querySelector(".btn-editar-publicacion");
         if (btnEditar) {
             btnEditar.addEventListener("click", () => {
-                window.location.href = `${BASE_URL}/editar-publicacion/id=${
-                    publicacion.querySelector(".id-publicacion").textContent
-                }`;
+                const idPublicacion =
+                    publicacion.querySelector(".id-publicacion").textContent;
+                window.location.href = `${BASE_URL}/publicacion/${idPublicacion}/editar`;
             });
         }
     });

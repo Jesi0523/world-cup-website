@@ -74,7 +74,7 @@ class PublicacionController extends Controller
 
     public function publicaciones($id)
     {
-        $mundial_id = (int) substr($id, 3);
+        $mundial_id = (int) $id;
 
         $resultado_categorias = $this->categoriaModel->obtenerCategorias();
         $resultado_mundial = $this->mundialModel->obtenerMundial('id_minimo', $mundial_id, null, null);
@@ -99,7 +99,7 @@ class PublicacionController extends Controller
      */
     public function publicacion($id)
     {
-        $publicacion_id = (int) substr($id, 3);
+        $publicacion_id = $id;
         if (isset($_SESSION['usuario_id'])) {
             $usuario_logueado_id = $_SESSION['usuario_id'];
 
@@ -210,7 +210,7 @@ class PublicacionController extends Controller
 
     public function editar($id)
     {
-        $publicacion_id = (int) substr($id, 3);
+        $publicacion_id = (int) $id;
         $datos_para_vista = [
             'paises' => [],
             'mundiales' => [],

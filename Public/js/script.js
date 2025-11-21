@@ -55,7 +55,9 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="mundial-botones">
             <div class="mundial-botones-izquierda">
-            <a class="btn-ver-mundial" href="${BASE_URL}/publicaciones/id=${mundial.mundial_id}">
+            <a class="btn-ver-mundial" href="${BASE_URL}/mundial/${
+            mundial.mundial_id
+        }/publicaciones">
               <p>Visitar</p>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -73,7 +75,9 @@ document.addEventListener("DOMContentLoaded", () => {
                   <path d="M15 8l4 4" />
                 </svg>
               </a>
-              <a class="btn-detalles" href="${BASE_URL}/detalle/id=${mundial.mundial_id}">
+              <a class="btn-detalles" href="${BASE_URL}/mundial/${
+            mundial.mundial_id
+        }">
                 <p>Detalles</p>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -200,7 +204,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Funcion para renderizar una pagina
     function renderPagina(pagina) {
-
         if (mundialesArray.length === 0) {
             contenedorMundiales.innerHTML = `
                 <p class="datos-vacios">
@@ -211,9 +214,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     </svg>
                     No hay mundiales registrados
                 </p>`;
-            
+
             if (textoPaginacion && textoPaginacion.parentElement) {
-                textoPaginacion.parentElement.style.display = 'none';
+                textoPaginacion.parentElement.style.display = "none";
             }
             return;
         }
@@ -266,10 +269,10 @@ document.addEventListener("DOMContentLoaded", () => {
         $filtrarPor = null
     ) {
         try {
-            /* const respuesta = await fetch(`${BASE_URL}/api/mundial/obtener`, {
+            /* const respuesta = await fetch(`${BASE_URL}/api/mundial`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
+                body: JSON.stringify({ // Transforma el objeto a json
                     vista: "todos_simple",
                     mundial_id: null,
                     ordenar_por: $ordenarPor,
@@ -280,7 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const resultado = await respuesta.json(); */
             const params = new URLSearchParams();
             params.append("vista", "todos_simple");
-            
+
             if ($ordenarPor) {
                 params.append("ordenar_por", $ordenarPor);
             }
@@ -290,7 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const respuesta = await fetch(
-                `${BASE_URL}/api/mundial/obtener?${params.toString()}`
+                `${BASE_URL}/api/mundial?${params.toString()}`
             );
             const resultado = await respuesta.json();
 

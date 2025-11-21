@@ -73,19 +73,19 @@ class CategoriaController extends Controller
         ]);
     }
 
-    public function renombrarCategoria()
+    public function renombrarCategoria($id)
     {
         $json = file_get_contents('php://input');
         $data = json_decode($json, true);
 
-        if ($data === null || !isset($data['nombre']) || !isset($data['categoria_id'])) {
+        if ($data === null || !isset($data['nombre']) || empty($id)) {
             return $this->responderJson(400, [ // 400 = Bad Request
                 'exito' => false,
                 'mensaje' => 'Datos incompletos o JSON invalido'
             ]);
         }
 
-        $resultado = $this->modelCategoria->renombrarCategoria($data['categoria_id'], $data['nombre']);
+        $resultado = $this->modelCategoria->renombrarCategoria($id, $data['nombre']);
         if ($resultado && $resultado->exito) {
             return $this->responderJson(200, [ // 200 = OK
                 'exito' => true,
@@ -106,19 +106,16 @@ class CategoriaController extends Controller
         ]);
     }
 
-    public function desactivarCategoria()
+    public function desactivarCategoria($id)
     {
-        $json = file_get_contents('php://input');
-        $data = json_decode($json, true);
-
-        if ($data === null || !isset($data['categoria_id'])) {
+        if (empty($id)) {
             return $this->responderJson(400, [ // 400 = Bad Request
                 'exito' => false,
                 'mensaje' => 'Datos incompletos o JSON invalido'
             ]);
         }
 
-        $resultado = $this->modelCategoria->desactivarCategoria($data['categoria_id']);
+        $resultado = $this->modelCategoria->desactivarCategoria($id);
 
         if ($resultado && $resultado->exito) {
             return $this->responderJson(200, [ // 200 = OK
